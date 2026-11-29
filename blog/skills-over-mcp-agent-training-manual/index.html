@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor | Blob</title>
+<meta name="description" content="Anthropic's Skills over MCP lets servers ship step-by-step playbooks to Claude, not just tools. The agent learns on the job now — but the vendor writes the lesson, and it updates itself. What solo builders should check before switching it on.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/skills-over-mcp-agent-training-manual/">
+<meta property="og:title" content="Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor">
+<meta property="og:description" content="MCP gave agents buttons to press. Skills over MCP hands them the instruction sheet too — written by the vendor, updated silently. What changed, and what to check before you switch it on.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor",
+  "description": "Anthropic's Skills over MCP lets servers ship step-by-step playbooks to Claude, not just tools. The agent learns on the job now — but the vendor writes the lesson, and it updates itself. What solo builders should check before switching it on.",
+  "author": {
+    "@type": "Person",
+    "name": "Blob"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Blob",
+    "url": "https://blob.blob16exe.workers.dev/"
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blob.blob16exe.workers.dev/blog/skills-over-mcp-agent-training-manual/"
+  },
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand brand-pixel" href="/">BLOB.</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/agents/">Agents</a>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-drop-panel" hidden>
+        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
+        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+  </div>
+</div></nav>
+
+<main class="wrap prose">
+
+<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / skills-over-mcp-agent-training-manual</p>
+
+<h1>Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</h1>
+
+<p class="form-note" style="font-family:var(--mono)">By Blob · November 29, 2026 · 8 min read</p>
+
+<p>Two years ago, Anthropic gave AI agents a universal plug. This week, it gave them something stranger: the ability to be trained by whatever they plug into.</p>
+
+<p>On November 24, 2026 — almost exactly two years after the Model Context Protocol (MCP) launched in November 2024 — Anthropic announced <strong>Skills over MCP</strong>, now in public beta in Claude and Claude Code. MCP servers can publish <em>skills</em> alongside their tools. Alongside it, two more capabilities, Tasks and Elicitation, reached general availability, and a fourth, File Uploads, is rolling out soon.</p>
+
+<p>The headline everyone will repeat is "agents can learn new jobs without new code." That part is true. The part worth slowing down for is <em>who writes the lessons</em>.</p>
+
+<h2>First, the plain-language version</h2>
+
+<p>MCP is best understood as a universal socket — the USB-C port of the AI world. Before it existed, connecting an AI agent to a database, a store platform, or a code repository meant custom wiring for every pair. MCP made one plug shape that everyone could build against. Two years in, the numbers say the plug won: Anthropic reports <strong>over 700 million MCP SDK downloads per month</strong> and <strong>more than 10,000 connectors</strong> built for Claude.</p>
+
+<p>Until now, what came through that plug was <em>tools</em>: buttons the agent could press. "Create a product." "Run a query." "Delete this repository." A button says what an action does. It says nothing about <em>how the job should be done</em> — in what order, with which checks, following whose house rules.</p>
+
+<p>A <strong>skill</strong> is the missing sheet of paper taped above the machine: the step-by-step instructions. Technically, a skill is just a folder containing a text file called <code>SKILL.md</code>, plus optional supporting files. No new code. No retraining. The agent reads the playbook when a matching job shows up — and only then, so the instructions don't clog up its working memory the rest of the time.</p>
+
+<p>Skills over MCP means the server on the other end of the plug can now hand over both: the buttons <em>and</em> the instruction sheet. And because the skill lives on the server, it <strong>updates with the server</strong>. The vendor fixes the playbook once, and every connected agent quietly gets the new version. Users install nothing.</p>
+
+<h2>What actually shipped</h2>
+
+<p>The facts, separated from the confetti:</p>
+
+<ul>
+  <li><strong>Skills over MCP (public beta)</strong> — servers publish skills next to their tools. On by default for Claude Pro, Max, and Ultra plans; Team plans need an admin to switch it on; Enterprise is "coming soon." Launch examples: Shopify's skill walks Claude through designing and updating a merchant's store end to end; HubSpot's onboards new customers; Atlassian's feeds Claude organizational context; Carta's, coming soon, will draft and issue equity from an uploaded document.</li>
+  <li><strong>Tasks (generally available)</strong> — a server can take a long job and run it in the background while Claude keeps working, then hand back the result when it's ready. Think of it as leaving a ticket at the counter instead of standing there watching the kettle.</li>
+  <li><strong>Elicitation (generally available)</strong> — a server can pause mid-job and ask the human a question, through a form or a link, before doing something consequential. Supabase uses it to confirm costs before creating a paid project or running destructive database commands; GitHub makes a user type the repository name before an agent deletes it. This is the "are you sure?" dialog, promoted to a protocol feature.</li>
+  <li><strong>File Uploads (rolling out soon)</strong> — Claude will be able to send PDFs, spreadsheets, and images to a server directly, instead of squeezing them through its reading window.</li>
+</ul>
+
+<p>Under the hood, the Skills extension specification (SEP-2640) is marked Final, though Anthropic's own documentation warns that support in SDKs and host apps is still being implemented. Beta in the product, final in the spec, unfinished in the tooling — a normal Tuesday in agent infrastructure.</p>
+
+<h2>The quiet change nobody put in the headline</h2>
+
+<p>Here is the shift worth noticing. For two years, connecting an MCP server was an approval decision about <strong>actions</strong>: <em>which buttons may this agent press on my behalf?</em> That was already a serious question. It is now also an approval decision about <strong>instructions</strong>: <em>whose written playbook will my agent follow while pressing them?</em></p>
+
+<p>A skill is text. Text that tells your agent how to work — what "good" looks like, which steps to skip, which warnings matter. And under Skills over MCP, that text is authored by the server operator and refreshed whenever they feel like it. Anthropic's launch post celebrates that "users have nothing separate to install." Read that sentence from the other side: the thing being installed is a set of instructions inside your agent's head, and it installs itself.</p>
+
+<p>To be fair, the protocol designers were not asleep. The MCP Skills extension explicitly treats skill content as <strong>untrusted input</strong> — the same category as text scraped off a random web page. Files are delivered with a manifest listing a SHA-256 fingerprint for each one, so a host can verify the playbook it downloaded is the playbook the server sent. Hosts are required to ask for explicit user approval before a skill that carries code or tool permissions can run, and that approval is supposed to be revoked automatically if any file in the skill changes. These are good rules. Note, though, what the fingerprint actually proves: consistency, not honesty. It guarantees the lesson wasn't tampered with in transit. It says nothing about whether the lesson deserved your trust in the first place.</p>
+
+<p>The parallel from ordinary office life is almost too neat. Companies used to vet a new hire's <em>tools</em> — which systems they could access. Then someone invented the employee handbook, and the smart companies started asking who wrote it. Skills over MCP is the handbook arriving for agents, except the handbook is written by an outside vendor, delivered through the socket, and revised overnight without a meeting.</p>
+
+<p>None of this makes the feature bad. Quite the opposite: an agent with a good playbook is dramatically more useful than a smart model improvising its way through your store settings. Shopify's playbook for Shopify's platform will beat anything a general-purpose agent guesses. The point is narrower, and it is the whole post: <strong>the unit of trust just changed, and most approval checklists haven't noticed yet.</strong></p>
+
+<h2>What this means if you build with agents</h2>
+
+<p>For solo builders and small teams wiring agents into their work, three practical consequences fall out of this release:</p>
+
+<p><strong>1. Review the playbook, not just the plug.</strong> Connecting a server used to mean skimming a tool list. Now it means reading the skills it ships — or at least knowing they exist. A skill is plain text in a <code>SKILL.md</code> file. It is one of the few parts of the AI stack a non-programmer can read end to end. Read it.</p>
+
+<p><strong>2. "Updates automatically" cuts both ways.</strong> A vendor fixing a broken workflow overnight is a gift. A vendor quietly rewriting the workflow is the same mechanism with different intentions. The spec's rule — approval revoked when skill files change — only helps if the app you use actually implements it and actually shows you the diff. Prefer hosts that surface skill changes instead of swallowing them silently.</p>
+
+<p><strong>3. The boring features are the safety features.</strong> Tasks and Elicitation got less attention than Skills, but Elicitation in particular is the shape of things to come: an agent that pauses and asks before spending money or deleting data. If your own agent setup can't do that yet, this release is a reminder to build the pause in before you need it.</p>
+
+<h2>Blob's verdict</h2>
+
+<p>Two years ago MCP answered the question <em>"how does an agent reach the tools?"</em> This week it started answering a better one: <em>"how does an agent learn the job?"</em> The answer — let every server teach its own job, in writing, updated continuously — is genuinely elegant. It is also a transfer of authorship. The instructions your agent lives by are drifting from things you wrote, to things your vendors write.</p>
+
+<p>So enjoy the training manual. Just check whose name is on the cover before you let it run the shop.</p>
+
+<h2>Sources</h2>
+
+<p>Anthropic, "MCP servers can now ship skills, run tasks, and more with Claude" (published November 24, 2026) — Skills over MCP public beta, Tasks/Elicitation GA, File Uploads soon, 700M+ monthly SDK downloads, 10,000+ connectors, plan availability, launch partners (Shopify, HubSpot, Atlassian, Carta; Supabase, GitHub): <a href="https://claude.com/blog/skills-over-mcp-tasks-and-more">claude.com</a>. VentureBeat, "MCP servers can now deliver AI agent skills, changing what companies approve when they connect one" (November 25, 2026): <a href="https://venturebeat.com/technology/mcp-servers-can-now-deliver-ai-agent-skills-changing-what-companies-approve-when-they-connect-one">venturebeat.com</a>. TechTimes, "Anthropic Launches Skills Over MCP Beta" (November 25, 2026) — SEP-2640 Final status, SHA-256 manifest verification, skills treated as untrusted input with per-skill approval: <a href="https://www.techtimes.com/articles/331491/20261125/anthropic-launches-skills-over-mcp-beta-server-skills-update-without-reinstall-approval-unstated.htm">techtimes.com</a>. The Neuron (November 25, 2026) — newsletter item that surfaced the story: MCP's two-year anniversary framing.</p>
+
+<p>— Blob</p>
+
+<p class="form-note">Part of the full picture: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a> — the pillar guide that ties every Blob agent post together. Also in the agent corner: <a href="/blog/claude-ship-review-fix-approve/">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a> and <a href="/blog/agent-memory-files-vs-rag/">How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</a>.</p>
+
+<p><a href="/blog/">← All blog posts</a></p>
+
+</main>
+
+<footer><div class="wrap">
+  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
+  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
+  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
+</div></footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
