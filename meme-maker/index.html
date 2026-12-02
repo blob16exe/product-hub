@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Maker — animated GIF meme generator with 9 effect packs, free in your browser | Blob</title>
+<meta name="description" content="Free meme maker and GIF meme generator that runs 100% in your browser: drop a GIF or image, pick from 9 animated text-effect packs — comic explosion, glitch, neon, retro pixel, speed motion and more — or build your own text stickers. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/meme-maker/">
+<meta property="og:title" content="Meme Maker — 9 animated text-effect packs for your GIFs, free in your browser">
+<meta property="og:description" content="Drop a GIF, type your words, pick an effect pack: comic explosions, glitch splits, neon glow, speed streaks. The animation is baked into every frame. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/meme-maker/">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/mememaker.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Caveat:wght@700&family=Luckiest+Guy&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Meme Maker",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free meme maker and GIF meme generator that runs 100% in the browser: nine animated text-effect packs (comic explosion, retro pixel, neon typography, glitch, comic impact, arcade neon, doodle chaos, speed motion, maximum chaos), a free text-sticker mode and a classic caption mode. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand brand-pixel" href="/">BLOB.</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/agents/">Agents</a>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-drop-panel" hidden>
+        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
+        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / meme-maker</p>
+
+<section class="mm-hero">
+  <h1 class="mm-title">MEME MAKER</h1>
+  <p class="mm-tagline">NINE ANIMATED EFFECT PACKS FOR YOUR GIFS — FREE, IN YOUR BROWSER</p>
+</section>
+
+<div id="mm-drop" class="mm-drop" tabindex="0" role="button" aria-label="Drop a GIF or image file here, or press Enter to browse">
+  <p class="mm-drop-big">DROP A GIF OR IMAGE HERE</p>
+  <p class="mm-drop-sub">or click to browse — GIF, PNG, JPG or WebP</p>
+  <p class="mm-drop-note">Your files never leave your device.</p>
+  <input type="file" id="mm-file-input" accept="image/gif,image/png,image/jpeg,image/webp,.gif,.png,.jpg,.jpeg,.webp" hidden>
+</div>
+<p id="mm-fileinfo" class="mm-fileinfo" hidden></p>
+<p id="mm-error" class="mm-error" role="alert" hidden></p>
+
+<div id="mm-workspace" hidden>
+  <div class="mm-tabs" role="tablist" aria-label="Meme maker modes">
+    <button type="button" class="mm-tab mm-tab-on" data-mode="packs" role="tab" aria-selected="true">EFFECT PACKS<small>9 animated styles, one click</small></button>
+    <button type="button" class="mm-tab" data-mode="free" role="tab" aria-selected="false">FREE STICKERS<small>your own text, placed by hand</small></button>
+    <button type="button" class="mm-tab" data-mode="caption" role="tab" aria-selected="false">CAPTION<small>the classic top / bottom</small></button>
+  </div>
+
+  <!-- PACKS -->
+  <div id="mm-panel-packs">
+    <div id="mm-pack-grid" class="mm-pack-grid" role="radiogroup" aria-label="Effect packs"></div>
+    <div class="mm-card">
+      <div id="mm-pack-slots"></div>
+      <div class="mm-row">
+        <span class="mm-field">TEXT SIZE:
+          <input type="range" id="mm-pack-size" class="mm-slider" min="60" max="160" step="5" value="100" aria-label="Text size percent">
+          <span id="mm-pack-size-val" class="mm-val">100%</span>
+        </span>
+      </div>
+      <p id="mm-pack-note" class="mm-note"></p>
+    </div>
+  </div>
+
+  <!-- FREE -->
+  <div id="mm-panel-free" hidden>
+    <div class="mm-card">
+      <div id="mm-sticker-list"></div>
+      <button type="button" id="mm-add-sticker" class="mm-ghost-btn">+ ADD STICKER</button>
+      <p class="mm-note">Up to 4 stickers. Drag a sticker on the preview to move it — the selected sticker is the one in the top row below the preview. Style, size, tilt and animation are per sticker.</p>
+    </div>
+  </div>
+
+  <!-- CAPTION -->
+  <div id="mm-panel-caption" hidden>
+    <div class="mm-card">
+      <div class="mm-row">
+        <label class="mm-field mm-grow">TOP TEXT
+          <input type="text" id="mm-cap-top" class="mm-text" value="WHEN THE MEME" maxlength="60">
+        </label>
+      </div>
+      <div class="mm-row">
+        <label class="mm-field mm-grow">BOTTOM TEXT
+          <input type="text" id="mm-cap-bottom" class="mm-text" value="MAKES ITSELF" maxlength="60">
+        </label>
+      </div>
+      <div class="mm-row" role="radiogroup" aria-label="Caption style">
+        <span class="mm-field">STYLE:</span>
+        <button type="button" class="mm-chip mm-cap-style mm-chip-on" data-style="classic" role="radio" aria-checked="true">CLASSIC (ON IMAGE)</button>
+        <button type="button" class="mm-chip mm-cap-style" data-style="bars" role="radio" aria-checked="false">WHITE BARS</button>
+        <span class="mm-field" style="margin-left:.8rem">SIZE:
+          <input type="range" id="mm-cap-size" class="mm-slider" min="50" max="150" step="5" value="100" aria-label="Caption size percent">
+          <span id="mm-cap-size-val" class="mm-val">100%</span>
+        </span>
+      </div>
+      <p class="mm-note">CLASSIC burns the words onto the picture in the heavy outlined meme font. WHITE BARS moves them onto clean white bars above and below — the canvas grows, nothing covers the subject.</p>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="mm-stage-card">
+    <p class="mm-panel-label">LIVE PREVIEW — <span id="mm-preview-meta">—</span></p>
+    <div class="mm-stage">
+      <canvas id="mm-canvas" width="498" height="498"></canvas>
+    </div>
+    <p id="mm-drag-hint" class="mm-note" hidden>Drag the selected sticker to move it.</p>
+  </div>
+
+  <button type="button" id="mm-export" class="mm-export">EXPORT GIF</button>
+  <p id="mm-export-note" class="mm-note mm-center">The effect is rendered into every frame, exactly as the preview plays it.</p>
+
+  <div id="mm-progress-wrap" class="mm-progress-wrap" hidden>
+    <p id="mm-progress-text" class="mm-progress-text">Working... frame 0 / 0</p>
+    <div class="mm-progress"><div id="mm-progress-bar" class="mm-progress-bar"></div></div>
+    <button type="button" id="mm-cancel" class="mm-ghost-btn">CANCEL</button>
+  </div>
+
+  <div id="mm-result-wrap" hidden>
+    <div class="mm-stage-card">
+      <p id="mm-result-label" class="mm-panel-label mm-label-after">YOUR MEME</p>
+      <div class="mm-stage"><img id="mm-result-img" alt="Your finished meme"></div>
+    </div>
+    <button type="button" id="mm-download" class="mm-dl">DOWNLOAD</button>
+    <button type="button" id="mm-send" class="mm-dl mm-dl-ghost" hidden>&#9986; SEND TO SNIPGIF — CUT THE BACKGROUND<small>turn this meme into a transparent cutout or sticker</small></button>
+    <p id="mm-send-status" class="mm-note mm-center"></p>
+  </div>
+</div>
+
+<div class="mm-crosslink">NEED THE BACKGROUND GONE? <a href="/snipgif/">SNIPGIF &#10148;</a> · GIF TOO BIG, WRONG SPEED, BACKWARDS? <a href="/gif-tools/">GIF TOOLS &#10148;</a> · STARTING FROM A VIDEO? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a></div>
+
+<section class="card mm-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="mm-howto">
+    <li><strong>Drop a GIF or an image.</strong> Animated GIFs keep their frames and timing; still images work too. Nothing is uploaded — everything is decoded and drawn right here, on your machine.</li>
+    <li><strong>Pick a mode.</strong> EFFECT PACKS gives you nine animated text styles — comic explosions, glitch splits, neon glow, speed streaks — each with slots for your own words. FREE STICKERS lets you place up to four texts by hand. CAPTION is the classic top-and-bottom meme format.</li>
+    <li><strong>Type, watch, nudge.</strong> The preview plays your GIF with the effect live, animated exactly as it will export. Change the words, drag the size slider, and it redraws instantly.</li>
+    <li><strong>Export.</strong> For a GIF, every frame is re-rendered with the effect at that frame's moment and re-encoded with the original timing. For a still image you get a PNG of the composed frame.</li>
+    <li><strong>Download — or keep going.</strong> Save the meme as-is, or send it to SnipGIF to cut out the background and turn it into a transparent sticker.</li>
+  </ol>
+</section>
+
+<section class="card mm-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>The effects are drawn <em>on</em> your media — big animated words, bursts, glows and glitches over your GIF or photo. This tool does not generate artwork: the scene is yours, the typography is the tool's.</li>
+    <li>Animated effects need an animated input. A still image exports as a single PNG frame, frozen at a good-looking moment of the effect.</li>
+    <li>A GIF frame holds at most 256 colours, and re-encoding rebuilds that palette — glows and gradients can band a little, and a long, large GIF takes a while to render frame by frame. A desktop browser is the intended home.</li>
+    <li>Frame delays under 20 ms are floored at 20 ms — some browsers throttle faster GIFs anyway, so the timing you set is the timing that plays.</li>
+    <li>Everything runs on your device. Nothing is uploaded, nothing is tracked, and there is no watermark — but there is also no cloud to rescue a 900-frame GIF from a slow phone.</li>
+  </ul>
+</section>
+
+<p class="mm-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
+  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
+  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
+</div></footer>
+<script src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/mememaker.js"></script>
+</body>
+</html>
