@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to GIF Converter — free, in your browser, no upload, no watermark | Blob</title>
+<meta name="description" content="Free video to GIF converter that runs 100% in your browser: drop an MP4, WebM or MOV, trim the moment with two handles, pick a width and frame rate, and download a GIF. No uploads, no watermark, no sign-up — then send it straight to SnipGIF to cut the background out.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/video-to-gif/">
+<meta property="og:title" content="Video to GIF Converter — free, in your browser">
+<meta property="og:description" content="Turn a clip into a GIF on your own machine: trim the moment, pick a size and frame rate, download the GIF. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/video-to-gif/">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/vid2gif.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video to GIF Converter",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free video to GIF converter that runs 100% in the browser: drop an MP4, WebM or MOV, trim the moment, choose a width and frame rate, and download a GIF. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand brand-pixel" href="/">BLOB.</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/agents/">Agents</a>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-drop-panel" hidden>
+        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
+        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / video-to-gif</p>
+
+<section class="vg-hero">
+  <h1 class="vg-title">VIDEO TO GIF</h1>
+  <p class="vg-tagline">TURN A CLIP INTO A GIF — FREE, IN YOUR BROWSER, NO UPLOAD</p>
+</section>
+
+<div id="vg-drop" class="vg-drop" tabindex="0" role="button" aria-label="Drop a video file here, or press Enter to browse">
+  <p class="vg-drop-big">DROP AN MP4 / WEBM / MOV HERE</p>
+  <p class="vg-drop-sub">or click to browse — pick the moment, set the size, get a GIF</p>
+  <p class="vg-drop-note">Your files never leave your device.</p>
+  <input type="file" id="vg-file-input" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
+</div>
+<p id="vg-fileinfo" class="vg-fileinfo" hidden></p>
+<p id="vg-error" class="vg-error" role="alert" hidden></p>
+
+<div id="vg-workspace" hidden>
+  <div class="vg-player">
+    <video id="vg-video" playsinline preload="metadata"></video>
+    <div class="vg-playbar">
+      <button type="button" id="vg-playbtn" class="vg-playbtn" aria-label="Play or pause">&#9654;</button>
+      <span id="vg-curtime" class="vg-time">0:00</span>
+      <div id="vg-track" class="vg-track" role="slider" aria-label="Trim range">
+        <div id="vg-track-sel" class="vg-track-sel"></div>
+        <div id="vg-playhead" class="vg-playhead"></div>
+        <button type="button" id="vg-handle-start" class="vg-handle" aria-label="Start handle"></button>
+        <button type="button" id="vg-handle-end" class="vg-handle" aria-label="End handle"></button>
+      </div>
+      <span id="vg-durtime" class="vg-time">0:00</span>
+    </div>
+  </div>
+
+  <div class="vg-card">
+    <div class="vg-row">
+      <span class="vg-field">TRIM:</span>
+      <label class="vg-field">START <input type="number" id="vg-start" class="vg-num" min="0" step="0.1" value="0"></label>
+      <label class="vg-field">END <input type="number" id="vg-end" class="vg-num" min="0" step="0.1" value="0"></label>
+      <span id="vg-seldur" class="vg-seldur">= 0.0 SECONDS</span>
+      <button type="button" id="vg-loop" class="vg-chip vg-chip-teal" aria-pressed="false">&#8635; LOOP PREVIEW</button>
+    </div>
+    <p id="vg-clamp-note" class="vg-clamp" hidden>Selections are capped at 30 seconds — the range was pulled in to fit.</p>
+    <div class="vg-row" role="radiogroup" aria-label="Output width">
+      <span class="vg-field">WIDTH:</span>
+      <button type="button" class="vg-chip vg-w" data-w="orig" role="radio" aria-checked="false">ORIGINAL</button>
+      <button type="button" class="vg-chip vg-w vg-chip-on" data-w="720" role="radio" aria-checked="true">720</button>
+      <button type="button" class="vg-chip vg-w" data-w="480" role="radio" aria-checked="false">480</button>
+      <button type="button" class="vg-chip vg-w" data-w="320" role="radio" aria-checked="false">320</button>
+      <span class="vg-field" style="margin-left:.8rem">FPS:</span>
+      <span role="radiogroup" aria-label="Frames per second" style="display:inline-flex;gap:.55rem">
+        <button type="button" class="vg-chip vg-f" data-fps="10" role="radio" aria-checked="false">10</button>
+        <button type="button" class="vg-chip vg-f vg-chip-on" data-fps="15" role="radio" aria-checked="true">15</button>
+        <button type="button" class="vg-chip vg-f" data-fps="20" role="radio" aria-checked="false">20</button>
+        <button type="button" class="vg-chip vg-f" data-fps="25" role="radio" aria-checked="false">25</button>
+      </span>
+    </div>
+    <p id="vg-estimate" class="vg-estimate">ESTIMATE: —</p>
+    <p class="vg-note">GIFs carry no sound — the audio track is dropped. Long or wide clips make heavy GIFs: if the estimate looks big, lower the width or FPS. Turn on LOOP PREVIEW and the selected range plays on a loop so you can check the moment before converting.</p>
+  </div>
+
+  <button type="button" id="vg-convert" class="vg-convert">CONVERT TO GIF</button>
+
+  <div id="vg-progress-wrap" class="vg-progress-wrap" hidden>
+    <p id="vg-progress-text" class="vg-progress-text">Converting... frame 0 / 0</p>
+    <div class="vg-progress"><div id="vg-progress-bar" class="vg-progress-bar"></div></div>
+    <p style="margin:.6rem 0 0"><button type="button" id="vg-cancel" class="vg-chip">CANCEL</button></p>
+  </div>
+
+  <div id="vg-result" hidden>
+    <div class="vg-result-panel">
+      <p id="vg-result-label" class="vg-result-label">YOUR GIF</p>
+      <div class="vg-stage"><img id="vg-result-img" alt="Your converted GIF"></div>
+      <button type="button" id="vg-download" class="vg-dl">DOWNLOAD GIF</button>
+      <button type="button" id="vg-send" class="vg-dl vg-dl-ghost">&#9986; SEND TO SNIPGIF — CUT THE BACKGROUND<small>turn this GIF into a transparent cutout or sticker</small></button>
+      <p id="vg-send-status" class="vg-note"></p>
+    </div>
+  </div>
+</div>
+
+<a class="vg-crosslink" href="/snipgif/">MADE A GIF? CUT ITS BACKGROUND WITH SNIPGIF &#10148;</a>
+
+<section class="card vg-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="vg-howto">
+    <li><strong>Drop a video.</strong> Drag in an MP4, WebM or MOV your browser can play. Nothing is uploaded — the file is opened locally, on your machine only.</li>
+    <li><strong>Pick the moment.</strong> Drag the two handles on the timeline (or type the start and end times in seconds) to isolate the moment — up to 30 seconds. Turn on LOOP PREVIEW and just that range plays on repeat, so you can check it before converting.</li>
+    <li><strong>Pick a width and frame rate.</strong> 720 wide at 15 FPS is the sweet spot for chat and social posts; 480 at 10 FPS makes small, light GIFs for comments. The estimate line shows the frame count and a rough GIF size before you commit.</li>
+    <li><strong>Hit CONVERT TO GIF.</strong> The GIF is encoded on your own machine, frame by frame, with a live progress count — and a CANCEL button if you change your mind.</li>
+    <li><strong>Download — or keep going.</strong> Save the GIF as-is, or hit SEND TO SNIPGIF and it lands in SnipGIF's queue, ready to have its background cut out or be turned into a sticker.</li>
+  </ol>
+</section>
+
+<section class="card vg-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>GIFs have no sound. The audio track is dropped, always — that is the format, not a bug.</li>
+    <li>Selections are capped at 30 seconds and 600 frames. A GIF is a moment, not a movie: long, wide, high-FPS clips make files heavy enough that chats and pages refuse them.</li>
+    <li>The size estimate is rough by design — real GIF size depends on how much moves in the frame. The result panel always shows the true size.</li>
+    <li>Only formats your browser can play will load. MP4 and WebM work everywhere modern; an exotic codec in a .mov wrapper may not — re-export it as MP4 and try again.</li>
+    <li>Everything runs on your device, so a long selection on a slow phone will take a while. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="vg-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
+  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
+  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
+</div></footer>
+<script src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/vid2gif.js"></script>
+</body>
+</html>

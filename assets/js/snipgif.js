@@ -1998,3 +1998,39 @@ stkDlPng.addEventListener("click", async function () {
 });
 
 refreshStickerUseLast();
+
+/* ---------------- Incoming handoff (from Video to GIF) ----------------
+ * The Video to GIF page stores its finished GIF in IndexedDB
+ * ("blob-tools" / "handoff" / "snipgif-incoming") and navigates here.
+ * If a fresh entry (under 10 minutes old) is waiting, clear it and feed
+ * the blob into the normal addFiles flow so it lands in the REMOVE
+ * BACKGROUND queue like any dropped GIF. Best-effort: any failure is
+ * silent and changes nothing else on this page. */
+(function () {
+  try {
+    var req = indexedDB.open("blob-tools", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("handoff")) {
+        req.result.createObjectStore("handoff");
+      }
+    };
+    req.onerror = function () {};
+    req.onsuccess = function () {
+      var db = req.result;
+      if (!db.objectStoreNames.contains("handoff")) { db.close(); return; }
+      var tx = db.transaction("handoff", "readwrite");
+      var store = tx.objectStore("handoff");
+      var getReq = store.get("snipgif-incoming");
+      getReq.onsuccess = function () {
+        var entry = getReq.result;
+        store.delete("snipgif-incoming");
+        tx.oncomplete = function () { db.close(); };
+        if (!entry || !entry.blob || !entry.ts) return;
+        if (Date.now() - entry.ts > 10 * 60 * 1000) return;
+        var file = new File([entry.blob], entry.name || "video-to-gif.gif", { type: "image/gif" });
+        addFiles([file]);
+      };
+      getReq.onerror = function () { try { db.close(); } catch (e) {} };
+    };
+  } catch (e) { /* handoff is best-effort */ }
+})();
