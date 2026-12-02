@@ -583,6 +583,7 @@ function renderQueue() {
     queueRows.appendChild(row);
   });
   updateDownloadAll();
+  refreshStickerUseLast();
 }
 
 function updateDownloadAll() {
@@ -1040,18 +1041,20 @@ function fxHash(n) {
   return x - Math.floor(x);
 }
 
-function fxTransform(item, idx) {
+function fxTransform(item, idx, effect, intensity) {
   var t = { angle: 0, dx: 0, dy: 0, sx: 1, sy: 1 };
-  if (!fxActive() || !item.cumMs) return t;
-  var k = state.intensity / 10;
+  var eff = effect !== undefined ? effect : state.effect;
+  var inten = intensity !== undefined ? intensity : state.intensity;
+  if (eff === "none" || !item.cumMs) return t;
+  var k = inten / 10;
   var p = item.cumMs[idx] / item.totalOutMs; // 0..1 across the loop
-  if (state.effect === "wobble") {
-    t.angle = Math.sin(p * Math.PI * 4) * (state.intensity * 1.1) * Math.PI / 180;
-  } else if (state.effect === "shake") {
+  if (eff === "wobble") {
+    t.angle = Math.sin(p * Math.PI * 4) * (inten * 1.1) * Math.PI / 180;
+  } else if (eff === "shake") {
     var amp = k * 0.02 * Math.max(item.width, item.height);
     t.dx = (fxHash(idx * 2) - 0.5) * 2 * amp;
     t.dy = (fxHash(idx * 2 + 1) - 0.5) * 2 * amp;
-  } else if (state.effect === "bounce") {
+  } else if (eff === "bounce") {
     var b = Math.abs(Math.sin(p * Math.PI * 4));
     var land = Math.pow(1 - b, 3);
     t.dy = -b * k * 0.06 * item.height;
@@ -1062,10 +1065,10 @@ function fxTransform(item, idx) {
 }
 
 var fxTmpCanvas = document.createElement("canvas");
-function drawTransformed(ctx, imageData, item, idx, dims) {
+function drawTransformed(ctx, imageData, item, idx, dims, effect, intensity) {
   fxTmpCanvas.width = imageData.width; fxTmpCanvas.height = imageData.height;
   fxTmpCanvas.getContext("2d").putImageData(imageData, 0, 0);
-  var t = fxTransform(item, idx);
+  var t = fxTransform(item, idx, effect, intensity);
   ctx.clearRect(0, 0, dims.w, dims.h);
   ctx.save();
   ctx.translate(dims.w / 2 + t.dx, dims.h / 2 + t.dy);
@@ -1243,10 +1246,14 @@ downloadPngSingleBtn.addEventListener("click", async function () {
  * the PNG/WebM exports; the UI says so next to the button. */
 async function encodeGifBlob(item, statusPrefix) {
   var exp = getExportFrames(item);
+  return encodeGifFrames(exp.frames, exp.width, exp.height, statusPrefix);
+}
+
+async function encodeGifFrames(frames, w, h, statusPrefix, statusEl) {
   var mod = await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm");
   var gif = mod.GIFEncoder();
-  for (var i = 0; i < exp.frames.length; i++) {
-    var d = exp.frames[i].imageData.data;
+  for (var i = 0; i < frames.length; i++) {
+    var d = frames[i].imageData.data;
     var rgba = new Uint8Array(d.length);
     for (var p = 0; p < d.length; p += 4) {
       if (d[p + 3] >= 128) {
@@ -1255,15 +1262,15 @@ async function encodeGifBlob(item, statusPrefix) {
     }
     var palette = mod.quantize(rgba, 256, { format: "rgba4444" });
     var index = mod.applyPalette(rgba, palette, "rgba4444");
-    gif.writeFrame(index, exp.width, exp.height, {
+    gif.writeFrame(index, w, h, {
       palette: palette,
-      delay: exp.frames[i].delayMs,
+      delay: frames[i].delayMs,
       transparent: true,
       repeat: i === 0 ? 0 : undefined,
       first: i === 0
     });
     if (statusPrefix && i % 6 === 5) {
-      downloadStatus.textContent = statusPrefix + " " + (i + 1) + " / " + exp.frames.length;
+      (statusEl || downloadStatus).textContent = statusPrefix + " " + (i + 1) + " / " + frames.length;
       await yieldToUI();
     }
   }
@@ -1316,10 +1323,14 @@ async function checkWebmSupport() {
 
 async function encodeWebmBlob(item, statusPrefix) {
   var exp = getExportFrames(item);
+  return encodeWebmFrames(exp.frames, exp.width, exp.height, statusPrefix);
+}
+
+async function encodeWebmFrames(frames, w, h, statusPrefix, statusEl) {
   var muxerMod = await import("https://cdn.jsdelivr.net/npm/webm-muxer@5.1.2/build/webm-muxer.mjs");
   var muxer = new muxerMod.Muxer({
     target: new muxerMod.ArrayBufferTarget(),
-    video: { codec: "V_VP9", width: exp.width, height: exp.height, alpha: true }
+    video: { codec: "V_VP9", width: w, height: h, alpha: true }
   });
   var encoderError = null;
   var encoder = new VideoEncoder({
@@ -1328,21 +1339,21 @@ async function encodeWebmBlob(item, statusPrefix) {
   });
   encoder.configure({
     codec: "vp09.00.10.08",
-    width: exp.width, height: exp.height,
+    width: w, height: h,
     alpha: "keep", bitrate: 2_000_000, framerate: 30
   });
   var canvas = document.createElement("canvas");
-  canvas.width = exp.width; canvas.height = exp.height;
+  canvas.width = w; canvas.height = h;
   var ctx = canvas.getContext("2d");
   var timestamp = 0;
-  for (var i = 0; i < exp.frames.length; i++) {
-    ctx.putImageData(exp.frames[i].imageData, 0, 0);
-    var durationUs = Math.max(1, Math.round(exp.frames[i].delayMs * 1000));
+  for (var i = 0; i < frames.length; i++) {
+    ctx.putImageData(frames[i].imageData, 0, 0);
+    var durationUs = Math.max(1, Math.round(frames[i].delayMs * 1000));
     var frame = new VideoFrame(canvas, { timestamp: timestamp, duration: durationUs, alpha: "keep" });
     encoder.encode(frame, { keyFrame: i === 0 });
     frame.close();
     timestamp += durationUs;
-    if (statusPrefix) downloadStatus.textContent = statusPrefix + " " + (i + 1) + " / " + exp.frames.length;
+    if (statusPrefix) (statusEl || downloadStatus).textContent = statusPrefix + " " + (i + 1) + " / " + frames.length;
     if (encoder.encodeQueueSize > 4) {
       await new Promise(function (r) {
         var t = setInterval(function () { if (encoder.encodeQueueSize <= 4) { clearInterval(t); r(); } }, 30);
@@ -1423,10 +1434,16 @@ dropzone.addEventListener("keydown", function (e) {
 });
 dropzone.addEventListener("drop", function (e) {
   var files = e.dataTransfer && e.dataTransfer.files;
-  if (files && files.length) addFiles(files);
+  if (files && files.length) {
+    if (state.tab === "sticker") loadStickerFile(files[0]);
+    else addFiles(files);
+  }
 });
 fileInput.addEventListener("change", function () {
-  if (fileInput.files && fileInput.files.length) addFiles(fileInput.files);
+  if (fileInput.files && fileInput.files.length) {
+    if (state.tab === "sticker") loadStickerFile(fileInput.files[0]);
+    else addFiles(fileInput.files);
+  }
   fileInput.value = "";
 });
 processBtn.addEventListener("click", processAll);
@@ -1484,3 +1501,500 @@ fxIntensity.addEventListener("input", function () {
 fxIntensityVal.textContent = String(state.intensity);
 renderQueue();
 updateProcessBtn();
+
+/* ---------------- Sticker mode ----------------
+ * A second tool on the same page, behind the MAKE STICKER tab. It takes a
+ * cutout that already has transparency — dropped in directly, or the last
+ * REMOVE BACKGROUND result via USE MY LAST SNIPGIF RESULT — wraps it in an
+ * outline that follows the subject's alpha silhouette (plus an optional
+ * drop shadow), applies the same wobble / shake / bounce transforms as the
+ * remove tab (through fxTransform's optional effect arguments), and
+ * exports at chat-sticker sizes: Telegram exactly 512x512 (WebP still /
+ * WebM animated), Discord within 320x320, or the original size.
+ * No AI model is ever loaded in this mode. */
+var tabRemove = $("tab-remove"), tabSticker = $("tab-sticker"),
+    paneRemove = $("pane-remove"), paneSticker = $("pane-sticker"),
+    stkUseLastBtn = $("stk-use-last"), stkUseLastNote = $("stk-use-last-note"),
+    stkPreviewWrap = $("stk-preview-wrap"),
+    stkBeforeCanvas = $("stk-before-canvas"), stkAfterCanvas = $("stk-after-canvas"),
+    stkPlaybackRow = $("stk-playback-row"), stkPlaypause = $("stk-playpause"),
+    stkReadout = $("stk-readout"),
+    stkDownloadRow = $("stk-download-row"), stkDlMain = $("stk-dl-main"),
+    stkDlGif = $("stk-dl-gif"), stkDlPng = $("stk-dl-png"),
+    stkDlSub = $("stk-dl-sub"), stkStatus = $("stk-status"),
+    stkIntensityInput = $("stk-intensity"), stkIntensityVal = $("stk-intensity-val");
+var dropBigEl = dropzone.querySelector(".sg-drop-big"),
+    dropSubEl = dropzone.querySelector(".sg-drop-sub");
+var DROP_BIG_DEFAULT = dropBigEl ? dropBigEl.textContent : "",
+    DROP_SUB_DEFAULT = dropSubEl ? dropSubEl.textContent : "";
+
+var stk = {
+  frames: null,        // [{ imageData, delayMs }] source frames, alpha intact
+  width: 0, height: 0,
+  delays: [], cumMs: [], totalMs: 1, frameCount: 0,
+  baseName: "sticker",
+  outline: "thick",    // 'none' | 'thin' | 'thick'
+  outlineColor: "#ffffff",
+  shadow: true,
+  effect: "wobble",    // 'none' | 'wobble' | 'shake' | 'bounce'
+  intensity: 5,        // 1..10
+  preset: "telegram",  // 'telegram' | 'discord' | 'original'
+  cache: null, cacheKey: "",
+  playing: false, playTimer: null, playIndex: 0
+};
+state.tab = "remove"; // 'remove' | 'sticker' — the dropzone branches on this
+
+function setTab(name) {
+  state.tab = name;
+  var sticker = name === "sticker";
+  tabRemove.classList.toggle("sg-tab-on", !sticker);
+  tabSticker.classList.toggle("sg-tab-on", sticker);
+  tabRemove.setAttribute("aria-selected", String(!sticker));
+  tabSticker.setAttribute("aria-selected", String(sticker));
+  paneRemove.hidden = sticker;
+  paneSticker.hidden = !sticker;
+  if (dropBigEl) dropBigEl.textContent = sticker
+    ? "DROP A TRANSPARENT PNG / GIF / WEBP HERE" : DROP_BIG_DEFAULT;
+  if (dropSubEl) dropSubEl.textContent = sticker
+    ? "a cutout you already have — or any image, and SnipGIF cuts the background first"
+    : DROP_SUB_DEFAULT;
+  if (sticker) {
+    stopPlayback();
+    refreshStickerUseLast();
+    if (stk.frames) stkStartPlayback();
+  } else {
+    stkStopPlayback();
+  }
+}
+tabRemove.addEventListener("click", function () { setTab("remove"); });
+tabSticker.addEventListener("click", function () { setTab("sticker"); });
+
+/* ----- Sticker input ----- */
+function framesHaveAlpha(imageData) {
+  var d = imageData.data;
+  for (var i = 3; i < d.length; i += 64) { // every 16th pixel's alpha
+    if (d[i] < 250) return true;
+  }
+  return false;
+}
+
+async function loadStickerFile(file) {
+  showError("");
+  stkStopPlayback();
+  try {
+    var buf = await file.arrayBuffer();
+    var type = sniffType(buf, file.name);
+    if (!type) throw new Error("Not a GIF, image or WebP file.");
+    if (type === "video") {
+      throw new Error("Sticker mode takes transparent PNG, GIF or WebP files. For a video, cut it in REMOVE BACKGROUND first, then send it over with USE MY LAST SNIPGIF RESULT.");
+    }
+    var frames;
+    if (type === "gif") frames = await extractGif(buf);
+    else if (type === "webp") frames = await extractWebp(file);
+    else frames = await extractImage(file);
+    if (!frames.length) throw new Error("No frames found in this file.");
+    if (!framesHaveAlpha(frames[0].imageData)) {
+      // No transparency anywhere: this file still needs cutting. Route it
+      // to the remove tab's queue instead of failing.
+      setTab("remove");
+      addFiles([file]);
+      showError("That file has no transparency, so it went to the REMOVE BACKGROUND queue instead — cut it there, then send it back with USE MY LAST SNIPGIF RESULT.");
+      return;
+    }
+    var totalMs = frames.reduce(function (s, f) { return s + f.delayMs; }, 0);
+    if (frames.length > 1 && totalMs > MAX_DURATION_MS) {
+      throw new Error("Runs " + (totalMs / 1000).toFixed(1) + "s — over the ~15s cap for animations.");
+    }
+    frames = capFrames(frames);
+    var w = frames[0].imageData.width, h = frames[0].imageData.height;
+    var scale = Math.min(1, MAX_WIDTH / w);
+    var estBytes = w * scale * (h * scale) * frames.length * 4;
+    if (estBytes > MEMORY_BUDGET) scale *= Math.sqrt(MEMORY_BUDGET / estBytes);
+    if (scale < 1) frames = scaleFrames(frames, scale);
+    var base = (file.name.replace(/\.[^.]+$/, "") || "sticker").replace(/[^a-z0-9-_]+/gi, "-");
+    setStickerFrames(frames, base);
+    fileInfo.hidden = false;
+    fileInfo.textContent = file.name + " — " + stk.frameCount + (stk.frameCount > 1 ? " frames" : " frame") +
+      ", " + stk.width + "×" + stk.height + ". Pick an outline, a preset, and download.";
+  } catch (e) {
+    showError(e.message || "Could not read that file.");
+  }
+}
+
+function lastResultItem() {
+  var act = activeItem();
+  if (act && act.outputs && act.outputs.length) return act;
+  for (var i = state.queue.length - 1; i >= 0; i--) {
+    var it = state.queue[i];
+    if (it.status === "done" && it.outputs && it.outputs.length) return it;
+  }
+  return null;
+}
+
+function refreshStickerUseLast() {
+  if (!stkUseLastBtn) return;
+  var it = lastResultItem();
+  stkUseLastBtn.disabled = !it;
+  stkUseLastNote.textContent = it
+    ? "Send the finished cut of " + it.name + " straight into sticker mode — no download, no re-upload."
+    : "Cut something in the REMOVE BACKGROUND tab first, then send it straight here — or drop a transparent file above.";
+}
+stkUseLastBtn.addEventListener("click", function () {
+  var it = lastResultItem();
+  if (!it) return;
+  showError("");
+  var frames = it.outputs.map(function (o) {
+    return { imageData: o.imageData, delayMs: o.delayMs };
+  });
+  setStickerFrames(frames, it.baseName);
+  fileInfo.hidden = false;
+  fileInfo.textContent = it.name + " — cutout loaded into sticker mode (" + stk.frameCount +
+    (stk.frameCount > 1 ? " frames" : " frame") + ", " + stk.width + "×" + stk.height + ").";
+});
+
+function setStickerFrames(frames, baseName) {
+  stk.frames = frames;
+  stk.width = frames[0].imageData.width;
+  stk.height = frames[0].imageData.height;
+  stk.delays = frames.map(function (f) { return f.delayMs; });
+  var cum = [], t = 0;
+  frames.forEach(function (f) { cum.push(t); t += f.delayMs; });
+  stk.cumMs = cum;
+  stk.totalMs = t || 1;
+  stk.frameCount = frames.length;
+  stk.baseName = baseName || "sticker";
+  stk.cache = null; stk.cacheKey = "";
+  stk.playIndex = 0;
+  stkBeforeCanvas.width = stk.width;
+  stkBeforeCanvas.height = stk.height;
+  stkPreviewWrap.hidden = false;
+  stkPlaybackRow.hidden = frames.length <= 1;
+  stkDownloadRow.hidden = false;
+  stkStatus.textContent = "";
+  updateStkMainBtn();
+  stkStartPlayback();
+}
+
+/* ----- Sticker compositing ----- */
+function silhouetteOf(content, color) {
+  var c = document.createElement("canvas");
+  c.width = content.width; c.height = content.height;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(content, 0, 0);
+  ctx.globalCompositeOperation = "source-in";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+/* Composited sticker frames (outline + shadow, no motion effect yet) at
+ * the current preset's dimensions. */
+function buildStickerBase() {
+  var sw = stk.width, sh = stk.height;
+  var outMax = stk.preset === "telegram" ? 512
+    : stk.preset === "discord" ? 320 : Math.max(sw, sh);
+  var rBase = stk.outline === "thick" ? 8 : stk.outline === "thin" ? 3 : 0;
+  var r = rBase ? Math.max(1, Math.round(rBase * outMax / 512)) : 0;
+  var margin = r + (stk.shadow ? 20 : 6) +
+    (stk.effect !== "none" ? Math.round(outMax * 0.05) : 0) + 2;
+  var W, H, s;
+  if (stk.preset === "telegram") {
+    W = 512; H = 512;
+    s = Math.min((W - 2 * margin) / sw, (H - 2 * margin) / sh);
+  } else if (stk.preset === "discord") {
+    s = Math.min(1, (320 - 2 * margin) / sw, (320 - 2 * margin) / sh);
+  } else {
+    s = 1;
+  }
+  var cw = Math.max(1, Math.round(sw * s)), ch = Math.max(1, Math.round(sh * s));
+  if (stk.preset !== "telegram") { W = cw + 2 * margin; H = ch + 2 * margin; }
+  var cx = Math.round((W - cw) / 2), cy = Math.round((H - ch) / 2);
+  var shadowDy = Math.max(4, Math.round(10 * outMax / 512));
+  var shadowBlur = Math.max(2, Math.round(6 * outMax / 512));
+
+  var frames = stk.frames.map(function (f) {
+    var src = document.createElement("canvas");
+    src.width = sw; src.height = sh;
+    src.getContext("2d").putImageData(f.imageData, 0, 0);
+    var content = document.createElement("canvas");
+    content.width = cw; content.height = ch;
+    var cctx = content.getContext("2d");
+    cctx.imageSmoothingEnabled = true; cctx.imageSmoothingQuality = "high";
+    cctx.drawImage(src, 0, 0, cw, ch);
+
+    var out = document.createElement("canvas");
+    out.width = W; out.height = H;
+    var octx = out.getContext("2d", { willReadFrequently: true });
+    if (stk.shadow) {
+      var shSil = silhouetteOf(content, "#000000");
+      octx.save();
+      octx.globalAlpha = 0.45;
+      try { octx.filter = "blur(" + shadowBlur + "px)"; } catch (e) { /* older engines: sharp shadow */ }
+      octx.drawImage(shSil, cx, cy + shadowDy);
+      octx.restore();
+    }
+    if (r > 0) {
+      var olSil = silhouetteOf(content, stk.outlineColor);
+      var steps = 16;
+      for (var k = 0; k < steps; k++) {
+        var a = k / steps * Math.PI * 2;
+        octx.drawImage(olSil, cx + r * Math.cos(a), cy + r * Math.sin(a));
+      }
+    }
+    octx.drawImage(content, cx, cy);
+    return { imageData: octx.getImageData(0, 0, W, H), delayMs: f.delayMs };
+  });
+  return { frames: frames, width: W, height: H };
+}
+
+/* Final sticker frames: composite, then the motion effect (if any) drawn
+ * within the same canvas — the margin baked into the composite is the
+ * effect's elbow room. Cached per control combination. */
+function getStickerFrames() {
+  if (!stk.frames) return null;
+  var key = [stk.outline, stk.outlineColor, stk.shadow, stk.effect,
+    stk.intensity, stk.preset, stk.width + "x" + stk.height, stk.frameCount].join("|");
+  if (stk.cache && stk.cacheKey === key) return stk.cache;
+  var base = buildStickerBase();
+  var result = base;
+  if (stk.effect !== "none") {
+    var pseudo = {
+      cumMs: stk.cumMs, totalOutMs: stk.totalMs,
+      width: base.width, height: base.height
+    };
+    var dims = { w: base.width, h: base.height, pad: 0 };
+    var c = document.createElement("canvas");
+    c.width = base.width; c.height = base.height;
+    var ctx = c.getContext("2d", { willReadFrequently: true });
+    var frames = base.frames.map(function (f, i) {
+      drawTransformed(ctx, f.imageData, pseudo, i, dims, stk.effect, stk.intensity);
+      return { imageData: ctx.getImageData(0, 0, base.width, base.height), delayMs: f.delayMs };
+    });
+    result = { frames: frames, width: base.width, height: base.height };
+  }
+  stk.cache = result;
+  stk.cacheKey = key;
+  return result;
+}
+
+function onStkControlsChanged() {
+  stk.cache = null; stk.cacheKey = "";
+  if (!stk.frames) return;
+  updateStkMainBtn();
+  stkDrawFrame(stk.playIndex || 0);
+}
+
+/* ----- Sticker preview playback ----- */
+function stkDrawFrame(idx) {
+  if (!stk.frames || !stk.frameCount) return;
+  idx = Math.min(idx, stk.frameCount - 1);
+  stkBeforeCanvas.getContext("2d").putImageData(stk.frames[idx].imageData, 0, 0);
+  var exp = getStickerFrames();
+  if (exp && exp.frames[idx]) {
+    if (stkAfterCanvas.width !== exp.width || stkAfterCanvas.height !== exp.height) {
+      stkAfterCanvas.width = exp.width; stkAfterCanvas.height = exp.height;
+    }
+    stkAfterCanvas.getContext("2d").putImageData(exp.frames[idx].imageData, 0, 0);
+  }
+  stkReadout.textContent = "Frame " + (idx + 1) + " / " + stk.frameCount;
+}
+function stkStartPlayback() {
+  stkStopPlayback();
+  if (!stk.frames) return;
+  stk.playIndex = 0;
+  if (stk.frameCount <= 1) { stkDrawFrame(0); return; }
+  stk.playing = true;
+  stkPlaypause.innerHTML = "&#10073;&#10073; PAUSE PREVIEW";
+  var step = function () {
+    if (!stk.playing) return;
+    stkDrawFrame(stk.playIndex);
+    var delay = stk.delays[stk.playIndex] || 100;
+    stk.playIndex = (stk.playIndex + 1) % stk.frameCount;
+    stk.playTimer = setTimeout(step, Math.max(20, delay));
+  };
+  step();
+}
+function stkStopPlayback() {
+  stk.playing = false;
+  if (stk.playTimer) clearTimeout(stk.playTimer);
+  stk.playTimer = null;
+}
+stkPlaypause.addEventListener("click", function () {
+  if (!stk.frames || stk.frameCount <= 1) return;
+  if (stk.playing) {
+    stkStopPlayback();
+    stkPlaypause.innerHTML = "&#9654; PLAY PREVIEW";
+  } else {
+    stkStartPlayback();
+  }
+});
+
+/* ----- Sticker controls wiring ----- */
+function stkChipGroup(map, current) {
+  Object.keys(map).forEach(function (k) {
+    map[k].classList.toggle("sg-chip-on", k === current);
+    map[k].setAttribute("aria-checked", String(k === current));
+  });
+}
+var stkOutlineChips = { none: $("stk-ol-none"), thin: $("stk-ol-thin"), thick: $("stk-ol-thick") };
+Object.keys(stkOutlineChips).forEach(function (k) {
+  stkOutlineChips[k].addEventListener("click", function () {
+    stk.outline = k; stkChipGroup(stkOutlineChips, k); onStkControlsChanged();
+  });
+});
+var stkColorSwatches = { "#ffffff": $("stk-col-white"), "#000000": $("stk-col-black"), "#ffd83d": $("stk-col-yellow") };
+Object.keys(stkColorSwatches).forEach(function (color) {
+  stkColorSwatches[color].addEventListener("click", function () {
+    stk.outlineColor = color;
+    Object.keys(stkColorSwatches).forEach(function (c2) {
+      stkColorSwatches[c2].classList.toggle("sg-swatch-on", c2 === color);
+    });
+    onStkControlsChanged();
+  });
+});
+var stkShadowChips = { on: $("stk-sh-on"), off: $("stk-sh-off") };
+Object.keys(stkShadowChips).forEach(function (k) {
+  stkShadowChips[k].addEventListener("click", function () {
+    stk.shadow = k === "on"; stkChipGroup(stkShadowChips, k); onStkControlsChanged();
+  });
+});
+var stkFxChips = {
+  none: $("stk-fx-none"), wobble: $("stk-fx-wobble"),
+  shake: $("stk-fx-shake"), bounce: $("stk-fx-bounce")
+};
+Object.keys(stkFxChips).forEach(function (k) {
+  stkFxChips[k].addEventListener("click", function () {
+    stk.effect = k; stkChipGroup(stkFxChips, k); onStkControlsChanged();
+  });
+});
+stkIntensityInput.addEventListener("input", function () {
+  stk.intensity = Number(stkIntensityInput.value) || 5;
+  stkIntensityVal.textContent = String(stk.intensity);
+  onStkControlsChanged();
+});
+var stkPresetChips = { telegram: $("stk-pre-telegram"), discord: $("stk-pre-discord"), original: $("stk-pre-original") };
+Object.keys(stkPresetChips).forEach(function (k) {
+  stkPresetChips[k].addEventListener("click", function () {
+    stk.preset = k; stkChipGroup(stkPresetChips, k); onStkControlsChanged();
+  });
+});
+
+/* ----- Sticker exports ----- */
+function updateStkMainBtn() {
+  var animated = stk.frameCount > 1;
+  if (stk.preset === "telegram") {
+    stkDlMain.textContent = animated ? "DOWNLOAD TELEGRAM STICKER (.WEBM)" : "DOWNLOAD TELEGRAM STICKER (.WEBP)";
+    stkDlSub.textContent = animated
+      ? "512×512 WebM video sticker · Telegram caps animated stickers at 256 KB — the final size is shown after encoding."
+      : "512×512 · under 512 KB · ready for the @Stickers bot.";
+  } else if (stk.preset === "discord") {
+    stkDlMain.textContent = "DOWNLOAD DISCORD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
+    stkDlSub.textContent = "Fits inside 320×320, outline and shadow baked in.";
+  } else {
+    stkDlMain.textContent = "DOWNLOAD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
+    stkDlSub.textContent = "Original size, outline and shadow baked in.";
+  }
+}
+
+function stkSetBusy(b) {
+  stkDlMain.disabled = b; stkDlGif.disabled = b; stkDlPng.disabled = b;
+}
+
+function canvasWebpBlob(canvas, quality) {
+  return new Promise(function (resolve) { canvas.toBlob(resolve, "image/webp", quality); });
+}
+
+stkDlMain.addEventListener("click", async function () {
+  var exp = getStickerFrames();
+  if (!exp) return;
+  var animated = stk.frameCount > 1;
+  stkSetBusy(true);
+  try {
+    if (stk.preset === "telegram" && !animated) {
+      stkStatus.textContent = "Encoding the WebP...";
+      var c = document.createElement("canvas");
+      c.width = exp.width; c.height = exp.height;
+      c.getContext("2d").putImageData(exp.frames[0].imageData, 0, 0);
+      var q = 0.95;
+      var blob = await canvasWebpBlob(c, q);
+      while (blob && blob.size > 512 * 1024 && q > 0.15) {
+        q = Math.max(0.1, q - 0.15);
+        blob = await canvasWebpBlob(c, q);
+      }
+      if (!blob) throw new Error("the browser returned no image");
+      if (blob.type !== "image/webp") {
+        downloadBlob(blob, stk.baseName + "-sticker.png");
+        stkStatus.textContent = "This browser cannot encode WebP, so a PNG came out instead — " +
+          exp.width + "×" + exp.height + ", " + Math.round(blob.size / 1024) + " KB. Telegram's sticker bot needs WebP; a recent Chrome encodes it natively.";
+      } else {
+        downloadBlob(blob, stk.baseName + "-sticker.webp");
+        stkStatus.textContent = "Telegram sticker downloaded — 512×512 WebP, " + Math.round(blob.size / 1024) + " KB" +
+          (blob.size > 512 * 1024
+            ? " — still over Telegram's 512 KB limit even at the lowest quality; a simpler cutout compresses better."
+            : " — under Telegram's 512 KB limit, ready for the @Stickers bot.");
+      }
+    } else if (stk.preset === "telegram" && animated) {
+      if (!(await webmConfigOk(512, 512))) {
+        stkStatus.textContent = "This browser cannot encode VP9-alpha WebM, so the animated Telegram sticker cannot be built here. The GIF below always works, and a recent Chrome encodes the WebM.";
+        stkSetBusy(false);
+        return;
+      }
+      stkStatus.textContent = "Encoding the WebM...";
+      var wblob = await encodeWebmFrames(exp.frames, 512, 512, "Encoding the WebM...", stkStatus);
+      downloadBlob(wblob, stk.baseName + "-sticker.webm");
+      stkStatus.textContent = "Telegram video sticker downloaded — 512×512 WebM, " + Math.round(wblob.size / 1024) + " KB" +
+        (wblob.size > 256 * 1024
+          ? " — over Telegram's 256 KB animated-sticker limit. Fewer frames or a smaller subject usually gets it under."
+          : " — under Telegram's 256 KB animated-sticker limit, ready for the @Stickers bot.");
+    } else if (animated) {
+      stkStatus.textContent = "Encoding the GIF...";
+      var gblob = await encodeGifFrames(exp.frames, exp.width, exp.height, "Encoding the GIF...", stkStatus);
+      downloadBlob(gblob, stk.baseName + "-sticker.gif");
+      stkStatus.textContent = "GIF downloaded — " + exp.width + "×" + exp.height + ", " +
+        stk.frameCount + " frames, " + (gblob.size / 1048576).toFixed(1) + " MB, outline and shadow baked in.";
+    } else {
+      stkStatus.textContent = "Building the PNG...";
+      var pblob = await frameToPngBlob(exp.frames[0].imageData);
+      downloadBlob(pblob, stk.baseName + "-sticker.png");
+      stkStatus.textContent = "PNG downloaded — " + exp.width + "×" + exp.height + ", transparent, outline and shadow baked in.";
+    }
+  } catch (e) {
+    stkStatus.textContent = "Export failed: " + (e.message || e);
+  }
+  stkSetBusy(false);
+});
+
+stkDlGif.addEventListener("click", async function () {
+  var exp = getStickerFrames();
+  if (!exp) return;
+  stkSetBusy(true);
+  stkStatus.textContent = "Encoding the GIF...";
+  try {
+    var blob = await encodeGifFrames(exp.frames, exp.width, exp.height, "Encoding the GIF...", stkStatus);
+    downloadBlob(blob, stk.baseName + "-sticker.gif");
+    stkStatus.textContent = "GIF downloaded — " + exp.width + "×" + exp.height + ", " +
+      exp.frames.length + " frames, " + (blob.size / 1048576).toFixed(1) + " MB, outline, shadow and effect baked in.";
+  } catch (e) {
+    stkStatus.textContent = "GIF encoding failed: " + (e.message || e);
+  }
+  stkSetBusy(false);
+});
+
+stkDlPng.addEventListener("click", async function () {
+  var exp = getStickerFrames();
+  if (!exp) return;
+  stkSetBusy(true);
+  stkStatus.textContent = "Building the PNG...";
+  try {
+    var blob = await frameToPngBlob(exp.frames[0].imageData);
+    downloadBlob(blob, stk.baseName + "-sticker.png");
+    stkStatus.textContent = "PNG downloaded — " + exp.width + "×" + exp.height +
+      (stk.frameCount > 1 ? " (first frame of " + stk.frameCount + ")" : "") +
+      ", transparent, outline and shadow baked in.";
+  } catch (e) {
+    stkStatus.textContent = "PNG failed: " + (e.message || e);
+  }
+  stkSetBusy(false);
+});
+
+refreshStickerUseLast();

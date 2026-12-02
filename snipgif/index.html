@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SnipGIF — free background remover for GIFs, images & short video, runs in your browser | Blob</title>
-<meta name="description" content="One free tool, three jobs: a GIF background remover, an image background remover and a video background remover. Drop a GIF, a still image (PNG, JPG or WebP), an animated WebP or a short MP4/WebM video (up to 60 seconds) and get the subject back with the background cut clean: transparent PNG, transparent GIF, PNG sequence or alpha WebM. Batch several files at once and bake in a sticker effect. 100% in your browser — no uploads, no watermark, no sign-up.">
+<meta name="description" content="One free tool, three jobs: a GIF background remover, an image background remover and a video background remover. Drop a GIF, a still image (PNG, JPG or WebP), an animated WebP or a short MP4/WebM video (up to 60 seconds) and get the subject back with the background cut clean: transparent PNG, transparent GIF, PNG sequence or alpha WebM. Batch several files at once and bake in a sticker effect. 100% in your browser — no uploads, no watermark, no sign-up. It is also a Telegram sticker maker: the MAKE STICKER tab wraps any cutout in a clean outline and exports a 512×512 WebP sticker (WebM if it moves) that Telegram's sticker bot accepts.">
 <link rel="canonical" href="https://blob.blob16exe.workers.dev/snipgif/">
 <meta property="og:title" content="SnipGIF — free background remover for GIFs, images & short video">
 <meta property="og:description" content="A free background remover for GIFs, images and short videos, running 100% in your browser — use it as a GIF background remover, to remove background from an image, or as a video background remover for short clips. No uploads, no watermark, no sign-up.">
@@ -59,6 +59,11 @@
   <p class="sg-tagline">BACKGROUND REMOVER FOR GIFS, IMAGES &amp; SHORT VIDEO — FREE, IN YOUR BROWSER</p>
 </section>
 
+<div class="sg-tabs" role="tablist" aria-label="SnipGIF tools">
+  <button type="button" class="sg-tab sg-tab-on" id="tab-remove" role="tab" aria-selected="true">REMOVE BACKGROUND<small>cut the background out of a GIF, image or short video</small></button>
+  <button type="button" class="sg-tab" id="tab-sticker" role="tab" aria-selected="false">MAKE STICKER <span class="sg-badge-new">NEW</span><small>outline, shadow &amp; effects — export ready for Telegram / Discord</small></button>
+</div>
+
 <div id="dropzone" class="sg-drop" tabindex="0" role="button" aria-label="Drop a GIF, image, animated WebP or video file here, or press Enter to browse">
   <p class="sg-drop-big">DROP GIF / IMAGE / VIDEO HERE — ONE OR MANY</p>
   <p class="sg-drop-sub">or click to browse — still images (PNG / JPG / WebP), GIFs &amp; animated WebP up to ~15 seconds, MP4 / WebM video up to 60 seconds</p>
@@ -68,6 +73,7 @@
 <p id="file-info" class="sg-fileinfo" hidden></p>
 <p id="error-box" class="sg-error" role="alert" hidden></p>
 
+<div id="pane-remove" class="sg-tabpane">
 <div id="queue-wrap" class="sg-queue" hidden>
   <div class="sg-queue-head"><span>BATCH QUEUE</span><span id="queue-summary" class="sg-queue-summary"></span></div>
   <div id="queue-rows"></div>
@@ -163,6 +169,70 @@
   <p class="sg-note">Batch downloads pack every finished file into one .zip, each in its own folder, in the format picked by the OUTPUT chips above, with the sticker effect already applied.</p>
   <p id="download-status" class="sg-note"></p>
 </div>
+</div><!-- /pane-remove -->
+
+<div id="pane-sticker" class="sg-tabpane" hidden>
+  <div class="sg-or-row" aria-hidden="true"><span>OR</span></div>
+  <button type="button" id="stk-use-last" class="sg-use-last" disabled>&#10148; USE MY LAST SNIPGIF RESULT</button>
+  <p class="sg-fx-note" id="stk-use-last-note">Cut something in the REMOVE BACKGROUND tab first, then send it straight here — or drop a transparent file above.</p>
+
+  <div class="sg-stk-card">
+    <div class="sg-fx-row" role="radiogroup" aria-label="Outline thickness">
+      <span class="sg-field">OUTLINE:</span>
+      <button type="button" class="sg-chip" id="stk-ol-none" role="radio" aria-checked="false">NONE</button>
+      <button type="button" class="sg-chip" id="stk-ol-thin" role="radio" aria-checked="false">THIN</button>
+      <button type="button" class="sg-chip sg-chip-on" id="stk-ol-thick" role="radio" aria-checked="true">THICK</button>
+      <span class="sg-field">COLOR:</span>
+      <button type="button" class="sg-swatch sg-swatch-on" id="stk-col-white" style="background:#ffffff" aria-label="White outline color"></button>
+      <button type="button" class="sg-swatch" id="stk-col-black" style="background:#000000" aria-label="Black outline color"></button>
+      <button type="button" class="sg-swatch" id="stk-col-yellow" style="background:#ffd83d" aria-label="Yellow outline color"></button>
+    </div>
+    <div class="sg-fx-row">
+      <span class="sg-field">DROP SHADOW:</span>
+      <button type="button" class="sg-chip sg-chip-on" id="stk-sh-on">ON</button>
+      <button type="button" class="sg-chip" id="stk-sh-off">OFF</button>
+      <span class="sg-field">EFFECT:</span>
+      <button type="button" class="sg-chip" id="stk-fx-none" role="radio" aria-checked="false">NONE</button>
+      <button type="button" class="sg-chip sg-chip-on" id="stk-fx-wobble" role="radio" aria-checked="true">WOBBLE</button>
+      <button type="button" class="sg-chip" id="stk-fx-shake" role="radio" aria-checked="false">SHAKE</button>
+      <button type="button" class="sg-chip" id="stk-fx-bounce" role="radio" aria-checked="false">BOUNCE</button>
+      <span class="sg-field">INTENSITY:
+        <input type="range" id="stk-intensity" class="sg-slider" min="1" max="10" step="1" value="5" aria-label="Effect intensity">
+        <span id="stk-intensity-val" class="sg-fx-val">5</span>
+      </span>
+    </div>
+    <div class="sg-fx-row" role="radiogroup" aria-label="Export preset">
+      <span class="sg-field">EXPORT PRESET:</span>
+      <button type="button" class="sg-chip sg-chip-on" id="stk-pre-telegram" role="radio" aria-checked="true">TELEGRAM — 512×512</button>
+      <button type="button" class="sg-chip" id="stk-pre-discord" role="radio" aria-checked="false">DISCORD — 320×320</button>
+      <button type="button" class="sg-chip" id="stk-pre-original" role="radio" aria-checked="false">ORIGINAL SIZE</button>
+    </div>
+    <p class="sg-fx-note">The Telegram preset exports at exactly 512×512 — a WebP under 512 KB for a still sticker, a WebM video sticker if the cutout moves — the sizes Telegram's sticker bot accepts. The Discord preset fits inside 320×320. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
+  </div>
+
+  <div id="stk-preview-wrap" class="sg-preview" hidden>
+    <div class="sg-panel">
+      <p class="sg-panel-label">SUBJECT</p>
+      <div class="sg-frame-box"><canvas id="stk-before-canvas" width="320" height="240"></canvas></div>
+    </div>
+    <div class="sg-panel">
+      <p class="sg-panel-label sg-label-after">STICKER PREVIEW</p>
+      <div class="sg-frame-box sg-after-box sg-checker"><canvas id="stk-after-canvas" width="320" height="240"></canvas></div>
+    </div>
+  </div>
+  <p id="stk-playback-row" class="sg-playback" hidden>
+    <button type="button" id="stk-playpause" class="sg-chip">&#10073;&#10073; PAUSE PREVIEW</button>
+    <span id="stk-readout" class="sg-frame-readout"></span>
+  </p>
+
+  <div id="stk-download-row" class="sg-downloads" hidden>
+    <button type="button" id="stk-dl-main" class="btn btn-ghost sg-dl-main">DOWNLOAD TELEGRAM STICKER (.WEBP)</button>
+    <button type="button" id="stk-dl-gif" class="btn btn-ghost">DOWNLOAD GIF</button>
+    <button type="button" id="stk-dl-png" class="btn btn-ghost">DOWNLOAD PNG</button>
+    <p id="stk-dl-sub" class="sg-note">512×512 · under 512 KB · ready for the @Stickers bot.</p>
+    <p id="stk-status" class="sg-note"></p>
+  </div>
+</div><!-- /pane-sticker -->
 
 <section class="card sg-story" id="how-to">
   <h3 style="margin-top:0">How to use</h3>
@@ -175,6 +245,9 @@
     <li><strong>Hit REMOVE BACKGROUND.</strong> The first run downloads the AI model once (~176 MB) and keeps it cached in your browser; a whole batch shares that single download. Then each file is cut frame by frame on your own machine, with a live percentage per file. Changed your mind mid-run? CANCEL stops between frames — finished files keep their cutouts, the file being cut goes back to the queue.</li>
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
+    <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
+    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP under 512 KB for a still, a WebM for an animated sticker — DISCORD fits inside 320×320, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
+    <li><strong>Post it.</strong> In Telegram, send the exported file to the @Stickers bot and follow its prompts — the file already matches its size rules, so it is accepted as-is.</li>
   </ol>
 </section>
 
@@ -202,6 +275,7 @@
   <p><strong>GIFs and animated WebPs.</strong> As a GIF background remover, SnipGIF cuts every frame and hands back a transparent GIF, a PNG sequence or an alpha WebM — the cutout characters in this site's videos were made exactly this way.</p>
   <p><strong>Still images.</strong> To remove background from an image — a PNG, JPG or WebP photo, product shot or screenshot — drop it in and download a single transparent PNG, ready for designs, thumbnails and video edits.</p>
   <p><strong>Short videos.</strong> As a video background remover, it takes MP4 and WebM clips up to 60 seconds, cuts them frame by frame and exports them with transparency for overlays — no green screen needed.</p>
+  <p><strong>Telegram stickers.</strong> SnipGIF doubles as a Telegram sticker maker: the MAKE STICKER tab wraps any cutout — one you already have, or one you just cut here — in a clean outline with an optional drop shadow and motion effect, then exports it at exactly 512×512 (a WebP for stills, a WebM for animated stickers), the format Telegram's sticker bot wants. No model download, no uploads.</p>
   <p>Whichever you feed it, the work happens on your own machine: no uploads, no watermark, no sign-up, and batches of up to 5 files share a single model download.</p>
 </section>
 
