@@ -1,0 +1,194 @@
+/* Thumbnail Checker page — hub chrome follows mememaker.css / giftools.css
+   (VT323 labels, Press Start 2P title + main action, navy surfaces, amber CTA).
+   The preview cards themselves imitate YouTube's own chrome (dark #0f0f0f and
+   white surfaces, plain sans type) — that contrast is the point of the tool. */
+
+#tc-fileinfo[hidden], #tc-error[hidden], #tc-drop-img[hidden],
+.tc-pv-img[hidden], #tc-badgezone[hidden] { display: none; }
+
+.tc-hero { text-align: center; padding: 2.2rem 0 1.2rem; }
+.tc-title {
+  font-family: "Press Start 2P", monospace; font-size: 1.85rem; line-height: 1.5;
+  color: #fff; margin: 0 0 1rem;
+}
+.tc-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #4fe3a5; margin: 0; }
+
+/* Panels */
+.tc-card {
+  border: 1px solid #263069; border-radius: 8px; background: #0d1433;
+  padding: 1rem 1.1rem; margin-top: 1.2rem;
+}
+.tc-card-alt { background: #101736; }
+.tc-step {
+  font-family: "VT323", monospace; font-size: 1.3rem; color: #f0b35e;
+  letter-spacing: .05em; margin: 0 0 .8rem; overflow: hidden;
+}
+.tc-step span { color: var(--muted); }
+.tc-zone-toggle {
+  float: right; font-size: 1.1rem; color: var(--muted); cursor: pointer;
+  display: inline-flex; align-items: center; gap: .35rem; letter-spacing: 0;
+}
+.tc-zone-toggle input { accent-color: #f0b35e; width: 16px; height: 16px; cursor: pointer; }
+
+/* Step 1 — inputs */
+.tc-inputs { display: flex; gap: 1.2rem; }
+.tc-drop {
+  flex: 0 0 340px; border: 2px dashed #2ee06f; border-radius: 10px;
+  background: #0a1130; padding: .7rem; text-align: center; cursor: pointer; outline: none;
+}
+.tc-drop:hover, .tc-drop:focus-visible, .tc-drop.tc-dragging { background: #101736; border-color: #4fe3a5; }
+.tc-drop img { width: 100%; display: block; border-radius: 6px; }
+.tc-drop-cta {
+  font-family: "VT323", monospace; font-size: 1.5rem; color: #fff;
+  margin: 2.2rem .4rem 1.6rem; line-height: 1.35;
+}
+.tc-drop-cta span { font-size: 1.1rem; color: var(--muted); }
+.tc-drop-file { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--text); margin: .55rem 0 .1rem; }
+.tc-drop-sub { font-family: "VT323", monospace; font-size: 1.1rem; color: var(--muted); margin: 0; }
+.tc-drop-note { font-family: "VT323", monospace; font-size: 1.1rem; color: #2ee06f; margin: .2rem 0 0; }
+.tc-fields { flex: 1; display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+.tc-label { font-family: "VT323", monospace; font-size: 1.25rem; color: #fff; display: block; margin-bottom: .3rem; }
+.tc-input {
+  width: 100%; background: #0a1130; border: 1px solid #263069; border-radius: 6px;
+  color: var(--text); font-size: 1rem; padding: .55rem .7rem;
+  font-family: var(--sans);
+}
+.tc-input:focus { outline: none; border-color: #2ee06f; }
+.tc-count { font-family: "VT323", monospace; font-size: 1.05rem; color: var(--muted); text-align: right; margin: .2rem 0 0; }
+.tc-row2 { display: flex; gap: 1rem; }
+.tc-row2 > div { flex: 1; min-width: 0; }
+.tc-fields-note { color: var(--muted); font-size: .95rem; line-height: 1.5; margin: .1rem 0 0; }
+.tc-error {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff8f86;
+  border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
+  padding: .6rem .9rem; margin: .8rem 0 0;
+}
+.tc-check-btn {
+  font-family: "Press Start 2P", monospace; font-size: .85rem; line-height: 1.6;
+  display: block; width: 100%; margin-top: 1.1rem; padding: 1rem; text-align: center;
+  background: #f0b35e; color: #141414; border: none; border-radius: 10px; cursor: pointer;
+}
+.tc-check-btn:hover { background: #ffc478; }
+
+/* Step 2 — preview surfaces */
+.tc-surface { border: 1px solid #263069; border-radius: 8px; margin-top: 1rem; padding: 1rem 1.1rem 1.2rem; }
+.tc-surface-dark { background: #0f0f0f; }
+.tc-surface-light { background: #ffffff; color: #0f0f0f; }
+.tc-surface-head {
+  font-family: "VT323", monospace; font-size: 1.3rem; letter-spacing: .05em;
+  margin: 0 0 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+}
+.tc-surface-dark .tc-surface-head { color: #fff; }
+.tc-surface-light .tc-surface-head { color: #0f0f0f; }
+.tc-surface-head small { font-size: 1.05rem; opacity: .65; letter-spacing: 0; text-align: right; }
+.tc-cards { display: flex; gap: 1.6rem; align-items: flex-start; flex-wrap: wrap; }
+.tc-slot-label { font-family: "VT323", monospace; font-size: 1.1rem; color: #f0b35e; margin: 0 0 .45rem; letter-spacing: .04em; }
+.tc-surface-light .tc-slot-label { color: #b97a1e; }
+.tc-slot-note { font-family: "VT323", monospace; font-size: 1rem; margin: .4rem 0 0; opacity: .6; }
+.tc-surface-dark .tc-slot-note { color: #aaa; }
+.tc-surface-light .tc-slot-note { color: #606060; }
+
+/* YouTube card chrome (imitates YouTube, intentionally not hub-styled) */
+.tc-yt { font-family: Roboto, "Liberation Sans", Arial, sans-serif; text-align: left; }
+.tc-yt-thumb { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.tc-yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-pv-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "VT323", monospace; font-size: 1.3rem; letter-spacing: .08em;
+  color: #6b76a8; background: #171129; text-align: center; padding: .4rem;
+}
+.tc-pv-placeholder-sm { font-size: 1rem; }
+.tc-yt-badge {
+  position: absolute; right: 4px; bottom: 4px; background: rgba(0,0,0,.8); color: #fff;
+  font-size: 12px; font-weight: 500; padding: 2px 5px; border-radius: 4px; letter-spacing: .3px; z-index: 2;
+}
+.tc-yt-badgezone {
+  position: absolute; right: 0; bottom: 0; width: 64px; height: 34px;
+  border: 2px dashed #ff5147; background: rgba(255,81,71,.18);
+  border-radius: 6px 0 0 0; z-index: 1; pointer-events: none;
+}
+.tc-yt-below { display: flex; gap: 12px; margin-top: 12px; }
+.tc-yt-avatar {
+  flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #f0b35e, #b3541e); color: #141414;
+  font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center;
+}
+.tc-yt-title {
+  font-size: 14px; font-weight: 500; line-height: 20px; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tc-yt-meta { font-size: 12px; line-height: 18px; margin: 2px 0 0; }
+.dark .tc-yt-title { color: #f1f1f1; } .dark .tc-yt-meta { color: #aaa; }
+.light .tc-yt-title { color: #0f0f0f; } .light .tc-yt-meta { color: #606060; }
+/* sidebar variant */
+.tc-yt-side { display: flex; gap: 8px; }
+.tc-yt-side .tc-yt-thumb { border-radius: 8px; flex: 0 0 168px; }
+.tc-yt-side .tc-yt-title { font-size: 14px; line-height: 20px; }
+.tc-yt-side .tc-yt-meta { font-size: 12px; line-height: 18px; }
+/* tiny variant */
+.tc-yt-tiny .tc-yt-thumb { border-radius: 8px; }
+.tc-yt-tiny .tc-yt-below { gap: 8px; margin-top: 8px; }
+.tc-yt-tiny .tc-yt-avatar { flex-basis: 24px; width: 24px; height: 24px; font-size: 12px; }
+.tc-yt-tiny .tc-yt-title { font-size: 11px; line-height: 15px; }
+.tc-yt-tiny .tc-yt-meta { font-size: 10px; line-height: 14px; }
+.tc-yt-tiny .tc-yt-badge { font-size: 10px; padding: 1px 3px; }
+/* phone frame */
+.tc-phone { border: 2px solid #333; border-radius: 26px; padding: 10px 10px 14px; background: #0f0f0f; width: 362px; max-width: 100%; }
+.tc-phone-notch { width: 110px; height: 5px; border-radius: 3px; background: #333; margin: 0 auto 10px; }
+
+/* Step 3 — checks */
+.tc-score { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; float: right; }
+.tc-score b { color: #2ee06f; } .tc-score i { color: #f0b35e; font-style: normal; }
+.tc-checks-empty { color: var(--muted); line-height: 1.55; margin: .2rem 0; }
+.tc-check { display: flex; gap: .9rem; align-items: flex-start; padding: .65rem 0; border-top: 1px solid #263069; }
+.tc-check:first-child { border-top: none; }
+.tc-chip {
+  flex: 0 0 74px; text-align: center; font-family: "VT323", monospace; font-size: 1.1rem;
+  border-radius: 999px; padding: .15rem 0; letter-spacing: .05em;
+}
+.tc-pass { background: #0f2c1c; color: #2ee06f; border: 1px solid #2ee06f; }
+.tc-warn { background: #2c2210; color: #f0b35e; border: 1px solid #f0b35e; }
+.tc-check-name { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0; }
+.tc-check-detail { color: var(--muted); font-size: .95rem; line-height: 1.45; margin: .15rem 0 0; }
+
+/* Step 4 — stress strip */
+.tc-stress { display: flex; gap: 1rem; }
+.tc-tile { flex: 1; border: 1px solid #263069; border-radius: 8px; background: #0a1130; padding: .8rem; text-align: center; min-width: 0; }
+.tc-tile-stage {
+  min-height: 120px; display: flex; align-items: center; justify-content: center;
+  background: #11142a; border-radius: 6px; overflow: hidden;
+}
+.tc-tile-stage canvas { display: block; width: 100%; height: auto; }
+.tc-tile-label { font-family: "VT323", monospace; font-size: 1.2rem; color: #fff; margin: .6rem 0 .1rem; }
+.tc-tile-note { font-family: "VT323", monospace; font-size: 1.05rem; color: var(--muted); margin: 0; }
+
+/* Crosslink + story */
+.tc-crosslink {
+  margin-top: 1.4rem; border: 1px dashed #263069; border-radius: 8px;
+  padding: .8rem 1rem; text-align: center;
+  font-family: "VT323", monospace; font-size: 1.2rem; color: var(--muted); letter-spacing: .03em;
+}
+.tc-crosslink a { color: #4fe3a5; text-decoration: none; white-space: nowrap; }
+.tc-crosslink a:hover { text-decoration: underline; }
+.tc-story { margin-top: 1.4rem; line-height: 1.55; }
+.tc-story h3 { font-family: "VT323", monospace; font-size: 1.5rem; letter-spacing: .03em; }
+.tc-story li { margin: .45rem 0; }
+.tc-footnotes {
+  text-align: center; font-family: "VT323", monospace; font-size: 1.25rem;
+  color: var(--muted); line-height: 1.5; margin: 2.4rem 0;
+}
+
+/* Footer (same shape as sibling tool pages) */
+footer { border-top: 1px solid #263069; margin-top: 2rem; }
+footer .wrap { display: flex; gap: 1.2rem; padding-top: 1rem; padding-bottom: 1.4rem; font-size: .9rem; color: var(--muted); flex-wrap: wrap; }
+footer a { color: var(--muted); text-decoration: none; }
+footer .spacer { margin-left: auto; }
+
+@media (max-width: 760px) {
+  .tc-inputs { flex-direction: column; }
+  .tc-drop { flex: none; }
+  .tc-stress { flex-direction: column; }
+  .tc-title { font-size: 1.3rem; }
+  .tc-score { float: none; display: block; margin-top: .3rem; }
+  .tc-zone-toggle { float: none; display: flex; margin-top: .3rem; }
+}

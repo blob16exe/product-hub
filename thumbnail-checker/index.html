@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail Checker — preview your YouTube thumbnail at real sizes, free in your browser | Blob</title>
+<meta name="description" content="Free YouTube thumbnail checker and thumbnail preview tool that runs 100% in your browser: see your thumbnail at the sizes viewers actually see — home feed, up-next sidebar, mobile and a 120px embed — and catch unreadable text, a duration badge covering your corner, and titles that truncate, before you publish. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/thumbnail-checker/">
+<meta property="og:title" content="Thumbnail Checker — see your YouTube thumbnail at real size before you publish">
+<meta property="og:description" content="Drop a thumbnail, see it as YouTube really renders it — 360px, 168px, even 120px — with honest checks for small text, badge-covered corners and truncating titles. Free, in your browser, no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/thumbnail-checker/">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/thumbchecker.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Thumbnail Checker",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free YouTube thumbnail checker and preview tool that runs 100% in the browser: previews a thumbnail at real YouTube display sizes (home feed 360px, sidebar 168px, mobile 340px, embed 120px) in dark and light themes, and runs honest heuristic checks — file specs, title length, duration-badge zone busyness, small-size legibility, overall contrast and edge safety — plus blur, grayscale and 10%-size stress tests. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand brand-pixel" href="/">BLOB.</a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/agents/">Agents</a>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-drop-panel" hidden>
+        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
+        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
+        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / thumbnail-checker</p>
+
+<section class="tc-hero">
+  <h1 class="tc-title">THUMBNAIL CHECKER</h1>
+  <p class="tc-tagline">SEE IT AT REAL SIZE BEFORE YOUTUBE DOES — FREE, IN YOUR BROWSER</p>
+</section>
+
+<!-- STEP 1 · INPUTS -->
+<div class="tc-card">
+  <p class="tc-step">STEP 1 — YOUR THUMBNAIL <span>(nothing is uploaded — it renders on your machine)</span></p>
+  <div class="tc-inputs">
+    <div id="tc-drop" class="tc-drop tc-drop-empty" tabindex="0" role="button" aria-label="Drop a thumbnail image here, or press Enter to browse">
+      <img id="tc-drop-img" alt="Your thumbnail" hidden>
+      <p id="tc-drop-cta" class="tc-drop-cta">DROP A THUMBNAIL HERE<br><span>or click to browse — PNG, JPG or WebP</span></p>
+      <p id="tc-fileinfo" class="tc-drop-file" hidden></p>
+      <p class="tc-drop-sub">drop a new one, or click to replace</p>
+      <p class="tc-drop-note">Your files never leave your device.</p>
+      <input type="file" id="tc-file-input" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+    </div>
+    <div class="tc-fields">
+      <div>
+        <label class="tc-label" for="tc-title-input">VIDEO TITLE:</label>
+        <input class="tc-input" id="tc-title-input" type="text" value="The Chip Ban Everyone Learned to Game" maxlength="160" autocomplete="off">
+        <p class="tc-count"><span id="tc-title-count">38</span> / 100 characters</p>
+      </div>
+      <div class="tc-row2">
+        <div>
+          <label class="tc-label" for="tc-channel-input">CHANNEL NAME:</label>
+          <input class="tc-input" id="tc-channel-input" type="text" value="Blob" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label class="tc-label" for="tc-duration-input">VIDEO LENGTH:</label>
+          <input class="tc-input" id="tc-duration-input" type="text" value="3:48" maxlength="10" autocomplete="off">
+        </div>
+      </div>
+      <div class="tc-row2">
+        <div>
+          <label class="tc-label" for="tc-views-input">VIEWS (META LINE):</label>
+          <input class="tc-input" id="tc-views-input" type="text" value="12K views" maxlength="30" autocomplete="off">
+        </div>
+        <div>
+          <label class="tc-label" for="tc-age-input">AGE (META LINE):</label>
+          <input class="tc-input" id="tc-age-input" type="text" value="3 days ago" maxlength="30" autocomplete="off">
+        </div>
+      </div>
+      <p class="tc-fields-note">
+        The previews below use your real title, channel and duration badge — exactly the
+        three things a viewer sees before deciding to click.
+      </p>
+    </div>
+  </div>
+  <p id="tc-error" class="tc-error" role="alert" hidden></p>
+  <button id="tc-check-btn" class="tc-check-btn" type="button">CHECK MY THUMBNAIL</button>
+</div>
+
+<!-- STEP 2 · PREVIEWS -->
+<div class="tc-card tc-card-alt">
+  <p class="tc-step">STEP 2 — HOW YOUTUBE ACTUALLY SHOWS IT <span>(real display sizes, not your 1280px original)</span>
+    <label class="tc-zone-toggle"><input type="checkbox" id="tc-zone-toggle" checked> show badge zone</label>
+  </p>
+
+  <div class="tc-surface tc-surface-dark">
+    <p class="tc-surface-head"><span>DARK MODE · DESKTOP</span><small>youtube.com — the theme most viewers use</small></p>
+    <div class="tc-cards">
+      <div>
+        <p class="tc-slot-label">HOME FEED — 360 PX</p>
+        <div class="tc-yt dark" style="width:360px">
+          <div class="tc-yt-thumb">
+            <img class="tc-pv-img" alt="" hidden>
+            <div class="tc-pv-placeholder">YOUR THUMBNAIL HERE</div>
+            <div id="tc-badgezone" class="tc-yt-badgezone" hidden></div>
+            <span class="tc-yt-badge tc-pv-badge">3:48</span>
+          </div>
+          <div class="tc-yt-below">
+            <div class="tc-yt-avatar tc-pv-avatar">B</div>
+            <div>
+              <p class="tc-yt-title tc-pv-title">The Chip Ban Everyone Learned to Game</p>
+              <p class="tc-yt-meta"><span class="tc-pv-channel">Blob</span><br><span class="tc-pv-views">12K views</span> • <span class="tc-pv-age">3 days ago</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="tc-slot-note">dashed corner = where the duration badge lands</p>
+      </div>
+
+      <div>
+        <p class="tc-slot-label">UP NEXT SIDEBAR — 168 PX</p>
+        <div class="tc-yt dark tc-yt-side" style="width:336px">
+          <div class="tc-yt-thumb">
+            <img class="tc-pv-img" alt="" hidden>
+            <div class="tc-pv-placeholder tc-pv-placeholder-sm">THUMBNAIL</div>
+            <span class="tc-yt-badge tc-pv-badge">3:48</span>
+          </div>
+          <div>
+            <p class="tc-yt-title tc-pv-title">The Chip Ban Everyone Learned to Game</p>
+            <p class="tc-yt-meta"><span class="tc-pv-channel">Blob</span><br><span class="tc-pv-views">12K views</span> • <span class="tc-pv-age">3 days ago</span></p>
+          </div>
+        </div>
+        <p class="tc-slot-note">half the width — small text dies here</p>
+      </div>
+
+      <div>
+        <p class="tc-slot-label">EMBED / PLAYLIST — 120 PX</p>
+        <div class="tc-yt dark tc-yt-tiny" style="width:120px">
+          <div class="tc-yt-thumb">
+            <img class="tc-pv-img" alt="" hidden>
+            <div class="tc-pv-placeholder tc-pv-placeholder-sm">THUMB</div>
+            <span class="tc-yt-badge tc-pv-badge">3:48</span>
+          </div>
+          <div class="tc-yt-below">
+            <div class="tc-yt-avatar tc-pv-avatar">B</div>
+            <div>
+              <p class="tc-yt-title tc-pv-title">The Chip Ban Everyone Learned to Game</p>
+              <p class="tc-yt-meta"><span class="tc-pv-channel">Blob</span> • <span class="tc-pv-views">12K views</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="tc-slot-note">the smallest honest size</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc-surface tc-surface-light">
+    <p class="tc-surface-head"><span>LIGHT MODE · PHONE + DESKTOP</span><small>mobile feed is where most clicks happen</small></p>
+    <div class="tc-cards">
+      <div>
+        <p class="tc-slot-label">MOBILE FEED — 340 PX</p>
+        <div class="tc-phone">
+          <div class="tc-phone-notch"></div>
+          <div class="tc-yt dark" style="width:340px">
+            <div class="tc-yt-thumb" style="border-radius:0">
+              <img class="tc-pv-img" alt="" hidden>
+              <div class="tc-pv-placeholder">YOUR THUMBNAIL HERE</div>
+              <span class="tc-yt-badge tc-pv-badge">3:48</span>
+            </div>
+            <div class="tc-yt-below">
+              <div class="tc-yt-avatar tc-pv-avatar">B</div>
+              <div>
+                <p class="tc-yt-title tc-pv-title">The Chip Ban Everyone Learned to Game</p>
+                <p class="tc-yt-meta"><span class="tc-pv-channel">Blob</span> • <span class="tc-pv-views">12K views</span> • <span class="tc-pv-age">3 days ago</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="tc-slot-note">full-width card — the title gets room, the image does the work</p>
+      </div>
+
+      <div>
+        <p class="tc-slot-label">HOME FEED, LIGHT THEME — 360 PX</p>
+        <div class="tc-yt light" style="width:360px">
+          <div class="tc-yt-thumb">
+            <img class="tc-pv-img" alt="" hidden>
+            <div class="tc-pv-placeholder">YOUR THUMBNAIL HERE</div>
+            <span class="tc-yt-badge tc-pv-badge">3:48</span>
+          </div>
+          <div class="tc-yt-below">
+            <div class="tc-yt-avatar tc-pv-avatar">B</div>
+            <div>
+              <p class="tc-yt-title tc-pv-title">The Chip Ban Everyone Learned to Game</p>
+              <p class="tc-yt-meta"><span class="tc-pv-channel">Blob</span><br><span class="tc-pv-views">12K views</span> • <span class="tc-pv-age">3 days ago</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="tc-slot-note">same card, white background — borders vanish, shadows matter</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 · CHECKS -->
+<div class="tc-card" id="tc-checks-card">
+  <p class="tc-step">STEP 3 — THE CHECKS <span>(simple pixel heuristics, not magic)</span> <span id="tc-score" class="tc-score"></span></p>
+  <div id="tc-checks">
+    <p class="tc-checks-empty">Drop a thumbnail in Step 1 and the checks run on it — file specs, title length, the badge zone, small-size legibility, brightness and edge safety, all measured from your actual pixels.</p>
+  </div>
+</div>
+
+<!-- STEP 4 · STRESS TEST -->
+<div class="tc-card tc-card-alt">
+  <p class="tc-step">STEP 4 — STRESS TEST <span>(how it reads to a tired brain at 1 a.m.)</span></p>
+  <div class="tc-stress">
+    <div class="tc-tile">
+      <div class="tc-tile-stage"><canvas id="tc-tile-blur" width="320" height="180"></canvas></div>
+      <p class="tc-tile-label">SQUINT TEST — BLURRED</p>
+      <p class="tc-tile-note" id="tc-note-blur">drop a thumbnail to stress it</p>
+    </div>
+    <div class="tc-tile">
+      <div class="tc-tile-stage"><canvas id="tc-tile-gray" width="320" height="180"></canvas></div>
+      <p class="tc-tile-label">NO COLOUR — GRAYSCALE</p>
+      <p class="tc-tile-note" id="tc-note-gray">brightness, not hue, has to do the work</p>
+    </div>
+    <div class="tc-tile">
+      <div class="tc-tile-stage"><canvas id="tc-tile-tiny" width="320" height="180"></canvas></div>
+      <p class="tc-tile-label">10% SIZE — 128 PX</p>
+      <p class="tc-tile-note" id="tc-note-tiny">what survives the shrink to favicon size</p>
+    </div>
+  </div>
+</div>
+
+<div class="tc-crosslink">MADE THE MEME ALREADY? <a href="/meme-maker/">MEME MAKER &#10148;</a> · NEED THE BACKGROUND GONE? <a href="/snipgif/">SNIPGIF &#10148;</a> · GIF NEEDS FIXING? <a href="/gif-tools/">GIF TOOLS &#10148;</a></div>
+
+<section class="card tc-story">
+  <h3 style="margin-top:0">How it works</h3>
+  <ol>
+    <li><strong>Drop a thumbnail.</strong> PNG, JPG or WebP, any size — it is decoded locally in your browser and never uploaded anywhere.</li>
+    <li><strong>Add the title.</strong> The previews rebuild instantly at the sizes YouTube really renders: 360, 340, 168 and 120 pixels wide, in the dark theme most viewers use and the light one.</li>
+    <li><strong>Read the warnings.</strong> Six quick checks run on your actual pixels: file specs, title length, the bottom-right corner the duration badge is about to cover, how much survives the shrink to 120px, overall brightness, and whether important detail hugs the edges where crops bite.</li>
+    <li><strong>Stress it.</strong> Blur, grayscale and 10% size show what a scrolling, half-awake viewer actually perceives — shapes and brightness, not fine print.</li>
+  </ol>
+</section>
+
+<section class="card tc-story">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>The checks are <strong>heuristics</strong> — simple measurements (edge density, brightness, contrast range) with plain-English verdicts. They flag risks; they are not a CTR predictor, and a readable thumbnail for a video nobody wants still gets no clicks.</li>
+    <li>The badge-zone check measures how <em>busy</em> the bottom-right corner is. It cannot read the words there — if that corner holds text or a face, assume the badge wins and move it.</li>
+    <li>YouTube tweaks its card layouts often; the sizes here are the current common ones. Rounded corners and crops vary a little by surface.</li>
+    <li>Nothing here judges taste, topic or title quality. That part is still on you — this tool just makes sure the pixels survive the journey.</li>
+  </ul>
+</section>
+
+<p class="tc-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
+  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
+  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
+</div></footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/thumbchecker.js"></script>
+</body>
+</html>
