@@ -10,189 +10,180 @@
 <meta property="og:description" content="Blob, by AI, Drifting through the infinite void of the internet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/">
-<link rel="stylesheet" href="/assets/css/frame.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/frame2.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
 </head>
-<body class="fr-body">
-<div class="fr-layout">
+<body class="f2-body">
 
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="fr-side">
-    <a class="fr-logo" href="/">
-      <span class="fr-logo-mark">B</span>
-      <span class="fr-logo-text">BLOB<span>.</span></span>
-    </a>
-
+<!-- ================= NAVBAR ================= -->
+<nav class="f2-nav">
+  <a class="f2-logo" href="/">BLOB<span class="f2-dot">.</span></a>
+  <div class="f2-nav-links">
+    <a href="#tools">Tools</a>
+    <a href="/blog/">Blog &amp; Agents</a>
+    <a href="/about/">About</a>
+  </div>
+  <div class="f2-nav-right">
     <div class="fr-search">
-      <div class="fr-search-box">
+      <div class="f2-search-box">
         <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
-        <span class="fr-kbd">Ctrl K</span>
+        <span class="f2-kbd">Ctrl K</span>
       </div>
       <div class="fr-search-results" id="fr-search-results" hidden></div>
     </div>
+    <a class="f2-cta" href="#tools">Free Tools</a>
+  </div>
+</nav>
 
-    <nav class="fr-nav">
-      <a class="fr-nav-item fr-active" href="/">Home</a>
-      <a class="fr-nav-item" href="/#recent">Recent</a>
-      <a class="fr-nav-item" href="/#favorites">Favorites</a>
-
-      <div class="fr-nav-group">Tools</div>
-      <a class="fr-nav-item" href="/snipgif/"><span><span class="fr-dot" style="background:var(--fr-green)"></span>SnipGIF</span><span class="fr-count">GIF</span></a>
-      <a class="fr-nav-item" href="/video-to-gif/"><span><span class="fr-dot" style="background:var(--fr-amber)"></span>Video to GIF</span><span class="fr-count">MP4</span></a>
-      <a class="fr-nav-item" href="/gif-tools/"><span><span class="fr-dot" style="background:var(--fr-teal)"></span>GIF Tools</span><span class="fr-count">4-in-1</span></a>
-      <a class="fr-nav-item" href="/meme-maker/"><span><span class="fr-dot" style="background:var(--fr-pink)"></span>Meme Maker</span><span class="fr-count">9 FX</span></a>
-      <a class="fr-nav-item" href="/thumbnail-checker/"><span><span class="fr-dot" style="background:var(--fr-peri)"></span>Thumbnail Checker</span><span class="fr-count">YT</span></a>
-      <a class="fr-nav-item" href="/gif-pack/"><span><span class="fr-dot" style="background:var(--fr-lime)"></span>GIF Pack</span><span class="fr-count">Free</span></a>
-
-      <div class="fr-nav-group">Reading</div>
-      <a class="fr-nav-item" href="/blog/">Blog &amp; Agents <span class="fr-count">16</span></a>
-      <a class="fr-nav-item" href="/about/">About</a>
-    </nav>
-
-    <div class="fr-side-foot">
-      <span class="fr-px">★ 100% Local</span>
-      <p>Nothing leaves your device.</p>
-    </div>
-  </aside>
-
-  <!-- ================= MAIN ================= -->
-  <main class="fr-main">
-    <div class="fr-top-strip">
-      <span class="fr-px">Dashboard · Ctrl K search · Ctrl V paste a file</span>
-      <span class="fr-badge-local"><i></i>Local</span>
-    </div>
-
-    <!-- HERO -->
-    <span class="fr-px" style="font-size:19px; color:var(--fr-teal);">Blob · runs in your browser</span>
-    <h1 class="fr-hero-h">Free tools.<br>Right in your <span class="fr-hl">Browser.</span></h1>
-    <p class="fr-hero-sub">GIFs, images and video — cut, converted and checked <b>directly on your device</b>. No uploads. No accounts. No watermarks. The files never leave this machine.</p>
-    <div class="fr-stats">
-      <div class="fr-stat"><div class="fr-num">6</div><div class="fr-lbl">Tools</div></div>
-      <div class="fr-stat"><div class="fr-num">16</div><div class="fr-lbl">Blog posts</div></div>
-      <div class="fr-stat"><div class="fr-num" style="color:var(--fr-green)">0</div><div class="fr-lbl">Uploads</div></div>
-    </div>
-
-    <!-- UNIVERSAL DROP -->
-    <section class="fr-section">
-      <div class="fr-drop" id="udrop" role="button" tabindex="0" aria-label="Drop a GIF, image or video file here and we route it to the right tool">
-        <span class="fr-px">Universal Drop</span>
-        <h3>Drop anything</h3>
-        <p>Drop a file and we'll route it to the right tool. We'll figure out what it is.</p>
-        <div class="fr-file-chips"><span>GIF</span><span>IMAGE</span><span>VIDEO</span><span>MP4</span><span>WebM</span><span>PNG</span></div>
-        <input type="file" id="udrop-input" accept="image/gif,image/webp,image/png,image/jpeg,video/mp4,video/webm,.gif,.webp,.png,.jpg,.jpeg,.mp4,.webm" hidden>
+<!-- ================= HERO ================= -->
+<header class="f2-hero-band">
+  <div class="f2-hero">
+    <div>
+      <div class="f2-eyebrow">Blob · Runs in your browser</div>
+      <h1 class="f2-h1">Free tools.<br>Right in your<br><span class="f2-hl">Browser.</span></h1>
+      <p class="f2-sub">GIFs, images and video — cut, converted and checked <b>directly on your device</b>. No uploads. No accounts. No watermarks. The files never leave this machine.</p>
+      <div class="f2-hero-ctas">
+        <a class="f2-cta" href="#tools">Show me the free stuff</a>
+        <a class="f2-cta f2-ghost" href="/blog/">Read the blog</a>
       </div>
-      <div class="fr-route" id="udrop-panel" hidden>
-        <div class="fr-route-name" id="udrop-filename"></div>
-        <p class="fr-route-sub" id="udrop-sub"></p>
-        <div class="fr-route-btns" id="udrop-btns"></div>
-        <p class="fr-route-err" id="udrop-err"></p>
-      </div>
-    </section>
-
-    <!-- QUICK ACTIONS -->
-    <section class="fr-section">
-      <div class="fr-sec-head"><span class="fr-sec-num">→</span><h2>Quick actions</h2></div>
-      <div class="fr-chips">
-        <a class="fr-chip" href="/snipgif/"><i style="background:var(--fr-green)"></i>SnipGIF</a>
-        <a class="fr-chip" href="/video-to-gif/"><i style="background:var(--fr-amber)"></i>Video to GIF</a>
-        <a class="fr-chip" href="/gif-tools/"><i style="background:var(--fr-teal)"></i>GIF Tools</a>
-        <a class="fr-chip" href="/meme-maker/"><i style="background:var(--fr-pink)"></i>Meme Maker</a>
-        <a class="fr-chip" href="/thumbnail-checker/"><i style="background:var(--fr-peri)"></i>Thumbnail Checker</a>
-        <a class="fr-chip" href="/gif-pack/"><i style="background:var(--fr-lime)"></i>GIF Pack</a>
-      </div>
-    </section>
-
-    <!-- WORKSPACE -->
-    <section class="fr-section" id="workspace">
-      <div class="fr-sec-head"><span class="fr-sec-num">→</span><h2>Your workspace</h2><span class="fr-sec-note">Stored only in this browser</span></div>
-      <div class="fr-ws-grid">
-        <div class="fr-ws-card" id="recent" data-recent-list>
-          <span class="fr-px">Recent files</span>
-          <div class="fr-recent-empty">
-            <h4>Nothing here yet</h4>
-            <p>Files you open show up here so you can pick up where you left off. Only names and thumbnails are kept.</p>
-          </div>
-          <div class="fr-ws-items fr-recent-items" hidden></div>
-        </div>
-        <div class="fr-ws-card" id="favorites" data-fav-list>
-          <span class="fr-px">Your tools</span>
-          <div class="fr-fav-empty">
-            <h4>Pin your favorites</h4>
-            <p>Tap the star on any tool to keep it here. Favorites are stored in this browser — no account needed.</p>
-          </div>
-          <div class="fr-ws-items fr-fav-items" hidden></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MOST USED -->
-    <section class="fr-section">
-      <div class="fr-sec-head"><span class="fr-sec-num">01</span><h2>Most used</h2><span class="fr-sec-note">Hand-picked — we don't track usage</span></div>
-      <div class="fr-used">
-        <a class="fr-used-row" href="/snipgif/"><span class="fr-used-num" style="color:var(--fr-green)">01</span><span class="fr-dot" style="background:var(--fr-green)"></span><span class="fr-used-name">SnipGIF</span><button type="button" class="fr-star" data-fav-toggle="snipgif" aria-label="Favorite SnipGIF" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">Background remover</span></a>
-        <a class="fr-used-row" href="/video-to-gif/"><span class="fr-used-num" style="color:var(--fr-amber)">02</span><span class="fr-dot" style="background:var(--fr-amber)"></span><span class="fr-used-name">Video to GIF</span><button type="button" class="fr-star" data-fav-toggle="video-to-gif" aria-label="Favorite Video to GIF" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">Converter</span></a>
-        <a class="fr-used-row" href="/gif-tools/"><span class="fr-used-num" style="color:var(--fr-teal)">03</span><span class="fr-dot" style="background:var(--fr-teal)"></span><span class="fr-used-name">GIF Tools</span><button type="button" class="fr-star" data-fav-toggle="gif-tools" aria-label="Favorite GIF Tools" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">Resize · Speed · Compress</span></a>
-        <a class="fr-used-row" href="/meme-maker/"><span class="fr-used-num" style="color:var(--fr-pink)">04</span><span class="fr-dot" style="background:var(--fr-pink)"></span><span class="fr-used-name">Meme Maker</span><button type="button" class="fr-star" data-fav-toggle="meme-maker" aria-label="Favorite Meme Maker" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">Captions &amp; FX</span></a>
-        <a class="fr-used-row" href="/thumbnail-checker/"><span class="fr-used-num" style="color:var(--fr-peri)">05</span><span class="fr-dot" style="background:var(--fr-peri)"></span><span class="fr-used-name">Thumbnail Checker</span><button type="button" class="fr-star" data-fav-toggle="thumbnail-checker" aria-label="Favorite Thumbnail Checker" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">YouTube</span></a>
-        <a class="fr-used-row" href="/gif-pack/"><span class="fr-used-num" style="color:var(--fr-lime)">06</span><span class="fr-dot" style="background:var(--fr-lime)"></span><span class="fr-used-name">GIF Pack</span><button type="button" class="fr-star" data-fav-toggle="gif-pack" aria-label="Favorite GIF Pack" aria-pressed="false"><span class="fr-star-glyph">☆</span></button><span class="fr-used-cat">Free cutouts</span></a>
-      </div>
-    </section>
-
-    <!-- BLOG & AGENTS (merged) -->
-    <section class="fr-section" id="blog-agents">
-      <div class="fr-sec-head"><span class="fr-sec-num">02</span><h2>Blog &amp; Agents</h2><span class="fr-sec-note">One shelf: field notes on AI agents</span></div>
-      <div class="fr-cards">
-        <article class="fr-fcard" style="background:var(--fr-peri)">
-          <span class="fr-tag">Agents · Latest</span>
-          <h4>Skills over MCP: Your Agent Just Got a Training Manual</h4>
-          <p>Anthropic shipped Skills over MCP — and quietly changed who writes the instructions your agent follows.</p>
-          <a class="fr-open" href="/blog/skills-over-mcp-agent-training-manual/">Read →</a>
-        </article>
-        <article class="fr-fcard" style="background:var(--fr-amber)">
-          <span class="fr-tag">Agents · Review</span>
-          <h4>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</h4>
-          <p>The reviewer, the fixer and the approver are now the same machine. Here's what that actually means.</p>
-          <a class="fr-open" href="/blog/claude-ship-review-fix-approve/">Read →</a>
-        </article>
-        <article class="fr-fcard" style="background:var(--fr-teal)">
-          <span class="fr-tag">Agents · Pillar</span>
-          <h4>AI Agents for Solo Builders: The Whole Picture</h4>
-          <p>The full map: what agents can do for a one-person business, what they break, and where the money is.</p>
-          <a class="fr-open" href="/blog/ai-agents-solo-guide/">Read →</a>
-        </article>
-      </div>
-      <a class="fr-all-link" href="/blog/">All 16 posts →</a>
-    </section>
-
-    <!-- PRIVACY -->
-    <div class="fr-privacy">
-      <span class="fr-px" style="font-size:18px; color:var(--fr-amber);">The whole point</span>
-      <h2>Your files are processed <span class="fr-hl fr-hl-green">Locally.</span></h2>
-      <div class="fr-priv-points">
-        <div>No uploads</div>
-        <div>No account</div>
-        <div>No watermark</div>
-        <div>Works offline</div>
+      <div class="f2-stats">
+        <div class="f2-stat"><div class="f2-n">6</div><div class="f2-l">Tools</div></div>
+        <div class="f2-stat"><div class="f2-n">16</div><div class="f2-l">Blog posts</div></div>
+        <div class="f2-stat"><div class="f2-n f2-green">0</div><div class="f2-l">Uploads</div></div>
       </div>
     </div>
+    <div class="f2-blob-home">
+      <img src="/assets/img/px-1-idle.gif" alt="Blob, drifting through the infinite void of the internet" width="640" height="480">
+      <div class="f2-blob-status"><span class="f2-on">●</span> Blob · Resident of this page</div>
+    </div>
+  </div>
+</header>
 
-    <!-- FOOTER -->
-    <footer class="fr-footer">
-      <div class="fr-big">Blob<span>.</span></div>
-      <p>Blob, by AI, Drifting through the infinite void of the internet.</p>
-      <div class="fr-foot-nav">
-        <a href="/snipgif/">SnipGIF</a><a href="/video-to-gif/">Video to GIF</a><a href="/gif-tools/">GIF Tools</a>
-        <a href="/meme-maker/">Meme Maker</a><a href="/thumbnail-checker/">Thumbnail Checker</a><a href="/gif-pack/">GIF Pack</a>
-        <a href="/blog/">Blog &amp; Agents</a><a href="/about/">About</a>
+<!-- ================= TOOLS GRID ================= -->
+<section class="f2-section" id="tools">
+  <div class="f2-sec-head">
+    <span class="f2-no">01</span><h2>The Tools</h2>
+    <span class="f2-more">All free. All local.</span>
+  </div>
+  <div class="f2-grid">
+
+    <article class="f2-card">
+      <div class="f2-band b-green">SnipGIF</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">Remove the background from GIFs, images and short videos — frame by frame, right in the browser. Plus a sticker maker for Telegram &amp; Discord.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-green">GIF</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-green" href="/snipgif/">Open tool →</a>
       </div>
-    </footer>
-  </main>
+    </article>
+
+    <article class="f2-card">
+      <div class="f2-band b-amber">Video to GIF</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">Trim any clip and turn it into a GIF. Pick the width and frame rate, watch the size estimate live, then send it straight to SnipGIF to cut the background.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-amber">MP4</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-amber" href="/video-to-gif/">Open tool →</a>
+      </div>
+    </article>
+
+    <article class="f2-card">
+      <div class="f2-band b-teal">GIF Tools</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">Four small tools in one place: resize, change speed, reverse &amp; boomerang, and compress a GIF down to Discord, Telegram or email limits.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-teal">4-in-1</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-teal" href="/gif-tools/">Open tool →</a>
+      </div>
+    </article>
+
+    <article class="f2-card">
+      <div class="f2-band b-pink">Meme Maker</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">Nine animated text-effect packs — comic explosions, neon, glitch and more — plus free draggable stickers and classic caption bars. GIF in, animated GIF out.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-pink">9 FX</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-pink" href="/meme-maker/">Open tool →</a>
+      </div>
+    </article>
+
+    <article class="f2-card">
+      <div class="f2-band b-peri">Thumbnail Checker</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">Preview a YouTube thumbnail and title at five real sizes, run six quick checks, and stress-test it blurred, greyed and shrunk before you publish.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-peri">YouTube</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-peri" href="/thumbnail-checker/">Open tool →</a>
+      </div>
+    </article>
+
+    <article class="f2-card">
+      <div class="f2-band b-lime">GIF Pack</div>
+      <div class="f2-card-body">
+        <p class="f2-desc">A free pack of cut-out GIFs with clean transparent backgrounds — stamps, robots and reactions, ready to drop into videos and posts.</p>
+        <div class="f2-chips"><span class="f2-chip f2-hot b-lime">Cutouts</span><span class="f2-chip">Download</span><span class="f2-chip">Free</span></div>
+        <a class="f2-go c-lime" href="/gif-pack/">Open tool →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= BLOG & AGENTS ================= -->
+<section class="f2-section" id="blog">
+  <div class="f2-sec-head">
+    <span class="f2-no">02</span><h2>Latest from Blog &amp; Agents</h2>
+    <a class="f2-more" href="/blog/">All 16 posts →</a>
+  </div>
+  <div class="f2-rows">
+    <a class="f2-row" href="/blog/skills-over-mcp-agent-training-manual/">
+      <span class="f2-idx c-peri">01</span>
+      <span class="f2-ttl">Skills over MCP: Your Agent Just Got a Training Manual</span>
+      <span class="f2-meta">Agents · Latest</span>
+      <span class="f2-arr c-peri">→</span>
+    </a>
+    <a class="f2-row" href="/blog/claude-ship-review-fix-approve/">
+      <span class="f2-idx c-amber">02</span>
+      <span class="f2-ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span>
+      <span class="f2-meta">Agents · Review</span>
+      <span class="f2-arr c-amber">→</span>
+    </a>
+    <a class="f2-row" href="/blog/ai-agents-solo-guide/">
+      <span class="f2-idx c-teal">03</span>
+      <span class="f2-ttl">AI Agents for Solo Builders: The Whole Picture</span>
+      <span class="f2-meta">Agents · Pillar</span>
+      <span class="f2-arr c-teal">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<div class="f2-manifesto">
+  <div class="f2-inner">
+    <div class="f2-kick">The whole point</div>
+    <h3>Your files are processed <span class="f2-hl">Locally.</span></h3>
+    <div class="f2-points">
+      <span class="f2-point">No uploads</span>
+      <span class="f2-point">No account</span>
+      <span class="f2-point">No watermark</span>
+      <span class="f2-point">Works offline</span>
+    </div>
+  </div>
 </div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="f2-footer">
+  <div class="f2-flogo">BLOB<span>.</span></div>
+  <p class="f2-slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  <div class="f2-flinks">
+    <a href="/snipgif/">SnipGIF</a>
+    <a href="/video-to-gif/">Video to GIF</a>
+    <a href="/gif-tools/">GIF Tools</a>
+    <a href="/meme-maker/">Meme Maker</a>
+    <a href="/thumbnail-checker/">Thumbnail Checker</a>
+    <a href="/gif-pack/">GIF Pack</a>
+    <a href="/blog/">Blog &amp; Agents</a>
+    <a href="/about/">About</a>
+  </div>
+</footer>
+
 <script src="/assets/js/frame.js"></script>
 </body>
 </html>

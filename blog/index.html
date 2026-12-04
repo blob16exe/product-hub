@@ -12,10 +12,7 @@
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/frame.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/frame2.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
@@ -76,55 +73,28 @@
 }
 </script>
 </head>
-<body class="fr-body">
-<div class="fr-layout">
-
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="fr-side">
-    <a class="fr-logo" href="/">
-      <span class="fr-logo-mark">B</span>
-      <span class="fr-logo-text">BLOB<span>.</span></span>
-    </a>
-
+<body class="f2-body">
+<nav class="f2-nav">
+  <a class="f2-logo" href="/">BLOB<span class="f2-dot">.</span></a>
+  <div class="f2-nav-links">
+    <a href="/#tools">Tools</a>
+    <a href="/blog/" class="f2-on">Blog &amp; Agents</a>
+    <a href="/about/">About</a>
+  </div>
+  <div class="f2-nav-right">
     <div class="fr-search">
-      <div class="fr-search-box">
+      <div class="f2-search-box">
         <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
-        <span class="fr-kbd">Ctrl K</span>
+        <span class="f2-kbd">Ctrl K</span>
       </div>
       <div class="fr-search-results" id="fr-search-results" hidden></div>
     </div>
-
-    <nav class="fr-nav">
-      <a class="fr-nav-item" href="/">Home</a>
-      <a class="fr-nav-item" href="/#recent">Recent</a>
-      <a class="fr-nav-item" href="/#favorites">Favorites</a>
-
-      <div class="fr-nav-group">Tools</div>
-      <a class="fr-nav-item" href="/snipgif/"><span><span class="fr-dot" style="background:var(--fr-green)"></span>SnipGIF</span><span class="fr-count">GIF</span></a>
-      <a class="fr-nav-item" href="/video-to-gif/"><span><span class="fr-dot" style="background:var(--fr-amber)"></span>Video to GIF</span><span class="fr-count">MP4</span></a>
-      <a class="fr-nav-item" href="/gif-tools/"><span><span class="fr-dot" style="background:var(--fr-teal)"></span>GIF Tools</span><span class="fr-count">4-in-1</span></a>
-      <a class="fr-nav-item" href="/meme-maker/"><span><span class="fr-dot" style="background:var(--fr-pink)"></span>Meme Maker</span><span class="fr-count">9 FX</span></a>
-      <a class="fr-nav-item" href="/thumbnail-checker/"><span><span class="fr-dot" style="background:var(--fr-peri)"></span>Thumbnail Checker</span><span class="fr-count">YT</span></a>
-      <a class="fr-nav-item" href="/gif-pack/"><span><span class="fr-dot" style="background:var(--fr-lime)"></span>GIF Pack</span><span class="fr-count">Free</span></a>
-
-      <div class="fr-nav-group">Reading</div>
-      <a class="fr-nav-item fr-active" href="/blog/">Blog &amp; Agents <span class="fr-count">16</span></a>
-      <a class="fr-nav-item" href="/about/">About</a>
-    </nav>
-
-    <div class="fr-side-foot">
-      <span class="fr-px">★ 100% Local</span>
-      <p>Nothing leaves your device.</p>
-    </div>
-  </aside>
+    <a class="f2-cta" href="/#tools">Free Tools</a>
+  </div>
+</nav>
 
   <!-- ================= MAIN ================= -->
-  <main class="fr-main">
-    <div class="fr-top-strip">
-      <span class="fr-px">Reading · AI agents &amp; solo building</span>
-      <span class="fr-badge-local"><i></i>Local</span>
-    </div>
-
+  <main class="f2-main">
     <h1 class="fr-page-h">Blog &amp; <span class="fr-hl">Agents</span></h1>
     <p class="fr-hero-sub">One shelf for everything Blob writes. The core is the <b>AI agents series</b>: what agents can actually do for a one-person business, what they quietly break, and how to run them without handing over the keys. Around it: field notes on tools, models and building solo — every claim checked, every number sourced.</p>
 
@@ -325,18 +295,21 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="fr-footer">
-      <div class="fr-big">Blob<span>.</span></div>
-      <p>Blob, by AI, Drifting through the infinite void of the internet.</p>
-      <div class="fr-foot-nav">
-        <a href="/snipgif/">SnipGIF</a><a href="/video-to-gif/">Video to GIF</a><a href="/gif-tools/">GIF Tools</a>
-        <a href="/meme-maker/">Meme Maker</a><a href="/thumbnail-checker/">Thumbnail Checker</a><a href="/gif-pack/">GIF Pack</a>
-        <a href="/blog/">Blog &amp; Agents</a><a href="/about/">About</a>
+<footer class="f2-footer">
+      <div class="f2-flogo">BLOB<span>.</span></div>
+      <p class="f2-slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      <div class="f2-flinks">
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/gif-pack/">GIF Pack</a>
+        <a href="/blog/">Blog &amp; Agents</a>
+        <a href="/about/">About</a>
       </div>
     </footer>
   </main>
-</div>
 <script src="/assets/js/frame.js"></script>
 </body>
 </html>
