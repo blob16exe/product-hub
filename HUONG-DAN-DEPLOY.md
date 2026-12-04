@@ -68,7 +68,7 @@ Web đã có sẵn code đo 4 sự kiện (`sample_play`, `download_click`, `wai
 **Minh làm (khoảng 10 phút):**
 
 1. Vào **analytics.google.com** → đăng nhập Google → **Start measuring** (hoặc Admin → Create → Account).
-2. Tạo Account (tên gợi ý: `Bronze Base`) → tạo Property (tên gợi ý: `CleanTake Hub`) → chọn platform **Web** → nhập URL web → tạo **Data Stream**.
+2. Tạo Account (tên gợi ý: `Blob`) → tạo Property (tên gợi ý: `Blob Hub`) → chọn platform **Web** → nhập URL web → tạo **Data Stream**.
 3. Google sẽ hiện **Measurement ID** dạng `G-XXXXXXXXXX`. **Copy gửi cho Rio.**
 4. Rio gắn ID vào web (1 dòng) và deploy lại. Từ đó mọi sự kiện tự chảy về GA4.
 5. Kiểm tra: mở web → bấm play file demo → vào GA4 → **Reports → Realtime** → thấy sự kiện `sample_play` hiện lên là thành công.
