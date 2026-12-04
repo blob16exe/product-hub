@@ -10,180 +10,628 @@
 <meta property="og:description" content="Blob, by AI, Drifting through the infinite void of the internet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/">
-<link rel="stylesheet" href="/assets/css/frame2.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<style>
+  @font-face { font-family:'Jersey 25'; src:url('/assets/fonts/Jersey25.ttf') format('truetype'); }
+  @font-face { font-family:'VT323'; src:url('/assets/fonts/VT323.ttf') format('truetype'); }
+
+  :root{
+    --black:#000000;
+    --card:#14141c;
+    --card2:#101016;
+    --panel:#15151d;
+    --box:#0c0c11;
+    --hair:#23232c;
+    --ink:#f4f4f0;
+    --dim:#9a9aa2;
+    --amber:#f0b35e;
+    --green:#2ee06f;
+    --teal:#4fe3a5;
+    --pink:#ff9ec7;
+    --peri:#8a9bf5;
+    --lime:#c8e86b;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--black);
+    color:var(--ink);
+    font-family:'VT323', monospace;
+    font-size:21px;
+    line-height:1.35;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:#000; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* ============ NAVBAR ============ */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(0,0,0,.92);
+    border-bottom:1px solid var(--hair);
+  }
+  .nav-in{ display:flex; align-items:center; gap:34px; padding:14px 24px; }
+  .logo{ font-family:'Jersey 25', monospace; font-size:34px; letter-spacing:1px; line-height:1; }
+  .logo .dot{ color:var(--green); }
+  .nav-links{ display:flex; gap:28px; font-size:22px; text-transform:uppercase; letter-spacing:1px; }
+  .nav-links a{ color:var(--dim); padding:2px 2px; border-bottom:3px solid transparent; }
+  .nav-links a:hover{ color:var(--ink); border-bottom-color:var(--amber); }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; }
+  .btn{
+    font-family:'Jersey 25', monospace; font-size:20px; letter-spacing:1px;
+    background:var(--amber); color:#000; border:none; border-radius:10px;
+    padding:10px 20px 8px; display:inline-block; text-transform:uppercase;
+  }
+  .btn:hover{ filter:brightness(1.08); }
+  .btn.ghost{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px #3a3a44; }
+  .btn.ghost:hover{ box-shadow:inset 0 0 0 1px var(--amber); color:var(--amber); filter:none; }
+
+  /* Search (markup/IDs shared with frame.js: .fr-search, #fr-search-input,
+     #fr-search-results; result rows use .fr-dot / .fr-sr-kind). */
+  .fr-search{ position:relative; }
+  .search{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--hair); background:var(--card2); border-radius:10px;
+    padding:6px 12px; color:var(--dim); font-size:20px; min-width:230px;
+  }
+  .search input{
+    background:none; border:0; outline:none; color:var(--ink);
+    font-family:'VT323', monospace; font-size:20px;
+    width:100%; min-width:0;
+  }
+  .search input::placeholder{ color:var(--dim); }
+  .kbd{
+    border:1px solid var(--hair); background:#000; color:var(--dim); border-radius:6px;
+    padding:0 7px; font-size:17px; line-height:1.5; margin-left:auto; white-space:nowrap;
+  }
+  .fr-search-results{
+    position:absolute; top:calc(100% + 8px); left:0; right:0;
+    background:var(--card2); border:1px solid var(--hair); border-radius:10px;
+    box-shadow:0 18px 40px rgba(0,0,0,.55); overflow:hidden; z-index:80;
+    min-width:320px;
+  }
+  .fr-search-results[hidden]{ display:none; }
+  .fr-search-results a{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px; font-size:19px; line-height:1.25; color:var(--ink);
+    border-bottom:1px solid var(--hair);
+  }
+  .fr-search-results a:last-child{ border-bottom:none; }
+  .fr-search-results a:hover{ background:#1a1a20; }
+  .fr-search-results .fr-sr-kind{
+    margin-left:auto; font-size:16px; letter-spacing:.1em;
+    color:var(--dim); text-transform:uppercase; white-space:nowrap;
+  }
+  .fr-search-empty{ padding:10px 12px; font-size:19px; color:var(--dim); }
+  .fr-dot{
+    width:11px; height:11px; border:2px solid var(--ink);
+    display:inline-block; flex:0 0 auto;
+  }
+
+  /* ============ HERO ============ */
+  /* The Blob GIF's own background is a vertical gradient measured at
+     #12121A (top) -> #0A0A10 (bottom) — NOT pure black. The hero band
+     repeats that gradient and fades to page black at the bottom, and the
+     GIF's edges are mask-faded, so Blob melts into the hero with no
+     visible rectangle. (Same treatment as the previous live homepage.) */
+  .hero-band{
+    background:linear-gradient(180deg, #12121a 0%, #0e0e15 45%, #0a0a10 72%, #000000 100%);
+  }
+  .hero{ padding:96px 0 0; }
+  .hero-grid{ display:grid; grid-template-columns:1.12fr .88fr; gap:30px; align-items:center; }
+  .eyebrow{ color:var(--green); font-size:22px; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px; }
+  .eyebrow::before{ content:"▸ "; color:var(--amber); }
+  h1{
+    font-family:'Jersey 25', monospace; font-weight:400;
+    font-size:88px; line-height:.98; letter-spacing:1px; text-transform:uppercase;
+  }
+  h1 .hl{
+    background:var(--amber); color:#000; padding:0 14px;
+    display:inline-block; transform:rotate(-2deg);
+  }
+  .sub{ color:var(--dim); font-size:25px; max-width:500px; margin:28px 0 32px; }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+
+  /* stats row — flat, no boxes */
+  .stats-row{ display:flex; align-items:flex-end; gap:44px; margin-top:58px; }
+  .stat .n{ font-family:'Jersey 25', monospace; font-size:42px; line-height:1; }
+  .stat .l{ color:var(--dim); font-size:18px; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+  .stat .n.green{ color:var(--green); }
+
+  .hero-visual{ position:relative; text-align:center; }
+  .blob-home img{
+    width:500px; max-width:100%; height:auto;
+    image-rendering:pixelated; display:block; margin:0 auto;
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+    mask-composite:intersect;
+  }
+  .blob-status{ color:var(--dim); font-size:20px; letter-spacing:3px; text-transform:uppercase; margin-top:2px; }
+  .blob-status .on{ color:var(--green); animation:blink 1.6s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:.15; } }
+
+  /* ============ FILM BAND ============ */
+  .filmband-wrap{ margin-top:84px; }
+  .filmband{
+    background:#0d0d11; border:1px solid var(--hair); border-radius:10px;
+    padding:13px 0; overflow:hidden; position:relative;
+  }
+  .filmband::before, .filmband::after{
+    content:""; position:absolute; left:10px; right:10px; height:9px;
+    background-image:repeating-linear-gradient(90deg, #d8d8d2 0 15px, transparent 15px 34px);
+    border-radius:2px; z-index:2;
+  }
+  .filmband::before{ top:9px; }
+  .filmband::after{ bottom:9px; }
+  .film-track{
+    display:flex; gap:10px; width:max-content;
+    padding:20px 0 20px 10px;
+    animation:film-scroll 40s linear infinite;
+  }
+  .filmband:hover .film-track{ animation-play-state:paused; }
+  @keyframes film-scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .frame{
+    flex:none; width:118px; height:118px; background:#000; border-radius:4px;
+    overflow:hidden; display:flex; align-items:center; justify-content:center;
+  }
+  .frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* ============ SECTION SHELL ============ */
+  .section{ padding:118px 0 0; }
+  .sec-head{ position:relative; }
+  .sec-head .rowline{ display:flex; align-items:baseline; gap:18px; }
+  .sec-head h2{
+    font-family:'Jersey 25', monospace; font-weight:400;
+    font-size:46px; letter-spacing:1px; text-transform:uppercase;
+  }
+  .sec-head .no{ color:var(--amber); font-size:24px; }
+  .sec-sub{ color:var(--dim); font-size:23px; margin-top:10px; max-width:640px; }
+
+  /* ============ TOOLS — flat, uniform cards ============ */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:40px; }
+  .card{
+    background:var(--card); border-radius:14px; padding:24px 22px 22px;
+    display:flex; flex-direction:column; gap:12px; position:relative;
+  }
+  .tile{
+    width:44px; height:44px; border-radius:10px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Jersey 25', monospace; font-size:23px; color:#000; line-height:1;
+  }
+  .t-green{ background:var(--green); } .t-amber{ background:var(--amber); }
+  .t-teal{ background:var(--teal); }   .t-pink{ background:var(--pink); }
+  .t-peri{ background:var(--peri); }   .t-lime{ background:var(--lime); }
+  .card h3{ font-family:'Jersey 25', monospace; font-weight:400; font-size:29px; letter-spacing:1px; text-transform:uppercase; line-height:1.05; }
+  .card .desc{ color:var(--dim); font-size:20px; flex:1; }
+  .card .go{ font-size:20px; letter-spacing:1px; color:var(--ink); }
+  .card .go:hover{ color:var(--amber); }
+
+  /* ============ BLOG ROWS — Bytes archive style ============ */
+  .posts{ margin-top:42px; }
+  .post-row{
+    display:flex; align-items:center; gap:20px;
+    background:var(--card2); border:1px solid; border-radius:14px;
+    padding:18px 22px; margin-bottom:16px;
+  }
+  .post-row:hover{ background:#13131b; }
+  .pr-peri{ border-color:rgba(138,155,245,.45); }
+  .pr-amber{ border-color:rgba(240,179,94,.42); }
+  .pr-teal{ border-color:rgba(79,227,165,.40); }
+  .post-row .main{ flex:1; min-width:0; }
+  .post-row .meta{ color:var(--dim); font-size:18px; letter-spacing:2px; text-transform:uppercase; }
+  .post-row .ttl{ font-family:'Jersey 25', monospace; font-size:26px; line-height:1.15; margin-top:3px; display:block; }
+  .post-row .read{ flex:none; font-size:20px; letter-spacing:1px; color:var(--dim); }
+  .post-row:hover .read{ color:var(--amber); }
+  .all-row{ display:flex; align-items:center; gap:20px; margin-top:30px; }
+  .all-row .all-link{ font-family:'Jersey 25', monospace; font-size:25px; letter-spacing:1px; text-transform:uppercase; }
+  .all-row .all-link:hover{ color:var(--amber); }
+
+  /* ============ SNIPGIF TRIAL — inside The Workshop ============ */
+  .trial-block{ margin-top:48px; }
+  .trial-head{
+    font-family:'Jersey 25', monospace; font-weight:400; font-size:31px;
+    letter-spacing:1px; text-transform:uppercase;
+  }
+  .dropzone{
+    margin-top:26px; text-align:center; background:var(--card);
+    border:2px dashed rgba(240,179,94,.6); border-radius:16px;
+    padding:52px 40px 44px; cursor:pointer;
+  }
+  .dropzone:hover, .dropzone.dragging{ border-color:var(--amber); }
+  .dropzone.dragging{ background:#17171f; }
+  .dropzone .dz-big{ font-family:'Jersey 25', monospace; font-size:32px; letter-spacing:1px; }
+  .dropzone .dz-or{ margin:14px 0; font-size:20px; color:var(--dim); }
+  .dropzone .dz-small{ margin-top:24px; font-size:20px; color:var(--dim); }
+  .dropzone .dz-note{ display:none; margin-top:18px; font-size:20px; color:var(--amber); }
+  .dz-steps{
+    margin-top:28px; display:flex; justify-content:center; align-items:center;
+    gap:14px; flex-wrap:wrap; color:var(--dim); font-size:20px;
+  }
+  .dz-step{ display:flex; align-items:center; gap:10px; }
+  .dz-step .n{
+    font-family:'Jersey 25', monospace; font-size:18px; background:var(--amber); color:#000;
+    width:27px; height:27px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dz-step .arrow{ color:var(--amber); font-size:22px; }
+
+  /* ============ MANIFESTO ============ */
+  .manifesto{ padding:130px 0 0; }
+  .manifesto-inner{
+    position:relative; background:var(--card2);
+    border:1px solid var(--hair); border-radius:18px;
+    padding:64px 40px 54px; text-align:center;
+  }
+  .manifesto .kick{ color:var(--amber); font-size:21px; letter-spacing:4px; text-transform:uppercase; }
+  .manifesto h3{
+    font-family:'Jersey 25', monospace; font-weight:400;
+    font-size:56px; line-height:1.05; text-transform:uppercase; margin:16px 0 32px;
+  }
+  .manifesto h3 .hl{
+    background:var(--amber); color:#000; padding:0 12px;
+    display:inline-block; transform:rotate(-1.5deg);
+  }
+  .points{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .point{
+    border:1px solid #2c2c34; border-radius:999px; color:#cfcfc8;
+    font-size:19px; letter-spacing:2px; text-transform:uppercase; padding:5px 16px;
+  }
+
+  /* ============ FOOTER PANEL ============ */
+  .footer-zone{ margin-top:30px; padding-bottom:64px; }
+  .footer-panel{
+    position:relative; background:var(--panel); border-radius:24px;
+    padding:58px 52px 38px;
+  }
+  .foot-grid{ display:grid; grid-template-columns:170px 170px 1fr; gap:44px; }
+  .foot-col h4{
+    font-family:'Jersey 25', monospace; font-weight:400; font-size:21px;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;
+  }
+  .foot-col a{ display:block; color:var(--dim); font-size:20px; line-height:1.9; }
+  .foot-col a:hover{ color:var(--amber); }
+  .promo{ position:relative; }
+  .promo-box{
+    background:var(--box); border:1px solid var(--hair); border-radius:16px;
+    padding:30px 30px 28px;
+  }
+  .promo-box h4{
+    font-family:'Jersey 25', monospace; font-weight:400; font-size:34px;
+    letter-spacing:1px; text-transform:uppercase; line-height:1;
+  }
+  .promo-box p{ color:var(--dim); font-size:21px; margin:12px 0 20px; }
+  .foot-bottom{
+    margin-top:50px; border-top:1px solid var(--hair); padding-top:24px;
+    display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap;
+  }
+  .foot-bottom .flogo{ font-family:'Jersey 25', monospace; font-size:36px; line-height:1; }
+  .foot-bottom .flogo .dot{ color:var(--green); }
+  .foot-bottom .slogan{ color:var(--dim); font-size:20px; }
+
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    h1{ font-size:62px; }
+    .grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .nav-links, .fr-search{ display:none; }
+    .post-row .read{ display:none; }
+    .manifesto h3{ font-size:40px; }
+    .frame{ width:88px; height:88px; }
+  }
+</style>
 </head>
-<body class="f2-body">
+<body>
 
 <!-- ================= NAVBAR ================= -->
-<nav class="f2-nav">
-  <a class="f2-logo" href="/">BLOB<span class="f2-dot">.</span></a>
-  <div class="f2-nav-links">
-    <a href="#tools">Tools</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <a href="/about/">About</a>
-  </div>
-  <div class="f2-nav-right">
-    <div class="fr-search">
-      <div class="f2-search-box">
-        <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
-        <span class="f2-kbd">Ctrl K</span>
-      </div>
-      <div class="fr-search-results" id="fr-search-results" hidden></div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a class="f2-cta" href="#tools">Free Tools</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="#tools">Free Tools</a>
+    </div>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
-<header class="f2-hero-band">
-  <div class="f2-hero">
-    <div>
-      <div class="f2-eyebrow">Blob · Runs in your browser</div>
-      <h1 class="f2-h1">Free tools.<br>Right in your<br><span class="f2-hl">Browser.</span></h1>
-      <p class="f2-sub">GIFs, images and video — cut, converted and checked <b>directly on your device</b>. No uploads. No accounts. No watermarks. The files never leave this machine.</p>
-      <div class="f2-hero-ctas">
-        <a class="f2-cta" href="#tools">Show me the free stuff</a>
-        <a class="f2-cta f2-ghost" href="/blog/">Read the blog</a>
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">One small blob · No spaceship · Just a browser</div>
+        <h1>Free tools.<br>Right in your<br><span class="hl">Browser.</span></h1>
+        <p class="sub">Free tools beamed straight into your browser. Nothing gets uploaded. Nothing leaves your planet.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#tools">Take me to your free stuff</a>
+          <a class="btn ghost" href="/blog/">Read the transmissions</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="n">6</div><div class="l">Artifacts</div></div>
+          <div class="stat"><div class="n">16</div><div class="l">Transmissions</div></div>
+          <div class="stat"><div class="n green">0</div><div class="l">Abductions</div></div>
+        </div>
       </div>
-      <div class="f2-stats">
-        <div class="f2-stat"><div class="f2-n">6</div><div class="f2-l">Tools</div></div>
-        <div class="f2-stat"><div class="f2-n">16</div><div class="f2-l">Blog posts</div></div>
-        <div class="f2-stat"><div class="f2-n f2-green">0</div><div class="f2-l">Uploads</div></div>
+      <div class="hero-visual">
+        <div class="blob-home">
+          <img src="/assets/img/px-1-idle.gif" alt="Blob, drifting through the infinite void of the internet" width="640" height="480">
+          <div class="blob-status"><span class="on">●</span> Blob · Resident of this page</div>
+        </div>
       </div>
     </div>
-    <div class="f2-blob-home">
-      <img src="/assets/img/px-1-idle.gif" alt="Blob, drifting through the infinite void of the internet" width="640" height="480">
-      <div class="f2-blob-status"><span class="f2-on">●</span> Blob · Resident of this page</div>
+  </div>
+
+  <!-- FILM BAND -->
+  <div class="wrap">
+    <div class="filmband-wrap">
+      <div class="filmband">
+        <div class="film-track">
+          <div class="frame"><img src="/assets/img/film/film-01.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-02.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-03.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-04.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-05.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-06.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-07.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-08.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-09.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-10.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-11.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-12.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-01.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-02.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-03.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-04.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-05.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-06.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-07.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-08.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-09.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-10.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-11.webp" alt=""></div>
+          <div class="frame"><img src="/assets/img/film/film-12.webp" alt=""></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<!-- ================= TOOLS GRID ================= -->
-<section class="f2-section" id="tools">
-  <div class="f2-sec-head">
-    <span class="f2-no">01</span><h2>The Tools</h2>
-    <span class="f2-more">All free. All local.</span>
-  </div>
-  <div class="f2-grid">
+<!-- ================= TOOLS / THE WORKSHOP ================= -->
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">01</span><h2>The Workshop</h2></div>
+      <p class="sec-sub">Everything in the workshop is free. Take what you need.</p>
+    </div>
 
-    <article class="f2-card">
-      <div class="f2-band b-green">SnipGIF</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">Remove the background from GIFs, images and short videos — frame by frame, right in the browser. Plus a sticker maker for Telegram &amp; Discord.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-green">GIF</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-green" href="/snipgif/">Open tool →</a>
+    <!-- SNIPGIF TRIAL — inside The Workshop, full width under the header.
+         Dropping or choosing a file stashes it in the IndexedDB handoff
+         ("blob-tools" / "handoff" / "snipgif-incoming", the same mechanism
+         Video to GIF uses) and navigates to /snipgif/, where the waiting
+         file lands in the remove-background queue. -->
+    <div class="trial-block">
+      <h3 class="trial-head">Try the main tool — SnipGIF, right here</h3>
+      <div class="dropzone" id="trial-dropzone" role="button" tabindex="0" aria-label="Drop a file or choose one to open in SnipGIF">
+        <div class="dz-big">Drop a GIF, image or short video</div>
+        <div class="dz-or">— or —</div>
+        <span class="btn">Choose a file</span>
+        <p class="dz-small">Files never leave your device — the full SnipGIF opens with your file already loaded.</p>
+        <p class="dz-note" id="trial-note"></p>
       </div>
-    </article>
-
-    <article class="f2-card">
-      <div class="f2-band b-amber">Video to GIF</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">Trim any clip and turn it into a GIF. Pick the width and frame rate, watch the size estimate live, then send it straight to SnipGIF to cut the background.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-amber">MP4</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-amber" href="/video-to-gif/">Open tool →</a>
+      <input id="trial-file-input" type="file" accept="image/*,video/*,.gif,.webp,.mp4,.webm,.mov" hidden>
+      <div class="dz-steps">
+        <span class="dz-step"><span class="n">1</span> Drop it here</span>
+        <span class="dz-step"><span class="arrow">→</span><span class="n">2</span> We carry it into SnipGIF</span>
+        <span class="dz-step"><span class="arrow">→</span><span class="n">3</span> Download your cut-out</span>
       </div>
-    </article>
+    </div>
 
-    <article class="f2-card">
-      <div class="f2-band b-teal">GIF Tools</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">Four small tools in one place: resize, change speed, reverse &amp; boomerang, and compress a GIF down to Discord, Telegram or email limits.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-teal">4-in-1</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-teal" href="/gif-tools/">Open tool →</a>
-      </div>
-    </article>
+    <div class="grid">
 
-    <article class="f2-card">
-      <div class="f2-band b-pink">Meme Maker</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">Nine animated text-effect packs — comic explosions, neon, glitch and more — plus free draggable stickers and classic caption bars. GIF in, animated GIF out.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-pink">9 FX</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-pink" href="/meme-maker/">Open tool →</a>
-      </div>
-    </article>
+      <article class="card">
+        <div class="tile t-amber">V</div>
+        <h3>Video to GIF</h3>
+        <p class="desc">Trim any clip, pick a size, and turn it into a GIF in seconds.</p>
+        <a class="go" href="/video-to-gif/">Open tool →</a>
+      </article>
 
-    <article class="f2-card">
-      <div class="f2-band b-peri">Thumbnail Checker</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">Preview a YouTube thumbnail and title at five real sizes, run six quick checks, and stress-test it blurred, greyed and shrunk before you publish.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-peri">YouTube</span><span class="f2-chip">Local</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-peri" href="/thumbnail-checker/">Open tool →</a>
-      </div>
-    </article>
+      <article class="card">
+        <div class="tile t-teal">G</div>
+        <h3>GIF Tools</h3>
+        <p class="desc">Resize, speed up, reverse and compress GIFs — four small tools in one.</p>
+        <a class="go" href="/gif-tools/">Open tool →</a>
+      </article>
 
-    <article class="f2-card">
-      <div class="f2-band b-lime">GIF Pack</div>
-      <div class="f2-card-body">
-        <p class="f2-desc">A free pack of cut-out GIFs with clean transparent backgrounds — stamps, robots and reactions, ready to drop into videos and posts.</p>
-        <div class="f2-chips"><span class="f2-chip f2-hot b-lime">Cutouts</span><span class="f2-chip">Download</span><span class="f2-chip">Free</span></div>
-        <a class="f2-go c-lime" href="/gif-pack/">Open tool →</a>
-      </div>
-    </article>
+      <article class="card">
+        <div class="tile t-pink">M</div>
+        <h3>Meme Maker</h3>
+        <p class="desc">Nine animated text-effect packs plus free stickers. GIF in, GIF out.</p>
+        <a class="go" href="/meme-maker/">Open tool →</a>
+      </article>
 
+      <article class="card">
+        <div class="tile t-peri">T</div>
+        <h3>Thumbnail Checker</h3>
+        <p class="desc">Preview YouTube thumbnails at real sizes and stress-test them before you publish.</p>
+        <a class="go" href="/thumbnail-checker/">Open tool →</a>
+      </article>
+
+      <article class="card">
+        <div class="tile t-lime">P</div>
+        <h3>GIF Pack</h3>
+        <p class="desc">A free pack of cut-out GIFs with transparent backgrounds, ready to drop anywhere.</p>
+        <a class="go" href="/gif-pack/">Open tool →</a>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<!-- ================= BLOG & AGENTS ================= -->
-<section class="f2-section" id="blog">
-  <div class="f2-sec-head">
-    <span class="f2-no">02</span><h2>Latest from Blog &amp; Agents</h2>
-    <a class="f2-more" href="/blog/">All 16 posts →</a>
-  </div>
-  <div class="f2-rows">
-    <a class="f2-row" href="/blog/skills-over-mcp-agent-training-manual/">
-      <span class="f2-idx c-peri">01</span>
-      <span class="f2-ttl">Skills over MCP: Your Agent Just Got a Training Manual</span>
-      <span class="f2-meta">Agents · Latest</span>
-      <span class="f2-arr c-peri">→</span>
-    </a>
-    <a class="f2-row" href="/blog/claude-ship-review-fix-approve/">
-      <span class="f2-idx c-amber">02</span>
-      <span class="f2-ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span>
-      <span class="f2-meta">Agents · Review</span>
-      <span class="f2-arr c-amber">→</span>
-    </a>
-    <a class="f2-row" href="/blog/ai-agents-solo-guide/">
-      <span class="f2-idx c-teal">03</span>
-      <span class="f2-ttl">AI Agents for Solo Builders: The Whole Picture</span>
-      <span class="f2-meta">Agents · Pillar</span>
-      <span class="f2-arr c-teal">→</span>
-    </a>
+<!-- ================= BLOG ================= -->
+<section class="section" id="blog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">02</span><h2>The Blog</h2></div>
+    </div>
+    <div class="posts">
+
+      <a class="post-row pr-peri" href="/blog/skills-over-mcp-agent-training-manual/">
+        <span class="main">
+          <span class="meta">Nov 29, 2026 · Agents · Latest</span>
+          <span class="ttl">Skills over MCP: Your Agent Just Got a Training Manual</span>
+        </span>
+        <span class="read">Read →</span>
+      </a>
+
+      <a class="post-row pr-amber" href="/blog/claude-ship-review-fix-approve/">
+        <span class="main">
+          <span class="meta">Nov 25, 2026 · Agents · Review</span>
+          <span class="ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span>
+        </span>
+        <span class="read">Read →</span>
+      </a>
+
+      <a class="post-row pr-teal" href="/blog/ai-agents-solo-guide/">
+        <span class="main">
+          <span class="meta">Nov 21, 2026 · Agents · Pillar</span>
+          <span class="ttl">AI Agents for Solo Builders: The Whole Picture</span>
+        </span>
+        <span class="read">Read →</span>
+      </a>
+
+    </div>
+    <div class="all-row">
+      <a class="all-link" href="/blog/">All 16 transmissions →</a>
+    </div>
   </div>
 </section>
 
 <!-- ================= MANIFESTO ================= -->
-<div class="f2-manifesto">
-  <div class="f2-inner">
-    <div class="f2-kick">The whole point</div>
-    <h3>Your files are processed <span class="f2-hl">Locally.</span></h3>
-    <div class="f2-points">
-      <span class="f2-point">No uploads</span>
-      <span class="f2-point">No account</span>
-      <span class="f2-point">No watermark</span>
-      <span class="f2-point">Works offline</span>
+<div class="manifesto">
+  <div class="wrap">
+    <div class="manifesto-inner">
+      <div class="kick">The whole point</div>
+      <h3>Your files never leave <span class="hl">your planet.</span></h3>
+      <div class="points">
+        <span class="point">No beam-ups</span>
+        <span class="point">No accounts</span>
+        <span class="point">No watermarks</span>
+        <span class="point">Works offline</span>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- ================= FOOTER ================= -->
-<footer class="f2-footer">
-  <div class="f2-flogo">BLOB<span>.</span></div>
-  <p class="f2-slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
-  <div class="f2-flinks">
-    <a href="/snipgif/">SnipGIF</a>
-    <a href="/video-to-gif/">Video to GIF</a>
-    <a href="/gif-tools/">GIF Tools</a>
-    <a href="/meme-maker/">Meme Maker</a>
-    <a href="/thumbnail-checker/">Thumbnail Checker</a>
-    <a href="/gif-pack/">GIF Pack</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <a href="/about/">About</a>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+          <a href="/gif-pack/">GIF Pack</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
   </div>
-</footer>
+</div>
 
 <script src="/assets/js/frame.js"></script>
+<script>
+  /* ----- SnipGIF trial dropzone -----
+   * A dropped/chosen file is stashed through frame.js's handoffPut —
+   * IndexedDB "blob-tools" / store "handoff" / key "snipgif-incoming",
+   * the exact mechanism Video to GIF's "SEND TO SNIPGIF" uses — and the
+   * browser then navigates to /snipgif/, whose receiver picks the file
+   * up (entries older than 10 minutes are ignored there). */
+  (function () {
+    var dz = document.getElementById("trial-dropzone");
+    var input = document.getElementById("trial-file-input");
+    var note = document.getElementById("trial-note");
+    if (!dz || !input) return;
+
+    function showNote(msg) {
+      note.textContent = msg;
+      note.style.display = "block";
+    }
+    function carry(file) {
+      if (!file) return;
+      showNote("Carrying " + (file.name || "your file") + " into SnipGIF…");
+      var put = (window.BlobFrame && window.BlobFrame.handoffPut)
+        ? window.BlobFrame.handoffPut(file, file.name || "dropped-file")
+        : Promise.reject(new Error("handoff unavailable"));
+      put.then(function () {
+        window.location.href = "/snipgif/";
+      }).catch(function () {
+        showNote("Could not stash the file for the trip over — open SnipGIF and drop it there instead, same result.");
+      });
+    }
+
+    dz.addEventListener("click", function () { input.click(); });
+    input.addEventListener("click", function (e) { e.stopPropagation(); });
+    input.addEventListener("change", function () {
+      if (input.files && input.files.length) carry(input.files[0]);
+      input.value = "";
+    });
+    dz.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("dragging"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove("dragging"); });
+    });
+    dz.addEventListener("drop", function (e) {
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) carry(files[0]);
+    });
+  })();
+</script>
+
 </body>
 </html>
