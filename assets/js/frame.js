@@ -1,0 +1,476 @@
+/* Blob hub — Phase 1 shared frame behavior (approved mockup 2026-12-04).
+ * Loaded on the framed pages (homepage, SnipGIF, Blog & Agents). Provides:
+ *  - sidebar search (Ctrl K focus, static index of tools + posts)
+ *  - favorites (localStorage "blob-favorites") via [data-fav-toggle] stars
+ *    and [data-fav-list] containers
+ *  - recent files (localStorage "blob-recents") via [data-recent-list];
+ *    files are recorded when they enter the SnipGIF queue (drop / browse)
+ *    and when they are routed from the homepage Universal Drop
+ *  - the homepage Universal Drop routing panel (IndexedDB handoff, the
+ *    same "blob-tools" / "handoff" / "snipgif-incoming" mechanism the
+ *    Video to GIF page already uses)
+ * Everything is best-effort: any storage failure leaves the page untouched. */
+(function () {
+  "use strict";
+
+  var TOOLS = [
+    { slug: "snipgif", name: "SnipGIF", url: "/snipgif/", color: "#2ee06f", pill: "GIF", keys: "background remover gif image video cutout transparent sticker" },
+    { slug: "video-to-gif", name: "Video to GIF", url: "/video-to-gif/", color: "#f0b35e", pill: "MP4", keys: "convert video mp4 webm to gif trim clip" },
+    { slug: "gif-tools", name: "GIF Tools", url: "/gif-tools/", color: "#4fe3a5", pill: "4-in-1", keys: "resize speed reverse boomerang compress gif smaller discord telegram" },
+    { slug: "meme-maker", name: "Meme Maker", url: "/meme-maker/", color: "#ff9ec7", pill: "9 FX", keys: "meme caption text effect gif image sticker glitch neon comic" },
+    { slug: "thumbnail-checker", name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", pill: "YT", keys: "youtube thumbnail preview checker title sizes" },
+    { slug: "gif-pack", name: "GIF Pack", url: "/gif-pack/", color: "#c8e86b", pill: "Free", keys: "free cutout gif pack download transparent characters" }
+  ];
+  var POSTS = [
+    { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
+    { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/" },
+    { title: "Claude Ship Just Removed Humans From Code Review. Should You Trust It?", url: "/blog/claude-ship-review-fix-approve/" },
+    { title: "AI Agents for Solo Builders: The Whole Picture", url: "/blog/ai-agents-solo-guide/" },
+    { title: "How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent", url: "/blog/agent-memory-files-vs-rag/" },
+    { title: "Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit", url: "/blog/coding-agent-cost/" },
+    { title: "One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace", url: "/blog/cursor-fireworks-malware-extension/" },
+    { title: "Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job", url: "/blog/gemini-4-hydrogen-vs-argon-vs-carbon/" },
+    { title: "Edge-TTS vs Kokoro: Two Free Ways to Make a Voice", url: "/blog/edge-tts-vs-kokoro/" },
+    { title: "Your AI Agent Can Hide Its Actions. Here's How to Lock It Down", url: "/blog/ai-agent-hide-actions-lockdown/" },
+    { title: "WordCraft vs Microsoft Word: A Free Rust Clone", url: "/blog/wordcraft-vs-microsoft-word/" },
+    { title: "Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?", url: "/blog/self-hosted-models-vs-big-lab-apis/" },
+    { title: "Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead", url: "/blog/perplexity-operator-claude-computer-use/" },
+    { title: "The $50 Hack: when a hacker rented a tireless AI agent for $50 a company", url: "/blog/the-50-dollar-hack-sandbox-checklist/" },
+    { title: "CleanTake vs Krisp: file cleanup is not real-time call noise cancellation", url: "/blog/cleantake-vs-krisp/" },
+    { title: "CleanTake vs Descript Studio Sound: local workflow or cloud convenience?", url: "/blog/cleantake-vs-descript-studio-sound/" },
+    { title: "Free local audio denoiser: clean voice recordings without uploading", url: "/blog/free-local-audio-denoiser/" }
+  ];
+  var TOOL_BY_SLUG = {};
+  TOOLS.forEach(function (t) { TOOL_BY_SLUG[t.slug] = t; });
+
+  /* ---------------- storage helpers ---------------- */
+  function lsGet(key, fallback) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "null");
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* full/blocked: ignore */ }
+  }
+
+  /* ---------------- favorites ---------------- */
+  var FAV_KEY = "blob-favorites";
+  function getFavorites() {
+    var a = lsGet(FAV_KEY, []);
+    return Array.isArray(a) ? a.filter(function (s) { return TOOL_BY_SLUG[s]; }) : [];
+  }
+  function isFavorite(slug) { return getFavorites().indexOf(slug) >= 0; }
+  function toggleFavorite(slug) {
+    var a = getFavorites();
+    var i = a.indexOf(slug);
+    if (i >= 0) a.splice(i, 1); else a.push(slug);
+    lsSet(FAV_KEY, a);
+    paintFavorites();
+  }
+  function paintFavorites() {
+    document.querySelectorAll("[data-fav-toggle]").forEach(function (el) {
+      var slug = el.getAttribute("data-fav-toggle");
+      var on = isFavorite(slug);
+      el.classList.toggle("fr-fav-on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      var glyph = el.querySelector(".fr-star-glyph");
+      if (glyph) glyph.textContent = on ? "★" : "☆";
+      var label = el.querySelector(".fr-fav-label");
+      if (label) label.textContent = on ? "Favorited" : "Add to favorites";
+    });
+    document.querySelectorAll("[data-fav-list]").forEach(function (box) {
+      var favs = getFavorites();
+      var empty = box.querySelector(".fr-fav-empty");
+      var items = box.querySelector(".fr-fav-items");
+      if (!items) return;
+      items.innerHTML = "";
+      if (!favs.length) {
+        items.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (empty) empty.hidden = true;
+      items.hidden = false;
+      favs.forEach(function (slug) {
+        var t = TOOL_BY_SLUG[slug];
+        var a = document.createElement("a");
+        a.className = "fr-fav-item";
+        a.href = t.url;
+        a.innerHTML = '<span class="fr-dot" style="background:' + t.color + '"></span>' +
+          '<span class="fr-fi-main"><span class="fr-fi-name"></span></span>' +
+          '<span class="fr-count" style="font-family:\'VT323\',monospace;color:var(--fr-ink-dim)">' + t.pill + "</span>";
+        a.querySelector(".fr-fi-name").textContent = t.name;
+        items.appendChild(a);
+      });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-fav-toggle]") : null;
+    if (!el) return;
+    if (el.closest("a")) e.preventDefault();
+    e.stopPropagation();
+    toggleFavorite(el.getAttribute("data-fav-toggle"));
+  });
+
+  /* ---------------- recent files ---------------- */
+  var RECENT_KEY = "blob-recents";
+  var RECENT_CAP = 8;
+  var THUMB_MAX_CHARS = 24 * 1024; // ~24 KB of data-URL text
+  function getRecents() {
+    var a = lsGet(RECENT_KEY, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function saveRecents(a) { lsSet(RECENT_KEY, a.slice(0, RECENT_CAP)); }
+  function fmtWhen(ts) {
+    var d = new Date(ts);
+    var today = new Date();
+    var sameDay = d.toDateString() === today.toDateString();
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    if (sameDay) return "today " + hh + ":" + mm;
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0") + " " + hh + ":" + mm;
+  }
+  function kindLabel(entry) {
+    var t = entry.type || "";
+    if (t.indexOf("video/") === 0) return "VIDEO";
+    if (t === "image/gif") return "GIF";
+    if (t.indexOf("image/") === 0) return "IMAGE";
+    var m = /\.([a-z0-9]+)$/i.exec(entry.name || "");
+    return m ? m[1].toUpperCase() : "FILE";
+  }
+  function paintRecents() {
+    document.querySelectorAll("[data-recent-list]").forEach(function (box) {
+      var recents = getRecents();
+      var empty = box.querySelector(".fr-recent-empty");
+      var items = box.querySelector(".fr-recent-items");
+      if (!items) return;
+      items.innerHTML = "";
+      if (!recents.length) {
+        items.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (empty) empty.hidden = true;
+      items.hidden = false;
+      recents.forEach(function (entry) {
+        var row = document.createElement("div");
+        row.className = "fr-recent-item";
+        var main = document.createElement("div");
+        main.className = "fr-ri-main";
+        var name = document.createElement("div");
+        name.className = "fr-ri-name";
+        name.textContent = entry.name || "file";
+        var meta = document.createElement("div");
+        meta.className = "fr-ri-meta";
+        meta.textContent = kindLabel(entry) + " · " + fmtWhen(entry.ts);
+        main.appendChild(name);
+        main.appendChild(meta);
+        if (entry.thumb) {
+          var img = document.createElement("img");
+          img.src = entry.thumb;
+          img.alt = "";
+          row.appendChild(img);
+        }
+        row.appendChild(main);
+        items.appendChild(row);
+      });
+    });
+  }
+  function addRecent(entry) {
+    var a = getRecents();
+    a.unshift(entry);
+    saveRecents(a);
+    paintRecents();
+  }
+  function updateRecentThumb(ts, name, thumb) {
+    var a = getRecents();
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].ts === ts && a[i].name === name) { a[i].thumb = thumb; break; }
+    }
+    saveRecents(a);
+    paintRecents();
+  }
+  function drawThumb(source, w, h) {
+    var scale = Math.min(1, 96 / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(source, 0, 0, cw, ch);
+    var url = c.toDataURL("image/jpeg", 0.72);
+    if (url.length > THUMB_MAX_CHARS) url = c.toDataURL("image/jpeg", 0.5);
+    return url.length <= THUMB_MAX_CHARS ? url : "";
+  }
+  function makeThumb(file, cb) {
+    var type = file.type || "";
+    var isImg = type.indexOf("image/") === 0 || /\.(gif|webp|png|jpe?g)$/i.test(file.name || "");
+    var isVid = type.indexOf("video/") === 0 || /\.(mp4|webm|mov|m4v)$/i.test(file.name || "");
+    if (!isImg && !isVid) { cb(""); return; }
+    var url = URL.createObjectURL(file);
+    var done = false;
+    function finish(v) {
+      if (done) return;
+      done = true;
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      cb(v || "");
+    }
+    if (isImg) {
+      var img = new Image();
+      img.onload = function () {
+        var out = "";
+        try { out = drawThumb(img, img.naturalWidth || img.width, img.naturalHeight || img.height); } catch (e) {}
+        finish(out);
+      };
+      img.onerror = function () { finish(""); };
+      img.src = url;
+      return;
+    }
+    var vid = document.createElement("video");
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = "auto";
+    var timer = setTimeout(function () { finish(""); }, 3000);
+    vid.addEventListener("loadeddata", function () {
+      try { vid.currentTime = Math.min(0.1, (vid.duration || 0) / 2); } catch (e) { clearTimeout(timer); finish(""); }
+    });
+    vid.addEventListener("seeked", function () {
+      clearTimeout(timer);
+      var out = "";
+      try { out = drawThumb(vid, vid.videoWidth, vid.videoHeight); } catch (e) {}
+      finish(out);
+    });
+    vid.addEventListener("error", function () { clearTimeout(timer); finish(""); });
+    vid.src = url;
+  }
+  function recordFile(file) {
+    if (!file) return;
+    var entry = { name: file.name || "pasted-file", type: file.type || "", ts: Date.now(), thumb: "" };
+    addRecent(entry);
+    makeThumb(file, function (thumb) {
+      if (thumb) updateRecentThumb(entry.ts, entry.name, thumb);
+    });
+  }
+
+  /* ---------------- IndexedDB handoff (same as Video to GIF) ---------------- */
+  function handoffPut(blob, name) {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open("blob-tools", 1);
+      req.onupgradeneeded = function () {
+        if (!req.result.objectStoreNames.contains("handoff")) {
+          req.result.createObjectStore("handoff");
+        }
+      };
+      req.onerror = function () { reject(req.error || new Error("IndexedDB unavailable")); };
+      req.onsuccess = function () {
+        var db = req.result;
+        try {
+          var tx = db.transaction("handoff", "readwrite");
+          tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, "snipgif-incoming");
+          tx.oncomplete = function () { db.close(); resolve(); };
+          tx.onerror = function () { db.close(); reject(tx.error); };
+        } catch (e) {
+          db.close();
+          reject(e);
+        }
+      };
+    });
+  }
+
+  /* ---------------- Universal Drop (homepage) ---------------- */
+  function routeKind(file) {
+    var type = file.type || "";
+    var name = file.name || "";
+    if (type.indexOf("video/") === 0 || /\.(mp4|webm|mov|m4v)$/i.test(name)) return "video";
+    if (type === "image/gif" || /\.gif$/i.test(name)) return "gif";
+    if (type.indexOf("image/") === 0 || /\.(png|jpe?g|webp)$/i.test(name)) return "image";
+    return null;
+  }
+  function initUniversalDrop() {
+    var drop = document.getElementById("udrop");
+    if (!drop) return;
+    var input = document.getElementById("udrop-input");
+    var panel = document.getElementById("udrop-panel");
+    var nameEl = document.getElementById("udrop-filename");
+    var subEl = document.getElementById("udrop-sub");
+    var btnsEl = document.getElementById("udrop-btns");
+    var errEl = document.getElementById("udrop-err");
+    var current = null;
+
+    function toolButton(slug, label) {
+      var t = TOOL_BY_SLUG[slug];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fr-route-btn";
+      b.innerHTML = '<span class="fr-dot" style="background:' + t.color + '"></span>';
+      b.appendChild(document.createTextNode(label));
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        if (!current) return;
+        b.disabled = true;
+        errEl.textContent = "";
+        handoffPut(current, current.name || "dropped-file")
+          .then(function () { window.location.href = t.url; })
+          .catch(function () {
+            b.disabled = false;
+            errEl.textContent = "Could not stash the file for the trip over — open " + t.name +
+              " and drop it there instead, same result.";
+          });
+      });
+      return b;
+    }
+    function showRouting(file) {
+      current = file;
+      errEl.textContent = "";
+      btnsEl.innerHTML = "";
+      var kind = routeKind(file);
+      nameEl.textContent = file.name || "Pasted file";
+      if (kind === "gif") {
+        subEl.textContent = "That's a GIF. Where should it go?";
+        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
+        btnsEl.appendChild(toolButton("gif-tools", "Resize / speed / compress — GIF Tools"));
+        btnsEl.appendChild(toolButton("meme-maker", "Add text & FX — Meme Maker"));
+      } else if (kind === "image") {
+        subEl.textContent = "That's an image. Where should it go?";
+        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
+        btnsEl.appendChild(toolButton("meme-maker", "Add text & FX — Meme Maker"));
+      } else if (kind === "video") {
+        subEl.textContent = "That's a video. Where should it go?";
+        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
+        btnsEl.appendChild(toolButton("video-to-gif", "Convert to GIF — Video to GIF"));
+      } else {
+        subEl.textContent = "The tools here speak GIF, image and video — that file is none of those.";
+      }
+      panel.hidden = false;
+      recordFile(file);
+    }
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("fr-dragging"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("fr-dragging"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) showRouting(files[0]);
+    });
+    drop.addEventListener("click", function () { if (input) input.click(); });
+    if (input) {
+      input.addEventListener("change", function () {
+        if (input.files && input.files.length) showRouting(input.files[0]);
+        input.value = "";
+      });
+    }
+    document.addEventListener("paste", function (e) {
+      var files = e.clipboardData && e.clipboardData.files;
+      if (files && files.length) showRouting(files[0]);
+    });
+  }
+
+  /* ---------------- SnipGIF queue -> recents ---------------- */
+  function initSnipgifRecents() {
+    var dz = document.getElementById("dropzone");
+    var fi = document.getElementById("file-input");
+    if (!dz || !fi) return;
+    dz.addEventListener("drop", function (e) {
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files) Array.prototype.forEach.call(files, recordFile);
+    });
+    fi.addEventListener("change", function () {
+      if (fi.files) Array.prototype.forEach.call(fi.files, recordFile);
+    });
+  }
+
+  /* ---------------- sidebar search ---------------- */
+  function initSearch() {
+    var input = document.getElementById("fr-search-input");
+    if (!input) return;
+    var box = document.getElementById("fr-search-results");
+    var index = [];
+    TOOLS.forEach(function (t) {
+      index.push({ title: t.name, url: t.url, kind: "Tool", color: t.color, hay: (t.name + " " + t.keys).toLowerCase() });
+    });
+    POSTS.forEach(function (p) {
+      index.push({ title: p.title, url: p.url, kind: "Post", color: "#8a9bf5", hay: p.title.toLowerCase() });
+    });
+    function close() { box.hidden = true; box.innerHTML = ""; }
+    function render(q) {
+      var hits = index.filter(function (it) { return it.hay.indexOf(q) >= 0; }).slice(0, 8);
+      box.innerHTML = "";
+      if (!hits.length) {
+        var d = document.createElement("div");
+        d.className = "fr-search-empty";
+        d.textContent = "Nothing matches — try “gif”, “agent” or “thumbnail”.";
+        box.appendChild(d);
+      } else {
+        hits.forEach(function (hit) {
+          var a = document.createElement("a");
+          a.href = hit.url;
+          a.innerHTML = '<span class="fr-dot" style="background:' + hit.color + '"></span>';
+          var label = document.createElement("span");
+          label.textContent = hit.title;
+          a.appendChild(label);
+          var kind = document.createElement("span");
+          kind.className = "fr-sr-kind";
+          kind.textContent = hit.kind;
+          a.appendChild(kind);
+          box.appendChild(a);
+        });
+      }
+      box.hidden = false;
+    }
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      if (!q) { close(); return; }
+      render(q);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var first = box.querySelector("a");
+        if (first) { e.preventDefault(); window.location.href = first.getAttribute("href"); }
+      } else if (e.key === "Escape") {
+        close();
+        input.blur();
+      }
+    });
+    input.addEventListener("focus", function () {
+      if (input.value.trim()) render(input.value.trim().toLowerCase());
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".fr-search")) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    paintFavorites();
+    paintRecents();
+    initUniversalDrop();
+    initSnipgifRecents();
+    initSearch();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.BlobFrame = {
+    getFavorites: getFavorites,
+    toggleFavorite: toggleFavorite,
+    addRecent: addRecent,
+    recordFile: recordFile,
+    handoffPut: handoffPut
+  };
+})();

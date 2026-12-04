@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/snipgif/">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/frame.css">
 <link rel="stylesheet" href="/assets/css/snipgif.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,36 +33,65 @@
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
 </head>
-<body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/agents/">Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+<body class="fr-body">
+<div class="fr-layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="fr-side">
+    <a class="fr-logo" href="/">
+      <span class="fr-logo-mark">B</span>
+      <span class="fr-logo-text">BLOB<span>.</span></span>
+    </a>
+
+    <div class="fr-search">
+      <div class="fr-search-box">
+        <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
+        <span class="fr-kbd">Ctrl K</span>
       </div>
+      <div class="fr-search-results" id="fr-search-results" hidden></div>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
-  </div>
-</div></nav>
 
-<main class="wrap">
-<p class="breadcrumb"><a href="/">home</a> / snipgif</p>
+    <nav class="fr-nav">
+      <a class="fr-nav-item" href="/">Home</a>
+      <a class="fr-nav-item" href="/#recent">Recent</a>
+      <a class="fr-nav-item" href="/#favorites">Favorites</a>
 
-<section class="sg-hero">
-  <h1 class="sg-title">SNIPGIF</h1>
-  <p class="sg-tagline">BACKGROUND REMOVER FOR GIFS, IMAGES &amp; SHORT VIDEO — FREE, IN YOUR BROWSER</p>
-</section>
+      <div class="fr-nav-group">Tools</div>
+      <a class="fr-nav-item fr-active" href="/snipgif/"><span><span class="fr-dot" style="background:var(--fr-green)"></span>SnipGIF</span><span class="fr-count">GIF</span></a>
+      <a class="fr-nav-item" href="/video-to-gif/"><span><span class="fr-dot" style="background:var(--fr-amber)"></span>Video to GIF</span><span class="fr-count">MP4</span></a>
+      <a class="fr-nav-item" href="/gif-tools/"><span><span class="fr-dot" style="background:var(--fr-teal)"></span>GIF Tools</span><span class="fr-count">4-in-1</span></a>
+      <a class="fr-nav-item" href="/meme-maker/"><span><span class="fr-dot" style="background:var(--fr-pink)"></span>Meme Maker</span><span class="fr-count">9 FX</span></a>
+      <a class="fr-nav-item" href="/thumbnail-checker/"><span><span class="fr-dot" style="background:var(--fr-peri)"></span>Thumbnail Checker</span><span class="fr-count">YT</span></a>
+      <a class="fr-nav-item" href="/gif-pack/"><span><span class="fr-dot" style="background:var(--fr-lime)"></span>GIF Pack</span><span class="fr-count">Free</span></a>
+
+      <div class="fr-nav-group">Reading</div>
+      <a class="fr-nav-item" href="/blog/">Blog &amp; Agents <span class="fr-count">16</span></a>
+      <a class="fr-nav-item" href="/about/">About</a>
+    </nav>
+
+    <div class="fr-side-foot">
+      <span class="fr-px">★ 100% Local</span>
+      <p>Nothing leaves your device.</p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="fr-main">
+    <div class="fr-crumb">
+      <span>Tools</span><span>/</span><b>SnipGIF</b>
+      <span class="fr-badge-local"><i></i>Local</span>
+    </div>
+
+    <div class="fr-tool-head">
+      <div class="fr-tool-icon" style="background:var(--fr-green); color:#06130a;">GIF</div>
+      <div>
+        <h1 class="sg-title">SNIPGIF</h1>
+        <p class="fr-tool-sub"><b>Background remover</b> for GIFs, images &amp; short videos · Free · No upload · No sign-up</p>
+      </div>
+      <button type="button" class="fr-fav-btn" data-fav-toggle="snipgif" aria-pressed="false"><span class="fr-star-glyph">☆</span><span class="fr-fav-label">Add to favorites</span></button>
+    </div>
+
+    <div class="sg-shell">
 
 <div class="sg-tabs" role="tablist" aria-label="SnipGIF tools">
   <button type="button" class="sg-tab sg-tab-on" id="tab-remove" role="tab" aria-selected="true">REMOVE BACKGROUND<small>cut the background out of a GIF, image or short video</small></button>
@@ -69,11 +99,20 @@
 </div>
 
 <div id="dropzone" class="sg-drop" tabindex="0" role="button" aria-label="Drop a GIF, image, animated WebP or video file here, or press Enter to browse">
+  <span class="sg-dz-icon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#2ee06f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="13" cy="13" r="5.5"/>
+      <circle cx="13" cy="35" r="5.5"/>
+      <path d="M17.5 16.5 L40 36"/>
+      <path d="M17.5 31.5 L40 12"/>
+    </svg>
+  </span>
   <p class="sg-drop-big">DROP GIF / IMAGE / VIDEO HERE — ONE OR MANY</p>
   <p class="sg-drop-sub">or click to browse — still images (PNG / JPG / WebP), GIFs &amp; animated WebP up to ~15 seconds, MP4 / WebM video up to 60 seconds</p>
-  <p class="sg-drop-note">Your files never leave your device.</p>
+  <p class="sg-drop-note"><span class="sg-stay-dot"></span>Your files never leave your device.</p>
   <input type="file" id="file-input" accept="image/gif,image/webp,image/png,image/jpeg,video/mp4,video/webm,.gif,.webp,.png,.jpg,.jpeg,.mp4,.webm" multiple hidden>
 </div>
+<p class="fr-note-strip"><b>Options appear after you drop a file</b> · Runs in this browser · nothing uploaded</p>
 <p id="file-info" class="sg-fileinfo" hidden></p>
 <p id="error-box" class="sg-error" role="alert" hidden></p>
 
@@ -238,6 +277,66 @@
   </div>
 </div><!-- /pane-sticker -->
 
+  <!-- HOW TO -->
+  <div class="fr-txt">
+    <h2>How to remove a background for free</h2>
+    <div class="fr-steps">
+      <div class="fr-step"><span class="fr-n">1</span><p><b>Drop your file.</b> Open SnipGIF and drop a GIF, image or short video onto the page — or click to choose it.</p></div>
+      <div class="fr-step"><span class="fr-n">2</span><p><b>Adjust the options.</b> Pick the model and sticker effect; the preview updates instantly, frame by frame.</p></div>
+      <div class="fr-step"><span class="fr-n">3</span><p><b>Download the result.</b> Transparent GIF, PNG or WebM — nothing was uploaded at any point.</p></div>
+    </div>
+    <ul class="fr-checks">
+      <li>Free, with no sign-up and no watermark</li>
+      <li>Files never leave your device</li>
+      <li>Works offline after the first visit</li>
+    </ul>
+  </div>
+
+  <!-- FAQ -->
+  <div class="fr-txt">
+    <h2>Frequently asked questions</h2>
+    <div class="fr-faq">
+      <div class="fr-faq-item">
+        <h4>Are my files uploaded to a server?</h4>
+        <p>No. SnipGIF runs the AI models (u2net / ISNet, from the open-source rembg project) entirely in your browser, on your own device. After the first visit it even works offline.</p>
+      </div>
+      <div class="fr-faq-item">
+        <h4>Is it really free? Are there limits?</h4>
+        <p>Yes — free, no account, no watermark, no daily limits. The only limit is your device's memory on very large files. The first run downloads the model once (~176 MB) and caches it.</p>
+      </div>
+      <div class="fr-faq-item">
+        <h4>What can it remove backgrounds from?</h4>
+        <p>GIFs and animated WebP frame by frame, still images (PNG, JPG, WebP), and short videos up to 60 seconds — exported as transparent GIF, PNG, PNG sequence or alpha WebM.</p>
+      </div>
+      <div class="fr-faq-item">
+        <h4>Why is the GIF edge less clean than the PNG?</h4>
+        <p>GIF transparency is 1-bit, so fine edges like hair look cleaner in PNG or WebM exports. That's a limit of the GIF format itself, not of the tool.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="fr-txt" style="max-width:none;">
+    <h2>Related tools</h2>
+    <div class="fr-related">
+      <a class="fr-rcard" style="background:var(--fr-amber)" href="/video-to-gif/">
+        <span class="fr-tag">Tools · Converter</span>
+        <h4>Video to GIF</h4>
+        <p>Trim a clip and turn it into a GIF — then send it straight to SnipGIF to cut the background.</p>
+      </a>
+      <a class="fr-rcard" style="background:var(--fr-teal)" href="/gif-tools/">
+        <span class="fr-tag">Tools · 4-in-1</span>
+        <h4>GIF Tools</h4>
+        <p>Resize, change speed, reverse and compress GIFs to fit Discord, Telegram or email limits.</p>
+      </a>
+      <a class="fr-rcard" style="background:var(--fr-pink)" href="/meme-maker/">
+        <span class="fr-tag">Tools · Captions &amp; FX</span>
+        <h4>Meme Maker</h4>
+        <p>Add animated text and effect packs to GIFs and images — 9 ready-made styles plus free stickers.</p>
+      </a>
+    </div>
+  </div>
+
 <section class="card sg-story" id="how-to">
   <h3 style="margin-top:0">How to use</h3>
   <ol class="sg-howto">
@@ -289,14 +388,22 @@
   In a hurry? Grab the <a href="/gif-pack/">ready-made cutout GIF pack</a> — free.<br>
   Only need to resize, reverse or shrink a GIF? <a href="/gif-tools/">GIF Tools</a> — free.
 </p>
-</main>
+    </div><!-- /sg-shell -->
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
+    <!-- FOOTER -->
+    <footer class="fr-footer">
+      <div class="fr-big">Blob<span>.</span></div>
+      <p>Blob, by AI, Drifting through the infinite void of the internet.</p>
+      <div class="fr-foot-nav">
+        <a href="/snipgif/">SnipGIF</a><a href="/video-to-gif/">Video to GIF</a><a href="/gif-tools/">GIF Tools</a>
+        <a href="/meme-maker/">Meme Maker</a><a href="/thumbnail-checker/">Thumbnail Checker</a><a href="/gif-pack/">GIF Pack</a>
+        <a href="/blog/">Blog &amp; Agents</a><a href="/about/">About</a>
+      </div>
+    </footer>
+  </main>
+</div><!-- /fr-layout -->
 <script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module" src="/assets/js/snipgif.js"></script>

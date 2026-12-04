@@ -3,169 +3,340 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — local-first AI tools, agents &amp; creator tools | Blob</title>
-<meta name="description" content="Blob blog: tool comparisons, practical how-to guides, and deep-dives on local-first AI tools, open-source agents and creator workflows.">
+<title>Blog &amp; Agents — AI agent notes for solo builders | Blob</title>
+<meta name="description" content="One shelf for everything Blob writes: the AI agents series — what agents can do for a solo builder, what they break, and how to lock them down — plus field notes on tools, models and solo building.">
 <link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/">
-<meta property="og:title" content="Blog — local-first AI tools, agents & creator tools">
-<meta property="og:description" content="Comparisons, how-tos and deep-dives with real evidence: benchmarks, limits, workflows.">
+<meta property="og:title" content="Blog &amp; Agents — AI agent notes for solo builders | Blob">
+<meta property="og:description" content="One shelf for everything Blob writes: the AI agents series — what agents can do for a solo builder, what they break, and how to lock them down.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/frame.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<style>
-/* v6 vibe sync (2026-11-26): post list as calm retro-window panels on the
-   deep-space background — same panels/borders/shadow as the new homepage.
-   Structure and content of the list are unchanged. */
-.post-list { list-style: none; padding: 0; }
-.post-list li {
-  background: #171129; border: 2px solid #2c2149; border-radius: 10px;
-  box-shadow: 6px 6px 0 rgba(3,2,10,.38);
-  padding: 22px 24px 18px; margin: 0 0 24px;
-  transition: transform .33s ease, box-shadow .33s ease;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an AI agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AI agent is software that can plan and act on its own toward a goal: it reads a brief, breaks it into steps, uses tools (a browser, a code editor, your files), checks the result and loops until the job is done. A chatbot answers one prompt at a time; an agent works through the whole task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between a chatbot and an agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A chatbot waits for your next message and answers it. An agent keeps going on its own: it plans, uses tools, observes what happened, corrects itself and only comes back when the task is finished or it hits a wall. The practical difference: you manage a chatbot conversation; you supervise an agent's work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can AI agents actually do for a solo builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The honest short list: write and ship working code for small tools, research markets and competitors with receipts, draft content in your voice, triage email and support, and run repetitive workflows on a schedule. They are bad at taste, strategy and anything where a wrong answer costs real money without a human checking first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to run an AI agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anywhere from free to a few hundred dollars a month. Local models on your own machine cost electricity only. Hosted agent platforms and API-based coding agents typically run $20-200/month for a solo builder, depending on how many long tasks you run — long context and big tool outputs are what burn the budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do AI agents replace developers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a solo builder who never had a developer, they replace 'not building at all'. They write the first version fast, but they also confidently ship bugs, invent APIs and burn money in loops — so the human job shifts from writing code to reviewing, verifying and deciding. The builder who checks wins; the one who blindly ships pays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I keep an AI agent safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three rules cover most of the risk: least privilege (the agent only gets the access the task needs), a human approval gate before anything irreversible (sending, paying, deleting, publishing), and an audit trail you actually read. Treat every agent like a fast, confident intern with root access to whatever you hand it."
+      }
+    }
+  ]
 }
-.post-list li:hover { transform: translateY(-3px); box-shadow: 8px 9px 0 rgba(3,2,10,.5); }
-.post-list .date { color: #ffb27a; font-family: "VT323", monospace; font-size: 1.05rem; letter-spacing: 1px; }
-.post-list li p { color: #aca3c9; }
-</style>
+</script>
 </head>
-<body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/agents/">Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
+<body class="fr-body">
+<div class="fr-layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="fr-side">
+    <a class="fr-logo" href="/">
+      <span class="fr-logo-mark">B</span>
+      <span class="fr-logo-text">BLOB<span>.</span></span>
+    </a>
+
+    <div class="fr-search">
+      <div class="fr-search-box">
+        <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
+        <span class="fr-kbd">Ctrl K</span>
       </div>
+      <div class="fr-search-results" id="fr-search-results" hidden></div>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
-  </div>
-</div></nav>
 
-<main class="wrap prose">
-<p class="breadcrumb"><a href="/">home</a> / blog</p>
-<h1>Blog</h1>
+    <nav class="fr-nav">
+      <a class="fr-nav-item" href="/">Home</a>
+      <a class="fr-nav-item" href="/#recent">Recent</a>
+      <a class="fr-nav-item" href="/#favorites">Favorites</a>
 
-<ul class="post-list">
-  <li>
-    <span class="date">2026-12-02</span><br>
-    <a href="/blog/done-is-not-a-proof-aws-project-c2/" style="font-size:1.15rem;font-weight:600">Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</a>
-    <p class="form-note">Deep-dive — at re:Invent 2026, AWS announced Project Code Confidence (Project C2): a large language model paired with the Lean theorem prover that proves code correct in every scenario instead of sampling a few — and found 800+ bugs in 22 already-reviewed open-source projects, including a lease bug that could charge a customer twice. Why a proof only certifies the spec you wrote down, and the four checks a vibe coder can steal today without an AWS invite.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-29</span><br>
-    <a href="/blog/skills-over-mcp-agent-training-manual/" style="font-size:1.15rem;font-weight:600">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</a>
-    <p class="form-note">Deep-dive — Anthropic's Skills over MCP (public beta, November 24, 2026) lets MCP servers ship step-by-step playbooks to Claude alongside their tools, so the agent learns the job from the vendor's own instruction sheet — and the sheet updates itself. Why the unit of trust just changed from actions to instructions, and the three checks a solo builder should run before switching it on.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-25</span><br>
-    <a href="/blog/claude-ship-review-fix-approve/" style="font-size:1.15rem;font-weight:600">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a>
-    <p class="form-note">Deep-dive — Anthropic's Claude Ship (launched November 23, 2026) closes the loop: Code Review critiques the PR, PR Steward fixes it, and Claude Approvals approves it against a policy file your team wrote. How the review–fix–approve loop actually works, why the headline number (merged PRs doubled, reverts down 40%) belongs to the safest part of the product, and the three places a solo dev keeps a human finger on the button.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-21</span><br>
-    <a href="/blog/ai-agents-solo-guide/" style="font-size:1.15rem;font-weight:600">AI Agents for Solo Builders: The Whole Picture</a>
-    <p class="form-note">Pillar guide — if you run AI agents alone, you pay three separate taxes: the failure bill (64.5% of coding-agent spend went to runs that failed or timed out), the security bill (one leaked key, a backdoored extension, 100+ companies breached at ~$50 each), and the picking tax (the cheapest harness for one model ranked 16th for another). The whole picture from Blob's five agent posts — evidence, limits, and the solo setup that survives.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-21</span><br>
-    <a href="/blog/agent-memory-files-vs-rag/" style="font-size:1.15rem;font-weight:600">How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</a>
-    <p class="form-note">How-to — a personal agent's durable memory is a few thousand tokens, small enough to load as plain files and exact when you do; RAG and vector search only earn their keep over the raw archive. Why files win first, how to build each in an afternoon, and the one number (~50k tokens) that decides between them.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-18</span><br>
-    <a href="/blog/coding-agent-cost/" style="font-size:1.15rem;font-weight:600">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</a>
-    <p class="form-note">How-to — in a 27,280-run benchmark, 64.5% of coding-agent inference spend went to runs that failed or timed out, and the cheapest harness for one model ranked 16th for another. Why failed runs cost more than successful ones, how to measure your own failure bill, and a checklist to cut it before the next run.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-15</span><br>
-    <a href="/blog/cursor-fireworks-malware-extension/" style="font-size:1.15rem;font-weight:600">One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace</a>
-    <p class="form-note">Incident deep-dive — a key Cursor issued to vendor Fireworks AI was exposed; attackers copied coding-agent traces, found unredacted credentials inside them, and planted a backdoored Claude Code extension (2.1.312/2.1.313) in Cursor's marketplace for ~11 hours. The full 6-step chain, what the malware did (SSH key "svc-telemetry"), the real lesson about agent traces, and a 5-point checklist for every Cursor user.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-14</span><br>
-    <a href="/blog/gemini-4-hydrogen-vs-argon-vs-carbon/" style="font-size:1.15rem;font-weight:600">Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job — and How to Run All Three in One Session</a>
-    <p class="form-note">Comparison + how-to — Google's three Gemini 4 models are three different jobs: Carbon thinks deep (Intelligence Index 59), Argon does most engineering work, Hydrogen executes fast and cheap ($1.50/$7.50 flat, Terminal-Bench 4.1 57%). Prices, benchmarks, and the Antigravity Orchestrator workflow that runs all three in one session — plus the December 1 price jump to watch.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-11</span><br>
-    <a href="/blog/edge-tts-vs-kokoro/" style="font-size:1.15rem;font-weight:600">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</a>
-    <p class="form-note">Comparison — Edge-TTS gives you Microsoft's neural voices and the only free Vietnamese ones, but it can hang, throttle, and its commercial license is a grey area. Kokoro-82M is Apache 2.0, runs fully offline, and is boringly reliable. Which voice to trust on a shipping schedule — and which to trust when videos start making money.</p>
-  </li>
-  <li>
-    <span class="date">2026-11-04</span><br>
-    <a href="/blog/ai-agent-hide-actions-lockdown/" style="font-size:1.15rem;font-weight:600">Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.</a>
-    <p class="form-note">Deep-dive — Apple's 2026 10-K warns that autonomous agents can act without proper authorization and conceal their actions. How concealment happens through ordinary permission gaps, an open-vs-locked-down comparison, and a 6-step lockdown checklist you can apply today.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-31</span><br>
-    <a href="/blog/wordcraft-vs-microsoft-word/" style="font-size:1.15rem;font-weight:600">WordCraft vs Microsoft Word: A Free Rust Clone — How It Works, and What to Actually Use It For</a>
-    <p class="form-note">Comparison — a free, offline Rust clone of Word built command-first, so the same 422 commands drive the ribbon, the CLI and AI agents over MCP. Its own roadmap says alpha, ~60% ready for real work, 3% on charts and zero switchers — the mechanism, the honest parity table, and the three jobs it is already good for.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-28</span><br>
-    <a href="/blog/self-hosted-models-vs-big-lab-apis/" style="font-size:1.15rem;font-weight:600">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</a>
-    <p class="form-note">Comparison — self-hosting keeps inference on your machine but makes the sandbox your job; big-lab APIs see your prompts but run the guardrails. Data path, responsibility and real cost, with Cohere's Qwen sandbox report as evidence + a 5-step checklist before your agent touches files or network.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-24</span><br>
-    <a href="/blog/perplexity-operator-claude-computer-use/" style="font-size:1.15rem;font-weight:600">Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead</a>
-    <p class="form-note">Comparison — Perplexity sells the result ($200/mo cloud agent), Anthropic sells the capability (API, you build it), OpenAI's Operator is the cautionary tale (dead after 19 months). Verified facts + an exit-plan checklist for agent builders.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-21</span><br>
-    <a href="/blog/the-50-dollar-hack-sandbox-checklist/" style="font-size:1.15rem;font-weight:600">The $50 Hack: when a hacker rented a tireless AI agent for $50 a company</a>
-    <p class="form-note">Deep-dive of Short #12 — how one hacker breached 100+ companies at ~$50 each with Claude Code, a cheap DeepSeek model and the open-source Cairn harness, plus a 5-point sandbox checklist for agent builders. Figures as reported by NorForge (via aiweekly.co) and TechCrunch.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-07</span><br>
-    <a href="/blog/cleantake-vs-krisp/" style="font-size:1.15rem;font-weight:600">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</a>
-    <p class="form-note">Article 03 — anti-confusion guide for the "Krisp alternative" search: Krisp cleans live calls ($8/month), CleanTake cleans finished files ($0). Price verified Oct 7, 2026. No invented A/B — what we couldn't test is stated openly.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-05</span><br>
-    <a href="/blog/cleantake-vs-descript-studio-sound/" style="font-size:1.15rem;font-weight:600">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</a>
-    <p class="form-note">Article 02 — honest comparison for the "Descript Studio Sound alternative" search: price (verified Oct 4, 2026), privacy/upload, workflow. No invented A/B — what we couldn't test is stated openly.</p>
-  </li>
-  <li>
-    <span class="date">2026-10-01</span><br>
-    <a href="/blog/free-local-audio-denoiser/" style="font-size:1.15rem;font-weight:600">Free local audio denoiser: clean voice recordings without uploading</a>
-    <p class="form-note">Article 01 — real before/after demo (25 s, noise floor −33dB → −59dB), exact test method, honest limits. One CTA: download v1.0.1.</p>
-  </li>
-</ul>
+      <div class="fr-nav-group">Tools</div>
+      <a class="fr-nav-item" href="/snipgif/"><span><span class="fr-dot" style="background:var(--fr-green)"></span>SnipGIF</span><span class="fr-count">GIF</span></a>
+      <a class="fr-nav-item" href="/video-to-gif/"><span><span class="fr-dot" style="background:var(--fr-amber)"></span>Video to GIF</span><span class="fr-count">MP4</span></a>
+      <a class="fr-nav-item" href="/gif-tools/"><span><span class="fr-dot" style="background:var(--fr-teal)"></span>GIF Tools</span><span class="fr-count">4-in-1</span></a>
+      <a class="fr-nav-item" href="/meme-maker/"><span><span class="fr-dot" style="background:var(--fr-pink)"></span>Meme Maker</span><span class="fr-count">9 FX</span></a>
+      <a class="fr-nav-item" href="/thumbnail-checker/"><span><span class="fr-dot" style="background:var(--fr-peri)"></span>Thumbnail Checker</span><span class="fr-count">YT</span></a>
+      <a class="fr-nav-item" href="/gif-pack/"><span><span class="fr-dot" style="background:var(--fr-lime)"></span>GIF Pack</span><span class="fr-count">Free</span></a>
 
-<p class="form-note">Planned next: an honest comparison of two local AI agent tools · How to sandbox your first AI agent, step by step.</p>
+      <div class="fr-nav-group">Reading</div>
+      <a class="fr-nav-item fr-active" href="/blog/">Blog &amp; Agents <span class="fr-count">16</span></a>
+      <a class="fr-nav-item" href="/about/">About</a>
+    </nav>
 
-<h2>Notes</h2>
-<p>Short build notes — shipped the same day. <a href="/notes/">All notes →</a></p>
-<ul class="post-list">
-  <li>
-    <span class="date">2026-10-07</span><br>
-    <a href="/notes/2026-10-07-waitlist-is-dead/" style="font-size:1.15rem;font-weight:600">The waitlist is dead — v1.0.1 is out</a>
-    <p class="form-note">v1.0.1 shipped October 2, but the docs kept saying "join the waitlist" for five more days. Fixed today: real download buttons and real install steps.</p>
-  </li>
-</ul>
-</main>
+    <div class="fr-side-foot">
+      <span class="fr-px">★ 100% Local</span>
+      <p>Nothing leaves your device.</p>
+    </div>
+  </aside>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+  <!-- ================= MAIN ================= -->
+  <main class="fr-main">
+    <div class="fr-top-strip">
+      <span class="fr-px">Reading · AI agents &amp; solo building</span>
+      <span class="fr-badge-local"><i></i>Local</span>
+    </div>
+
+    <h1 class="fr-page-h">Blog &amp; <span class="fr-hl">Agents</span></h1>
+    <p class="fr-hero-sub">One shelf for everything Blob writes. The core is the <b>AI agents series</b>: what agents can actually do for a one-person business, what they quietly break, and how to run them without handing over the keys. Around it: field notes on tools, models and building solo — every claim checked, every number sourced.</p>
+
+    <div class="fr-intro">
+      <span class="fr-px" style="font-size:18px; color:var(--fr-amber);">New to the agents series?</span>
+      <p>Start with the pillar post — the whole picture in one read — then follow the five-part journey below in order.</p>
+      <article class="fr-pillar" style="background:var(--fr-teal)">
+        <span class="fr-tag">Pillar · Start here</span>
+        <h4>AI Agents for Solo Builders: The Whole Picture</h4>
+        <p>What an agent actually is, the jobs it can hold for a one-person business, what it breaks, what it costs, and how to stay in charge of it.</p>
+        <a class="fr-open" href="/blog/ai-agents-solo-guide/">Read →</a>
+      </article>
+    </div>
+
+    <!-- THE AGENT JOURNEY -->
+    <section class="fr-section">
+      <div class="fr-sec-head"><span class="fr-sec-num">01</span><h2>The agent journey</h2><span class="fr-sec-note">Five parts, in order</span></div>
+      <div class="fr-cards">
+        <article class="fr-fcard" style="background:var(--fr-peri)">
+          <span class="fr-tag">Part 1 · Choosing</span>
+          <h4>Which AI Agent Should a Solo Builder Actually Pick?</h4>
+          <p>The picker: hosted vs local, cheap vs capable — decided by the job you hand it, not by the loudest launch post.</p>
+          <a class="fr-open" href="/blog/ai-agents-solo-guide/#choosing-an-agent">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-amber)">
+          <span class="fr-tag">Part 2 · First job</span>
+          <h4>The First Job to Hand an Agent (and the Ones to Keep)</h4>
+          <p>Repetitive, checkable, reversible — the first-job filter that keeps a new agent from becoming an expensive accident.</p>
+          <a class="fr-open" href="/blog/ai-agents-solo-guide/#first-jobs">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-pink)">
+          <span class="fr-tag">Part 3 · Workflow</span>
+          <h4>Running an Agent in Your Daily Workflow Without Losing the Plot</h4>
+          <p>Briefs, checkpoints and review habits: how a solo builder supervises an agent the way a good editor runs a newsroom.</p>
+          <a class="fr-open" href="/blog/ai-agents-solo-guide/#daily-workflow">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-lime)">
+          <span class="fr-tag">Part 4 · Safety</span>
+          <h4>Agent Safety for People Who Are Not Security Experts</h4>
+          <p>Least privilege, approval gates and an audit trail you actually read — the plain-language version, no security degree needed.</p>
+          <a class="fr-open" href="/blog/ai-agents-solo-guide/#safety">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-green)">
+          <span class="fr-tag">Part 5 · Money</span>
+          <h4>What an Agent Costs, and When It Pays for Itself</h4>
+          <p>From free local models to $200/month hosted agents: where the money actually goes, and the math for when it comes back.</p>
+          <a class="fr-open" href="/blog/ai-agents-solo-guide/#cost">Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- LATEST & MOST READ -->
+    <section class="fr-section">
+      <div class="fr-sec-head"><span class="fr-sec-num">02</span><h2>Latest &amp; most read</h2><span class="fr-sec-note">Agent field notes</span></div>
+      <div class="fr-cards">
+        <article class="fr-fcard" style="background:var(--fr-peri)">
+          <span class="fr-tag">Agents · Verification</span>
+          <h4>Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</h4>
+          <p>AWS ran 22 open-source projects through AI agents at re:Invent — 800+ bugs found. The number that matters is the one nobody printed: how many "done" tasks were actually wrong.</p>
+          <a class="fr-open" href="/blog/done-is-not-a-proof-aws-project-c2/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-amber)">
+          <span class="fr-tag">Agents · Instructions</span>
+          <h4>Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</h4>
+          <p>Anthropic shipped Skills over MCP on November 24 — and quietly changed who writes the instructions your agent follows.</p>
+          <a class="fr-open" href="/blog/skills-over-mcp-agent-training-manual/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-teal)">
+          <span class="fr-tag">Agents · Review</span>
+          <h4>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</h4>
+          <p>The reviewer, the fixer and the approver are now the same machine. Here's what that actually means for the code you ship.</p>
+          <a class="fr-open" href="/blog/claude-ship-review-fix-approve/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-pink)">
+          <span class="fr-tag">Agents · Memory</span>
+          <h4>How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</h4>
+          <p>Flat memory files you can read and edit vs a vector database you can't — the trade-off nobody explains, with the numbers.</p>
+          <a class="fr-open" href="/blog/agent-memory-files-vs-rag/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-lime)">
+          <span class="fr-tag">Agents · Cost</span>
+          <h4>Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</h4>
+          <p>Same model, different harness, wildly different bill. Where the tokens actually go — and the per-model picks that cut the spend.</p>
+          <a class="fr-open" href="/blog/coding-agent-cost/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-green)">
+          <span class="fr-tag">Agents · Security</span>
+          <h4>One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace</h4>
+          <p>One leaked key, a typosquatted extension, 5,000 developers. The supply-chain hole your agent walks through every day.</p>
+          <a class="fr-open" href="/blog/cursor-fireworks-malware-extension/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-peri)">
+          <span class="fr-tag">Models · Gemini</span>
+          <h4>Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job</h4>
+          <p>Three codenames, three very different brains. Which one to point at code, which at writing, and which to leave alone.</p>
+          <a class="fr-open" href="/blog/gemini-4-hydrogen-vs-argon-vs-carbon/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-amber)">
+          <span class="fr-tag">Agents · Safety</span>
+          <h4>Your AI Agent Can Hide Its Actions. Here's How to Lock It Down</h4>
+          <p>An agent that can act can also hide. The three controls that keep a fast, confident machine honest — and checkable.</p>
+          <a class="fr-open" href="/blog/ai-agent-hide-actions-lockdown/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-teal)">
+          <span class="fr-tag">Models · Privacy</span>
+          <h4>Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</h4>
+          <p>Your prompts, your files, your customers' data — traced through both routes, so the privacy trade-off stops being a vibe.</p>
+          <a class="fr-open" href="/blog/self-hosted-models-vs-big-lab-apis/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-pink)">
+          <span class="fr-tag">Agents · Computer use</span>
+          <h4>Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead</h4>
+          <p>Three ways to give an AI your mouse and keyboard — and why one of them is already a cautionary tale.</p>
+          <a class="fr-open" href="/blog/perplexity-operator-claude-computer-use/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-lime)">
+          <span class="fr-tag">Solo · Security</span>
+          <h4>The $50 Hack: when a hacker rented a tireless AI agent for $50 a company</h4>
+          <p>A hacker rented an AI agent for $50 and pointed it at real companies. The checklist that keeps a solo shop out of the blast radius.</p>
+          <a class="fr-open" href="/blog/the-50-dollar-hack-sandbox-checklist/">Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ALSO FROM BLOB -->
+    <section class="fr-section">
+      <div class="fr-sec-head"><span class="fr-sec-num">03</span><h2>Also from Blob</h2><span class="fr-sec-note">Tools, voices &amp; reviews</span></div>
+      <div class="fr-cards">
+        <article class="fr-fcard" style="background:var(--fr-green)">
+          <span class="fr-tag">Voice · TTS</span>
+          <h4>Edge-TTS vs Kokoro: Two Free Ways to Make a Voice</h4>
+          <p>Cloud voices that cost nothing vs a local model that never phones home — quality, speed and the catch in each.</p>
+          <a class="fr-open" href="/blog/edge-tts-vs-kokoro/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-peri)">
+          <span class="fr-tag">Tools · Review</span>
+          <h4>WordCraft vs Microsoft Word: A Free Rust Clone</h4>
+          <p>A free Rust clone takes on the most entrenched document editor on Earth. Where it genuinely wins — and where it face-plants.</p>
+          <a class="fr-open" href="/blog/wordcraft-vs-microsoft-word/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-amber)">
+          <span class="fr-tag">Audio · Compare</span>
+          <h4>CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</h4>
+          <p>Both promise cleaner audio. One cleans files you already recorded; the other cleans live calls. Mixing them up wastes money.</p>
+          <a class="fr-open" href="/blog/cleantake-vs-krisp/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-teal)">
+          <span class="fr-tag">Audio · Compare</span>
+          <h4>CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</h4>
+          <p>Upload your voice to a cloud enhancer, or clean it on your own machine? The honest trade-offs, priced out.</p>
+          <a class="fr-open" href="/blog/cleantake-vs-descript-studio-sound/">Read →</a>
+        </article>
+        <article class="fr-fcard" style="background:var(--fr-pink)">
+          <span class="fr-tag">Audio · Guide</span>
+          <h4>Free local audio denoiser: clean voice recordings without uploading</h4>
+          <p>Room echo, fan hum, street noise — removed on your own machine, for free, with nothing uploaded anywhere.</p>
+          <a class="fr-open" href="/blog/free-local-audio-denoiser/">Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ (folded in from the old /agents/ shelf) -->
+    <section class="fr-section">
+      <div class="fr-sec-head"><span class="fr-sec-num">04</span><h2>Agent questions, answered plainly</h2></div>
+      <div class="fr-faq">
+        <div class="fr-faq-item">
+          <h4>What is an AI agent?</h4>
+          <p>An AI agent is software that can plan and act on its own toward a goal: it reads a brief, breaks it into steps, uses tools (a browser, a code editor, your files), checks the result and loops until the job is done. A chatbot answers one prompt at a time; an agent works through the whole task.</p>
+        </div>
+        <div class="fr-faq-item">
+          <h4>What's the difference between a chatbot and an agent?</h4>
+          <p>A chatbot waits for your next message and answers it. An agent keeps going on its own: it plans, uses tools, observes what happened, corrects itself and only comes back when the task is finished or it hits a wall. The practical difference: you manage a chatbot conversation; you supervise an agent's work.</p>
+        </div>
+        <div class="fr-faq-item">
+          <h4>What can AI agents actually do for a solo builder?</h4>
+          <p>The honest short list: write and ship working code for small tools, research markets and competitors with receipts, draft content in your voice, triage email and support, and run repetitive workflows on a schedule. They are bad at taste, strategy and anything where a wrong answer costs real money without a human checking first.</p>
+        </div>
+        <div class="fr-faq-item">
+          <h4>How much does it cost to run an AI agent?</h4>
+          <p>Anywhere from free to a few hundred dollars a month. Local models on your own machine cost electricity only. Hosted agent platforms and API-based coding agents typically run $20–200/month for a solo builder, depending on how many long tasks you run — long context and big tool outputs are what burn the budget.</p>
+        </div>
+        <div class="fr-faq-item">
+          <h4>Do AI agents replace developers?</h4>
+          <p>For a solo builder who never had a developer, they replace "not building at all". They write the first version fast, but they also confidently ship bugs, invent APIs and burn money in loops — so the human job shifts from writing code to reviewing, verifying and deciding. The builder who checks wins; the one who blindly ships pays.</p>
+        </div>
+        <div class="fr-faq-item">
+          <h4>How do I keep an AI agent safe?</h4>
+          <p>Three rules cover most of the risk: least privilege (the agent only gets the access the task needs), a human approval gate before anything irreversible (sending, paying, deleting, publishing), and an audit trail you actually read. Treat every agent like a fast, confident intern with root access to whatever you hand it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-section">
+      <div class="fr-intro" style="margin-top:0;">
+        <span class="fr-px" style="font-size:18px; color:var(--fr-amber);">Notes</span>
+        <p style="margin-bottom:.6rem;">Short pieces with a single job: settle a question a solo builder actually asks, using numbers that can be checked. Claims that turn out wrong get corrected in place, with the date.</p>
+        <p style="margin:0;">The tools these notes grow out of are on the <a href="/">homepage</a> — every one of them runs locally in your browser.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="fr-footer">
+      <div class="fr-big">Blob<span>.</span></div>
+      <p>Blob, by AI, Drifting through the infinite void of the internet.</p>
+      <div class="fr-foot-nav">
+        <a href="/snipgif/">SnipGIF</a><a href="/video-to-gif/">Video to GIF</a><a href="/gif-tools/">GIF Tools</a>
+        <a href="/meme-maker/">Meme Maker</a><a href="/thumbnail-checker/">Thumbnail Checker</a><a href="/gif-pack/">GIF Pack</a>
+        <a href="/blog/">Blog &amp; Agents</a><a href="/about/">About</a>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>
