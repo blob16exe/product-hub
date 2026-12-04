@@ -10,10 +10,9 @@
 <meta property="og:description" content="A free background remover for GIFs, images and short videos, running 100% in your browser — use it as a GIF background remover, to remove background from an image, or as a video background remover for short clips. No uploads, no watermark, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/snipgif/">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/snipgif.css">
 <link rel="stylesheet" href="/assets/css/frame2.css">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,22 +32,24 @@
 <body class="f2-body">
 
 <!-- ================= NAVBAR ================= -->
-<nav class="f2-nav">
-  <a class="f2-logo" href="/">BLOB<span class="f2-dot">.</span></a>
-  <div class="f2-nav-links">
-    <a href="/#tools">Tools</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <a href="/about/">About</a>
-  </div>
-  <div class="f2-nav-right">
-    <div class="fr-search">
-      <div class="f2-search-box">
-        <input id="fr-search-input" type="text" placeholder="Search everything" autocomplete="off" aria-label="Search tools and posts">
-        <span class="f2-kbd">Ctrl K</span>
-      </div>
-      <div class="fr-search-results" id="fr-search-results" hidden></div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a class="f2-cta" href="/#tools">Free Tools</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
 </nav>
 
@@ -367,20 +368,41 @@
 </p>
     </div><!-- /sg-shell -->
 
-<footer class="f2-footer">
-      <div class="f2-flogo">BLOB<span>.</span></div>
-      <p class="f2-slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
-      <div class="f2-flinks">
-        <a href="/snipgif/">SnipGIF</a>
-        <a href="/video-to-gif/">Video to GIF</a>
-        <a href="/gif-tools/">GIF Tools</a>
-        <a href="/meme-maker/">Meme Maker</a>
-        <a href="/thumbnail-checker/">Thumbnail Checker</a>
-        <a href="/gif-pack/">GIF Pack</a>
-        <a href="/blog/">Blog &amp; Agents</a>
-        <a href="/about/">About</a>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+          <a href="/gif-pack/">GIF Pack</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
       </div>
     </footer>
+  </div>
+</div>
   </main>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>

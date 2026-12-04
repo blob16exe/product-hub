@@ -8,17 +8,17 @@
 
 .tc-hero { text-align: center; padding: 2.2rem 0 1.2rem; }
 .tc-title {
-  font-family: "Press Start 2P", monospace; font-size: 1.85rem; line-height: 1.5;
+  font-family: "Jersey 25", monospace; font-size: 1.85rem; line-height: 1.5;
   color: #fff; margin: 0 0 1rem;
 }
 .tc-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #4fe3a5; margin: 0; }
 
 /* Panels */
 .tc-card {
-  border: 1px solid #263069; border-radius: 8px; background: #0d1433;
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
   padding: 1rem 1.1rem; margin-top: 1.2rem;
 }
-.tc-card-alt { background: #101736; }
+.tc-card-alt { background: #17171f; }
 .tc-step {
   font-family: "VT323", monospace; font-size: 1.3rem; color: #f0b35e;
   letter-spacing: .05em; margin: 0 0 .8rem; overflow: hidden;
@@ -34,9 +34,9 @@
 .tc-inputs { display: flex; gap: 1.2rem; }
 .tc-drop {
   flex: 0 0 340px; border: 2px dashed #2ee06f; border-radius: 10px;
-  background: #0a1130; padding: .7rem; text-align: center; cursor: pointer; outline: none;
+  background: #14141c; padding: .7rem; text-align: center; cursor: pointer; outline: none;
 }
-.tc-drop:hover, .tc-drop:focus-visible, .tc-drop.tc-dragging { background: #101736; border-color: #4fe3a5; }
+.tc-drop:hover, .tc-drop:focus-visible, .tc-drop.tc-dragging { background: #17171f; border-color: #4fe3a5; }
 .tc-drop img { width: 100%; display: block; border-radius: 6px; }
 .tc-drop-cta {
   font-family: "VT323", monospace; font-size: 1.5rem; color: #fff;
@@ -49,7 +49,7 @@
 .tc-fields { flex: 1; display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
 .tc-label { font-family: "VT323", monospace; font-size: 1.25rem; color: #fff; display: block; margin-bottom: .3rem; }
 .tc-input {
-  width: 100%; background: #0a1130; border: 1px solid #263069; border-radius: 6px;
+  width: 100%; background: #14141c; border: 1px solid #23232c; border-radius: 6px;
   color: var(--text); font-size: 1rem; padding: .55rem .7rem;
   font-family: var(--sans);
 }
@@ -64,14 +64,14 @@
   padding: .6rem .9rem; margin: .8rem 0 0;
 }
 .tc-check-btn {
-  font-family: "Press Start 2P", monospace; font-size: .85rem; line-height: 1.6;
+  font-family: "Jersey 25", monospace; font-size: .85rem; line-height: 1.6;
   display: block; width: 100%; margin-top: 1.1rem; padding: 1rem; text-align: center;
   background: #f0b35e; color: #141414; border: none; border-radius: 10px; cursor: pointer;
 }
 .tc-check-btn:hover { background: #ffc478; }
 
 /* Step 2 — preview surfaces */
-.tc-surface { border: 1px solid #263069; border-radius: 8px; margin-top: 1rem; padding: 1rem 1.1rem 1.2rem; }
+.tc-surface { border: 1px solid #23232c; border-radius: 8px; margin-top: 1rem; padding: 1rem 1.1rem 1.2rem; }
 .tc-surface-dark { background: #0f0f0f; }
 .tc-surface-light { background: #ffffff; color: #0f0f0f; }
 .tc-surface-head {
@@ -95,7 +95,7 @@
 .tc-pv-placeholder {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-family: "VT323", monospace; font-size: 1.3rem; letter-spacing: .08em;
-  color: #6b76a8; background: #171129; text-align: center; padding: .4rem;
+  color: #6b76a8; background: #14141c; text-align: center; padding: .4rem;
 }
 .tc-pv-placeholder-sm { font-size: 1rem; }
 .tc-yt-badge {
@@ -140,7 +140,7 @@
 .tc-score { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; float: right; }
 .tc-score b { color: #2ee06f; } .tc-score i { color: #f0b35e; font-style: normal; }
 .tc-checks-empty { color: var(--muted); line-height: 1.55; margin: .2rem 0; }
-.tc-check { display: flex; gap: .9rem; align-items: flex-start; padding: .65rem 0; border-top: 1px solid #263069; }
+.tc-check { display: flex; gap: .9rem; align-items: flex-start; padding: .65rem 0; border-top: 1px solid #23232c; }
 .tc-check:first-child { border-top: none; }
 .tc-chip {
   flex: 0 0 74px; text-align: center; font-family: "VT323", monospace; font-size: 1.1rem;
@@ -153,10 +153,10 @@
 
 /* Step 4 — stress strip */
 .tc-stress { display: flex; gap: 1rem; }
-.tc-tile { flex: 1; border: 1px solid #263069; border-radius: 8px; background: #0a1130; padding: .8rem; text-align: center; min-width: 0; }
+.tc-tile { flex: 1; border: 1px solid #23232c; border-radius: 8px; background: #14141c; padding: .8rem; text-align: center; min-width: 0; }
 .tc-tile-stage {
   min-height: 120px; display: flex; align-items: center; justify-content: center;
-  background: #11142a; border-radius: 6px; overflow: hidden;
+  background: #101016; border-radius: 6px; overflow: hidden;
 }
 .tc-tile-stage canvas { display: block; width: 100%; height: auto; }
 .tc-tile-label { font-family: "VT323", monospace; font-size: 1.2rem; color: #fff; margin: .6rem 0 .1rem; }
@@ -164,7 +164,7 @@
 
 /* Crosslink + story */
 .tc-crosslink {
-  margin-top: 1.4rem; border: 1px dashed #263069; border-radius: 8px;
+  margin-top: 1.4rem; border: 1px dashed #23232c; border-radius: 8px;
   padding: .8rem 1rem; text-align: center;
   font-family: "VT323", monospace; font-size: 1.2rem; color: var(--muted); letter-spacing: .03em;
 }
@@ -179,7 +179,7 @@
 }
 
 /* Footer (same shape as sibling tool pages) */
-footer { border-top: 1px solid #263069; margin-top: 2rem; }
+footer { border-top: 1px solid #23232c; margin-top: 2rem; }
 footer .wrap { display: flex; gap: 1.2rem; padding-top: 1rem; padding-bottom: 1.4rem; font-size: .9rem; color: var(--muted); flex-wrap: wrap; }
 footer a { color: var(--muted); text-decoration: none; }
 footer .spacer { margin-left: auto; }

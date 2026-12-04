@@ -11,17 +11,17 @@
 
 .mm-hero { text-align: center; padding: 2.2rem 0 1.2rem; }
 .mm-title {
-  font-family: "Press Start 2P", monospace; font-size: 2rem; line-height: 1.5;
+  font-family: "Jersey 25", monospace; font-size: 2rem; line-height: 1.5;
   color: #fff; margin: 0 0 1rem;
 }
 .mm-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #4fe3a5; margin: 0; }
 
 .mm-drop {
-  border: 2px dashed #2ee06f; border-radius: 10px; background: #0d1433;
+  border: 2px dashed #2ee06f; border-radius: 10px; background: #14141c;
   text-align: center; padding: 2.4rem 1.2rem; margin: 1.4rem 0 .6rem;
   cursor: pointer; outline: none;
 }
-.mm-drop:hover, .mm-drop:focus-visible, .mm-drop.mm-dragging { background: #101736; border-color: #4fe3a5; }
+.mm-drop:hover, .mm-drop:focus-visible, .mm-drop.mm-dragging { background: #17171f; border-color: #4fe3a5; }
 .mm-drop-big { font-family: "VT323", monospace; font-size: 1.9rem; color: #fff; margin: 0 0 .3rem; }
 .mm-drop-sub { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .3rem; }
 .mm-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #2ee06f; margin: 0; }
@@ -37,7 +37,7 @@
 .mm-tabs { display: flex; gap: .6rem; margin: 1.2rem 0 0; }
 .mm-tab {
   flex: 1; text-align: center; padding: .7rem .4rem; cursor: pointer;
-  border: 1px solid #263069; border-radius: 10px; background: #101736;
+  border: 1px solid #23232c; border-radius: 10px; background: #17171f;
   font-family: "VT323", monospace; font-size: 1.35rem; letter-spacing: .04em;
   color: var(--muted);
 }
@@ -47,7 +47,7 @@
 }
 .mm-tab:hover { color: #fff; }
 .mm-tab-on {
-  background: #1a2450; color: #f0b35e; border-color: #f0b35e;
+  background: #23232e; color: #f0b35e; border-color: #f0b35e;
   box-shadow: inset 0 0 0 1px #f0b35e;
 }
 .mm-tab-on small { color: #f0b35e; }
@@ -58,7 +58,7 @@
 }
 .mm-pack {
   text-align: left; cursor: pointer; padding: .7rem .8rem;
-  border: 1px solid #263069; border-radius: 10px; background: #101736;
+  border: 1px solid #23232c; border-radius: 10px; background: #17171f;
   color: var(--muted);
 }
 .mm-pack:hover { color: #fff; }
@@ -71,13 +71,13 @@
   display: block; font-family: "VT323", monospace; font-size: 1.05rem;
   color: var(--muted); margin-top: .2rem; line-height: 1.25;
 }
-.mm-pack-on { border-color: #f0b35e; background: #1a2450; box-shadow: inset 0 0 0 1px #f0b35e; }
+.mm-pack-on { border-color: #f0b35e; background: #23232e; box-shadow: inset 0 0 0 1px #f0b35e; }
 .mm-pack-on .mm-pack-name { color: #f0b35e; }
 .mm-pack-on .mm-pack-desc { color: #f0b35e; opacity: .85; }
 
 /* Controls */
 .mm-card {
-  border: 1px solid #263069; border-radius: 8px; background: #0d1433;
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
   padding: .9rem 1rem; margin-top: 1rem;
 }
 .mm-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .7rem; margin: .45rem 0; }
@@ -85,17 +85,17 @@
 .mm-grow { flex: 1 1 260px; }
 .mm-text {
   font-family: "VT323", monospace; font-size: 1.25rem; width: 100%;
-  background: #0a1130; color: var(--text); border: 1px solid #263069;
+  background: #14141c; color: var(--text); border: 1px solid #23232c;
   border-radius: 6px; padding: .35rem .6rem; margin-top: .2rem;
 }
 .mm-text:focus { outline: none; border-color: #2ee06f; }
 .mm-chip {
   font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
-  background: #0d1433; color: var(--muted); border: 1px solid #263069;
+  background: #14141c; color: var(--muted); border: 1px solid #23232c;
   border-radius: 999px; padding: .3rem .8rem;
 }
 .mm-chip:hover { color: #fff; }
-.mm-chip-on { color: #f0b35e; border-color: #f0b35e; background: #1a2450; }
+.mm-chip-on { color: #f0b35e; border-color: #f0b35e; background: #23232e; }
 .mm-slider { accent-color: #f0b35e; width: 160px; vertical-align: middle; }
 .mm-val { font-family: "VT323", monospace; font-size: 1.25rem; color: #f0b35e; min-width: 3em; }
 .mm-note { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin: .45rem 0 0; line-height: 1.45; }
@@ -110,7 +110,7 @@
 
 /* Free sticker rows */
 .mm-sticker {
-  border: 1px solid #263069; border-radius: 8px; background: #0a1130;
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
   padding: .6rem .8rem; margin-bottom: .6rem; cursor: pointer;
 }
 .mm-sticker-on { border-color: #f0b35e; box-shadow: inset 0 0 0 1px #f0b35e; }
@@ -127,20 +127,20 @@
 
 /* Preview + result stages */
 .mm-stage-card {
-  border: 1px solid #263069; border-radius: 8px; background: #0d1433;
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
   padding: .9rem 1rem; margin-top: 1.2rem;
 }
 .mm-panel-label { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .6rem; }
 .mm-label-after { color: #4fe3a5; }
 .mm-stage {
-  border-radius: 8px; background: #11142a; min-height: 200px;
+  border-radius: 8px; background: #101016; min-height: 200px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .mm-stage canvas { max-width: 100%; height: auto; display: block; touch-action: none; }
 .mm-stage img { max-width: 100%; max-height: 420px; display: block; }
 
 .mm-export {
-  font-family: "Press Start 2P", monospace; font-size: .85rem; line-height: 1.6;
+  font-family: "Jersey 25", monospace; font-size: .85rem; line-height: 1.6;
   display: block; width: 100%; margin: 1.2rem 0 0; padding: 1rem 1.2rem;
   text-align: center; cursor: pointer;
   background: #f0b35e; color: #141414; border: none; border-radius: 10px;
@@ -151,12 +151,12 @@
 .mm-progress-wrap { margin: 1.2rem 0 0; }
 .mm-progress-text { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0 0 .45rem; }
 .mm-progress {
-  height: 20px; border: 1px solid #263069; border-radius: 4px;
-  background: #0d1433; overflow: hidden;
+  height: 20px; border: 1px solid #23232c; border-radius: 4px;
+  background: #14141c; overflow: hidden;
 }
 .mm-progress-bar {
   height: 100%; width: 0%;
-  background: repeating-linear-gradient(90deg, #f0b35e 0 14px, #0d1433 14px, #0d1433 18px);
+  background: repeating-linear-gradient(90deg, #f0b35e 0 14px, #14141c 14px, #14141c 18px);
   transition: width .2s;
 }
 
