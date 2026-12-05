@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images to GIF — turn a set of photos into one looping GIF, free in your browser | Blob</title>
+<meta name="description" content="Free images to GIF maker that runs 100% in your browser: drop PNG, JPG or WebP photos, drag them into order, set the delay, width, fade and loop, and download a looping GIF. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/images-to-gif/">
+<meta property="og:title" content="Images to GIF — a handful of photos in, one looping GIF out, free in your browser">
+<meta property="og:description" content="Drop PNG, JPG or WebP photos, drag them into order, set the delay and loop, and download a looping GIF. Runs 100% in your browser: no uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/images-to-gif/">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/img2gif.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Images to GIF",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free images to GIF maker that runs 100% in the browser: drop PNG, JPG or WebP photos, drag them into order, set the delay, width, fade and loop, and download a looping GIF. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / images-to-gif</p>
+
+<section class="ig-hero">
+  <h1 class="ig-title">IMAGES TO GIF</h1>
+  <p class="ig-tagline">A HANDFUL OF PHOTOS IN, ONE LOOPING GIF OUT — FREE, IN YOUR BROWSER</p>
+</section>
+
+<div id="ig-drop" class="ig-drop" tabindex="0" role="button" aria-label="Drop images here, or press Enter to browse">
+  <p class="ig-drop-big">DROP IMAGES HERE</p>
+  <p class="ig-drop-sub">or click to browse — PNG, JPG or WebP, as many as you like</p>
+  <p class="ig-drop-note">Your files never leave your device.</p>
+  <input type="file" id="ig-file-input" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+</div>
+
+<p id="ig-error" class="ig-error" role="alert" hidden></p>
+
+<div id="ig-workspace" hidden>
+  <div class="ig-qhead">
+    <h3>YOUR IMAGES</h3><span id="ig-count">0 loaded — the GIF plays them in this order</span>
+  </div>
+  <div id="ig-grid" class="ig-grid"></div>
+  <p class="ig-qnote"><b>Drag to reorder</b> — grab any image and drop it where it belongs. Mixed sizes are fine: every frame is fitted to the output width below and centered on a transparent canvas.</p>
+
+  <div class="ig-optrow">
+    <div class="ig-optgroup">
+      <span class="ig-optlabel">DELAY PER IMAGE:</span>
+      <input type="range" id="ig-delay-range" min="100" max="3000" step="50" value="500" aria-label="Delay per image in milliseconds">
+      <input type="number" id="ig-delay-num" class="ig-delay-num" value="500" min="100" max="10000" step="50" aria-label="Delay per image in milliseconds (number)">
+      <span>ms</span>
+    </div>
+    <div class="ig-optgroup" role="group" aria-label="Delay presets">
+      <button type="button" class="ig-chip ig-delay-chip" data-ms="200">200</button>
+      <button type="button" class="ig-chip ig-delay-chip ig-chip-on" data-ms="500">500</button>
+      <button type="button" class="ig-chip ig-delay-chip" data-ms="1000">1000</button>
+      <button type="button" class="ig-chip ig-delay-chip" data-ms="2000">2000</button>
+      <span class="ig-optlabel">ms presets</span>
+    </div>
+  </div>
+
+  <div class="ig-optrow">
+    <div class="ig-optgroup" role="radiogroup" aria-label="Output width">
+      <span class="ig-optlabel">OUTPUT WIDTH:</span>
+      <button type="button" class="ig-chip ig-w" data-w="320" role="radio" aria-checked="false">320</button>
+      <button type="button" class="ig-chip ig-w ig-chip-on" data-w="480" role="radio" aria-checked="true">480</button>
+      <button type="button" class="ig-chip ig-w" data-w="640" role="radio" aria-checked="false">640</button>
+      <button type="button" class="ig-chip ig-w" data-w="orig" role="radio" aria-checked="false">ORIGINAL</button>
+    </div>
+    <div class="ig-optgroup" role="radiogroup" aria-label="Transition">
+      <span class="ig-optlabel">TRANSITION:</span>
+      <button type="button" class="ig-chip ig-tr ig-chip-on" data-tr="none" role="radio" aria-checked="true">NONE</button>
+      <button type="button" class="ig-chip ig-tr" data-tr="fade" role="radio" aria-checked="false">FADE</button>
+    </div>
+    <div class="ig-optgroup" role="radiogroup" aria-label="Loop">
+      <span class="ig-optlabel">LOOP:</span>
+      <button type="button" class="ig-chip ig-loop ig-chip-on" data-loop="forever" role="radio" aria-checked="true">FOREVER</button>
+      <button type="button" class="ig-chip ig-loop" data-loop="once" role="radio" aria-checked="false">ONCE</button>
+    </div>
+  </div>
+
+  <div class="ig-pvhead">
+    <h3>PREVIEW</h3><span id="ig-pv-note">—</span>
+  </div>
+  <div class="ig-pvframe">
+    <canvas id="ig-pv-canvas" width="480" height="270"></canvas>
+    <span class="ig-pv-chip">SHOWING <b id="ig-pv-pos">1 / 1</b></span>
+  </div>
+  <div id="ig-strip" class="ig-strip"></div>
+
+  <div id="ig-progress-wrap" class="ig-progress-wrap" hidden>
+    <p id="ig-progress-text" class="ig-progress-text">Working…</p>
+    <div class="ig-progress"><div id="ig-progress-bar" class="ig-progress-bar"></div></div>
+  </div>
+
+  <div class="ig-create-wrap">
+    <button type="button" id="ig-create" class="ig-create-btn">CREATE GIF</button>
+    <p id="ig-estimate" class="ig-estimate">Add at least 2 images to make a GIF.</p>
+  </div>
+
+  <div id="ig-result" class="ig-result" hidden>
+    <p id="ig-result-label" class="ig-result-label">YOUR GIF — …</p>
+    <div class="ig-result-stage">
+      <img id="ig-result-img" alt="Your generated GIF">
+    </div>
+    <div class="ig-result-dl">
+      <button type="button" id="ig-download" class="ig-create-btn">DOWNLOAD GIF</button>
+    </div>
+  </div>
+</div>
+
+<div class="ig-crosslink">STARTING FROM A VIDEO INSTEAD? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · RESIZE, REVERSE OR COMPRESS IT AFTER? <a href="/gif-tools/">GIF TOOLS &#10148;</a> · ADD ANIMATED TEXT ON TOP? <a href="/meme-maker/">MEME MAKER &#10148;</a></div>
+
+<section class="card ig-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="ig-howto">
+    <li><strong>Drop your images.</strong> PNG, JPG or WebP — product shots, screenshots, frames, anything. Nothing is uploaded.</li>
+    <li><strong>Put them in order.</strong> Drag the thumbnails around; the numbers show the play order. Remove a dud with the × button.</li>
+    <li><strong>Set the pace.</strong> One delay for every image, from a snappy 200 ms flip-book to a slow 2 s slideshow, plus fade if you want it soft.</li>
+    <li><strong>Pick a width and loop.</strong> 480 px is the sweet spot for chats and posts; loop forever, or play once and stop.</li>
+    <li><strong>Create the GIF.</strong> The frames are stitched together on your own machine — watch the preview, then download.</li>
+  </ol>
+</section>
+
+<section class="card ig-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>Mixed sizes share one canvas. Every image is fitted to the output width and centered; with ORIGINAL each image keeps its natural size and the canvas takes the largest width and height in the set. Space around a smaller image stays transparent.</li>
+    <li>Fades are simple crossfades — four blended frames between each pair of images (and back to the first when the GIF loops forever). GIF transparency is one-bit, so blends are soft rather than cinematic.</li>
+    <li>GIF stores delays in hundredths of a second. The tool rounds each frame's delay and carries the leftover into the next frame, so the total loop time stays honest even when a single frame is off by a few milliseconds.</li>
+    <li>One palette of 256 colors per frame — that is the GIF format, not a shortcut. Photos with very smooth gradients may band a little.</li>
+    <li>Everything runs on your device, so a tall stack of huge photos will take a moment to stitch. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="ig-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+          <a href="/images-to-gif/">Images to GIF</a>
+          <a href="/screen-recorder/">Screen Recorder</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/img2gif.js"></script>
+</body>
+</html>

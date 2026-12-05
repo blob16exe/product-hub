@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Recorder — record your screen and save the clip, free in your browser | Blob</title>
+<meta name="description" content="Free screen recorder that runs 100% in your browser: record a screen, window or tab with microphone or system audio, watch it back, download the WebM, or send it straight to Video to GIF. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/screen-recorder/">
+<meta property="og:title" content="Screen Recorder — record your screen, save the clip, free in your browser">
+<meta property="og:description" content="Record a screen, window or tab with microphone or system audio — watch it back, download the WebM, or send it straight to Video to GIF. Runs 100% in your browser: no uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/screen-recorder/">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/screenrec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Screen Recorder",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free screen recorder that runs 100% in your browser: record a screen, window or tab with microphone or system audio, watch it back, download the WebM, or send it straight to Video to GIF. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / screen-recorder</p>
+
+<section class="sr-hero">
+  <h1 class="sr-title">SCREEN RECORDER</h1>
+  <p class="sr-tagline">RECORD YOUR SCREEN, SAVE THE CLIP — FREE, IN YOUR BROWSER</p>
+</section>
+
+<div class="sr-stage" id="sr-stage" aria-label="Recording preview — a browser window, ready to record">
+  <span class="sr-rec-chip" id="sr-rec-chip"><span class="sr-rec-dot"></span><span id="sr-rec-time">REC 00:00</span></span>
+  <span class="sr-q-chip" id="sr-q-chip">1080P</span>
+  <div class="sr-fakewin" id="sr-fakewin">
+    <div class="sr-fw-bar">
+      <span class="sr-fw-dot" style="background:#ff5f57"></span>
+      <span class="sr-fw-dot" style="background:#febc2e"></span>
+      <span class="sr-fw-dot" style="background:#28c840"></span>
+      <span class="sr-fw-url">localhost:3000 — my-product-demo</span>
+    </div>
+    <div class="sr-fw-body">
+      <div class="sr-fw-side">
+        <div class="sr-sf sr-sf-on" style="width:82%"></div>
+        <div class="sr-sf" style="width:64%"></div>
+        <div class="sr-sf" style="width:74%"></div>
+        <div class="sr-sf" style="width:52%"></div>
+        <div class="sr-sf" style="width:68%"></div>
+        <div class="sr-sf" style="width:44%"></div>
+      </div>
+      <div class="sr-fw-code">
+        <div class="sr-cl"><span class="sr-seg sr-c-pink" style="width:52px"></span><span class="sr-seg sr-c-sky" style="width:96px"></span><span class="sr-seg sr-c-gray" style="width:34px"></span><span class="sr-seg sr-c-green" style="width:120px"></span></div>
+        <div class="sr-cl" style="margin-left:26px"><span class="sr-seg sr-c-amber" style="width:74px"></span><span class="sr-seg sr-c-dim" style="width:150px"></span><span class="sr-seg sr-c-sky" style="width:58px"></span></div>
+        <div class="sr-cl" style="margin-left:26px"><span class="sr-seg sr-c-teal" style="width:110px"></span><span class="sr-seg sr-c-gray" style="width:30px"></span><span class="sr-seg sr-c-pink" style="width:66px"></span><span class="sr-seg sr-c-dim" style="width:88px"></span></div>
+        <div class="sr-cl"><span class="sr-seg sr-c-sky" style="width:64px"></span><span class="sr-seg sr-c-green" style="width:132px"></span><span class="sr-seg sr-c-gray" style="width:34px"></span></div>
+        <div class="sr-cl" style="margin-left:26px"><span class="sr-seg sr-c-dim" style="width:96px"></span><span class="sr-seg sr-c-amber" style="width:82px"></span><span class="sr-seg sr-c-teal" style="width:54px"></span></div>
+        <div class="sr-cl"><span class="sr-seg sr-c-pink" style="width:44px"></span><span class="sr-seg sr-c-dim" style="width:170px"></span></div>
+        <div class="sr-cl" style="margin-left:26px"><span class="sr-seg sr-c-green" style="width:92px"></span><span class="sr-seg sr-c-sky" style="width:70px"></span><span class="sr-seg sr-c-gray" style="width:28px"></span><span class="sr-seg sr-c-amber" style="width:104px"></span></div>
+        <div class="sr-cl"><span class="sr-seg sr-c-gray" style="width:36px"></span><span class="sr-seg sr-c-dim" style="width:120px"></span><span class="sr-seg sr-c-teal" style="width:76px"></span></div>
+      </div>
+    </div>
+  </div>
+  <video id="sr-live" class="sr-live" muted autoplay playsinline hidden></video>
+</div>
+<p class="sr-stage-cap">This frame is what your recording will look like — a whole screen, one window, or a single tab.</p>
+
+<div class="sr-rec-wrap">
+  <button type="button" id="sr-rec-btn" class="sr-rec-btn"><span class="sr-rec-dot"></span><span id="sr-rec-label">START RECORDING</span></button>
+  <p class="sr-rec-note">Your browser will ask which screen, window or tab to share — <b>Blob never sees anything until you pick it, and the recording never leaves your machine.</b></p>
+</div>
+<p id="sr-error" class="sr-error" role="alert" hidden></p>
+
+<div class="sr-optrow">
+  <div class="sr-optgroup">
+    <span class="sr-optlabel">RECORD AUDIO:</span>
+    <span class="sr-optname">MICROPHONE</span>
+    <button type="button" id="sr-mic-toggle" class="sr-toggle on" role="switch" aria-checked="true" aria-label="Microphone"><span class="sr-knob"></span></button>
+    <span class="sr-tog-state" id="sr-mic-state"><b>ON</b></span>
+  </div>
+  <div class="sr-optgroup">
+    <span class="sr-optname">SYSTEM AUDIO</span>
+    <button type="button" id="sr-sys-toggle" class="sr-toggle" role="switch" aria-checked="false" aria-label="System audio"><span class="sr-knob"></span></button>
+    <span class="sr-tog-state" id="sr-sys-state">OFF</span>
+  </div>
+  <div class="sr-optgroup">
+    <span class="sr-optlabel">QUALITY:</span>
+    <button type="button" class="sr-chip sr-q" data-q="720">720P</button>
+    <button type="button" class="sr-chip sr-q sr-chip-on" data-q="1080">1080P</button>
+  </div>
+</div>
+
+<div id="sr-after" hidden>
+  <div class="sr-after-head">
+    <h3>YOUR LAST RECORDING</h3><span>this is what you get when you hit stop</span>
+  </div>
+  <div class="sr-player">
+    <video id="sr-player" controls playsinline></video>
+  </div>
+  <div class="sr-exp-row">
+    <button type="button" id="sr-download" class="sr-dl-btn">DOWNLOAD WEBM</button>
+    <button type="button" id="sr-send" class="sr-send-btn">SEND TO VIDEO-TO-GIF &#10148;</button>
+  </div>
+  <p id="sr-file-info" class="sr-exp-note"></p>
+  <p id="sr-send-status" class="sr-exp-note"></p>
+</div>
+
+<div class="sr-crosslink">TURN THE CLIP INTO A GIF? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · NEED JUST ONE FRAME FROM IT? <a href="/video-frame-grabber/">VIDEO FRAME GRABBER &#10148;</a> · CUT A BACKGROUND OUT? <a href="/snipgif/">SNIPGIF &#10148;</a></div>
+
+<section class="card sr-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="sr-howto">
+    <li><strong>Choose your sound and quality.</strong> Mic on if you are narrating; system audio captures what the tab itself plays.</li>
+    <li><strong>Hit Start Recording.</strong> Your browser — not this page — asks what to share: a whole screen, one window, or one tab. Nothing is captured before you pick.</li>
+    <li><strong>Do the thing.</strong> Demo the product, walk through the bug, play the clip. The timer in the corner keeps count.</li>
+    <li><strong>Stop, then watch it back.</strong> The recording plays right here so you can check it before saving anything.</li>
+    <li><strong>Download it, or GIF it.</strong> Save the WebM as-is, or send it straight to Video to GIF and trim the best seconds into a loop.</li>
+  </ol>
+</section>
+
+<section class="card sr-story" id="honest-limits">
+  <h3 style="margin-top:0">Honest limits</h3>
+  <ul>
+    <li><strong>The recording is a WebM</strong> — that is the format your browser records natively. Most players and editors accept it; the GIF route above sidesteps it entirely.</li>
+    <li><strong>Desktop Chrome or Edge work best.</strong> Other browsers may record video only, or not offer screen capture at all.</li>
+    <li><strong>System audio depends on what you share</strong> — sharing a tab can carry its sound; sharing a window usually cannot. The mic toggle always works.</li>
+  </ul>
+</section>
+
+<p class="sr-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+          <a href="/images-to-gif/">Images to GIF</a>
+          <a href="/screen-recorder/">Screen Recorder</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/screenrec.js"></script>
+</body>
+</html>

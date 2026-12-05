@@ -120,16 +120,42 @@ function loadFile(file) {
   state.fileSize = file.size;
 }
 
+var metaResolved = false;
+
 video.addEventListener("loadedmetadata", function () {
-  state.duration = video.duration || 0;
   state.vWidth = video.videoWidth || 0;
   state.vHeight = video.videoHeight || 0;
-  if (!state.duration || !isFinite(state.duration)) {
-    showError("This browser could not read that video's length. It may use a codec the browser cannot play — re-export it as MP4 and try again.");
-    fileInfo.hidden = true;
-    workspace.hidden = true;
+  metaResolved = false;
+  if (video.duration && isFinite(video.duration)) {
+    finishMeta(video.duration);
     return;
   }
+  /* MediaRecorder WebM files (e.g. clips sent from Screen Recorder)
+   * carry no duration metadata, so the browser reports Infinity.
+   * Seeking far past the end once forces it to compute the real
+   * duration, which then arrives via durationchange. */
+  var srcAtTime = state.objectUrl;
+  var onDur = function () {
+    if (video.duration && isFinite(video.duration)) {
+      video.removeEventListener("durationchange", onDur);
+      finishMeta(video.duration);
+    }
+  };
+  video.addEventListener("durationchange", onDur);
+  try { video.currentTime = Number.MAX_SAFE_INTEGER; } catch (e) {}
+  setTimeout(function () {
+    video.removeEventListener("durationchange", onDur);
+    if (!metaResolved && state.objectUrl === srcAtTime) {
+      showError("This browser could not read that video's length. It may use a codec the browser cannot play — re-export it as MP4 and try again.");
+      fileInfo.hidden = true;
+      workspace.hidden = true;
+    }
+  }, 5000);
+});
+
+function finishMeta(dur) {
+  metaResolved = true;
+  state.duration = dur;
   state.start = 0;
   state.end = state.duration;
   var clamped = false;
@@ -143,7 +169,7 @@ video.addEventListener("loadedmetadata", function () {
   workspace.hidden = false;
   setSelection(state.start, state.end, clamped);
   video.currentTime = state.start;
-});
+}
 
 video.addEventListener("error", function () {
   if (!video.src) return;
@@ -472,13 +498,38 @@ sendBtn.addEventListener("click", async function () {
   }
 });
 
-/* ---------------- Incoming handoff (from the homepage Universal Drop) ----------------
- * The homepage stores a dropped file in IndexedDB ("blob-tools" /
- * "handoff" / "snipgif-incoming") and navigates here. If a fresh entry
- * (under 10 minutes old) is waiting, clear it and feed the blob into the
- * normal loadFile flow like any dropped video. Same mechanism SnipGIF uses.
+/* ---------------- Incoming handoff (homepage Universal Drop + Screen Recorder) ----------------
+ * Two senders stash a file in IndexedDB ("blob-tools" / "handoff") and
+ * navigate here: the homepage Universal Drop under "snipgif-incoming",
+ * and the Screen Recorder page under "video-to-gif-incoming" (its
+ * SEND TO VIDEO-TO-GIF button). If a fresh entry (under 10 minutes old)
+ * is waiting under either key, clear it and feed the blob into the
+ * normal loadFile flow like any dropped video. The Screen Recorder key
+ * is checked first so an explicit send wins over an older routed drop.
  * Best-effort: any failure is silent and changes nothing else. */
 (function () {
+  var KEYS = ["video-to-gif-incoming", "snipgif-incoming"];
+  function takeNext(db, i) {
+    if (i >= KEYS.length) { db.close(); return; }
+    var key = KEYS[i];
+    var tx = db.transaction("handoff", "readwrite");
+    var store = tx.objectStore("handoff");
+    var getReq = store.get(key);
+    getReq.onsuccess = function () {
+      var entry = getReq.result;
+      var fresh = entry && entry.blob && entry.ts &&
+        (Date.now() - entry.ts <= 10 * 60 * 1000);
+      if (!entry) { takeNext(db, i + 1); return; }
+      store.delete(key);
+      tx.oncomplete = function () { db.close(); };
+      if (!fresh) return;
+      var file = new File([entry.blob], entry.name || "routed.mp4", {
+        type: entry.blob.type || "video/mp4"
+      });
+      loadFile(file);
+    };
+    getReq.onerror = function () { try { db.close(); } catch (e) {} };
+  }
   try {
     var req = indexedDB.open("blob-tools", 1);
     req.onupgradeneeded = function () {
@@ -490,21 +541,7 @@ sendBtn.addEventListener("click", async function () {
     req.onsuccess = function () {
       var db = req.result;
       if (!db.objectStoreNames.contains("handoff")) { db.close(); return; }
-      var tx = db.transaction("handoff", "readwrite");
-      var store = tx.objectStore("handoff");
-      var getReq = store.get("snipgif-incoming");
-      getReq.onsuccess = function () {
-        var entry = getReq.result;
-        store.delete("snipgif-incoming");
-        tx.oncomplete = function () { db.close(); };
-        if (!entry || !entry.blob || !entry.ts) return;
-        if (Date.now() - entry.ts > 10 * 60 * 1000) return;
-        var file = new File([entry.blob], entry.name || "routed.mp4", {
-          type: entry.blob.type || "video/mp4"
-        });
-        loadFile(file);
-      };
-      getReq.onerror = function () { try { db.close(); } catch (e) {} };
+      takeNext(db, 0);
     };
   } catch (e) { /* handoff is best-effort */ }
 })();

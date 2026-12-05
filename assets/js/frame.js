@@ -21,6 +21,8 @@
     { slug: "video-frame-grabber", name: "Video Frame Grabber", url: "/video-frame-grabber/", color: "#ff8f6b", pill: "PNG", keys: "video frame grabber capture frame from video grab still screenshot thumbnail sharpest best frames" },
     { slug: "meme-maker", name: "Meme Maker", url: "/meme-maker/", color: "#ff9ec7", pill: "9 FX", keys: "meme caption text effect gif image sticker glitch neon comic" },
     { slug: "thumbnail-checker", name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", pill: "YT", keys: "youtube thumbnail preview checker title sizes" },
+    { slug: "images-to-gif", name: "Images to GIF", url: "/images-to-gif/", color: "#c8e86b", pill: "GIF", keys: "images to gif slideshow photos pictures png jpg webp make gif from images photo gif maker" },
+    { slug: "screen-recorder", name: "Screen Recorder", url: "/screen-recorder/", color: "#ff5d5d", pill: "REC", keys: "screen recorder record screen capture video webm browser recording screencast demo" },
   ];
   var POSTS = [
     { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
@@ -258,7 +260,8 @@
   }
 
   /* ---------------- IndexedDB handoff (same as Video to GIF) ---------------- */
-  function handoffPut(blob, name) {
+  function handoffPut(blob, name, key) {
+    var storeKey = key || "snipgif-incoming";
     return new Promise(function (resolve, reject) {
       var req = indexedDB.open("blob-tools", 1);
       req.onupgradeneeded = function () {
@@ -271,7 +274,7 @@
         var db = req.result;
         try {
           var tx = db.transaction("handoff", "readwrite");
-          tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, "snipgif-incoming");
+          tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, storeKey);
           tx.oncomplete = function () { db.close(); resolve(); };
           tx.onerror = function () { db.close(); reject(tx.error); };
         } catch (e) {
