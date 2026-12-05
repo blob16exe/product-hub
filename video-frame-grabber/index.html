@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Frame Grabber — capture a frame from any video as a full-quality PNG | Blob</title>
+<meta name="description" content="Free video frame grabber that runs 100% in your browser: drop a video, step to the exact moment and capture the frame as a PNG at the video's original resolution — plus a Suggest mode that finds the 3 sharpest frames for you. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/video-frame-grabber/">
+<meta property="og:title" content="Video Frame Grabber — capture a perfect still from any video, free in your browser">
+<meta property="og:description" content="Scrub to the moment, step frame by frame, capture a full-resolution PNG — or let the built-in scanner find the 3 sharpest frames in the video. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/video-frame-grabber/">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/vidgrab.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video Frame Grabber",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free video frame grabber that runs 100% in the browser: load an MP4, WebM or MOV, scrub and step frame by frame, and capture any frame as a PNG at the video's original resolution. A Suggest mode scans the video and picks the three sharpest, best-lit frames by measured sharpness and brightness. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<p class="breadcrumb"><a href="/">home</a> / video-frame-grabber</p>
+
+<section class="vg-hero">
+  <h1 class="vg-title">VIDEO FRAME GRABBER</h1>
+  <p class="vg-tagline">PULL A PERFECT STILL FROM ANY VIDEO — FULL-QUALITY PNG</p>
+</section>
+
+<div id="vg-drop" class="vg-drop" tabindex="0" role="button" aria-label="Drop a video file here, or press Enter to browse">
+  <p class="vg-drop-big">DROP A VIDEO HERE</p>
+  <p class="vg-drop-sub">MP4, WebM or MOV — or click to browse</p>
+  <p class="vg-drop-note">Your files never leave your device.</p>
+  <input type="file" id="vg-file-input" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden>
+</div>
+<p id="vg-error" class="vg-error" role="alert" hidden></p>
+
+<div id="vg-workspace" hidden>
+  <div class="vg-player">
+    <video id="vg-video" playsinline preload="auto"></video>
+    <button type="button" id="vg-playbtn" class="vg-playbtn" aria-label="Play or pause the video"></button>
+    <div class="vg-player-bar"><span class="vg-ptime" id="vg-ptime">00:00.00 / 00:00.00</span><span class="vg-pframe" id="vg-pframe">FRAME 0 OF 0</span></div>
+  </div>
+  <p class="vg-fileinfo" id="vg-fileinfo">—</p>
+
+  <div class="vg-scrub">
+    <span class="vg-slabel">TIME:</span>
+    <input type="range" id="vg-seek" min="0" max="1000" value="0" step="1" aria-label="Seek through the video">
+    <span class="vg-stime" id="vg-stime">00:00.00</span>
+    <div class="vg-stepbtns">
+      <button type="button" class="vg-chip" id="vg-step-back">&#9664; FRAME</button>
+      <button type="button" class="vg-chip" id="vg-step-fwd">FRAME &#9654;</button>
+    </div>
+  </div>
+
+  <div class="vg-actions">
+    <button type="button" id="vg-capture" class="vg-capture-btn">Capture frame</button>
+    <button type="button" id="vg-suggest" class="vg-suggest-btn">Suggest 3 best frames</button>
+  </div>
+  <p class="vg-capture-note">Capture exports the exact frame as a <b>PNG at the video's original resolution</b> — no re-encode, no quality loss.<span id="vg-capture-note-extra" hidden> Suggest scans the whole video and picks the sharpest, best-lit moments it can measure.</span></p>
+
+  <div id="vg-suggest-progress-wrap" class="vg-progress-wrap" hidden>
+    <p id="vg-suggest-progress-text" class="vg-progress-text">Scanning…</p>
+    <div class="vg-progress"><div id="vg-suggest-progress-bar" class="vg-progress-bar"></div></div>
+    <button type="button" id="vg-suggest-cancel" class="vg-chip vg-cancel-btn">Cancel scan</button>
+  </div>
+
+  <div id="vg-suggest-wrap" class="vg-suggest-wrap" hidden>
+    <div class="vg-suggest-head">
+      <h3>SUGGESTED — THE SHARPEST MOMENTS</h3>
+    </div>
+    <p class="vg-suggest-note">Picked by sharpness and light measured from the video itself — each candidate frame is scored on edge detail (Laplacian variance) and average brightness, and near-duplicate frames are penalised. This is measurement, not an AI reading the content: it finds crisp, well-lit moments, not necessarily the funniest face.</p>
+    <div id="vg-sgrid" class="vg-sgrid"></div>
+  </div>
+
+  <div id="vg-caps-wrap" hidden>
+    <div class="vg-caps-head">
+      <h3>CAPTURED</h3><span id="vg-caps-note">0 stills from this video</span>
+      <button type="button" class="btn ghost vg-all" id="vg-download-all">Download all (ZIP)</button>
+    </div>
+    <div id="vg-cgrid" class="vg-cgrid"></div>
+  </div>
+</div>
+
+<div class="vg-crosslink">TURN THE CLIP INTO A GIF INSTEAD? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · CHECK A THUMBNAIL BEFORE POSTING? <a href="/thumbnail-checker/">THUMBNAIL CHECKER &#10148;</a> · NEED EVERY FRAME OF A GIF? <a href="/gif-frame-extractor/">GIF FRAME EXTRACTOR &#10148;</a></div>
+
+<section class="card vg-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="vg-howto">
+    <li><strong>Drop one video.</strong> MP4, WebM or MOV. Nothing is uploaded — the video plays and is read right here, on your machine.</li>
+    <li><strong>Find the moment.</strong> Drag the time slider, then step one frame at a time with the FRAME buttons until the exact instant is on screen.</li>
+    <li><strong>Hit CAPTURE FRAME.</strong> The frame is saved as a PNG at the video's original resolution — the pixels come straight out of the video, never re-encoded.</li>
+    <li><strong>Or let the scanner look.</strong> SUGGEST 3 BEST FRAMES samples the whole video, scores every sample for sharpness and light, and hands you the three crispest moments it finds — each one jump-to-able and downloadable at full resolution.</li>
+    <li><strong>Download one still, or the whole strip.</strong> Every capture lands in the strip below the player with its timestamp and frame number, ready to save on its own or zipped together.</li>
+  </ol>
+</section>
+
+<section class="card vg-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>The captured PNG is exactly the decoded video frame — same pixels, same resolution. If the video itself is soft or compressed, the still is too; this tool never invents detail.</li>
+    <li>Browsers do not report a video's frame rate directly. The grabber steps at 1/30 s by default and refines its estimate while the video plays (via the video frame callback where the browser offers one), so the FRAME buttons and frame numbers are honest approximations, not container metadata.</li>
+    <li>The Suggest scan samples 24–40 evenly spaced moments and measures each one. A razor-sharp frame sitting between two samples can be missed — when the moment matters, scrub to it and capture it by hand.</li>
+    <li>Everything runs on your device. Very long or very high-resolution videos scrub and scan more slowly; a desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="vg-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+          <a href="/gif-pack/">GIF Pack</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="module" src="/assets/js/vidgrab.js"></script>
+</body>
+</html>

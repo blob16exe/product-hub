@@ -17,6 +17,8 @@
     { slug: "snipgif", name: "SnipGIF", url: "/snipgif/", color: "#2ee06f", pill: "GIF", keys: "background remover gif image video cutout transparent sticker" },
     { slug: "video-to-gif", name: "Video to GIF", url: "/video-to-gif/", color: "#f0b35e", pill: "MP4", keys: "convert video mp4 webm to gif trim clip" },
     { slug: "gif-tools", name: "GIF Tools", url: "/gif-tools/", color: "#4fe3a5", pill: "4-in-1", keys: "resize speed reverse boomerang compress gif smaller discord telegram" },
+    { slug: "gif-frame-extractor", name: "GIF Frame Extractor", url: "/gif-frame-extractor/", color: "#57c7e3", pill: "PNG", keys: "gif frame extractor extract frames from gif split gif into frames png jpg zip storyboard" },
+    { slug: "video-frame-grabber", name: "Video Frame Grabber", url: "/video-frame-grabber/", color: "#ff8f6b", pill: "PNG", keys: "video frame grabber capture frame from video grab still screenshot thumbnail sharpest best frames" },
     { slug: "meme-maker", name: "Meme Maker", url: "/meme-maker/", color: "#ff9ec7", pill: "9 FX", keys: "meme caption text effect gif image sticker glitch neon comic" },
     { slug: "thumbnail-checker", name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", pill: "YT", keys: "youtube thumbnail preview checker title sizes" },
     { slug: "gif-pack", name: "GIF Pack", url: "/gif-pack/", color: "#c8e86b", pill: "Free", keys: "free cutout gif pack download transparent characters" }

@@ -1,0 +1,179 @@
+/* Blob hub — blog list + article styles (2026-12-05).
+   Built from the approved mockups blog-v1-list.html / blog-v1-article.html.
+   Loads AFTER home-frame.css, which provides the fonts, palette variables,
+   navbar and footer panel. This file only carries the blog-specific pieces:
+   page head, fact boxes, post rows, the narrow article column and prose. */
+
+.nav-links a.active{ color:var(--ink); border-bottom-color:var(--amber); }
+
+/* ============ PAGE HEAD (list) ============ */
+.page-head{ padding:72px 0 0; }
+.eyebrow{ color:var(--green); font-size:22px; letter-spacing:3px; text-transform:uppercase; margin-bottom:18px; }
+.eyebrow::before{ content:"▸ "; color:var(--amber); }
+.page-head h1{
+  font-family:'Jersey 25', monospace; font-weight:400;
+  font-size:72px; line-height:.98; letter-spacing:1px; text-transform:uppercase;
+}
+.page-head h1 .hl{
+  background:var(--amber); color:#000; padding:0 14px;
+  display:inline-block; transform:rotate(-2deg);
+}
+.page-sub{ color:var(--dim); font-size:25px; max-width:620px; margin:24px 0 0; line-height:1.35; }
+
+/* ============ FACT / TL;DR BOX ============ */
+.factbox{
+  margin-top:44px; background:var(--card2);
+  border:1px solid var(--hair); border-radius:16px;
+  padding:28px 30px 24px;
+}
+.factbox .fb-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.factbox .fb-title{
+  font-family:'Jersey 25', monospace; font-size:26px; letter-spacing:1px; text-transform:uppercase;
+}
+.factbox .fb-title .tick{ color:var(--amber); }
+.factbox .fb-note{ color:var(--dim); font-size:19px; }
+.factbox ul{ list-style:none; margin:0; padding:0; }
+.factbox li{
+  font-size:22px; line-height:1.4; color:#e8e8e2;
+  padding:7px 0 7px 26px; position:relative;
+  border-top:1px solid var(--hair);
+}
+.factbox li:first-child{ border-top:none; }
+.factbox li::before{ content:"▸"; color:var(--green); position:absolute; left:2px; }
+.factbox li b{ color:var(--ink); }
+.factbox li .src{ color:var(--dim); }
+.factbox .fb-src{ margin-top:14px; color:var(--dim); font-size:19px; line-height:1.4; }
+.factbox .fb-src b{ color:var(--amber); font-weight:400; }
+
+/* ============ FILTER CHIPS (visual) ============ */
+.chips{ display:flex; gap:12px; flex-wrap:wrap; margin-top:46px; }
+.chip{
+  border:1px solid #2c2c34; border-radius:999px; color:#cfcfc8;
+  font-size:19px; letter-spacing:2px; text-transform:uppercase; padding:5px 16px;
+}
+.chip.on{ background:var(--amber); border-color:var(--amber); color:#000; }
+
+/* ============ POST ROWS (list + keep reading) ============ */
+.posts{ margin-top:30px; }
+.post-row{
+  display:flex; align-items:center; gap:20px;
+  background:var(--card2); border:1px solid; border-radius:14px;
+  padding:16px 22px 16px 16px; margin-bottom:14px;
+}
+.post-row:hover{ background:#13131b; }
+.pr-peri{ border-color:rgba(138,155,245,.45); }
+.pr-amber{ border-color:rgba(240,179,94,.42); }
+.pr-teal{ border-color:rgba(79,227,165,.40); }
+.post-row .thumb{
+  flex:none; width:74px; height:74px; border-radius:10px; overflow:hidden; background:#000;
+}
+.post-row .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.post-row .main{ flex:1; min-width:0; }
+.post-row .meta{ color:var(--dim); font-size:18px; letter-spacing:2px; text-transform:uppercase; }
+.post-row .ttl{ font-family:'Jersey 25', monospace; font-size:26px; line-height:1.15; margin-top:3px; display:block; }
+.post-row .read{ flex:none; font-size:20px; letter-spacing:1px; color:var(--dim); }
+.post-row:hover .read{ color:var(--amber); }
+
+/* ============ ARTICLE — narrow column ============ */
+.article{ max-width:760px; margin:0 auto; padding:0 24px; }
+.breadcrumb{ color:var(--dim); font-size:19px; letter-spacing:1px; margin:30px 0 26px; }
+.breadcrumb a{ color:var(--dim); }
+.breadcrumb a:hover{ color:var(--amber); }
+.art-eyebrow{ color:var(--green); font-size:21px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px; }
+.art-eyebrow::before{ content:"▸ "; color:var(--amber); }
+.article h1{
+  font-family:'Jersey 25', monospace; font-weight:400;
+  font-size:52px; line-height:1.05; letter-spacing:1px;
+}
+.byline{ color:var(--dim); font-size:21px; margin:20px 0 34px; }
+.byline b{ color:var(--ink); font-weight:400; }
+.article .factbox{ margin-top:0; margin-bottom:40px; padding:26px 28px 20px; }
+.article .factbox .fb-title{ font-size:25px; }
+.article .factbox li{ font-size:21px; line-height:1.42; }
+
+/* ============ PROSE ============ */
+.prose p{ font-size:22px; line-height:1.5; color:#e8e8e2; margin:0 0 24px; }
+.prose p.lede{ font-size:25px; color:var(--ink); }
+.prose b, .prose strong{ color:var(--ink); }
+.prose a{ color:var(--amber); }
+.prose h2{
+  font-family:'Jersey 25', monospace; font-weight:400;
+  font-size:36px; letter-spacing:1px; line-height:1.1;
+  margin:52px 0 20px; display:flex; align-items:center; gap:14px;
+}
+.prose h2 .h2-ico{
+  flex:none; width:40px; height:40px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:21px; color:#000; line-height:1;
+}
+.ico-amber{ background:var(--amber); } .ico-teal{ background:var(--teal); }
+.ico-peri{ background:var(--peri); } .ico-green{ background:var(--green); }
+.ico-pink{ background:var(--pink); }
+.prose h3{
+  font-family:'Jersey 25', monospace; font-weight:400;
+  font-size:27px; letter-spacing:1px; line-height:1.15; margin:38px 0 16px;
+}
+.prose ul, .prose ol{ margin:0 0 24px; padding-left:1.3em; }
+.prose li{ font-size:22px; line-height:1.5; color:#e8e8e2; margin-bottom:14px; }
+.prose li b{ color:var(--amber); font-weight:400; }
+.prose code{
+  font-family:'VT323', monospace; background:var(--card);
+  border:1px solid var(--hair); border-radius:6px; padding:0 7px; font-size:21px;
+}
+.prose pre{
+  background:var(--card); border:1px solid var(--hair); border-radius:10px;
+  padding:18px 20px; overflow-x:auto; margin:0 0 24px;
+}
+.prose pre code{ background:none; border:none; padding:0; }
+.prose img{ max-width:100%; height:auto; border-radius:10px; }
+.prose blockquote{
+  border-left:3px solid var(--amber); padding:4px 0 4px 20px; margin:0 0 24px;
+}
+.prose table{ border-collapse:collapse; margin:0 0 24px; display:block; overflow-x:auto; }
+.prose th, .prose td{
+  border:1px solid var(--hair); padding:8px 14px; font-size:20px; text-align:left;
+}
+.prose th{ font-family:'Jersey 25', monospace; font-weight:400; letter-spacing:1px; }
+.verdict{
+  background:var(--card); border-radius:14px;
+  padding:26px 28px 8px; margin:0 0 34px;
+}
+.verdict p:last-child{ margin-bottom:18px; }
+.sources{
+  border-top:1px solid var(--hair); margin-top:46px; padding-top:26px;
+}
+.sources h3{
+  font-family:'Jersey 25', monospace; font-weight:400; font-size:25px;
+  letter-spacing:1px; text-transform:uppercase; margin-bottom:14px;
+}
+.sources p{ font-size:20px; line-height:1.5; color:var(--dim); margin-bottom:12px; }
+.sources b{ color:#cfcfc8; font-weight:400; }
+.sources ul, .sources ol{ margin:0 0 16px; padding-left:1.3em; }
+.sources li{ font-size:20px; line-height:1.5; color:var(--dim); margin-bottom:10px; }
+.sources a{ color:var(--amber); }
+.signoff{ color:var(--dim); font-size:21px; margin-top:22px; }
+
+/* ============ KEEP READING ============ */
+.keep{ margin-top:64px; }
+.keep .sec-head .rowline{ display:flex; align-items:baseline; gap:18px; }
+.keep h2{
+  font-family:'Jersey 25', monospace; font-weight:400;
+  font-size:40px; letter-spacing:1px; text-transform:uppercase;
+}
+.keep .no{ color:var(--amber); font-size:24px; font-family:'Jersey 25', monospace; }
+.keep .sec-sub{ color:var(--dim); font-size:22px; margin-top:8px; }
+.all-row{ margin-top:26px; }
+.all-row .all-link{ font-family:'Jersey 25', monospace; font-size:25px; letter-spacing:1px; text-transform:uppercase; }
+.all-row .all-link:hover{ color:var(--amber); }
+
+@media (max-width:900px){
+  .page-head{ padding-top:48px; }
+  .page-head h1{ font-size:52px; }
+  .article h1{ font-size:40px; }
+  .post-row .read{ display:none; }
+  .factbox{ padding:22px 20px 18px; }
+  .prose h2{ font-size:30px; }
+}

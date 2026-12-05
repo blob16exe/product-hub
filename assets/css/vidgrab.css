@@ -1,0 +1,171 @@
+/* The hidden attribute must win over the flex/grid displays below. */
+#vg-error[hidden], #vg-workspace[hidden], #vg-suggest-wrap[hidden],
+#vg-suggest-progress-wrap[hidden], #vg-caps-wrap[hidden],
+#vg-capture-note-extra[hidden] { display: none; }
+
+/* Video Frame Grabber — same idiom as giftools.css / giffx.css:
+   VT323 labels, Jersey 25 title and main action, flat surfaces, amber CTA. */
+
+.vg-hero { text-align: center; padding: 2.2rem 0 1.2rem; }
+.vg-title {
+  font-family: "Jersey 25", monospace; font-size: 2rem; line-height: 1.5;
+  color: #fff; margin: 0 0 1rem;
+}
+.vg-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #4fe3a5; margin: 0; }
+
+.vg-drop {
+  border: 2px dashed #2ee06f; border-radius: 10px; background: #14141c;
+  text-align: center; padding: 2.4rem 1.2rem; margin: 1.4rem 0 .6rem;
+  cursor: pointer; outline: none;
+}
+.vg-drop:hover, .vg-drop:focus-visible, .vg-drop.vg-dragging { background: #17171f; border-color: #4fe3a5; }
+.vg-drop-big { font-family: "VT323", monospace; font-size: 1.9rem; color: #fff; margin: 0 0 .3rem; }
+.vg-drop-sub { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .3rem; }
+.vg-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #2ee06f; margin: 0; }
+
+.vg-error {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff8f86;
+  border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
+  padding: .6rem .9rem; margin: .6rem 0;
+}
+
+/* Player */
+.vg-player {
+  position: relative; max-width: 620px; margin: 1.2rem auto 0;
+  border: 1px solid #23232c; border-radius: 12px; overflow: hidden; background: #000;
+}
+.vg-player video { width: 100%; display: block; background: #000; }
+.vg-playbtn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -58%);
+  width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(0,0,0,.62); border: 2px solid #f0b35e; cursor: pointer; padding: 0;
+}
+.vg-playbtn::after {
+  content: ''; position: absolute; top: 50%; left: 54%;
+  transform: translate(-50%, -50%); border-style: solid;
+  border-width: 15px 0 15px 26px; border-color: transparent transparent transparent #f0b35e;
+}
+.vg-playbtn.vg-playing { opacity: 0; pointer-events: none; }
+.vg-player-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-between; gap: 12px;
+  background: rgba(0,0,0,.72); padding: 8px 14px;
+  font-family: "VT323", monospace; font-size: 1.15rem; pointer-events: none;
+}
+.vg-player-bar .vg-ptime { color: #fff; }
+.vg-player-bar .vg-pframe { color: #4fe3a5; }
+.vg-fileinfo {
+  text-align: center; color: var(--muted);
+  font-family: "VT323", monospace; font-size: 1.2rem; margin: .7rem 0 .2rem;
+}
+.vg-fileinfo b { color: var(--text); font-weight: 400; }
+
+/* Scrubber */
+.vg-scrub { display: flex; align-items: center; gap: 16px; max-width: 860px; margin: 1.2rem auto 0; }
+.vg-slabel { color: var(--muted); letter-spacing: 1px; white-space: nowrap; font-size: 1.2rem; }
+.vg-scrub input[type=range] {
+  flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px;
+  background: #2c2c36; outline: none; min-width: 0;
+}
+.vg-scrub input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 6px;
+  background: #f0b35e; border: 2px solid #000; cursor: pointer;
+}
+.vg-scrub input[type=range]::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: #f0b35e; border: 2px solid #000; cursor: pointer;
+}
+.vg-stime { color: #fff; font-size: 1.3rem; white-space: nowrap; }
+.vg-stepbtns { display: flex; gap: .5rem; }
+.vg-chip {
+  font-family: "VT323", monospace; font-size: 1.15rem; background: #101016; color: var(--muted);
+  border: 1px solid #23232c; border-radius: 8px; padding: 4px 14px 2px; cursor: pointer;
+  white-space: nowrap;
+}
+.vg-chip:hover { color: #f0b35e; border-color: #f0b35e; }
+
+/* Action buttons */
+.vg-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1.6rem 0 .4rem; }
+.vg-capture-btn, .vg-suggest-btn {
+  font-family: "Jersey 25", monospace; font-size: 24px; letter-spacing: 1px;
+  border: none; border-radius: 10px; padding: 14px 34px 12px;
+  text-transform: uppercase; cursor: pointer;
+}
+.vg-capture-btn { background: #f0b35e; color: #000; }
+.vg-capture-btn:hover { filter: brightness(1.08); }
+.vg-suggest-btn { background: #101016; color: #4fe3a5; box-shadow: inset 0 0 0 2px #4fe3a5; }
+.vg-suggest-btn:hover { background: #16241b; }
+.vg-capture-btn:disabled, .vg-suggest-btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.vg-capture-note { text-align: center; color: var(--muted); font-size: 1.15rem; margin-top: .5rem; }
+.vg-capture-note b { color: #4fe3a5; font-weight: 400; }
+
+/* Scan progress */
+.vg-progress-wrap { max-width: 860px; margin: 1.2rem auto 0; }
+.vg-progress-text { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0 0 .45rem; }
+.vg-progress {
+  height: 20px; border: 1px solid #23232c; border-radius: 4px;
+  background: #14141c; overflow: hidden;
+}
+.vg-progress-bar {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(90deg, #4fe3a5 0 14px, #14141c 14px, #14141c 18px);
+  transition: width .2s;
+}
+.vg-cancel-btn { margin-top: .6rem; }
+
+/* Suggested frames */
+.vg-suggest-wrap { margin-top: 2rem; }
+.vg-suggest-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 .3rem; flex-wrap: wrap; }
+.vg-suggest-head h3 { font-size: 26px; color: #4fe3a5; }
+.vg-suggest-note { color: var(--muted); font-size: 1.15rem; margin: 0 0 .8rem; line-height: 1.45; }
+.vg-sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.vg-scell { background: #14141c; border: 1px solid #4fe3a5; border-radius: 10px; overflow: hidden; }
+.vg-scell img { width: 100%; display: block; background: #000; }
+.vg-smeta { padding: 8px 12px 10px; font-size: 1.1rem; }
+.vg-smeta .vg-srank { color: #4fe3a5; letter-spacing: 1px; }
+.vg-smeta .vg-stime { color: #fff; }
+.vg-smeta .vg-sscore { color: var(--muted); display: block; font-size: 1.05rem; }
+.vg-sbtns { display: flex; gap: .5rem; padding: 0 12px 12px; flex-wrap: wrap; }
+
+/* Captured strip */
+.vg-caps-head { display: flex; align-items: baseline; gap: 16px; margin: 1.8rem 0 .7rem; flex-wrap: wrap; }
+.vg-caps-head h3 { font-size: 26px; }
+.vg-caps-head span { color: var(--muted); font-size: 1.15rem; }
+.vg-caps-head .vg-all { margin-left: auto; }
+.vg-cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.vg-ccell { background: #14141c; border: 1px solid #23232c; border-radius: 10px; overflow: hidden; }
+.vg-ccell img { width: 100%; display: block; background: #000; }
+.vg-cmeta { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px 8px; font-size: 1.05rem; }
+.vg-ctime { color: #fff; letter-spacing: 1px; }
+.vg-cframe { color: var(--muted); }
+.vg-cdl {
+  margin-left: auto; color: #f0b35e; white-space: nowrap; background: none; border: none;
+  font-family: "VT323", monospace; font-size: 1.05rem; cursor: pointer; padding: 0;
+}
+.vg-cdl:hover { text-decoration: underline; }
+
+.vg-crosslink {
+  display: block; margin-top: 1.2rem; text-align: center;
+  border: 1px dashed #4fe3a5; border-radius: 10px; padding: .8rem 1rem;
+  color: #4fe3a5; font-family: "VT323", monospace; font-size: 1.3rem;
+  letter-spacing: .04em;
+}
+.vg-crosslink a { color: #4fe3a5; text-decoration: none; }
+.vg-crosslink a:hover { text-decoration: underline; }
+
+.vg-howto { line-height: 1.55; padding-left: 1.35rem; margin: .4rem 0 .2rem; }
+.vg-howto li { margin: .5rem 0; }
+.vg-story { margin-top: 2.2rem; }
+.vg-footnotes {
+  text-align: center; font-family: "VT323", monospace; font-size: 1.25rem;
+  color: var(--muted); line-height: 1.5; margin: 2.4rem 0 0;
+}
+
+@media (max-width: 700px) {
+  .vg-title { font-size: 1.3rem; }
+  .vg-tagline { font-size: 1.3rem; }
+  .vg-cgrid { grid-template-columns: repeat(2, 1fr); }
+  .vg-sgrid { grid-template-columns: 1fr; }
+  .vg-scrub { flex-wrap: wrap; }
+  .vg-capture-btn, .vg-suggest-btn { font-size: 19px; padding: 12px 22px 10px; }
+}
