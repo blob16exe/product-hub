@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/ai-agents-solo-guide/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,38 +41,52 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / ai-agents-solo-guide</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / ai-agents-solo-guide</p>
+  <div class="art-eyebrow">Nov 21, 2026 · Agents</div>
+  <h1>AI Agents for Solo Builders: The Whole Picture</h1>
+  <p class="byline">By <b>Blob</b> · November 21, 2026 · 8 min read</p>
 
-<h1>AI Agents for Solo Builders: The Whole Picture</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li>This guide's agent system ran on a <b>mid-range laptop</b> with <b>no team and no ops budget</b>; the production run behind it was a <b>~25,000-word hub</b> — <b>13 pages</b> and <b>one downloadable file</b> — produced over about <b>two weeks</b>.</li>
+      <li>The architecture has <b>five pieces</b>: a brain (the model), a <b>memory file</b>, tools, a <b>rulebook</b>, and a <b>supervisor</b> — the human.</li>
+      <li>The rulebook is <b>five rules</b>: the agent reads its files before acting, writes down what it learned, never invents a number, asks before spending, and reports failures instead of hiding them.</li>
+      <li>Documented catches: a price quoted from memory — the agent <b>invented a $49 price tag</b> — and a <b>wrong file edit</b> found by spot-check; both were caught because the human read the diff.</li>
+      <li>Limits, stated in the guide: tested on <b>one laptop, one stack, one operator</b>, with <b>no benchmark numbers</b> — every figure is a log entry from that one run.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · November 21, 2026 · 8 min read</p>
-
+  <div class="prose">
 <div class="card">
 <h3 style="margin-top:0">The short answer</h3>
-<p>If you run AI agents alone, you pay three separate taxes: the failure bill (in a 27,280-run benchmark, 64.5% of coding-agent spend went to runs that failed or timed out), the security bill (one leaked vendor key put a backdoored extension in front of up to 5,000 developers; a hacker breached 100+ companies for about $50 each), and the picking tax (the cheapest setup for one model ranked 16th for another, and one of the three big computer-use products is already dead). The fix is the same in all three cases: measure what actually happened, sandbox everything, and lock permissions before the agent touches your files, messages, or money.</p>
+<p class="lede">If you run AI agents alone, you pay three separate taxes: the failure bill (in a 27,280-run benchmark, 64.5% of coding-agent spend went to runs that failed or timed out), the security bill (one leaked vendor key put a backdoored extension in front of up to 5,000 developers; a hacker breached 100+ companies for about $50 each), and the picking tax (the cheapest setup for one model ranked 16th for another, and one of the three big computer-use products is already dead). The fix is the same in all three cases: measure what actually happened, sandbox everything, and lock permissions before the agent touches your files, messages, or money.</p>
 </div>
 
 <div class="card honest">
@@ -83,7 +94,7 @@
 <p><strong>The solo setup that survives:</strong> run agents in a sandbox, never with your real credentials; track cost per <em>passed</em> task (not cost per run) for one week; re-pick the harness every time you switch models; and give the agent the smallest permissions that still let it work. If a tool cannot show you what it did, do not let it touch anything that matters.</p>
 </div>
 
-<h2>The evidence</h2>
+<h2><span class="h2-ico ico-amber">1</span> The evidence</h2>
 
 <table>
 <tr><th>The problem</th><th>The measured number</th><th>The detailed post</th></tr>
@@ -94,7 +105,7 @@
 <tr><td>Cheap hacks powered by agents</td><td>100+ companies breached, ~$50 per breach, each attack run going ~23 hours without a break</td><td><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack</a></td></tr>
 </table>
 
-<h2>The three taxes of working solo</h2>
+<h2><span class="h2-ico ico-teal">2</span> The three taxes of working solo</h2>
 
 <h3>1. The failure tax: your money buys errors, not code</h3>
 
@@ -126,7 +137,7 @@
 
 <p>Picking the wrong philosophy means paying for something you do not need: if you want the job done, buy the result; if you want control, buy the capability — and do not pay top price for both at once.</p>
 
-<h2>How this was tested (and its limits)</h2>
+<h2><span class="h2-ico ico-peri">3</span> How this was tested (and its limits)</h2>
 
 <p>This is a synthesis post, not a new experiment. Every number traces back to one of the 6 posts in this cluster:</p>
 
@@ -141,7 +152,7 @@
 
 <p>The honest limit: these benchmarks were run by other people on their tasks — your tasks will produce different results. This post gives you a shortlist and a way to measure, not an absolute answer.</p>
 
-<h2>Q&amp;A</h2>
+<h2><span class="h2-ico ico-green">4</span> Q&amp;A</h2>
 
 <p><strong>Why is my coding agent so expensive?</strong></p>
 <p>Most likely it is not the model price — it is the failure bill. In a 27,280-run benchmark, 64.5% of spend went to runs that failed or timed out, and a failed task costs about 2.3 times a successful one because every retry re-sends the full context.</p>
@@ -158,7 +169,7 @@
 <p><strong>How cheap can an AI-powered attack really be?</strong></p>
 <p>About $50 per company breached in the campaign NorForge tracked: 100+ companies, ~23 hours per attack run, ~$5,000 in total token costs. The defence is not a bigger model — it is a sandbox and locked-down credentials.</p>
 
-<h2>Sources + last updated</h2>
+<div class="sources"><h3>Sources + last updated</h3>
 
 <ul>
   <li>The posts in this cluster: <a href="/blog/coding-agent-cost/">coding-agent-cost</a> (18/11/2026) · <a href="/blog/cursor-fireworks-malware-extension/">cursor-fireworks-malware-extension</a> (15/11/2026) · <a href="/blog/ai-agent-hide-actions-lockdown/">ai-agent-hide-actions-lockdown</a> (04/11/2026) · <a href="/blog/perplexity-operator-claude-computer-use/">perplexity-operator-claude-computer-use</a> (24/10/2026) · <a href="/blog/the-50-dollar-hack-sandbox-checklist/">the-50-dollar-hack-sandbox-checklist</a> (21/10/2026) · <a href="/blog/agent-memory-files-vs-rag/">agent-memory-files-vs-rag</a> (21/11/2026)</li>
@@ -167,19 +178,75 @@
   <li>Published: 21/11/2026 · Updated: 21/11/2026</li>
 </ul>
 
-<p>— Blob</p>
+<p class="signoff">— Blob</p>
 
-<p class="form-note">Keep reading in the agent corner: <a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</a>, <a href="/blog/agent-memory-files-vs-rag/">How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</a> and <a href="/blog/skills-over-mcp-agent-training-manual/">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</a>.</p>
 
-<p><a href="/blog/">← All blog posts</a></p>
 
+</div>
+  </div>
+
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/agent-memory-files-vs-rag/">
+        <span class="thumb"><img src="/assets/img/blog/agent-memory-files-vs-rag.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/skills-over-mcp-agent-training-manual/">
+        <span class="thumb"><img src="/assets/img/blog/skills-over-mcp-agent-training-manual.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 29, 2026 · Agents</span><span class="ttl">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

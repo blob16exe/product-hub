@@ -10,11 +10,8 @@
 <meta property="og:description" content="Free local audio denoiser: remove background noise from voice recordings on your own PC — no upload, no account. Real before/after: −33dB to −59dB.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/free-local-audio-denoiser/">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,40 +31,56 @@
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / free-local-audio-denoiser</p>
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / free-local-audio-denoiser</div>
 
-<h1>Free local audio denoiser: clean voice recordings without uploading</h1>
-<p class="form-note" style="font-family:var(--mono)">By Blob · October 1, 2026 · 4 min read</p>
+  <div class="art-eyebrow">Oct 1, 2026 · Audio</div>
+  <h1>Free local audio denoiser: clean voice recordings without uploading</h1>
+  <p class="byline">By <b>Blob</b> · October 1, 2026 · 4 min read</p>
 
-<p>CleanTake removes steady room noise — fan, air-conditioner hum — from recorded voice files, entirely on your computer. No upload, no account, no subscription. On a real 25-second recording tested September 28, 2026, it cut environmental noise by about 32&nbsp;dB while the voice stayed intact. It cannot separate overlapping voices, and since October 2, 2026, there’s a free public download — a portable ZIP or one-click installer for Windows.</p>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>CleanTake</b> removes steady room noise — <b>fan and air-conditioner hum</b> — from recorded voice files <b>entirely on your computer</b>: no upload, no account, no subscription.</li>
+      <li>On a real <b>25-second</b> recording tested <b>September 28, 2026</b>, it cut environmental noise by about <b>32 dB</b> while the voice stayed intact.</li>
+      <li>A re-check on <b>September 30, 2026</b> measured the noise floor in speech pauses dropping from <b>−33.0 dB</b> to <b>−51.1/−59.3 dB</b> — an <b>18–26 dB</b> reduction under a stricter metric.</li>
+      <li>The pipeline is <b>ffmpeg → DeepFilterNet 0.5.6</b> → loudness normalize to <b>−16 LUFS</b>, and it processed the 25-second clip in about <b>5 seconds</b> on a standard CPU with no GPU.</li>
+      <li>It <b>cannot</b> separate overlapping voices, work on real-time calls, or handle music; <b>CleanTake v1.0.1</b> is a free Windows download as a portable ZIP or one-click installer.</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+<p class="lede">CleanTake removes steady room noise — fan, air-conditioner hum — from recorded voice files, entirely on your computer. No upload, no account, no subscription. On a real 25-second recording tested September 28, 2026, it cut environmental noise by about 32&nbsp;dB while the voice stayed intact. It cannot separate overlapping voices, and since October 2, 2026, there’s a free public download — a portable ZIP or one-click installer for Windows.</p>
 
 <div class="btn-row">
   <a class="btn btn-primary" href="https://github.com/blob16exe/cleantake/releases/tag/v1.0.1" data-event="download_click" data-event-detail='{"location":"article-top","page":"blog/free-local-audio-denoiser"}'>Download v1.0.1 — free</a>
 </div>
 
-<h2>Does it actually work? Listen to the same 25 seconds, before and after</h2>
+<h2><span class="h2-ico ico-amber">1</span> Does it actually work? Listen to the same 25 seconds, before and after</h2>
 <p>One take, one voice, recorded in a room with a fan running. The <strong>before</strong> file is the raw recording. The <strong>after</strong> file is the same take cleaned by the <a href="/cleantake/">CleanTake</a> pipeline. Listen to the steady hum underneath the voice in the first clip, and how much of it survives in the second.</p>
 <div class="player">
   <div class="player-tabs">
@@ -84,7 +97,7 @@
 </div>
 <p>What to listen for: in the before clip, the hum sits behind the voice at a near-constant level — it never pauses. In the after clip, the voice keeps its tone and pacing, but the hum drops out of the pauses between sentences. Nothing was re-recorded, re-acted, or sweetened.</p>
 
-<h2>What kind of noise does it remove — and what can't it do?</h2>
+<h2><span class="h2-ico ico-teal">2</span> What kind of noise does it remove — and what can't it do?</h2>
 <div class="card">
   <h3><span class="limit-yes">It handles</span></h3>
   <ul class="tick">
@@ -104,7 +117,7 @@
 </div>
 <p>The honest version is the short one: CleanTake is a cleaner for <em>environmental</em> noise, not a separator for <em>human</em> noise. If your problem is a noisy room and a single speaker, that's exactly the case it passed. Everything else is on the limits page, including the failed café test.</p>
 
-<h2>Why clean audio locally instead of using a free online tool?</h2>
+<h2><span class="h2-ico ico-peri">3</span> Why clean audio locally instead of using a free online tool?</h2>
 <p>Free options exist, but they each cost something that isn't money. Checked September 30, 2026:</p>
 <table>
   <thead><tr><th></th><th>CleanTake</th><th>MyEdit (online)</th><th>sibilsoren/audio-denoiser (GitHub)</th></tr></thead>
@@ -117,7 +130,7 @@
 </table>
 <p>The pattern: cloud tools gate downloads behind sign-ins and daily limits; open-source repos work but demand a terminal. CleanTake's bet is the gap in the middle — proof-first page, one-click installer, your files never leaving the room. That installer is now public as v1.0.1 — a portable ZIP or one-click installer, so the download button exists instead of the waitlist.</p>
 
-<h2>How was this tested? Exact method, versions, and numbers</h2>
+<h2><span class="h2-ico ico-green">4</span> How was this tested? Exact method, versions, and numbers</h2>
 <p>No cherry-picking claims without a method. Here is everything needed to reproduce the result:</p>
 <ul>
   <li><strong>Source:</strong> a real 25.0-second voice recording in a room with fan/air-con hum (MP3, 400&nbsp;KB, 48&nbsp;kHz mono). Not synthesized, not re-recorded.</li>
@@ -129,14 +142,14 @@
 </ul>
 <p>The pipeline is the same one documented on <a href="/cleantake/">how CleanTake works</a>, and the failure cases are on <a href="/docs/limits/">the limits page</a>.</p>
 
-<h2>Who is this for — and who should skip it?</h2>
+<h2><span class="h2-ico ico-pink">5</span> Who is this for — and who should skip it?</h2>
 <ul>
   <li><strong>Podcasters and voiceover folks</strong> recording at home with untreated rooms — fan and AC noise is the single most common complaint.</li>
   <li><strong>Anyone shipping voice notes, course audio, or narration</strong> who wants a free local option without uploading client audio to a server.</li>
   <li><strong>Skip it if</strong> your audio has multiple people talking over each other, or you need real-time noise removal on live calls.</li>
 </ul>
 
-<h2>Get CleanTake</h2>
+<h2><span class="h2-ico ico-amber">6</span> Get CleanTake</h2>
 <p>CleanTake <strong>v1.0.1</strong> is out — free download for Windows, as a portable ZIP (no install) or a setup installer. 100% local: no account, nothing uploaded anywhere. <a href="/docs/use/">How to use it</a> and <a href="/docs/install/">install</a> are already written.</p>
 <div class="btn-row">
   <a class="btn btn-primary" href="https://github.com/blob16exe/cleantake/releases/latest" data-event="download_click" data-event-detail='{"location":"article-end","page":"blog/free-local-audio-denoiser"}'>Download v1.0.1 — free</a>
@@ -144,30 +157,70 @@
 </div>
 
 <p class="form-note">Competing products named above were checked 2026-09-30 and described as found. CleanTake v1.0.1 is released for Windows; macOS/Linux builds are planned.</p>
+  </div>
 
-<p class="form-note">Related: <a href="/blog/cleantake-vs-krisp/">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</a> · <a href="/blog/cleantake-vs-descript-studio-sound/">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</a></p>
-
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/cleantake-vs-krisp/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-krisp.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 7, 2026 · Audio</span><span class="ttl">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/cleantake-vs-descript-studio-sound/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-descript-studio-sound.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 5, 2026 · Audio</span><span class="ttl">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/edge-tts-vs-kokoro/">
+        <span class="thumb"><img src="/assets/img/blog/edge-tts-vs-kokoro.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 11, 2026 · Audio</span><span class="ttl">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>
-
-<!--
-LOG — article 01
-- URL: /blog/free-local-audio-denoiser/
-- Written: 2026-09-30 · datePublished/dateModified: 2026-10-01 (per 90-day plan, Day 3)
-- Primary query: "free local audio denoiser" (secondary: "offline audio noise reduction app")
-- SERP check 2026-09-30: gap = no page with listenable A/B + public numbers + honest limits; OSS needs build-from-source, cloud tools gate downloads
-- Numbers used: DeepFilterNet 0.5.6, ffmpeg 8.1.2, 25.0 s files (before 400 KB / after 601 KB), loudnorm I=-16:TP=-1.5:LRA=11, noise floor −33dB → −59dB (2026-09-28 test), re-check 2026-09-30 (18–26 dB pause floor, volumedetect), pipeline ≈5 s on CPU no GPU
-- CTA: download v1.0.1 (updated 2026-10-07; was waitlist-only before first public release).
-- Events wired: sample_play (both audio elements), download_click (nav + 2 CTA buttons), outbound_github_click (DeepFilterNet repo + X links)
-- Competitor claims checked 2026-09-30, described as found
--->

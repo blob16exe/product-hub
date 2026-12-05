@@ -10,11 +10,8 @@
 <meta property="og:description" content="CleanTake vs Descript Studio Sound: a free, local file cleanup vs a cloud studio feature — price, privacy, upload policy and workflow compared, honestly.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/cleantake-vs-descript-studio-sound/">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,46 +81,60 @@
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / cleantake-vs-descript-studio-sound</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / cleantake-vs-descript-studio-sound</p>
+  <div class="art-eyebrow">Oct 5, 2026 · Audio</div>
+  <h1>CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</h1>
+  <p class="byline">By <b>Blob</b> · October 5, 2026 · 6 min read</p>
 
-<h1>CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>Descript Studio Sound</b> is one feature inside <b>Descript</b>, a full editor with transcript-based editing, Overdub voice cloning, auto-captions and stock media, used by <b>6M+ creators</b>.</li>
+      <li>Full Studio Sound starts at the <b>Hobbyist</b> plan: <b>$16/month billed annually</b> (<b>$24 month-to-month</b>); the free plan includes Studio Sound in <b>"Limited"</b> form with <b>1 media hour/month</b> (descript.com/pricing, checked October 4, 2026).</li>
+      <li><b>Descript</b> processes media in its <b>cloud</b> and caps plans at <b>1–40 media hours/month</b> and <b>100–1,500 AI credits</b>; <b>CleanTake</b> runs <b>100% locally</b> with <b>no uploads and no caps</b>.</li>
+      <li><b>CleanTake</b> is <b>$0 forever</b> and open-source, using <b>DeepFilterNet</b> denoise plus loudness normalized to <b>−16 LUFS</b>; its video stream is copied <b>bit-for-bit</b>, with only the audio track replaced.</li>
+      <li>The authors <b>could not test</b> Studio Sound — no Descript account and a <b>$0</b> comparison budget — so no A/B result is claimed.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · October 5, 2026 · 6 min read</p>
-
-<p><strong>The short answer:</strong> If you want an all-in-one editor with transcript-based editing and you don't mind uploading your files plus paying a subscription, Descript's Studio Sound (from $16/month) is the polished choice. If all you need is noise removal — no uploads, no subscription, $0 forever — <a href="/cleantake/">CleanTake</a> does that job locally on your own machine.</p>
+  <div class="prose">
+<p class="lede"><strong>The short answer:</strong> If you want an all-in-one editor with transcript-based editing and you don't mind uploading your files plus paying a subscription, Descript's Studio Sound (from $16/month) is the polished choice. If all you need is noise removal — no uploads, no subscription, $0 forever — <a href="/cleantake/">CleanTake</a> does that job locally on your own machine.</p>
 
 <p>No "one is better" verdict here. Different tools for different priorities. Below is everything we could verify, including one thing we couldn't.</p>
 
-<h2>What each tool actually is</h2>
+<h2><span class="h2-ico ico-amber">1</span> What each tool actually is</h2>
 
 <p><strong>Descript Studio Sound</strong> is one feature inside Descript, a full AI-powered audio/video editor. Its official description: <em>"Instantly improve audio quality of any recording with one click – remove background noise, enhance speech, and get studio-quality sound without a professional setup."</em> Around it sits transcript-based editing, Overdub voice cloning, auto-captions, and stock media — a whole production suite used by 6M+ creators, with teams like Spotify, NYT, and GitHub on the customer logo wall.</p>
 
 <p><strong><a href="/cleantake/">CleanTake</a></strong> is a free, open-source tool that does exactly one job: take a noisy recording in, give you the same file back with clean audio. No editor, no transcript, no timeline. It runs 100% on your machine — DeepFilterNet for noise removal, loudness leveled to −16 LUFS — and nothing is ever uploaded anywhere.</p>
 
-<h2>The honest comparison</h2>
+<h2><span class="h2-ico ico-teal">2</span> The honest comparison</h2>
 
 <table>
   <thead><tr><th></th><th>CleanTake</th><th>Descript Studio Sound</th></tr></thead>
@@ -138,7 +149,7 @@
   </tbody>
 </table>
 
-<h2>Price, spelled out</h2>
+<h2><span class="h2-ico ico-peri">3</span> Price, spelled out</h2>
 
 <p>Descript's pricing (per person, from <a href="https://www.descript.com/pricing">descript.com/pricing</a>, checked October 4, 2026):</p>
 
@@ -153,7 +164,7 @@
 
 <p>One more pricing nuance worth knowing: Descript meters AI features with credits. The plans include 100–1,500 AI credits, and heavy users report burning through them — check your usage pattern against the caps before committing.</p>
 
-<h2>Privacy and upload: the real fork in the road</h2>
+<h2><span class="h2-ico ico-green">4</span> Privacy and upload: the real fork in the road</h2>
 
 <p>This is the actual decision point, more than price.</p>
 
@@ -161,7 +172,7 @@
 
 <p><a href="/cleantake/">CleanTake</a> was built for the opposite trade: your files never leave your disk. There's no account, no upload queue, no retention policy to read — because there's no server involved at all.</p>
 
-<h2>Workflow: one job vs. the whole studio</h2>
+<h2><span class="h2-ico ico-pink">5</span> Workflow: one job vs. the whole studio</h2>
 
 <p>Ask yourself what you're actually trying to do:</p>
 
@@ -172,13 +183,13 @@
 
 <p>Buying a full editing suite to remove fan noise is like buying a car to charge your phone. But if you're already driving the car, the phone charger in the dashboard is great.</p>
 
-<h2>What we couldn't test (saying it plainly)</h2>
+<h2><span class="h2-ico ico-amber">6</span> What we couldn't test (saying it plainly)</h2>
 
 <p>We don't have a Descript account and our budget for this comparison was $0 — the same $0 <a href="/cleantake/">CleanTake</a> costs. So we could not run Studio Sound on our test recordings and we will not invent an A/B result.</p>
 
 <p>Everything in the table above about Descript comes from their official pricing page and feature descriptions, checked October 4, 2026. Everything about <a href="/cleantake/">CleanTake</a> comes from our own code and test runs. If you want a shootout with waveforms, that's a fair ask — and we'll update this post if we ever run one honestly.</p>
 
-<h2>Who should use which</h2>
+<h2><span class="h2-ico ico-teal">7</span> Who should use which</h2>
 
 <p><strong>Use Descript Studio Sound if:</strong> you want the full editor anyway (transcript editing, captions, Overdub), you publish often enough to justify $16+/month, and cloud upload doesn't bother you.</p>
 
@@ -186,7 +197,7 @@
 
 <p><strong>Use both if:</strong> you edit in Descript but pre-clean sensitive takes locally first. Nobody said it has to be a rivalry.</p>
 
-<h2>FAQ</h2>
+<h2><span class="h2-ico ico-peri">8</span> FAQ</h2>
 
 <h3>Is there a free alternative to Descript Studio Sound?</h3>
 
@@ -204,35 +215,77 @@
 
 <p>Only for the noise-removal job. Descript is a complete editor — transcript-based editing, auto-captions, voice cloning, stock media. <a href="/cleantake/">CleanTake</a> deliberately does one thing: noisy file in, clean file out, on your machine, for free.</p>
 
-<p class="form-note">Related: <a href="/blog/free-local-audio-denoiser/">Free local audio denoiser</a> · <a href="/blog/cleantake-vs-krisp/">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</a></p>
+
 
 <div class="btn-row">
   <a class="btn btn-primary" href="https://github.com/blob16exe/cleantake/releases/latest" data-event="download_click" data-event-detail='{"location":"article-end","page":"blog/cleantake-vs-descript-studio-sound"}'>Download v1.0.1 — free</a>
 </div>
 
 <p class="form-note"><em>Prices and plan details verified on descript.com, October 4, 2026. Descript may change pricing — check their site for the latest.</em></p>
+  </div>
 
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/free-local-audio-denoiser/">
+        <span class="thumb"><img src="/assets/img/blog/free-local-audio-denoiser.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 1, 2026 · Audio</span><span class="ttl">Free local audio denoiser: clean voice recordings without uploading</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/cleantake-vs-krisp/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-krisp.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 7, 2026 · Audio</span><span class="ttl">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/edge-tts-vs-kokoro/">
+        <span class="thumb"><img src="/assets/img/blog/edge-tts-vs-kokoro.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 11, 2026 · Audio</span><span class="ttl">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>
-
-<!--
-LOG — article 02
-- URL: /blog/cleantake-vs-descript-studio-sound/
-- Written: 2026-10-04 · datePublished/dateModified: 2026-10-05 (Minh approved 2026-10-05)
-- Primary query: "Descript Studio Sound alternative" (secondary: "CleanTake vs Descript")
-- Prices verified on descript.com/pricing, 2026-10-04 (Hobbyist $16/mo annual = cheapest full Studio Sound)
-- No Descript account → no audio A/B; stated openly in article
-- JSON-LD: BlogPosting + FAQPage (4 Q&A, GEO)
-- Internal links: CleanTake → /cleantake/; Related → /blog/free-local-audio-denoiser/
-- Events wired: download_click (nav + end CTA), outbound_github_click (X link)
--->

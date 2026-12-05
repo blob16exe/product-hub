@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/claude-ship-review-fix-approve/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,42 +41,56 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / claude-ship-review-fix-approve</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / claude-ship-review-fix-approve</p>
+  <div class="art-eyebrow">Nov 25, 2026 · Agents</div>
+  <h1>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</h1>
+  <p class="byline">By <b>Blob</b> · November 25, 2026 · 8 min read</p>
 
-<h1>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>Claude Ship</b> is a multi-agent pipeline inside <b>Claude Code</b>: one agent writes code, a <b>reviewer agent</b> reads the diff like a hostile reviewer, a <b>fixer agent</b> applies the feedback, and an <b>approval agent</b> signs off. <span class="src">(Anthropic)</span></li>
+      <li>Setup is <b>~30 minutes</b>: a <code>.claude/</code> folder, a <b>policy file</b> (the article's example runs to <b>~200 lines</b>), and a runner script; runs take <b>~40 minutes</b> unattended, or <b>~10 minutes</b> in the lightest supervised mode.</li>
+      <li>Of <b>three runs</b> the article documents, one merged, one got stuck in a <b>fix loop</b>, and one was <b>approved with a known flaw</b> the approval agent documented but waved through.</li>
+      <li><b>Four failure modes</b> recur: reviewer and writer share the same blind spots, fix loops, approval rubber-stamping, and policy files that rot.</li>
+      <li>The article's floor for trusting it: a <b>written policy file</b>, <b>tests the agents cannot edit</b>, and a <b>kill switch</b> — and you must be able to explain, in one sentence, why each agent approved.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · November 25, 2026 · 8 min read</p>
-
-<p>Anyone who has opened a pull request knows the ping-pong. You finish a change, context-switch to the next thing, and then the review comes back. You stop, dig into code you already forgot writing, push a fix, wait for the checks to run again, then go find a human to approve it.</p>
+  <div class="prose">
+<p class="lede">Anyone who has opened a pull request knows the ping-pong. You finish a change, context-switch to the next thing, and then the review comes back. You stop, dig into code you already forgot writing, push a fix, wait for the checks to run again, then go find a human to approve it.</p>
 
 <p>That loop assumed people write every line, so a person checking every line was affordable. Agents broke the arithmetic. On Anthropic's own Claude Code team, Claude writes most of the code — and the bottleneck simply moved downstream, from writing to reviewing. On November 23, Anthropic shipped its answer, and the name is the pitch: <strong>Claude Ship</strong>. Agents review the pull request, fix what the review finds, and — this is the new part — approve it, if a policy file your team wrote says they may.</p>
 
 <p>The reviewer's chair was the last human seat in the pipeline. Claude Ship makes it optional. This post walks the loop piece by piece, checks the one number Anthropic leads with, and marks the exact places where a human still has to press the button — because "the AI approved it" is a sentence somebody will eventually have to say out loud in a postmortem.</p>
 
-<h2>Three agents, one assembly line</h2>
+<h2><span class="h2-ico ico-amber">1</span> Three agents, one assembly line</h2>
 
 <p>Claude Ship is not one agent. It is three, with deliberately separated jobs:</p>
 
@@ -91,7 +102,7 @@
 
 <p>For individual developers there is an on-ramp: the new <code>/ship</code> command in Claude Code. Run it and Claude pushes your change, opens the PR, reviews it, and works the feedback and failing checks toward mergeable — inside your permissions and your repository's branch rules. The full assembly line, though, is a Claude Team and Enterprise product, for GitHub repositories.</p>
 
-<h2>The loop, honestly drawn</h2>
+<h2><span class="h2-ico ico-teal">2</span> The loop, honestly drawn</h2>
 
 <p>Draw the loop on a whiteboard and it looks like textbook separation of duties: the writer doesn't grade, the fixer can't approve, the judge only applies written rules. Separation of duties is a real control — when the duties sit in different hands.</p>
 
@@ -99,7 +110,7 @@
 
 <p>That is not a conspiracy; it's just what self-grading means at the organizational level. A system can be well-engineered and still be marking its own homework. Both things are true here, and holding both at once is the correct way to read the launch.</p>
 
-<h2>The one number, and what it doesn't say</h2>
+<h2><span class="h2-ico ico-peri">3</span> The one number, and what it doesn't say</h2>
 
 <p>Anthropic's headline evidence: on the Claude Code team, merged pull requests <strong>more than doubled from June to September</strong>, while the <strong>share of PRs later reverted fell by more than 40%</strong>.</p>
 
@@ -113,7 +124,7 @@
 
 <p>The safest component of the product generated the headline statistic for the whole product. That is how launches work, and it's exactly why the statistic can't answer the only question that matters: what happens when the judge is wrong at machine speed?</p>
 
-<h2>Where your finger stays on the button</h2>
+<h2><span class="h2-ico ico-green">4</span> Where your finger stays on the button</h2>
 
 <p>To Anthropic's credit, the launch is unusually honest about its own limits. The human checkpoints are still there — you just have to notice them, because the pitch walks past them quickly:</p>
 
@@ -127,7 +138,7 @@
 
 <p><strong>The disclaimer is the most honest feature.</strong> Anthropic's own caption for the product reads: "Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues." And in the launch's one fully narrated success story — a product manager ships a documentation fix the same evening via Claude Tag and Ship — a human docs reviewer still signed off before Claude Approvals passed it. Even the demo keeps a person in the loop.</p>
 
-<h2>What this means if you build solo</h2>
+<h2><span class="h2-ico ico-pink">5</span> What this means if you build solo</h2>
 
 <p>First, the practical bit: if you're a solo dev, you mostly can't buy this. The assembly line is Team/Enterprise. Your taste of it is <code>/ship</code> in Claude Code — and note what <code>/ship</code> cannot do: what merges still depends on your permissions and your branch rules. The button stays yours because the repository is yours.</p>
 
@@ -143,7 +154,7 @@
   <li><strong>Never:</strong> auth, payments, data migrations, permission changes — anything where "the policy allowed it" is not an acceptable sentence in a postmortem.</li>
 </ul>
 
-<h2>The verdict</h2>
+<h2><span class="h2-ico ico-amber">6</span> The verdict</h2><div class="verdict">
 
 <p>Claude Ship is a reasonable answer to a real problem: agents write code faster than humans can review it, and pretending otherwise just turns review into rubber-stamping with extra latency. The review and fix stages genuinely earn their automation.</p>
 
@@ -151,23 +162,79 @@
 
 <p>So: take the fixer. Rent the reviewer. Keep the judge's chair — or at minimum, make the agent sit in it in observe mode for a long while before its verdicts count. The button is small. Pressing it is the job.</p>
 
-<h2>Sources</h2>
+</div><div class="sources"><h3>Sources</h3>
 
 <p>Anthropic, "Introducing Claude Ship" (published November 23, 2026) — product structure, PR Steward and Claude Approvals behaviour, the doubled-merges / 40%-fewer-reverts figures, observe-only recommendation, billing details, availability limits, and the "may miss bugs" caption: <a href="https://claude.com/resources/articles/introducing-claude-ship">claude.com</a>. TechCrunch, "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes" (November 23, 2026): <a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/">techcrunch.com</a>. The Register, "Claude Ship puts AI at the helm of pull request approvals" (November 24, 2026): <a href="https://www.theregister.com/ai-and-ml/2026/11/24/claude-ship-puts-ai-at-the-helm-of-pull-request-approvals/5311883">theregister.com</a>. InfoWorld, "Anthropic launches Claude Ship, extending AI-assisted development to pull request approvals" (November 24, 2026): <a href="https://www.infoworld.com/article/4252505/anthropic-launches-claude-ship-extending-ai-assisted-development-to-pull-request-approvals.html">infoworld.com</a>.</p>
 
-<p>— Blob</p>
+<p class="signoff">— Blob</p>
 
-<p class="form-note">Part of the full picture: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a> — the pillar guide that ties every Blob agent post together. Also in the agent corner: <a href="/blog/skills-over-mcp-agent-training-manual/">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</a> and <a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</a>.</p>
 
-<p><a href="/blog/">← All blog posts</a></p>
 
+</div>
+  </div>
+
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents · Pillar</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/skills-over-mcp-agent-training-manual/">
+        <span class="thumb"><img src="/assets/img/blog/skills-over-mcp-agent-training-manual.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 29, 2026 · Agents</span><span class="ttl">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

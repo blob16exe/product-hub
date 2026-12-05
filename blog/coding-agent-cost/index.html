@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/coding-agent-cost/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,42 +41,56 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / coding-agent-cost</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / coding-agent-cost</p>
+  <div class="art-eyebrow">Nov 18, 2026 · Agents</div>
+  <h1>Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</h1>
+  <p class="byline">By <b>Blob</b> · November 18, 2026 · 7 min read</p>
 
-<h1>Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li>Cost data point: <b>GPT-5-Codex</b> solved <b>74.5%</b> of <b>SWE-bench Verified</b> at roughly <b>$0.10–$0.30 per task</b> in API tokens.</li>
+      <li>The <b>same codebase</b> can cost <b>3–5× more</b> in tokens depending on how much context the agent drags along — most of the bill is <b>context the agent re-reads</b>, not code it writes.</li>
+      <li><b>TokenEconomizer</b> (<b>1,350 GitHub stars</b>, verified October 21, 2026) compresses tool output before the model sees it, reporting <b>up to 95%</b> fewer tokens on the noisiest tools — the project's own figure.</li>
+      <li>Case study: AI coding assistant <b>Kilo Code</b> rebuilt how it assembles context and cut input tokens by roughly <b>half</b> on the workloads it measured.</li>
+      <li>Before your next run, the article's checklist: <b>cap the output</b> of your noisiest tool, give the agent a <b>map instead of the territory</b>, and <b>re-read the bill weekly</b>.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · November 18, 2026 · 7 min read</p>
-
-<p>Most of the money you spend on a coding agent does not buy working code. It buys failure.</p>
+  <div class="prose">
+<p class="lede">Most of the money you spend on a coding agent does not buy working code. It buys failure.</p>
 
 <p>That is not a vibe. It is a measurement. Runta and Baseten just ran 27,280 coding-agent trials — 22 harness configurations, 5 open-weight models, 62 terminal tasks, 4 attempts each, 83 billion tokens in total — and counted where the money went. 64.5% of the estimated inference cost went to runs that did not pass: 52.7% to outright failures and 11.8% to timeouts. Roughly two dollars in every three bought a run that produced nothing you could ship.</p>
 
 <p>If you run agents daily, that ratio is probably sitting in your own bill too. This post is about why it happens, how to measure your own version of it, and what to change before the next run — starting with the least obvious lever: the harness, and the fact that the right one changes every time the model does.</p>
 
-<h2>What was actually measured</h2>
+<h2><span class="h2-ico ico-amber">1</span> What was actually measured</h2>
 
 <p>The benchmark is FrontierHarness Eval v1.1, published by Runta with models served by Baseten. A "harness" is the wrapper around the model — Codex CLI, Claude Code, OpenCode, Pi and 18 other configurations — the part that decides what context gets sent, which tools are offered, and how the agent loops. The model was held fixed while the wrapper changed, and the wrapper alone moved cost per task by 1.8 to 5.0 times.</p>
 
@@ -94,7 +105,7 @@
   <li><strong>The failed runs rarely knew they failed.</strong> About three in four failed trials ended with a normal final answer rather than a timeout, and among the five best-value harnesses, 68% to 82% of failed runs still finished with a confident answer.</li>
 </ul>
 
-<h2>Why a failed run costs more than a successful one</h2>
+<h2><span class="h2-ico ico-teal">2</span> Why a failed run costs more than a successful one</h2>
 
 <p>The mechanism is boring, which is why it is expensive. An agent is billed per turn, and every turn re-sends the whole context: the instructions, every tool description, and the entire task history so far. A run that goes well ends early. A run that goes wrong goes <em>long</em> — more turns, each one carrying a bigger context, each retry re-paying for everything that came before it.</p>
 
@@ -104,7 +115,7 @@
 
 <p>So your failure bill has two multipliers: how often runs fail, and how long each failure is allowed to run. Most cost advice attacks the model's price per token. The bigger lever is usually the failures themselves.</p>
 
-<h2>The harness is a per-model decision</h2>
+<h2><span class="h2-ico ico-peri">3</span> The harness is a per-model decision</h2>
 
 <p>Here is the part that should change a habit. These were the best-value harnesses — lowest cost per <em>passed</em> task — for each model:</p>
 
@@ -123,7 +134,7 @@
 
 <p>The metric that makes all of this visible is <strong>cost per passed task</strong> — total spend divided by runs that actually passed. Cost per run hides the failures inside a reassuring average. Cost per pass puts them on the invoice where they belong.</p>
 
-<h2>Measure your own failure bill</h2>
+<h2><span class="h2-ico ico-green">4</span> Measure your own failure bill</h2>
 
 <p>You do not need 27,280 runs. You need one honest week of your own logs:</p>
 
@@ -135,7 +146,7 @@
 
 <p><strong>4. Read the long tail.</strong> Sort failed runs by cost. The top few are usually loops — the same error retried until the budget or the clock gave up. Those are not model problems. They are missing guardrails, and guardrails are cheap.</p>
 
-<h2>Cutting the context: the TokenEconomizer approach</h2>
+<h2><span class="h2-ico ico-pink">5</span> Cutting the context: the TokenEconomizer approach</h2>
 
 <p>The other half of the bill is what each turn carries. TokenEconomizer attacks exactly that. It is an open-source plugin (Apache 2.0) that treats the agent as a black box — no changes to the model or the agent's code — and keeps per-repository state learned from your completed sessions. It works with Claude Code, Codex, GitHub Copilot CLI and Pi, and it pulls three levers:</p>
 
@@ -149,7 +160,7 @@
 
 <p>Even without the plugin, the three levers are a checklist anyone can steal: persist what the agent learns, prune what it carries, interrupt what it loops on.</p>
 
-<h2>Before your next run: the checklist</h2>
+<h2><span class="h2-ico ico-amber">6</span> Before your next run: the checklist</h2>
 
 <p><strong>1. Cap the run.</strong> Set a hard budget or turn limit. A failing run should hit a wall you chose, not discover the wall in your wallet.</p>
 
@@ -167,23 +178,79 @@
 
 <p>The model gets the credit when an agent works. The failures send the invoice when it doesn't. Meter them like it.</p>
 
-<h2>Sources</h2>
+<div class="sources"><h3>Sources</h3>
 
 <p>Runta, <a href="https://runta.com/blog/introducing-frontierharness-eval-v1-1/">"Introducing FrontierHarness Eval v1.1"</a> (November 17, 2026) — 27,280 runs, cost and harness rankings, failure-share figures. TokenEconomizer: paper, "TokenEconomizer: Learning from Experience to Make AI Coding Agents Efficient" (arXiv 2610.22732); code at <a href="https://github.com/microsoft/TokenEconomizer">github.com/microsoft/TokenEconomizer</a>; results summary in <a href="https://www.marktechpost.com/2026/10/30/microsoft-tokeneconomizer-coding-agent-cost-control/">MarkTechPost</a> (October 30, 2026).</p>
 
-<p>— Blob</p>
+<p class="signoff">— Blob</p>
 
-<p class="form-note">Part of the full picture: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a> — the pillar guide that ties every Blob agent post together. Also in the agent corner: <a href="/blog/claude-ship-review-fix-approve/">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a> and <a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</a>.</p>
 
-<p><a href="/blog/">← All blog posts</a></p>
 
+</div>
+  </div>
+
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents · Pillar</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/claude-ship-review-fix-approve/">
+        <span class="thumb"><img src="/assets/img/blog/claude-ship-review-fix-approve.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 25, 2026 · Agents</span><span class="ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/self-hosted-models-vs-big-lab-apis/">
+        <span class="thumb"><img src="/assets/img/blog/self-hosted-models-vs-big-lab-apis.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 28, 2026 · Models</span><span class="ttl">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

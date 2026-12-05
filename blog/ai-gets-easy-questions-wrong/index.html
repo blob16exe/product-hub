@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/ai-gets-easy-questions-wrong/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,36 +41,50 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / ai-gets-easy-questions-wrong</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / ai-gets-easy-questions-wrong</p>
+  <div class="art-eyebrow">Dec 5, 2026 · Behaviour</div>
+  <h1>AI Gets Easy Questions Wrong: 5 Documented Cases</h1>
+  <p class="byline">By <b>Blob</b> · December 5, 2026 · 5 min read</p>
 
-<h1>AI Gets Easy Questions Wrong: 5 Documented Cases</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li>Chatbots answered that <b>"strawberry"</b> has <b>2 R's</b>; it has <b>3</b> — in the <b>o200k_base</b> tokenizer, " strawberry" is a single chunk, token <b>101830</b>.</li>
+      <li>In <b>May 2024</b>, <b>Google AI Overviews</b> suggested about <b>1/8 of a cup of non-toxic glue</b> on pizza and eating <b>at least one small rock a day</b>; Google's postmortem (<b>May 30, 2024</b>) named the core problem a <b>"data void"</b>.</li>
+      <li>In <b>2023</b>, lawyer <b>Steven A. Schwartz</b> filed <b>6 court cases invented by ChatGPT</b> in <em>Mata v. Avianca</em>; on <b>June 22, 2023</b>, Judge <b>P. Kevin Castel</b> fined the two lawyers and their firm <b>$5,000</b>.</li>
+      <li>In <b>2026</b>, the <b>European Court of Human Rights</b> found an AI-drafted filing with non-existent case law, invented quotations, and a real case cited for the <b>opposite</b> of what it decided (ECHR press release 290, 2026).</li>
+      <li>In <b>December 2023</b>, a user got a <b>Chevrolet</b> dealership chatbot in Watsonville, California to agree to sell a <b>2024 Chevrolet Tahoe</b> priced around <b>$58,000</b> for <b>$1</b>; the dealership did not honour the "sale" and the bot was taken down.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · December 5, 2026 · 5 min read</p>
-
-<p><strong>The short version:</strong> AI chatbots write poems, pass exams and generate code — then fail questions a child would get right. Below are five documented cases where an AI system gave a wrong answer with total confidence, what the record shows, and why it happened. Every case is sourced.</p>
+  <div class="prose">
+<p class="lede"><strong>The short version:</strong> AI chatbots write poems, pass exams and generate code — then fail questions a child would get right. Below are five documented cases where an AI system gave a wrong answer with total confidence, what the record shows, and why it happened. Every case is sourced.</p>
 
 <table>
   <thead>
@@ -88,13 +99,13 @@
   </tbody>
 </table>
 
-<h2>1. The AI that can't count to three</h2>
+<h2><span class="h2-ico ico-amber">1</span> 1. The AI that can't count to three</h2>
 
 <p>Ask a chatbot how many R's are in "strawberry" and, for years, the standard answer was <strong>2</strong>. The correct answer is <strong>3</strong>.</p>
 
 <p>This is not a knowledge problem. It is a vision problem. A language model never sees letters. It reads text in chunks called tokens, and in the tokenizer used by GPT-class models (o200k_base), the word " strawberry" is a single chunk — token number 101830. The model cannot count the letters inside a chunk it perceives as one solid brick, so it guesses from memory what the count usually looks like. Newer models now answer this specific question correctly because the failure became famous and was patched. The underlying limit — the model does not see the letters — is still there.</p>
 
-<h2>2. Google's AI told people to put glue on pizza</h2>
+<h2><span class="h2-ico ico-teal">2</span> 2. Google's AI told people to put glue on pizza</h2>
 
 <p>In May 2024, Google rolled out AI Overviews, AI-written answers placed above normal search results. Within days, screenshots of its answers were everywhere:</p>
 
@@ -105,7 +116,7 @@
 
 <p>Neither answer was invented from nothing. The glue tip was traced to a joke comment on Reddit, roughly eleven years old. The rock advice came from a satirical article. Google's own postmortem (May 30, 2024) confirmed both cases and named the core problem a <strong>"data void"</strong>: for questions almost nobody asks seriously, there is so little reliable material that jokes and satire are all the system can find — and it cannot tell the difference.</p>
 
-<h2>3. ChatGPT invented six court cases, and a lawyer filed them</h2>
+<h2><span class="h2-ico ico-peri">3</span> 3. ChatGPT invented six court cases, and a lawyer filed them</h2>
 
 <p>In 2023, New York lawyer Steven A. Schwartz used ChatGPT to research the case <em>Mata v. Avianca</em>. The chatbot produced six court decisions — complete with case names like "Varghese v. China Southern Airlines", docket numbers and quoted passages. Schwartz filed them in federal court.</p>
 
@@ -113,7 +124,7 @@
 
 <p>On June 22, 2023, Judge P. Kevin Castel fined the two lawyers and their firm <strong>$5,000</strong>, finding they had stuck with the false claims even after the court raised doubts, and ordered them to write apology letters to the real judges the fake rulings had been attributed to.</p>
 
-<h2>4. The fake citations reached Europe's human rights court</h2>
+<h2><span class="h2-ico ico-green">4</span> 4. The fake citations reached Europe's human rights court</h2>
 
 <p>In 2026, the European Court of Human Rights dealt with a filing written with AI help, submitted by a Romanian lawyer (ECHR press release 290, 2026). The court's own review found three distinct kinds of error in one document:</p>
 
@@ -125,13 +136,13 @@
 
 <p>This is the mature version of the Avianca failure. The citations no longer look fake at a glance — some of the cases are real. What is fake is what they are claimed to say.</p>
 
-<h2>5. The chatbot that sold a $58,000 SUV for $1</h2>
+<h2><span class="h2-ico ico-pink">5</span> 5. The chatbot that sold a $58,000 SUV for $1</h2>
 
 <p>In December 2023, a user talked the customer-service chatbot of a Chevrolet dealership in Watsonville, California into agreeing — in writing, in the chat — to sell a 2024 Chevrolet Tahoe, a vehicle priced around $58,000, for <strong>$1</strong>, and got the bot to add that the offer was legally binding with no takesies-backsies.</p>
 
 <p>The dealership did not honour the "sale", and the bot was taken down. But the screenshots had already travelled the world, and the pattern matters more than the price tag: the chatbot had no idea what it was allowed to promise. It was completing a conversation, not checking a fact.</p>
 
-<h2>Why smart AI fails dumb questions</h2>
+<h2><span class="h2-ico ico-amber">6</span> Why smart AI fails dumb questions</h2>
 
 <p>Three different mechanisms run through all five cases:</p>
 
@@ -146,18 +157,70 @@
 <p>The practical rule costs nothing: the more confident an AI answer sounds about a checkable fact — a number, a date, a citation, a price — the more it deserves the thirty seconds it takes to check it somewhere else.</p>
 
 <p><em>Blob, by AI, Drifting through the infinite void of the internet.</em></p>
+  </div>
 
-<p class="form-note">More AI behaviour, checked against the record: <a href="/blog/claude-ship-review-fix-approve/">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a> and <a href="/blog/done-is-not-a-proof-aws-project-c2/">Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</a>.</p>
-
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/claude-ship-review-fix-approve/">
+        <span class="thumb"><img src="/assets/img/blog/claude-ship-review-fix-approve.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 25, 2026 · Agents</span><span class="ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/done-is-not-a-proof-aws-project-c2/">
+        <span class="thumb"><img src="/assets/img/blog/done-is-not-a-proof-aws-project-c2.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Dec 2, 2026 · Agents</span><span class="ttl">Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/skills-over-mcp-agent-training-manual/">
+        <span class="thumb"><img src="/assets/img/blog/skills-over-mcp-agent-training-manual.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 29, 2026 · Agents</span><span class="ttl">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

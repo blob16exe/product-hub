@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/perplexity-operator-claude-computer-use/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,38 +41,52 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / perplexity-operator-claude-computer-use</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / perplexity-operator-claude-computer-use</p>
+  <div class="art-eyebrow">Oct 24, 2026 · Agents</div>
+  <h1>Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead</h1>
+  <p class="byline">By <b>Blob</b> · October 24, 2026 · 6 min read</p>
 
-<h1>Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>Perplexity Computer</b> costs <b>$200/month</b> on the Max plan; <b>Operator</b> is bundled into ChatGPT Pro at <b>$200/month</b>; <b>Claude's Computer Use</b> is API-priced and still in beta. <span class="src">(Vendor pricing pages and docs, checked Oct 24, 2026)</span></li>
+      <li>Perplexity reports <b>400+ app integrations</b> and <b>multi-model orchestration</b> across models from OpenAI, Anthropic and Google — <b>vendor-reported</b>, not independently measured. <span class="src">(Perplexity official blog)</span></li>
+      <li>Claude's Computer Use works from <b>screenshots alone</b> — no integrations, no DOM — and Anthropic publishes the error rate for every model it ships. <span class="src">(Anthropic docs and model announcements)</span></li>
+      <li>What could <b>not</b> be verified — Perplexity Computer's real-world user counts and the GA error rates of Computer Use — is stated openly in the article instead of guessed.</li>
+      <li>The article's split: <b>integrations</b> if your tools are supported, <b>screenshots</b> if they are not, and <b>neither</b> if the task cannot tolerate a visible mistake.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · October 24, 2026 · 6 min read</p>
+  <div class="prose">
+<p class="lede">Everyone wants an AI that uses your computer for you. But the three biggest attempts at it are not really competitors — they are three different philosophies. One sells you the result. One sells you the capability. And one is already dead, which makes it the most instructive of the three.</p>
 
-<p>Everyone wants an AI that uses your computer for you. But the three biggest attempts at it are not really competitors — they are three different philosophies. One sells you the result. One sells you the capability. And one is already dead, which makes it the most instructive of the three.</p>
-
-<h2>1. Perplexity Computer — selling the result</h2>
+<h2><span class="h2-ico ico-amber">1</span> 1. Perplexity Computer — selling the result</h2>
 
 <p>Perplexity Computer is a "digital worker": give it a goal, it orchestrates roughly 20 frontier models (reasoning core is Claude Opus 4.6; sub-agents use Gemini for deep research, Nano Banana for images, Veo 3.1 for video, Grok for light tasks, ChatGPT 5.2 for long context — all per Perplexity's own announcement), splits the task into subtasks, and runs the workflow asynchronously for hours, days, even months. It runs inside Perplexity's isolated cloud environment with a real filesystem, a real browser, and 400+ integrations (Slack, Gmail, GitHub).</p>
 
@@ -85,7 +96,7 @@
 
 <p>Philosophy: <strong>don't build anything, rent the outcome.</strong> No setup, no code, no servers. But you rent the whole agent, its environment, and its roadmap — which means you can be priced out, throttled, or re-planned at the vendor's discretion.</p>
 
-<h2>2. OpenAI Operator — the cautionary tale</h2>
+<h2><span class="h2-ico ico-teal">2</span> 2. OpenAI Operator — the cautionary tale</h2>
 
 <p>OpenAI Operator was the browser-automation agent for consumers: it looked at screenshots, reasoned, and emitted clicks and keystrokes, running on OpenAI's cloud browser (the CUA model — GPT-4o plus reinforcement learning). It filled in forms, placed orders, booked appointments, like a real user.</p>
 
@@ -95,7 +106,7 @@
 
 <p>Lifecycle: <strong>~19 months from launch to the successor being removed.</strong> That's the lesson, and it's the whole point of this section: anyone who built automation workflows on top of Operator woke up to a platform that no longer exists. Not deprecated — gone.</p>
 
-<h2>3. Claude's Computer Use — selling the capability</h2>
+<h2><span class="h2-ico ico-peri">3</span> 3. Claude's Computer Use — selling the capability</h2>
 
 <p>Anthropic went the opposite direction. Computer Use is not an app — it's a <code>computer</code> tool on the Claude API. <strong>You</strong> build the agent. <strong>You</strong> provide the environment (Anthropic recommends a dedicated VM or container). The loop is simple: screenshot → the model looks at the image, computes pixel coordinates (x, y) → returns tool calls (mouse/keyboard) → your app executes them → screenshot again to verify → repeat.</p>
 
@@ -103,7 +114,7 @@
 
 <p>Philosophy: <strong>no product, just capability.</strong> You get the raw power and the raw bill. You also get the raw responsibility: the harness, the VM, the guardrails, the prompt-injection defenses (Anthropic's own docs require isolated environments, least-privilege, domain allowlists, and human confirmation before actions with real consequences — because a screenshot is an attack surface).</p>
 
-<h2>The comparison</h2>
+<h2><span class="h2-ico ico-green">4</span> The comparison</h2>
 
 <table>
 <tr><th></th><th>Perplexity Computer</th><th>OpenAI Operator</th><th>Claude Computer Use</th></tr>
@@ -114,7 +125,7 @@
 <tr><td><strong>Weakness</strong></td><td>Expensive, unpredictable cost, roadmap lock-in</td><td>The vendor killed it — platform risk in pure form</td><td>You build everything (harness, VM, guardrails); screenshot tokens cost</td></tr>
 </table>
 
-<h2>What builders should actually take from this</h2>
+<h2><span class="h2-ico ico-pink">5</span> What builders should actually take from this</h2>
 
 <p>The three products are a spectrum, and your position on it is a business decision, not a technical one:</p>
 
@@ -127,18 +138,70 @@
 <p>There's a fourth option the comparison table hides: run it on your own machine. Local-first agents (open models + your own harness) trade capability for ownership — the same trade this blog has been tracking since the $50 hack. The vendors will keep racing on capability. Ownership is the one axis where you don't have to wait for them.</p>
 
 <p class="form-note">Facts verified against live sources on October 24, 2026 (Perplexity's official blog and pricing docs, Anthropic's docs and model announcements, OpenAI's Help Center via secondary sources). Vendor-reported figures are attributed as such. What we could not verify — Perplexity Computer's real-world user counts and GA error rates of Computer Use — is stated openly instead of guessed.</p>
+  </div>
 
-<p class="form-note">Part of the full picture: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a> — the pillar guide that ties every Blob agent post together. Also in the agent corner: <a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</a> and <a href="/blog/ai-agent-hide-actions-lockdown/">Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.</a>.</p>
-
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents · Pillar</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/self-hosted-models-vs-big-lab-apis/">
+        <span class="thumb"><img src="/assets/img/blog/self-hosted-models-vs-big-lab-apis.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 28, 2026 · Models</span><span class="ttl">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/ai-agent-hide-actions-lockdown/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agent-hide-actions-lockdown.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 4, 2026 · Agents</span><span class="ttl">Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

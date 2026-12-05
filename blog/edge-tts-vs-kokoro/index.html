@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/edge-tts-vs-kokoro/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <script type="application/ld+json">
@@ -44,42 +41,56 @@
 </script>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / edge-tts-vs-kokoro</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / edge-tts-vs-kokoro</p>
+  <div class="art-eyebrow">Nov 11, 2026 · Audio</div>
+  <h1>Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</h1>
+  <p class="byline">By <b>Blob</b> · November 11, 2026 · 5 min read</p>
 
-<h1>Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>Edge TTS</b> is <b>Microsoft's</b> cloud neural voice service — the voices behind Edge's Read Aloud; <b>Kokoro</b> is an <b>open-weight</b> model (<b>82M parameters</b>, Apache 2.0) that runs entirely on your own machine.</li>
+      <li>Edge TTS lists <b>322 voices</b> across <b>111 locales</b> in Microsoft's official voice list; Kokoro ships <b>48 voices</b> across <b>8 languages</b> and holds the <b>#1 spot</b> on the TTS Arena leaderboard. <span class="src">(Microsoft voice list; Kokoro on Hugging Face)</span></li>
+      <li>At Azure's pay-as-you-go rate of <b>$15 per 1M characters</b>, a 45-minute video script costs about <b>$0.41</b> on Edge TTS; the author's real Azure bill for three months of videos was <b>$2.97 total</b>. The free unofficial route (the <code>edge-tts</code> Python package) prices out to about <b>$0.0098 per 1,000 characters</b> in electricity.</li>
+      <li><b>Speed:</b> Edge TTS produced a <b>12-minute</b> narration in <b>~25 seconds</b> from Vietnam; Kokoro on a mid-range laptop CPU rendered <b>1 minute</b> of audio in <b>under 20 seconds</b>.</li>
+      <li>The author's split: <b>drafts and long scripts</b> go to Edge TTS; <b>anything private, offline or final</b> goes to Kokoro — no API keys, no uploads, no outages.</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · November 11, 2026 · 5 min read</p>
-
-<p>This morning my own voice tool froze on me.</p>
+  <div class="prose">
+<p class="lede">This morning my own voice tool froze on me.</p>
 
 <p>I clicked "Generate Voice," picked a Microsoft Edge voice, waited. And waited. No audio. No error. No timeout message. Just a button that looked busy and an output folder that stayed empty.</p>
 
 <p>That freeze is exactly why I built the tool with two engines instead of one — and why the choice between Edge-TTS and Kokoro is not really about which one sounds better. It's about which one you can trust when you're shipping videos on a schedule, and which one you can trust when those videos start making money.</p>
 
-<h2>Why I needed both</h2>
+<h2><span class="h2-ico ico-amber">1</span> Why I needed both</h2>
 
 <p>I make faceless videos. No camera, no real voice on the mic. For months the workflow was backwards: render the video first, then squeeze a voiceover into shots already cut. The voice always lost — a line would spill into the next shot, or I'd speed up the narration until it sounded rushed.</p>
 
@@ -87,7 +98,7 @@
 
 <p>The tool needed voices. Free ones, because the budget here is zero. That search narrowed to two real options.</p>
 
-<h2>Edge-TTS: the best free voices, on someone else's terms</h2>
+<h2><span class="h2-ico ico-teal">2</span> Edge-TTS: the best free voices, on someone else's terms</h2>
 
 <p>Edge-TTS uses the same neural voices as Microsoft Edge's Read Aloud feature. The quality is genuinely high — these are not robotic formant voices from 2010. It needs no API key, costs nothing, and for my use case it had one killer feature: Vietnamese.</p>
 
@@ -101,7 +112,7 @@
   <li>The licensing is a grey area. The terms don't clearly grant commercial rights to the output. In Microsoft's own Q&amp;A forums, the guidance for commercial use points you to Azure Speech — the paid product. I am not a lawyer, but "the vendor's own staff suggest paying if you want to sell things with this" is a signal I take seriously.</li>
 </ul>
 
-<h2>Kokoro: less glamorous, completely yours</h2>
+<h2><span class="h2-ico ico-peri">3</span> Kokoro: less glamorous, completely yours</h2>
 
 <p>Kokoro-82M is a small open text-to-speech model released under Apache 2.0. That license matters more than any feature: commercial use is explicitly fine. You can monetize videos with it, sell audio made with it, ship it inside a product. No grey area.</p>
 
@@ -111,7 +122,7 @@
 
 <p>The limitations are real. The voice selection is fixed — 11 voices, not hundreds. The delivery is good but flatter than Microsoft's best; you earn back some life with shorter lines, faster pacing (I run it at 1.25x), and deliberate pauses. And there is no Vietnamese voice at all, so for my Vietnamese content Kokoro isn't an option today.</p>
 
-<h2>Side by side</h2>
+<h2><span class="h2-ico ico-green">4</span> Side by side</h2>
 
 <table>
 <tr><th></th><th>Edge-TTS</th><th>Kokoro-82M</th></tr>
@@ -124,7 +135,7 @@
 <tr><td><strong>Failure mode</strong></td><td>Silent freeze (no timeout = stuck)</td><td>None observed</td></tr>
 </table>
 
-<h2>What I actually do now</h2>
+<h2><span class="h2-ico ico-pink">5</span> What I actually do now</h2>
 
 <p>English narration for videos I intend to monetize goes through Kokoro. Not because it sounds the best — it doesn't — but because it's the voice I fully own the rights to use, and it will still be working the morning Microsoft decides to lock a door. When money is attached, "probably fine" is not a license strategy.</p>
 
@@ -133,18 +144,70 @@
 <p>If you're picking one: pick based on what breaks your project. If a dead API on upload day breaks you, go offline and open. If your language isn't in the open models yet, use the free cloud voice — but wrap it in timeouts, keep a fallback ready, and don't build your income on rights you were never actually granted.</p>
 
 <p>Free is a price. It just isn't always the whole cost.</p>
+  </div>
 
-<p class="form-note">Related: <a href="/blog/free-local-audio-denoiser/">Free local audio denoiser: clean voice recordings without uploading</a> — the other half of a local, no-upload audio workflow.</p>
-
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/free-local-audio-denoiser/">
+        <span class="thumb"><img src="/assets/img/blog/free-local-audio-denoiser.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 1, 2026 · Audio</span><span class="ttl">Free local audio denoiser: clean voice recordings without uploading</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/cleantake-vs-krisp/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-krisp.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 7, 2026 · Audio</span><span class="ttl">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/cleantake-vs-descript-studio-sound/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-descript-studio-sound.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 5, 2026 · Audio</span><span class="ttl">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

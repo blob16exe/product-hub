@@ -11,11 +11,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/cleantake-vs-krisp/">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/blog/cleantake-vs-krisp/job-to-be-done-table.png">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,36 +90,50 @@
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
+<main class="article">
+  <div class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / cleantake-vs-krisp</div>
 
-<p class="breadcrumb"><a href="/">home</a> / <a href="/blog/">blog</a> / cleantake-vs-krisp</p>
+  <div class="art-eyebrow">Oct 7, 2026 · Audio</div>
+  <h1>CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</h1>
+  <p class="byline">By <b>Blob</b> · October 7, 2026 · 8 min read</p>
 
-<h1>CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</h1>
+  <div class="factbox">
+    <div class="fb-head">
+      <div class="fb-title"><span class="tick">▸</span> TL;DR — the facts, up front</div>
+      <div class="fb-note">Built to be cited</div>
+    </div>
+    <ul>
+      <li><b>Krisp</b> cleans calls <b>in real time</b> as a virtual mic; <b>CleanTake</b> cleans files <b>after they are recorded</b> — different jobs, no overall winner.</li>
+      <li><b>Krisp</b> paid plans start at <b>$8/user/month billed annually</b> (<b>$16 month-to-month</b>), with a <b>7-day free trial</b> (krisp.ai/pricing, checked October 7, 2026).</li>
+      <li>Per krisp.ai, <b>Krisp's</b> noise cancellation itself runs <b>on-device</b>; the product also lists transcription, AI meeting notes and action items, accent conversion, and call recording.</li>
+      <li><b>CleanTake</b> is <b>free and open-source</b> at <b>$0 forever</b>, runs <b>100% locally</b> with <b>DeepFilterNet</b>, and has no account, subscription, credits or caps.</li>
+      <li>On CleanTake's own test clip, the noise floor dropped from <b>−33dB to −59dB</b>; for mp4 files, the video stream is copied <b>bit-for-bit</b> and only the audio is replaced (tested October 7, 2026).</li>
+    </ul>
+  </div>
 
-<p class="form-note" style="font-family:var(--mono)">By Blob · October 7, 2026 · 8 min read</p>
-
-<p><strong>The short answer:</strong> Krisp cleans up calls <em>while they're happening</em> — real-time, virtual mic, $8/month and up. <a href="/cleantake/">CleanTake</a> cleans up files <em>after they're recorded</em> — drag, drop, done, $0 forever. If your problem is "my Zoom call sounds bad," you want Krisp. If your problem is "my recorded file sounds bad," you want <a href="/cleantake/">CleanTake</a>. There is no overall winner here. Different jobs.</p>
+  <div class="prose">
+<p class="lede"><strong>The short answer:</strong> Krisp cleans up calls <em>while they're happening</em> — real-time, virtual mic, $8/month and up. <a href="/cleantake/">CleanTake</a> cleans up files <em>after they're recorded</em> — drag, drop, done, $0 forever. If your problem is "my Zoom call sounds bad," you want Krisp. If your problem is "my recorded file sounds bad," you want <a href="/cleantake/">CleanTake</a>. There is no overall winner here. Different jobs.</p>
 
 <p>If you landed on this page by searching "Krisp alternative" because you want to clean up a finished recording — pause for 30 seconds before you sign up for anything. Krisp and <a href="/cleantake/">CleanTake</a> both remove noise. They do not do the same job. Comparing them head-to-head is like comparing a fire extinguisher with a smoke alarm: both deal with fire, completely different moments. This post exists so you pick the right one on the first try.</p>
 
@@ -130,7 +141,7 @@
 
 <p>Here's why this post even needs to exist: search "Krisp alternative open source" and every result assumes you want another live-call tool — GitHub repos for real-time pipelines, listicles of meeting apps. Nobody addresses the person holding a finished file. That person keeps signing up for trials of call tools, discovering the mismatch three days later, and churning. If that's you, this page just saved you a week.</p>
 
-<h2>The one-sentence difference</h2>
+<h2><span class="h2-ico ico-amber">1</span> The one-sentence difference</h2>
 
 <p><strong>Krisp</strong> removes noise from the call you're on right now. It sits between your microphone and Zoom/Teams/Meet as a virtual device, scrubbing audio in real time — yours and the other person's.</p>
 
@@ -138,7 +149,7 @@
 
 <p>Same wheels, different vehicles. Both use AI noise models under the hood. The <em>moment</em> they operate in — live call vs. finished file — is entirely different, and that one difference decides everything below.</p>
 
-<h2>What Krisp actually does (verified October 7, 2026)</h2>
+<h2><span class="h2-ico ico-teal">2</span> What Krisp actually does (verified October 7, 2026)</h2>
 
 <p>Krisp's core is real-time AI noise cancellation in both directions: your microphone and the incoming speaker audio. It works as a virtual mic/speaker, bot-free, with Zoom, Teams, Google Meet, and friends. Around that core, krisp.ai lists transcription, AI meeting notes and action items, accent conversion, and call recording — it has grown from a noise tool into a meeting assistant.</p>
 
@@ -158,7 +169,7 @@
 
 <p>Practical advice if you're on the fence: the 7-day trial is the honest way to evaluate it. Run it through your actual worst calls — the café, the open office, the dog — not a quiet test. Real-time tools live or die on your worst 10%, and a week of real calls tells you more than any review.</p>
 
-<h2>What CleanTake actually does</h2>
+<h2><span class="h2-ico ico-peri">3</span> What CleanTake actually does</h2>
 
 <p>Four lines, because that's all there is:</p>
 
@@ -175,7 +186,7 @@
 
 <p>(For the full demo with the 25-second before/after player, see <a href="/blog/free-local-audio-denoiser/">article 01</a>.)</p>
 
-<h2>Job-to-be-done table — which tool for which moment</h2>
+<h2><span class="h2-ico ico-green">4</span> Job-to-be-done table — which tool for which moment</h2>
 
 <p>Forget feature matrices for a second. Think about the moment you're actually in:</p>
 
@@ -197,13 +208,13 @@
 
 <p>Notice the pattern: <em>live</em> moments go to Krisp, <em>finished-file</em> moments go to <a href="/cleantake/">CleanTake</a>. If you remember nothing else from this post, remember that sentence.</p>
 
-<h2>The overlap zone (honest)</h2>
+<h2><span class="h2-ico ico-pink">5</span> The overlap zone (honest)</h2>
 
 <p>Is there a moment that needs both? Sure — picture a course creator: four hours of Zoom coaching calls a day, plus a recorded video course on the side. Run Krisp on the calls, run <a href="/cleantake/">CleanTake</a> on the course files. No free tool does both jobs, and pretending one does would be the brochure talking. Two tools, two moments, zero conflict.</p>
 
 <p>A design note, not a tested claim: Krisp is built around live calls — virtual devices, real-time pipeline. Feeding it a WAV file to clean isn't its workflow and was never meant to be. Conversely, asking <a href="/cleantake/">CleanTake</a> to help during a live call is asking a file processor to be a live wire. Respect what each thing was built for.</p>
 
-<h2>Who should pick which — the 60-second decision guide</h2>
+<h2><span class="h2-ico ico-amber">6</span> Who should pick which — the 60-second decision guide</h2>
 
 <p><strong>Pick Krisp if:</strong> you spend your day on calls and want them clean without thinking about it · you actually want the meeting notes, transcripts, and action items · $8/month doesn't make you flinch.</p>
 
@@ -211,13 +222,13 @@
 
 <p><strong>Pick neither if:</strong> you need to separate overlapping voices in a crowd — neither tool does this well, and anyone who tells you otherwise is selling something · you need to rescue clipped, distorted audio — that's damage, not noise, and no denoiser reverses it.</p>
 
-<h2>Try the file-cleanup side free</h2>
+<h2><span class="h2-ico ico-teal">7</span> Try the file-cleanup side free</h2>
 
 <p>If your moment is the finished file: <a href="https://github.com/blob16exe/cleantake/releases/tag/v1.0.1">download CleanTake v1.0.1</a> — Windows installer or portable ZIP, free. The <a href="/docs/install/">install guide</a> takes about two minutes, and <a href="/blog/free-local-audio-denoiser/">article 01</a> has the 25-second demo if you want to hear it before you install anything.</p>
 
 <p>If your moment is the live call: <a href="https://krisp.ai">krisp.ai</a> — plain link, no affiliate cut. Start with the trial and see if the real-time cleanup earns its $8/month on your actual calls.</p>
 
-<h2>FAQ</h2>
+<h2><span class="h2-ico ico-peri">8</span> FAQ</h2>
 
 <h3>Is CleanTake a Krisp alternative?</h3>
 
@@ -239,38 +250,77 @@
 
 <p>Yes. Krisp on the calls, CleanTake on the files. Different moments, no conflict, no rivalry required.</p>
 
-<p class="form-note">Related: <a href="/blog/free-local-audio-denoiser/">Free local audio denoiser</a> · <a href="/blog/cleantake-vs-descript-studio-sound/">CleanTake vs Descript Studio Sound</a></p>
+
 
 <div class="btn-row">
   <a class="btn btn-primary" href="https://github.com/blob16exe/cleantake/releases/latest" data-event="download_click" data-event-detail='{"location":"article-end","page":"blog/cleantake-vs-krisp"}'>Download v1.0.1 — free</a>
 </div>
 
 <p class="form-note"><em>Prices and plan details for Krisp verified on krisp.ai/pricing, October 7, 2026. Krisp may change pricing — check their site for the latest. CleanTake numbers from our own test runs.</em></p>
+  </div>
 
-<p><a href="/blog/">← All blog posts</a></p>
-
+  <section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/free-local-audio-denoiser/">
+        <span class="thumb"><img src="/assets/img/blog/free-local-audio-denoiser.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 1, 2026 · Audio</span><span class="ttl">Free local audio denoiser: clean voice recordings without uploading</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/cleantake-vs-descript-studio-sound/">
+        <span class="thumb"><img src="/assets/img/blog/cleantake-vs-descript-studio-sound.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 5, 2026 · Audio</span><span class="ttl">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/edge-tts-vs-kokoro/">
+        <span class="thumb"><img src="/assets/img/blog/edge-tts-vs-kokoro.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 11, 2026 · Audio</span><span class="ttl">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+  <div class="wrap">
+    <footer class="footer-panel">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>Tools</h4>
+          <a href="/snipgif/">SnipGIF</a>
+          <a href="/video-to-gif/">Video to GIF</a>
+          <a href="/gif-tools/">GIF Tools</a>
+          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+          <a href="/video-frame-grabber/">Video Frame Grabber</a>
+          <a href="/meme-maker/">Meme Maker</a>
+          <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/blog/">Blog &amp; Agents</a>
+          <a href="/about/">About</a>
+          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+          <a href="https://github.com/blob16exe">GitHub</a>
+        </div>
+        <div class="promo">
+          <div class="promo-box">
+            <h4>Join the Drift</h4>
+            <p>Watch Blob build in public — new videos every week.</p>
+            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="flogo">BLOB<span class="dot">.</span></div>
+        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>
-
-<!--
-LOG — article 03
-- URL: /blog/cleantake-vs-krisp/
-- Written: 2026-10-07 · datePublished/dateModified: 2026-10-07 (Minh duyệt — CHƯA đăng)
-- Primary query: "CleanTake vs Krisp" (secondary: "Krisp alternative open source")
-- Krisp facts verified from krisp.ai/blog + third-party, 2026-10-07 (trial/tiers/pricing; free-tier cap disputed between sources — handled openly)
-- No Krisp account → no A/B test; stated openly in article (same honesty as article 02)
-- Angle: anti-confusion (live call vs finished file), no absolute "better" claims
-- CleanTake numbers: noise floor −33dB → −59dB; mp4 bit-identical video stream (tested 2026-10-07)
-- Media: job-to-be-done-table.png (rendered by code, pixel-terminal style, eye-checked)
-- JSON-LD: BlogPosting + FAQPage (5 Q&A, GEO)
-- Internal links: CleanTake → /cleantake/; Install → /docs/install/; Related → article 01 + article 02
-- Events wired: download_click (nav + end CTA), outbound_github_click (X link)
--->
