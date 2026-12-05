@@ -1,9 +1,15 @@
-/* Meme Maker — nine animated text-effect packs, free text stickers and a
- * classic caption mode, 100% in the browser. GIFs are parsed with
- * gifuct-js and re-encoded with gifenc (same jsDelivr CDN as SnipGIF /
- * Video to GIF / GIF Tools). Every effect is a deterministic function of
- * the loop time t, so the live preview and the export agree frame for
- * frame. "Random" elements use a seeded PRNG. No uploads. */
+/* Meme Maker V2 — nine animated text-effect packs as free TEXT LAYERS
+ * placed by position on a 3x3 grid, plus free text stickers and a classic
+ * caption mode, 100% in the browser. GIFs are parsed with gifuct-js and
+ * re-encoded with gifenc (same jsDelivr CDN as SnipGIF / Video to GIF /
+ * GIF Tools). Every effect is a deterministic function of the loop time
+ * t, so the live preview and the export agree frame for frame. "Random"
+ * elements use a seeded PRNG. No uploads.
+ *
+ * V2 change: a pack is only a preset. Picking one drops a starter set of
+ * layers into the TEXT LAYERS list; each layer then carries its own
+ * words, zone (3x3 position), effect, colour and size, and can be dragged
+ * freely on the preview. Layers are never locked to a colour again. */
 "use strict";
 
 var GIFUCT_URL = "https://cdn.jsdelivr.net/npm/gifuct-js@2.1.2/+esm";
@@ -16,11 +22,17 @@ var STILL_LOOP_MS = 2000;
 var dropzone = document.getElementById("mm-drop");
 var fileInput = document.getElementById("mm-file-input");
 var fileInfo = document.getElementById("mm-fileinfo");
+var filebar = document.getElementById("mm-filebar");
+var filebarThumb = document.getElementById("mm-filebar-thumb");
+var filebarName = document.getElementById("mm-filebar-name");
+var filebarSub = document.getElementById("mm-filebar-sub");
+var changeFileBtn = document.getElementById("mm-change-file");
 var errorBox = document.getElementById("mm-error");
 var workspace = document.getElementById("mm-workspace");
 var previewCanvas = document.getElementById("mm-canvas");
 var previewCtx = previewCanvas.getContext("2d");
 var previewMeta = document.getElementById("mm-preview-meta");
+var gridToggle = document.getElementById("mm-grid-toggle");
 var dragHint = document.getElementById("mm-drag-hint");
 var exportBtn = document.getElementById("mm-export");
 var exportNote = document.getElementById("mm-export-note");
@@ -35,10 +47,8 @@ var downloadBtn = document.getElementById("mm-download");
 var sendBtn = document.getElementById("mm-send");
 var sendStatus = document.getElementById("mm-send-status");
 var packGrid = document.getElementById("mm-pack-grid");
-var packSlots = document.getElementById("mm-pack-slots");
-var packSize = document.getElementById("mm-pack-size");
-var packSizeVal = document.getElementById("mm-pack-size-val");
-var packNote = document.getElementById("mm-pack-note");
+var layerList = document.getElementById("mm-layer-list");
+var addLayerBtn = document.getElementById("mm-add-layer");
 var stickerList = document.getElementById("mm-sticker-list");
 var addStickerBtn = document.getElementById("mm-add-sticker");
 var capTop = document.getElementById("mm-cap-top");
@@ -60,9 +70,11 @@ var state = {
   hasTransparency: false,
   loopMs: STILL_LOOP_MS,
   mode: "packs",           // packs | free | caption
-  packId: "comic-explosion",
-  packTexts: {},           // packId -> { slotKey: text }
-  packSizePct: 100,
+  packId: "speed-motion",  // last preset picked (grid highlight only)
+  layers: [],              // V2 text layers (packs mode)
+  selLayer: 0,
+  gridOn: true,
+  layerSeq: 0,             // seed counter so layers never animate in sync
   stickers: [],
   selSticker: 0,
   capStyle: "classic",
@@ -73,7 +85,8 @@ var state = {
   resultUrl: "",
   resultName: "",
   playStart: 0,
-  stickerRects: []
+  stickerRects: [],
+  layerRects: []
 };
 
 /* ---------------- Small helpers ---------------- */
@@ -137,7 +150,7 @@ function ensureFonts() {
 /* ---------------- Text drawing primitives ----------------
  * All effect drawing happens on a 2d context sized to the output canvas.
  * Positions are fractions of the canvas; sizes are fractions of
- * U = min(W, H) unless noted, multiplied by the global size control. */
+ * U = min(W, H) unless noted, multiplied by the layer size control. */
 
 function setFont(ctx, family, px) {
   ctx.font = px + 'px ' + family + ', "Arial Black", sans-serif';
@@ -293,10 +306,11 @@ function tintLayer(layer, color) {
   return c;
 }
 
-/* ---------------- The nine packs ----------------
- * draw(ctx, W, H, t, p, T, S): t = ms into the loop, p = t / loopMs,
- * T = slot texts, S = global size multiplier. Everything is a pure
- * function of t so preview and export match frame for frame. */
+/* ---------------- Packs: metadata + presets ----------------
+ * In V2 a pack is metadata plus a preset: a starter set of layers that
+ * reproduces the pack's classic layout (same words, spots, colours and
+ * relative sizes as the V1 slots). The pack's look itself lives in the
+ * per-effect layer painters further down. */
 
 var DISPLAY = '"Luckiest Guy"';
 var BUNGEE = '"Bungee"';
@@ -306,103 +320,373 @@ var PIXEL = '"Press Start 2P"';
 var VT = '"VT323"';
 
 var PACKS = [
-{
-  id: "comic-explosion", num: "01", name: "COMIC EXPLOSION",
-  desc: "Huge yellow type, black outline, sunburst rays, pop-in + shake.",
-  note: "The main word pops in fast, then trembles. The burst rays flicker behind it; the two corner words land a beat later.",
-  slots: [
-    { key: "main", label: "MAIN TEXT", def: "TRY" },
-    { key: "sub1", label: "BOTTOM-LEFT TEXT", def: "TRY" },
-    { key: "sub2", label: "BOTTOM-RIGHT TEXT", def: "Try" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    var flick = Math.floor(t / 110) % 2;
-    var cx = W * 0.32, cy = H * 0.32;
-    var mainPx = fitPx(ctx, T.main, DISPLAY, U * 0.30 * S, W * 0.62);
-    var pop = popScale(p, 0, 0.16);
-    if (pop > 0) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(pop, pop);
-      ctx.translate(-cx, -cy);
-      drawBurst(ctx, cx, cy, U * 0.36, 16, 0.66, "#ffd21f", "#000", Math.max(2, U * 0.012), -0.06, flick);
-      ctx.restore();
-      var shake = p > 0.2 ? Math.sin(t * 0.055) * W * 0.004 : 0;
-      drawText(ctx, T.main, cx + shake, cy, {
-        font: DISPLAY, px: mainPx, fill: "#ffd21f", stroke: "#000",
-        strokeRatio: 0.15, tilt: -4, scale: pop
-      });
-    }
-    drawAccent(ctx, W * 0.88, H * 0.15, U * 0.16, "#ffd21f");
-    var s1 = popScale(p, 0.10, 0.14);
-    if (s1 > 0) drawText(ctx, T.sub1, W * 0.17, H * 0.85, {
-      font: DISPLAY, px: fitPx(ctx, T.sub1, DISPLAY, U * 0.14 * S, W * 0.4),
-      fill: "#ff5da2", stroke: "#000", strokeRatio: 0.15, tilt: -6, scale: s1
-    });
-    var s2 = popScale(p, 0.17, 0.14);
-    if (s2 > 0) drawText(ctx, T.sub2, W * 0.83, H * 0.85, {
-      font: BUNGEE, px: fitPx(ctx, T.sub2, BUNGEE, U * 0.13 * S, W * 0.4),
-      fill: "#59d7ff", stroke: "#062a44", strokeRatio: 0.13, tilt: 5, scale: s2
-    });
+  { id: "comic-explosion", num: "01", name: "COMIC EXPLOSION",
+    desc: "Huge yellow type, black outline, sunburst rays, pop-in + shake." },
+  { id: "retro-pixel", num: "02", name: "RETRO PIXEL",
+    desc: "Pixel speech bubble, blinking cursor, type-in text." },
+  { id: "neon-typography", num: "03", name: "NEON TYPOGRAPHY",
+    desc: "Pulsing purple glow, flickering colours, sweeping underline." },
+  { id: "glitch", num: "04", name: "GLITCH",
+    desc: "RGB split, slice shifts, jitter bursts, noise bars." },
+  { id: "comic-impact", num: "05", name: "COMIC IMPACT",
+    desc: "A punch of type in a red blast frame, staggered landings." },
+  { id: "arcade-neon", num: "06", name: "ARCADE NEON",
+    desc: "Cyan neon, a pixel word that lights up letter by letter, twinkling stars." },
+  { id: "doodle-chaos", num: "07", name: "DOODLE CHAOS",
+    desc: "Hand-drawn words, popping symbols, irregular blinking." },
+  { id: "speed-motion", num: "08", name: "SPEED MOTION",
+    desc: "Words rocket in with motion streaks, hold, and blast out." },
+  { id: "maximum-chaos", num: "09", name: "MAXIMUM CHAOS",
+    desc: "Everything at once: pulsing giants, flying shapes, unsynced blinking." }
+];
+var PACK_BY_ID = {};
+PACKS.forEach(function (pk) { PACK_BY_ID[pk.id] = pk; });
+
+/* Effect choices for a layer: the nine packs plus Plain. */
+var FX_OPTIONS = PACKS.map(function (pk) {
+  return { id: pk.id, label: pk.name.charAt(0) + pk.name.slice(1).toLowerCase() };
+}).concat([{ id: "plain", label: "Plain" }]);
+
+/* ---------------- Text layers ----------------
+ * A layer: { text, zone (0..8 on the 3x3 grid), fx, color, size (%),
+ * ox, oy (free-drag offsets as fractions of W / H, added to the zone
+ * anchor), seed (keeps layers out of sync deterministically) }. */
+
+var ZONES = [
+  "TOP LEFT", "TOP CENTER", "TOP RIGHT",
+  "MIDDLE LEFT", "CENTER", "MIDDLE RIGHT",
+  "BOTTOM LEFT", "BOTTOM CENTER", "BOTTOM RIGHT"
+];
+var SWATCHES = ["#ffffff", "#ff5da2", "#37e0e6", "#ffd83d", "#2ee06f"];
+
+function zoneAnchor(zone) {
+  var col = zone % 3, row = Math.floor(zone / 3);
+  return { x: (col + 0.5) / 3, y: (row + 0.5) / 3 };
+}
+function layerAnchor(layer, W, H) {
+  var a = zoneAnchor(layer.zone);
+  return { x: (a.x + layer.ox) * W, y: (a.y + layer.oy) * H };
+}
+function makeLayer(spec) {
+  state.layerSeq += 1;
+  return {
+    text: spec.text || "",
+    zone: spec.zone === undefined ? 4 : spec.zone,
+    fx: spec.fx || "plain",
+    color: spec.color || "#ffffff",
+    size: spec.size === undefined ? 100 : spec.size,
+    ox: spec.ox || 0,
+    oy: spec.oy || 0,
+    seed: state.layerSeq * 7919 + 13
+  };
+}
+
+/* Font + base px (at size 100%) per effect — the V1 packs' main-slot
+ * sizes, so a preset at 100% reads like the pack always did. */
+var FX_FONT = {
+  "comic-explosion": { font: DISPLAY, base: 0.30, maxW: 0.86 },
+  "retro-pixel":     { font: PIXEL,   base: 0.115, maxW: 0.80 },
+  "neon-typography": { font: DISPLAY, base: 0.25, maxW: 0.86 },
+  "glitch":          { font: ANTON,   base: 0.36, maxW: 0.88 },
+  "comic-impact":    { font: DISPLAY, base: 0.21, maxW: 0.62 },
+  "arcade-neon":     { font: BUNGEE,  base: 0.21, maxW: 0.86 },
+  "doodle-chaos":    { font: CAVEAT,  base: 0.24, maxW: 0.86 },
+  "speed-motion":    { font: ANTON,   base: 0.27, maxW: 0.88 },
+  "maximum-chaos":   { font: DISPLAY, base: 0.33, maxW: 0.88 },
+  "plain":           { font: BUNGEE,  base: 0.20, maxW: 0.90 }
+};
+function layerFontPx(ctx, W, H, layer) {
+  var meta = FX_FONT[layer.fx] || FX_FONT.plain;
+  var U = Math.min(W, H);
+  var px = fitPx(ctx, layer.text || " ", meta.font,
+    U * meta.base * (layer.size / 100), W * meta.maxW);
+  return { font: meta.font, px: px };
+}
+
+/* ---------------- Per-effect layer painters ----------------
+ * draw(ctx, W, H, t, p, layer, cx, cy, idx): paint ONE layer's words at
+ * anchor (cx, cy). Pure function of t (idx only shifts phases/seeds),
+ * so preview and export agree frame for frame. Returns an approximate
+ * bounding box { w, h } of what was painted (for drag hit-testing). */
+
+function fxPlain(ctx, W, H, t, p, L, cx, cy, idx) {
+  var m = layerFontPx(ctx, W, H, L);
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: L.color, stroke: "#000", strokeRatio: 0.13
+  });
+  return { w: measureText(ctx, L.text, m.font, m.px), h: m.px * 1.5 };
+}
+
+function fxComicExplosion(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var pop = popScale(p, (idx % 4) * 0.07, 0.16);
+  if (pop <= 0) return { w: 0, h: 0 };
+  var tw = measureText(ctx, L.text, m.font, m.px);
+  var flick = Math.floor(t / 110 + idx) % 2;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(pop, pop);
+  ctx.translate(-cx, -cy);
+  drawBurst(ctx, cx, cy, Math.max(tw * 0.72, m.px * 1.25), 16, 0.66,
+    L.color, "#000", Math.max(2, U * 0.012), -0.06, flick);
+  ctx.restore();
+  var shake = p > 0.2 ? Math.sin(t * 0.055 + idx) * W * 0.004 : 0;
+  drawText(ctx, L.text, cx + shake, cy, {
+    font: m.font, px: m.px, fill: L.color, stroke: "#000",
+    strokeRatio: 0.15, tilt: -4, scale: pop
+  });
+  return { w: tw * 1.5, h: m.px * 2.4 };
+}
+
+function fxRetroPixel(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var full = (L.text || "").toUpperCase();
+  var tw = measureText(ctx, full, m.font, m.px);
+  var bw = Math.min(W * 0.92, tw + m.px * 1.6);
+  var bh = m.px * 2.3;
+  var wob = Math.sin(t * 0.0022 + idx) * 0.9;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((-1.5 + wob * 0.3) * Math.PI / 180);
+  ctx.translate(0, wob);
+  ctx.beginPath();
+  var r = Math.max(6, U * 0.03);
+  ctx.moveTo(-bw / 2 + r, -bh / 2);
+  ctx.lineTo(bw / 2 - r, -bh / 2); ctx.arc(bw / 2 - r, -bh / 2 + r, r, -Math.PI / 2, 0);
+  ctx.lineTo(bw / 2, bh / 2 - r); ctx.arc(bw / 2 - r, bh / 2 - r, r, 0, Math.PI / 2);
+  ctx.lineTo(-bw / 2 + bw * 0.22, bh / 2);
+  ctx.lineTo(-bw / 2 + bw * 0.13, bh / 2 + bh * 0.22);
+  ctx.lineTo(-bw / 2 + bw * 0.08, bh / 2);
+  ctx.lineTo(-bw / 2, bh / 2 - r); ctx.arc(-bw / 2 + r, bh / 2 - r, r, Math.PI / 2, Math.PI);
+  ctx.lineTo(-bw / 2, -bh / 2 + r); ctx.arc(-bw / 2 + r, -bh / 2 + r, r, Math.PI, Math.PI * 1.5);
+  ctx.closePath();
+  ctx.fillStyle = L.color;
+  ctx.fill();
+  ctx.lineWidth = Math.max(3, U * 0.012);
+  ctx.strokeStyle = "#111";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+  var shown = clamp(Math.floor((p / 0.45) * (full.length + 1)), 0, full.length);
+  var typed = full.slice(0, shown);
+  setFont(ctx, m.font, m.px);
+  ctx.fillStyle = "#111";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(typed, 0, -bh * 0.06);
+  if (Math.floor(t / 530) % 2 === 0) {
+    var twd = ctx.measureText(typed).width;
+    var charW = full.length ? ctx.measureText(full).width / full.length : m.px;
+    ctx.fillRect(twd / 2 + charW * 0.18, -bh * 0.06 - m.px * 0.42, m.px * 0.62, m.px * 0.84);
   }
-},
-{
-  id: "retro-pixel", num: "02", name: "RETRO PIXEL",
-  desc: "Pixel speech bubble, blinking cursor, type-in text.",
-  note: "The word types itself in at the start of every loop, like an old game dialogue box. The cursor never stops blinking.",
-  slots: [
-    { key: "main", label: "BUBBLE TEXT", def: "TRY AGAIN" },
-    { key: "sub", label: "SMALL TEXT BELOW", def: "PRESS START" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    var bw = W * 0.86, bh = H * 0.32;
-    var cx = W * 0.5, cy = H * 0.40;
-    var wob = Math.sin(t * 0.0022) * 0.9;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate((-1.5 + wob * 0.3) * Math.PI / 180);
-    ctx.translate(0, wob);
-    /* bubble body + tail */
-    ctx.beginPath();
-    var r = Math.max(6, U * 0.03);
-    ctx.moveTo(-bw / 2 + r, -bh / 2);
-    ctx.lineTo(bw / 2 - r, -bh / 2); ctx.arc(bw / 2 - r, -bh / 2 + r, r, -Math.PI / 2, 0);
-    ctx.lineTo(bw / 2, bh / 2 - r); ctx.arc(bw / 2 - r, bh / 2 - r, r, 0, Math.PI / 2);
-    ctx.lineTo(-bw / 2 + bw * 0.22, bh / 2);
-    ctx.lineTo(-bw / 2 + bw * 0.13, bh / 2 + bh * 0.22);
-    ctx.lineTo(-bw / 2 + bw * 0.08, bh / 2);
-    ctx.lineTo(-bw / 2, bh / 2 - r); ctx.arc(-bw / 2 + r, bh / 2 - r, r, Math.PI / 2, Math.PI);
-    ctx.lineTo(-bw / 2, -bh / 2 + r); ctx.arc(-bw / 2 + r, -bh / 2 + r, r, Math.PI, Math.PI * 1.5);
-    ctx.closePath();
-    ctx.fillStyle = "#ffffff";
-    ctx.fill();
-    ctx.lineWidth = Math.max(3, U * 0.012);
-    ctx.strokeStyle = "#111";
-    ctx.lineJoin = "round";
-    ctx.stroke();
-    /* typed-in main word */
-    var full = T.main.toUpperCase();
-    var shown = clamp(Math.floor((p / 0.45) * (full.length + 1)), 0, full.length);
-    var typed = full.slice(0, shown);
-    var px = fitPx(ctx, full, PIXEL, U * 0.115 * S, bw * 0.88);
-    setFont(ctx, PIXEL, px);
-    ctx.fillStyle = "#111";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(typed, 0, -bh * 0.06);
-    /* blinking block cursor after the typed text */
-    if (Math.floor(t / 530) % 2 === 0) {
-      var tw = ctx.measureText(typed).width;
-      var charW = full.length ? ctx.measureText(full).width / full.length : px;
-      ctx.fillRect(tw / 2 + charW * 0.18, -bh * 0.06 - px * 0.42, px * 0.62, px * 0.84);
+  ctx.restore();
+  return { w: bw, h: bh * 1.25 };
+}
+
+function fxNeonTypography(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var phase = idx * 2.1;
+  var a = 0.85 + 0.15 * Math.sin(t * 0.02 + phase);
+  if (hash01(Math.floor(t / 90) + phase * 131) > 0.94) a *= 0.35;
+  var pulse = 0.7 + 0.3 * Math.sin(t * 0.005 + phase);
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: "#ffffff", stroke: L.color, strokeRatio: 0.07,
+    glow: L.color, glowBlur: U * 0.05 * pulse, alpha: a, tilt: -3
+  });
+  /* sweeping underline in the layer colour */
+  var tw = measureText(ctx, L.text, m.font, m.px);
+  var sweep = (t % 1400) / 1400;
+  ctx.save();
+  ctx.shadowColor = L.color;
+  ctx.shadowBlur = U * 0.03;
+  ctx.fillStyle = L.color;
+  var uw = tw * sweep, uh = Math.max(3, U * 0.014);
+  ctx.beginPath();
+  ctx.roundRect(cx - tw / 2, cy + m.px * 0.62, Math.max(uw, uh), uh, uh / 2);
+  ctx.fill();
+  ctx.restore();
+  return { w: tw, h: m.px * 1.6 };
+}
+
+function fxGlitch(ctx, W, H, t, p, L, cx, cy, idx) {
+  var W2 = W;
+  var m = layerFontPx(ctx, W, H, L);
+  var layer = textLayer(L.text, { font: m.font, px: m.px, fill: L.color });
+  if (!layer) return { w: 0, h: 0 };
+  var burstSeed = Math.floor(t / 120) + idx * 101;
+  var bursting = hash01(burstSeed * 3.7) < 0.38;
+  var jit = bursting ? (hash01(burstSeed * 9.1) - 0.5) * W2 * 0.03
+                     : (hash01(Math.floor(t / 50) + idx) - 0.5) * W2 * 0.004;
+  var off = W2 * 0.008 * (bursting ? 2.6 : 1) * (0.7 + 0.3 * Math.sin(t * 0.03 + idx));
+  var x0 = cx + jit - layer.w / 2, y0 = cy - layer.h / 2;
+  var cyan = tintLayer(layer.canvas, "#00e5ff");
+  var mag = tintLayer(layer.canvas, "#ff2d95");
+  ctx.drawImage(cyan, x0 - off, y0);
+  ctx.drawImage(mag, x0 + off, y0);
+  ctx.drawImage(layer.canvas, x0, y0);
+  if (bursting) {
+    for (var k = 0; k < 3; k++) {
+      var bandH = layer.h * (0.08 + hash01(burstSeed + k * 17) * 0.12);
+      var bandY = hash01(burstSeed * 1.3 + k * 29) * (layer.h - bandH);
+      var shift = (hash01(burstSeed * 5.3 + k * 41) - 0.5) * W2 * 0.09;
+      ctx.drawImage(layer.canvas, 0, bandY, layer.w, bandH, x0 + shift, y0 + bandY, layer.w, bandH);
     }
+  }
+  var nb = hash01(Math.floor(t / 200) * 7.7 + idx);
+  if (nb < 0.20) {
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = nb < 0.10 ? "#ffffff" : "#000000";
+    ctx.fillRect(0, hash01(Math.floor(t / 200) * 3.1 + idx) * H, W2, H * (0.008 + nb * 0.06));
     ctx.restore();
-    /* sparkle dots */
-    var rng = mulberry32(42);
+  }
+  return { w: layer.w, h: layer.h };
+}
+
+function fxComicImpact(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var vib = 1 + 0.02 * Math.sin(t * 0.05 + idx);
+  var punch = popScale(p, 0.03 + (idx % 4) * 0.13, 0.15);
+  if (punch <= 0) return { w: 0, h: 0 };
+  var tw = measureText(ctx, L.text, m.font, m.px);
+  var r = Math.max(tw * 0.62, m.px * 1.05) * vib;
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (var i = 0; i < 10; i++) {
+    var ang = (i / 10) * Math.PI * 2 + 0.3 + idx;
+    var r1 = r * 1.03, r2 = r * (1.26 + 0.09 * Math.sin(t * 0.04 + i + idx));
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang - 0.05) * r1, Math.sin(ang - 0.05) * r1);
+    ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+    ctx.lineTo(Math.cos(ang + 0.05) * r1, Math.sin(ang + 0.05) * r1);
+    ctx.closePath();
+    ctx.fillStyle = i % 2 ? "#ffd21f" : "#141414";
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(punch, punch);
+  ctx.translate(-cx, -cy);
+  drawBurst(ctx, cx, cy, r, 13, 0.78, "#e8332a", "#000",
+    Math.max(2, U * 0.014), Math.sin(t * 0.03 + idx) * 0.02, 0);
+  ctx.restore();
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: L.color, stroke: "#000",
+    strokeRatio: 0.15, tilt: -3, scale: punch
+  });
+  return { w: r * 2, h: r * 2 };
+}
+
+function fxArcadeNeon(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var on = hash01(Math.floor(t / 80) * 3.3 + idx * 57) > 0.06 ? 1 : 0.35;
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: "#eafdff", stroke: L.color, strokeRatio: 0.09,
+    glow: L.color, glowBlur: U * 0.045, alpha: on, tilt: -3
+  });
+  return { w: measureText(ctx, L.text, m.font, m.px), h: m.px * 1.6 };
+}
+
+function fxDoodleChaos(ctx, W, H, t, p, L, cx, cy, idx) {
+  var U = Math.min(W, H);
+  var m = layerFontPx(ctx, W, H, L);
+  var blink = hash01(Math.floor(t / 140) + idx * 57) > 0.86 ? 0.2 : 1;
+  var wob = Math.sin(t * 0.003 + idx * 1.7) * 2.2;
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: L.color, stroke: "rgba(0,0,0,0.45)",
+    strokeRatio: 0.05, tilt: -3 + wob, alpha: blink
+  });
+  /* squiggle underline in the layer colour */
+  var tw = measureText(ctx, L.text, m.font, m.px) * 0.95;
+  ctx.save();
+  ctx.strokeStyle = L.color;
+  ctx.lineWidth = Math.max(2, U * 0.008);
+  ctx.beginPath();
+  for (var x = -tw / 2; x <= tw / 2; x += 6) {
+    var yy = Math.sin((x / Math.max(tw, 1)) * 9 + t * 0.004 + idx) * U * 0.008;
+    if (x === -tw / 2) ctx.moveTo(cx + x, cy + m.px * 0.52 + yy);
+    else ctx.lineTo(cx + x, cy + m.px * 0.52 + yy);
+  }
+  ctx.stroke();
+  ctx.restore();
+  return { w: tw, h: m.px * 1.5 };
+}
+
+function speedPhase(p, delay, dir) {
+  var q = p - delay;
+  if (q < 0) return { off: dir * 1.2, moving: 1, alpha: 0 };
+  if (q < 0.13) { var e = easeOutCubic(q / 0.13); return { off: dir * (1 - e) * 1.2, moving: 1 - e, alpha: 1 }; }
+  if (q < 0.72) return { off: 0, moving: 0, alpha: 1 };
+  if (q < 0.85) { var e2 = (q - 0.72) / 0.13; return { off: -dir * e2 * e2 * 1.2, moving: e2, alpha: 1 - e2 * 0.6 }; }
+  return { off: -dir * 1.2, moving: 1, alpha: 0 };
+}
+function fxSpeedMotion(ctx, W, H, t, p, L, cx, cy, idx) {
+  var m = layerFontPx(ctx, W, H, L);
+  var dir = idx % 2 ? -1 : 1;
+  var ph = speedPhase(p, (idx % 4) * 0.035, dir);
+  if (ph.alpha <= 0) return { w: 0, h: 0 };
+  var x = cx + ph.off * W;
+  var o = {
+    font: m.font, px: m.px, fill: L.color, stroke: "#000",
+    strokeRatio: 0.11, skewX: -0.12, stretchX: 1.1
+  };
+  if (ph.moving > 0.03) {
+    for (var k = 6; k >= 1; k--) {
+      drawText(ctx, L.text, x + dir * k * W * 0.016 * ph.moving, cy,
+        Object.assign({}, o, { alpha: 0.08 * ph.alpha }));
+    }
+  }
+  drawText(ctx, L.text, x, cy, Object.assign({}, o, { alpha: ph.alpha }));
+  return { w: measureText(ctx, L.text, m.font, m.px) * 1.15, h: m.px * 1.5 };
+}
+
+function fxMaximumChaos(ctx, W, H, t, p, L, cx, cy, idx) {
+  var m = layerFontPx(ctx, W, H, L);
+  var blink = hash01(Math.floor(t / (170 - (idx % 3) * 15)) + idx * 31) > 0.88 ? 0.15 : 1;
+  var pulse = 1 + 0.07 * Math.sin(t * (6.28 / (700 - (idx % 3) * 85)) + idx);
+  drawText(ctx, L.text, cx, cy, {
+    font: m.font, px: m.px, fill: L.color, stroke: "#000", strokeRatio: 0.15,
+    tilt: idx % 2 ? 3 : -3, scale: pulse, alpha: blink
+  });
+  return { w: measureText(ctx, L.text, m.font, m.px) * pulse, h: m.px * 1.6 };
+}
+
+var FX_DRAW = {
+  "plain": fxPlain,
+  "comic-explosion": fxComicExplosion,
+  "retro-pixel": fxRetroPixel,
+  "neon-typography": fxNeonTypography,
+  "glitch": fxGlitch,
+  "comic-impact": fxComicImpact,
+  "arcade-neon": fxArcadeNeon,
+  "doodle-chaos": fxDoodleChaos,
+  "speed-motion": fxSpeedMotion,
+  "maximum-chaos": fxMaximumChaos
+};
+
+/* ---------------- Scene decorations ----------------
+ * The packs' ambient props (speed lines, sparkles, stars, doodle
+ * symbols, flying shapes, the explosion accent) are drawn once per
+ * frame, only when at least one layer uses that effect — the V1 scene
+ * dressing, kept, but no longer welded to fixed words. */
+
+function drawSceneDecor(ctx, W, H, t, p) {
+  var U = Math.min(W, H);
+  var has = {};
+  state.layers.forEach(function (L) { has[L.fx] = true; });
+  var i, rng;
+  if (has["comic-explosion"]) {
+    drawAccent(ctx, W * 0.88, H * 0.15, U * 0.16, "#ffd21f");
+  }
+  if (has["retro-pixel"]) {
+    rng = mulberry32(42);
     ctx.fillStyle = "#fff";
-    for (var i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
       var sx = rng() * W, sy = rng() * H * 0.9, ph = rng() * 6.28;
       if (Math.sin(t * 0.004 + ph) > 0.2) {
         var ss = U * 0.012 * (1 + 0.3 * Math.sin(t * 0.004 + ph));
@@ -410,199 +694,33 @@ var PACKS = [
         ctx.fillRect(sx - ss * 0.28, sy - ss, ss * 0.56, ss * 2);
       }
     }
-    if (T.sub) drawText(ctx, T.sub.toUpperCase(), W * 0.5, H * 0.82, {
-      font: VT, px: fitPx(ctx, T.sub.toUpperCase(), VT, U * 0.13 * S, W * 0.8),
-      fill: "#ffffff", stroke: "#000", strokeRatio: 0.1
-    });
   }
-},
-{
-  id: "neon-typography", num: "03", name: "NEON TYPOGRAPHY",
-  desc: "Pulsing purple glow, flickering colours, sweeping underline.",
-  note: "Three neon signs that never flicker in sync — that is the point. The red underline sweeps under the last word on repeat.",
-  slots: [
-    { key: "main", label: "MAIN TEXT (PURPLE)", def: "TRY" },
-    { key: "sub1", label: "GREEN TEXT", def: "Try" },
-    { key: "sub2", label: "RED-ORANGE TEXT", def: "TRY AGAIN" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    function flick(phase) {
-      var a = 0.85 + 0.15 * Math.sin(t * 0.02 + phase);
-      if (hash01(Math.floor(t / 90) + phase * 131) > 0.94) a *= 0.35;
-      return a;
-    }
-    var pulse = 0.7 + 0.3 * Math.sin(t * 0.005);
-    drawText(ctx, T.main, W * 0.29, H * 0.27, {
-      font: DISPLAY, px: fitPx(ctx, T.main, DISPLAY, U * 0.25 * S, W * 0.55),
-      fill: "#ffffff", stroke: "#b26bff", strokeRatio: 0.07,
-      glow: "#a64dff", glowBlur: U * 0.05 * pulse, alpha: flick(0), tilt: -3
-    });
-    drawText(ctx, T.sub1, W * 0.19, H * 0.82, {
-      font: DISPLAY, px: fitPx(ctx, T.sub1, DISPLAY, U * 0.14 * S, W * 0.38),
-      fill: "#d8ffe2", stroke: "#0d7a33", strokeRatio: 0.08,
-      glow: "#39ff6a", glowBlur: U * 0.035 * (0.7 + 0.3 * Math.sin(t * 0.005 + 2)), alpha: flick(2.1), tilt: -4
-    });
-    var sub2Px = fitPx(ctx, T.sub2, DISPLAY, U * 0.135 * S, W * 0.5);
-    var sub2W = measureText(ctx, T.sub2, DISPLAY, sub2Px);
-    var sub2X = W * 0.70, sub2Y = H * 0.80;
-    drawText(ctx, T.sub2, sub2X, sub2Y, {
-      font: DISPLAY, px: sub2Px,
-      fill: "#ffe3d8", stroke: "#a12c08", strokeRatio: 0.08,
-      glow: "#ff5a26", glowBlur: U * 0.035 * (0.7 + 0.3 * Math.sin(t * 0.005 + 4)), alpha: flick(4.2), tilt: 2
-    });
-    /* sweeping underline */
-    var sweep = ((t % 1400) / 1400);
-    ctx.save();
-    ctx.shadowColor = "#ff3d1e";
-    ctx.shadowBlur = U * 0.03;
-    ctx.fillStyle = "#ff3d1e";
-    var uw = sub2W * sweep, uh = Math.max(3, U * 0.014);
-    var ux = sub2X - sub2W / 2, uy = sub2Y + sub2Px * 0.62;
-    ctx.beginPath();
-    ctx.roundRect(ux, uy, Math.max(uw, uh), uh, uh / 2);
-    ctx.fill();
-    ctx.restore();
-  }
-},
-{
-  id: "glitch", num: "04", name: "GLITCH",
-  desc: "RGB split, slice shifts, jitter bursts, noise bars.",
-  note: "The big word tears itself apart in bursts — channel split, sliced bands, the lot. Chaos is seeded, so the preview and the export glitch identically.",
-  slots: [
-    { key: "main", label: "MAIN TEXT", def: "TRY" },
-    { key: "sub", label: "GREEN TEXT BELOW", def: "AGAIN AND AGAIN" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    var px = fitPx(ctx, T.main, ANTON, U * 0.36 * S, W * 0.86);
-    var layer = textLayer(T.main, { font: ANTON, px: px, fill: "#ffffff" });
-    if (!layer) return;
-    var burstSeed = Math.floor(t / 120);
-    var bursting = hash01(burstSeed * 3.7) < 0.38;
-    var jit = bursting ? (hash01(burstSeed * 9.1) - 0.5) * W * 0.03 : (hash01(Math.floor(t / 50)) - 0.5) * W * 0.004;
-    var off = W * 0.008 * (bursting ? 2.6 : 1) * (0.7 + 0.3 * Math.sin(t * 0.03));
-    var cx = W * 0.5 + jit, cy = H * 0.38;
-    var x0 = cx - layer.w / 2, y0 = cy - layer.h / 2;
-    var cyan = tintLayer(layer.canvas, "#00e5ff");
-    var mag = tintLayer(layer.canvas, "#ff2d95");
-    ctx.drawImage(cyan, x0 - off, y0);
-    ctx.drawImage(mag, x0 + off, y0);
-    ctx.drawImage(layer.canvas, x0, y0);
-    /* slice bands */
-    if (bursting) {
-      for (var k = 0; k < 3; k++) {
-        var bandH = layer.h * (0.08 + hash01(burstSeed + k * 17) * 0.12);
-        var bandY = hash01(burstSeed * 1.3 + k * 29) * (layer.h - bandH);
-        var shift = (hash01(burstSeed * 5.3 + k * 41) - 0.5) * W * 0.09;
-        ctx.drawImage(layer.canvas, 0, bandY, layer.w, bandH, x0 + shift, y0 + bandY, layer.w, bandH);
+  if (has["speed-motion"]) {
+    var anyMoving = 0;
+    state.layers.forEach(function (L, idx) {
+      if (L.fx === "speed-motion") {
+        anyMoving = Math.max(anyMoving,
+          speedPhase(p, (idx % 4) * 0.035, idx % 2 ? -1 : 1).moving);
       }
-    }
-    /* noise bars */
-    var nb = hash01(Math.floor(t / 200) * 7.7);
-    if (nb < 0.20) {
-      ctx.save();
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = nb < 0.10 ? "#ffffff" : "#000000";
-      ctx.fillRect(0, hash01(Math.floor(t / 200) * 3.1) * H, W, H * (0.008 + nb * 0.06));
-      ctx.restore();
-    }
-    drawText(ctx, T.sub, W * 0.5 + (bursting ? (hash01(burstSeed * 4.3) - 0.5) * W * 0.012 : 0), H * 0.80, {
-      font: ANTON, px: fitPx(ctx, T.sub, ANTON, U * 0.115 * S, W * 0.85),
-      fill: "#3dff5e", stroke: "#000", strokeRatio: 0.1
     });
-  }
-},
-{
-  id: "comic-impact", num: "05", name: "COMIC IMPACT",
-  desc: "A punch of type in a red blast frame, staggered landings.",
-  note: "The main word punches in like a fist; the purple and blue words arrive late, the way a joke lands in panels.",
-  slots: [
-    { key: "main", label: "MAIN TEXT (IN THE BLAST)", def: "TRY!" },
-    { key: "sub1", label: "PURPLE TEXT", def: "AGAIN" },
-    { key: "sub2", label: "BLUE TEXT", def: "and again" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    var cx = W * 0.36, cy = H * 0.35;
-    var vib = 1 + 0.02 * Math.sin(t * 0.05);
-    var punch = popScale(p, 0.03, 0.15);
-    if (punch > 0) {
-      /* radiating black/yellow rays */
+    if (anyMoving > 0.05) {
+      rng = mulberry32(5);
       ctx.save();
-      ctx.translate(cx, cy);
-      for (var i = 0; i < 10; i++) {
-        var ang = (i / 10) * Math.PI * 2 + 0.3;
-        var r1 = U * 0.36 * vib, r2 = U * (0.44 + 0.03 * Math.sin(t * 0.04 + i)) * vib;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineCap = "round";
+      for (i = 0; i < 14; i++) {
+        var ly = rng() * H, lx = rng() * W, len = (0.05 + rng() * 0.16) * W * anyMoving;
+        ctx.globalAlpha = 0.10 + rng() * 0.22;
+        ctx.lineWidth = Math.max(1.5, U * 0.006 * rng() + 1);
         ctx.beginPath();
-        ctx.moveTo(Math.cos(ang - 0.05) * r1, Math.sin(ang - 0.05) * r1);
-        ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
-        ctx.lineTo(Math.cos(ang + 0.05) * r1, Math.sin(ang + 0.05) * r1);
-        ctx.closePath();
-        ctx.fillStyle = i % 2 ? "#ffd21f" : "#141414";
-        ctx.fill();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + len, ly);
+        ctx.stroke();
       }
       ctx.restore();
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(punch, punch);
-      ctx.translate(-cx, -cy);
-      drawBurst(ctx, cx, cy, U * 0.35 * vib, 13, 0.78, "#e8332a", "#000", Math.max(2, U * 0.014), Math.sin(t * 0.03) * 0.02, 0);
-      ctx.restore();
-      drawText(ctx, T.main, cx, cy, {
-        font: DISPLAY, px: fitPx(ctx, T.main, DISPLAY, U * 0.21 * S, W * 0.5),
-        fill: "#ffd21f", stroke: "#000", strokeRatio: 0.15, tilt: -3, scale: punch
-      });
     }
-    var s1 = popScale(p, 0.28, 0.14);
-    if (s1 > 0) drawText(ctx, T.sub1, W * 0.68, H * 0.68, {
-      font: DISPLAY, px: fitPx(ctx, T.sub1, DISPLAY, U * 0.175 * S, W * 0.55),
-      fill: "#b45cff", stroke: "#000", strokeRatio: 0.14, tilt: 3, scale: s1
-    });
-    var s2 = popScale(p, 0.42, 0.14);
-    if (s2 > 0) drawText(ctx, T.sub2, W * 0.70, H * 0.87, {
-      font: BUNGEE, px: fitPx(ctx, T.sub2, BUNGEE, U * 0.105 * S, W * 0.5),
-      fill: "#57b6ff", stroke: "#062a44", strokeRatio: 0.12, tilt: -2, scale: s2
-    });
   }
-},
-{
-  id: "arcade-neon", num: "06", name: "ARCADE NEON",
-  desc: "Cyan neon, a pixel word that lights up letter by letter, twinkling stars.",
-  note: "Insert coin. The orange pixel word lights up one letter at a time while the neon hums and the stars do their thing.",
-  slots: [
-    { key: "main", label: "MAIN TEXT (NEON)", def: "TRY" },
-    { key: "sub", label: "PIXEL TEXT", def: "AGAIN" },
-    { key: "sub2", label: "SMALL TEXT", def: "1UP" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    var neonOn = hash01(Math.floor(t / 80) * 3.3) > 0.06 ? 1 : 0.35;
-    drawText(ctx, T.main, W * 0.30, H * 0.28, {
-      font: BUNGEE, px: fitPx(ctx, T.main, BUNGEE, U * 0.21 * S, W * 0.55),
-      fill: "#d9fbff", stroke: "#19e3ff", strokeRatio: 0.09,
-      glow: "#19e3ff", glowBlur: U * 0.045, alpha: neonOn, tilt: -3
-    });
-    /* pixel sub: dim full text, lit prefix */
-    var sub = T.sub.toUpperCase();
-    var px = fitPx(ctx, sub, PIXEL, U * 0.088 * S, W * 0.78);
-    var lit = clamp(Math.floor(((t % 1700) / 1700) * (sub.length + 2)), 0, sub.length);
-    drawText(ctx, sub, W * 0.5, H * 0.76, {
-      font: PIXEL, px: px, fill: "#ff9f1c", alpha: 0.20
-    });
-    if (lit > 0) {
-      var litText = sub.slice(0, lit);
-      var fullW = measureText(ctx, sub, PIXEL, px);
-      var litW = measureText(ctx, litText, PIXEL, px);
-      drawText(ctx, litText, W * 0.5 - fullW / 2 + litW / 2, H * 0.76, {
-        font: PIXEL, px: px, fill: "#ffb84d", glow: "#ff9f1c", glowBlur: U * 0.02
-      });
-    }
-    drawText(ctx, T.sub2, W * 0.82, H * 0.15, {
-      font: VT, px: fitPx(ctx, T.sub2, VT, U * 0.115 * S, W * 0.3),
-      fill: "#bffcff", glow: "#19e3ff", glowBlur: U * 0.015, alpha: 0.95
-    });
-    /* pixel heart */
+  if (has["arcade-neon"]) {
     var heart = ["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"];
     var cell = U * 0.016 * (1 + 0.09 * Math.sin(t * 0.006));
     var hx = W * 0.86, hy = H * 0.58;
@@ -614,66 +732,23 @@ var PACKS = [
       for (var rx = 0; rx < 8; rx++)
         if (heart[ry][rx] === "1") ctx.fillRect(hx + (rx - 4) * cell, hy + (ry - 3) * cell, cell, cell);
     ctx.restore();
-    /* twinkling pixel stars */
-    var rng = mulberry32(7);
-    for (var i = 0; i < 6; i++) {
-      var sx2 = rng() * W, sy2 = rng() * H, ph = rng() * 6.28;
-      var tw = 0.5 + 0.5 * Math.sin(t * 0.005 + ph);
+    rng = mulberry32(7);
+    for (i = 0; i < 6; i++) {
+      var sx2 = rng() * W, sy2 = rng() * H, ph2 = rng() * 6.28;
+      var tw2 = 0.5 + 0.5 * Math.sin(t * 0.005 + ph2);
       ctx.save();
-      ctx.globalAlpha = 0.3 + 0.7 * tw;
+      ctx.globalAlpha = 0.3 + 0.7 * tw2;
       ctx.fillStyle = i % 2 ? "#ffe74c" : "#ffffff";
-      var ss = U * 0.011 * (0.7 + tw * 0.6);
-      ctx.fillRect(sx2 - ss * 2, sy2 - ss * 0.5, ss * 4, ss);
-      ctx.fillRect(sx2 - ss * 0.5, sy2 - ss * 2, ss, ss * 4);
+      var ss2 = U * 0.011 * (0.7 + tw2 * 0.6);
+      ctx.fillRect(sx2 - ss2 * 2, sy2 - ss2 * 0.5, ss2 * 4, ss2);
+      ctx.fillRect(sx2 - ss2 * 0.5, sy2 - ss2 * 2, ss2, ss2 * 4);
       ctx.restore();
     }
   }
-},
-{
-  id: "doodle-chaos", num: "07", name: "DOODLE CHAOS",
-  desc: "Hand-drawn words, popping symbols, irregular blinking.",
-  note: "A notebook margin that got animated. Symbols pop in whenever they feel like it — seeded, so it is the same chaos every loop.",
-  slots: [
-    { key: "t1", label: "PURPLE TEXT", def: "Try" },
-    { key: "t2", label: "GREEN TEXT", def: "TRY" },
-    { key: "t3", label: "WHITE / RED TEXT", def: "TRY AGAIN" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    function blink(i) {
-      return hash01(Math.floor(t / 140) + i * 57) > 0.86 ? 0.2 : 1;
-    }
-    function wob(i) { return Math.sin(t * 0.003 + i * 1.7) * 2.2; }
-    drawText(ctx, T.t1, W * 0.25, H * 0.28, {
-      font: CAVEAT, px: fitPx(ctx, T.t1, CAVEAT, U * 0.24 * S, W * 0.45),
-      fill: "#c77dff", stroke: "#3c1361", strokeRatio: 0.05, tilt: -5 + wob(0), alpha: blink(0)
-    });
-    drawText(ctx, T.t2, W * 0.76, H * 0.32, {
-      font: CAVEAT, px: fitPx(ctx, T.t2, CAVEAT, U * 0.22 * S, W * 0.45),
-      fill: "#2ed573", stroke: "#0a4d24", strokeRatio: 0.05, tilt: 4 + wob(1), alpha: blink(1)
-    });
-    var t3px = fitPx(ctx, T.t3, CAVEAT, U * 0.21 * S, W * 0.6);
-    drawText(ctx, T.t3, W * 0.5, H * 0.78, {
-      font: CAVEAT, px: t3px, fill: "#ffffff", stroke: "#ff4757", strokeRatio: 0.06,
-      tilt: -2 + wob(2), alpha: blink(2)
-    });
-    /* squiggle underline under t3 */
-    ctx.save();
-    ctx.strokeStyle = "#ff4757";
-    ctx.lineWidth = Math.max(2, U * 0.008);
-    ctx.beginPath();
-    var uw = measureText(ctx, T.t3, CAVEAT, t3px) * 0.95;
-    for (var x = -uw / 2; x <= uw / 2; x += 6) {
-      var yy = Math.sin((x / uw) * 9 + t * 0.004) * U * 0.008;
-      if (x === -uw / 2) ctx.moveTo(W * 0.5 + x, H * 0.78 + t3px * 0.52 + yy);
-      else ctx.lineTo(W * 0.5 + x, H * 0.78 + t3px * 0.52 + yy);
-    }
-    ctx.stroke();
-    ctx.restore();
-    /* doodle symbols popping in at seeded times */
-    var rng = mulberry32(99);
+  if (has["doodle-chaos"]) {
+    rng = mulberry32(99);
     var palette = ["#ffd21f", "#ffffff", "#59d7ff", "#ff5da2"];
-    for (var i = 0; i < 8; i++) {
+    for (i = 0; i < 8; i++) {
       var dx = (0.08 + rng() * 0.84) * W;
       var dy = (0.08 + rng() * 0.84) * H;
       var delay = rng() * 0.55;
@@ -688,11 +763,11 @@ var PACKS = [
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
       ctx.lineWidth = Math.max(2, U * 0.007);
-      if (kind === 0) { /* @ */
+      if (kind === 0) {
         setFont(ctx, CAVEAT, sz * 1.5);
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("@", 0, 0);
-      } else if (kind === 1) { /* star outline */
+      } else if (kind === 1) {
         ctx.beginPath();
         for (var k = 0; k < 10; k++) {
           var ang = -Math.PI / 2 + k * Math.PI / 5;
@@ -701,14 +776,14 @@ var PACKS = [
           if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
         }
         ctx.closePath(); ctx.stroke();
-      } else if (kind === 2) { /* squiggle */
+      } else if (kind === 2) {
         ctx.beginPath();
         for (var q = -sz; q <= sz; q += 4) {
           var qy = Math.sin(q / sz * 5 + i) * sz * 0.3;
           if (q === -sz) ctx.moveTo(q, qy); else ctx.lineTo(q, qy);
         }
         ctx.stroke();
-      } else { /* arrow */
+      } else {
         ctx.beginPath();
         ctx.moveTo(-sz, sz * 0.5);
         ctx.quadraticCurveTo(0, -sz * 0.6, sz * 0.7, -sz * 0.3);
@@ -723,139 +798,98 @@ var PACKS = [
       ctx.restore();
     }
   }
-},
-{
-  id: "speed-motion", num: "08", name: "SPEED MOTION",
-  desc: "Words rocket in with motion streaks, hold, and blast out.",
-  note: "Everything arrives too fast and leaves the same way. Streaks and speed lines sell the velocity; the hold in the middle is where the joke reads.",
-  slots: [
-    { key: "main", label: "MAIN TEXT", def: "TRY" },
-    { key: "sub1", label: "PINK TEXT", def: "AGAIN AND AGAIN" },
-    { key: "sub2", label: "CYAN TEXT", def: "and again" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    /* phase helper: returns {x off in px (fraction of W), moving 0..1, alpha} */
-    function phase(delay, dir) {
-      var q = p - delay;
-      if (q < 0) return { off: dir * 1.2, moving: 1, alpha: 0 };
-      if (q < 0.13) { var e = easeOutCubic(q / 0.13); return { off: dir * (1 - e) * 1.2, moving: 1 - e, alpha: 1 }; }
-      if (q < 0.72) return { off: 0, moving: 0, alpha: 1 };
-      if (q < 0.85) { var e2 = (q - 0.72) / 0.13; return { off: -dir * e2 * e2 * 1.2, moving: e2, alpha: 1 - e2 * 0.6 }; }
-      return { off: -dir * 1.2, moving: 1, alpha: 0 };
-    }
-    function streakText(text, cx, cy, o, ph, dir) {
-      if (ph.alpha <= 0) return;
-      var x = cx + ph.off * W;
-      if (ph.moving > 0.03) {
-        /* trail copies behind the direction of travel */
-        for (var k = 6; k >= 1; k--) {
-          drawText(ctx, text, x + dir * k * W * 0.016 * ph.moving, cy,
-            Object.assign({}, o, { alpha: 0.08 * ph.alpha }));
-        }
-      }
-      drawText(ctx, text, x, cy, Object.assign({}, o, { alpha: ph.alpha }));
-    }
-    /* speed lines while anything moves */
-    var anyMoving = Math.max(phase(0, 1).moving, phase(0.03, -1).moving, phase(0.06, 1).moving);
-    if (anyMoving > 0.05) {
-      var rng = mulberry32(5);
-      ctx.save();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineCap = "round";
-      for (var i = 0; i < 14; i++) {
-        var ly = rng() * H, lx = rng() * W, len = (0.05 + rng() * 0.16) * W * anyMoving;
-        ctx.globalAlpha = 0.10 + rng() * 0.22;
-        ctx.lineWidth = Math.max(1.5, U * 0.006 * rng() + 1);
-        ctx.beginPath();
-        ctx.moveTo(lx, ly);
-        ctx.lineTo(lx + len, ly);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-    streakText(T.main, W * 0.42, H * 0.33, {
-      font: ANTON, px: fitPx(ctx, T.main, ANTON, U * 0.27 * S, W * 0.7),
-      fill: "#ffffff", stroke: "#000", strokeRatio: 0.1, skewX: -0.12, stretchX: 1.12
-    }, phase(0, 1), 1);
-    streakText(T.sub1, W * 0.55, H * 0.65, {
-      font: ANTON, px: fitPx(ctx, T.sub1, ANTON, U * 0.125 * S, W * 0.75),
-      fill: "#ff5da2", stroke: "#000", strokeRatio: 0.11, skewX: -0.12
-    }, phase(0.03, -1), -1);
-    streakText(T.sub2, W * 0.5, H * 0.84, {
-      font: BUNGEE, px: fitPx(ctx, T.sub2, BUNGEE, U * 0.10 * S, W * 0.6),
-      fill: "#4dd8ff", stroke: "#062a44", strokeRatio: 0.11, skewX: -0.08
-    }, phase(0.06, 1), 1);
-  }
-},
-{
-  id: "maximum-chaos", num: "09", name: "MAXIMUM CHAOS",
-  desc: "Everything at once: pulsing giants, flying shapes, unsynced blinking.",
-  note: "Three loud words pulsing at three different rates while geometry rains in. If a meme can be too much, it is this one — that is the appeal.",
-  slots: [
-    { key: "main", label: "MAIN TEXT", def: "TRY" },
-    { key: "sub1", label: "GREEN TEXT (TOP-RIGHT)", def: "TRY" },
-    { key: "sub2", label: "BLUE TEXT (BOTTOM)", def: "TRY AGAIN" }
-  ],
-  draw: function (ctx, W, H, t, p, T, S) {
-    var U = Math.min(W, H);
-    /* flying geometric shapes */
-    var rng = mulberry32(1234);
+  if (has["maximum-chaos"]) {
+    rng = mulberry32(1234);
     var cols = ["#ffd21f", "#ff5da2", "#59d7ff", "#2eff5e", "#ff8c42", "#b45cff"];
-    for (var i = 0; i < 10; i++) {
+    for (i = 0; i < 10; i++) {
       var tx = rng() * W, ty = rng() * H;
-      var sx = tx + (rng() - 0.5) * W * 1.6, sy = ty - H * (0.6 + rng() * 0.8);
-      var delay = rng() * 0.3, kind = i % 4, col = cols[i % cols.length];
-      var sz = U * (0.03 + rng() * 0.045);
+      var fsx = tx + (rng() - 0.5) * W * 1.6, fsy = ty - H * (0.6 + rng() * 0.8);
+      var fdelay = rng() * 0.3, fkind = i % 4, fcol = cols[i % cols.length];
+      var fsz = U * (0.03 + rng() * 0.045);
       var rot = rng() * 6.28;
-      var q = clamp((p - delay) / 0.35, 0, 1);
-      if (q <= 0) continue;
-      var e = easeOutCubic(q);
-      var x = lerp(sx, tx, e), y = lerp(sy, ty, e) + (q >= 1 ? Math.sin(t * 0.003 + i * 2) * U * 0.008 : 0);
+      var fq = clamp((p - fdelay) / 0.35, 0, 1);
+      if (fq <= 0) continue;
+      var fe = easeOutCubic(fq);
+      var fx2 = lerp(fsx, tx, fe), fy2 = lerp(fsy, ty, fe) +
+        (fq >= 1 ? Math.sin(t * 0.003 + i * 2) * U * 0.008 : 0);
       ctx.save();
-      ctx.translate(x, y);
+      ctx.translate(fx2, fy2);
       ctx.rotate(rot + t * 0.0006 * (i % 2 ? 1 : -1));
-      ctx.fillStyle = col;
+      ctx.fillStyle = fcol;
       ctx.globalAlpha = 0.9;
-      if (kind === 0) { ctx.beginPath(); ctx.arc(0, 0, sz, 0, 6.29); ctx.fill(); }
-      else if (kind === 1) { ctx.fillRect(-sz, -sz, sz * 2, sz * 2); }
-      else if (kind === 2) {
+      if (fkind === 0) { ctx.beginPath(); ctx.arc(0, 0, fsz, 0, 6.29); ctx.fill(); }
+      else if (fkind === 1) { ctx.fillRect(-fsz, -fsz, fsz * 2, fsz * 2); }
+      else if (fkind === 2) {
         ctx.beginPath();
-        ctx.moveTo(0, -sz); ctx.lineTo(sz, sz); ctx.lineTo(-sz, sz);
+        ctx.moveTo(0, -fsz); ctx.lineTo(fsz, fsz); ctx.lineTo(-fsz, fsz);
         ctx.closePath(); ctx.fill();
       } else {
-        ctx.beginPath(); ctx.arc(0, 0, sz, 0, 6.29);
-        ctx.lineWidth = sz * 0.55; ctx.strokeStyle = col; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, fsz, 0, 6.29);
+        ctx.lineWidth = fsz * 0.55; ctx.strokeStyle = fcol; ctx.stroke();
       }
       ctx.restore();
     }
-    function chaosBlink(i, rate) {
-      return hash01(Math.floor(t / rate) + i * 31) > 0.88 ? 0.15 : 1;
-    }
-    var pulse1 = 1 + 0.06 * Math.sin(t * (6.28 / 700));
-    drawText(ctx, T.main, W * 0.34, H * 0.36, {
-      font: DISPLAY, px: fitPx(ctx, T.main, DISPLAY, U * 0.33 * S, W * 0.66),
-      fill: "#ffd21f", stroke: "#8b2fe0", strokeRatio: 0.16, tilt: -3,
-      scale: pulse1, alpha: chaosBlink(0, 170)
-    });
-    var pulse2 = 1 + 0.08 * Math.sin(t * (6.28 / 530) + 1);
-    drawText(ctx, T.sub1, W * 0.83, H * 0.15, {
-      font: DISPLAY, px: fitPx(ctx, T.sub1, DISPLAY, U * 0.145 * S, W * 0.34),
-      fill: "#2eff5e", stroke: "#000", strokeRatio: 0.14, tilt: 4,
-      scale: pulse2, alpha: chaosBlink(1, 140)
-    });
-    var pulse3 = 1 + 0.07 * Math.sin(t * (6.28 / 610) + 2);
-    drawText(ctx, T.sub2, W * 0.5, H * 0.85, {
-      font: DISPLAY, px: fitPx(ctx, T.sub2, DISPLAY, U * 0.155 * S, W * 0.6),
-      fill: "#3d8bff", stroke: "#000", strokeRatio: 0.14, tilt: -2,
-      scale: pulse3, alpha: chaosBlink(2, 190)
-    });
   }
 }
-];
 
-var PACK_BY_ID = {};
-PACKS.forEach(function (pk) { PACK_BY_ID[pk.id] = pk; });
+/* ---------------- Presets ----------------
+ * Picking a pack replaces the layer list with the pack's classic layout:
+ * zone + small ox/oy offsets reproduce the V1 slot positions, colours
+ * and relative sizes come from the V1 slots. Speed Motion's preset is
+ * the approved mockup's set verbatim. */
+
+var PRESETS = {
+  "comic-explosion": [
+    { text: "TRY", zone: 0, fx: "comic-explosion", color: "#ffd83d", size: 100, ox: 0.153, oy: 0.153 },
+    { text: "TRY", zone: 6, fx: "comic-explosion", color: "#ff5da2", size: 50, ox: 0.003, oy: 0.017 },
+    { text: "Try", zone: 8, fx: "comic-explosion", color: "#37e0e6", size: 50, ox: -0.003, oy: 0.017 }
+  ],
+  "retro-pixel": [
+    { text: "TRY AGAIN", zone: 4, fx: "retro-pixel", color: "#ffffff", size: 100, ox: 0, oy: -0.10 },
+    { text: "PRESS START", zone: 7, fx: "plain", color: "#ffffff", size: 60, ox: 0, oy: -0.013 }
+  ],
+  "neon-typography": [
+    { text: "TRY", zone: 0, fx: "neon-typography", color: "#b26bff", size: 100, ox: 0.123, oy: 0.103 },
+    { text: "Try", zone: 6, fx: "neon-typography", color: "#39ff6a", size: 60, ox: 0.023, oy: -0.013 },
+    { text: "TRY AGAIN", zone: 8, fx: "neon-typography", color: "#ff5a26", size: 55, ox: -0.133, oy: -0.033 }
+  ],
+  "glitch": [
+    { text: "TRY", zone: 4, fx: "glitch", color: "#ffffff", size: 100, ox: 0, oy: -0.12 },
+    { text: "AGAIN AND AGAIN", zone: 7, fx: "glitch", color: "#3dff5e", size: 50, ox: 0, oy: -0.033 }
+  ],
+  "comic-impact": [
+    { text: "TRY!", zone: 1, fx: "comic-impact", color: "#ffd83d", size: 100, ox: -0.14, oy: 0.183 },
+    { text: "AGAIN", zone: 8, fx: "comic-impact", color: "#b45cff", size: 80, ox: -0.153, oy: -0.153 },
+    { text: "and again", zone: 8, fx: "comic-impact", color: "#57b6ff", size: 55, ox: -0.133, oy: 0.037 }
+  ],
+  "arcade-neon": [
+    { text: "TRY", zone: 0, fx: "arcade-neon", color: "#19e3ff", size: 100, ox: 0.133, oy: 0.113 },
+    { text: "AGAIN", zone: 7, fx: "arcade-neon", color: "#ff9f1c", size: 50, ox: 0, oy: -0.073 },
+    { text: "1UP", zone: 2, fx: "arcade-neon", color: "#bffcff", size: 60, ox: -0.013, oy: -0.017 }
+  ],
+  "doodle-chaos": [
+    { text: "Try", zone: 0, fx: "doodle-chaos", color: "#c77dff", size: 100, ox: 0.083, oy: 0.113 },
+    { text: "TRY", zone: 2, fx: "doodle-chaos", color: "#2ed573", size: 90, ox: -0.073, oy: 0.153 },
+    { text: "TRY AGAIN", zone: 7, fx: "doodle-chaos", color: "#ffffff", size: 85, ox: 0, oy: -0.053 }
+  ],
+  "speed-motion": [
+    { text: "TRY", zone: 1, fx: "speed-motion", color: "#ffffff", size: 130 },
+    { text: "AGAIN AND AGAIN", zone: 7, fx: "speed-motion", color: "#ff5da2", size: 100 },
+    { text: "and again", zone: 5, fx: "speed-motion", color: "#37e0e6", size: 85 }
+  ],
+  "maximum-chaos": [
+    { text: "TRY", zone: 0, fx: "maximum-chaos", color: "#ffd21f", size: 100, ox: 0.173, oy: 0.193 },
+    { text: "TRY", zone: 2, fx: "maximum-chaos", color: "#2eff5e", size: 50, ox: -0.003, oy: -0.017 },
+    { text: "TRY AGAIN", zone: 7, fx: "maximum-chaos", color: "#3d8bff", size: 55, ox: 0, oy: 0.017 }
+  ]
+};
+
+function applyPreset(packId) {
+  var specs = PRESETS[packId] || [];
+  state.layers = specs.map(function (s) { return makeLayer(s); });
+  state.selLayer = 0;
+  renderLayers();
+}
 
 /* ---------------- Free stickers ---------------- */
 
@@ -1009,9 +1043,55 @@ function drawCaption(ctx, W, H, dims) {
   });
 }
 
+/* ---------------- Position grid overlay (preview only) ----------------
+ * Drawn on the preview canvas after the layers; never part of an
+ * export (renderScene only draws it when showSelection is true). */
+
+function drawPositionGrid(ctx, W, H) {
+  var cw = W / 3, ch = H / 3;
+  var occ = {};
+  state.layers.forEach(function (L, idx) {
+    if (L.text) (occ[L.zone] = occ[L.zone] || []).push(idx + 1);
+  });
+  ctx.save();
+  for (var z = 0; z < 9; z++) {
+    if (!occ[z]) continue;
+    var col = z % 3, row = Math.floor(z / 3);
+    ctx.fillStyle = "rgba(240,179,94,0.10)";
+    ctx.fillRect(col * cw, row * ch, cw, ch);
+    ctx.strokeStyle = "rgba(240,179,94,0.75)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(col * cw + 1, row * ch + 1, cw - 2, ch - 2);
+  }
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(255,255,255,0.30)";
+  ctx.setLineDash([5, 5]);
+  for (var i = 1; i <= 2; i++) {
+    ctx.beginPath(); ctx.moveTo(cw * i, 0); ctx.lineTo(cw * i, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, ch * i); ctx.lineTo(W, ch * i); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  var px = clamp(Math.round(W * 0.034), 11, 20);
+  ctx.font = px + 'px "VT323", monospace';
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  for (var z2 = 0; z2 < 9; z2++) {
+    var c2 = z2 % 3, r2 = Math.floor(z2 / 3);
+    var label = ZONES[z2] + (occ[z2] ? " · LAYER " + occ[z2].join(",") : "");
+    var tw = ctx.measureText(label).width;
+    ctx.fillStyle = occ[z2] ? "#f0b35e" : "rgba(0,0,0,0.55)";
+    ctx.fillRect(c2 * cw + 6, r2 * ch + 6, tw + 12, px + 8);
+    ctx.fillStyle = occ[z2] ? "#000" : "rgba(255,255,255,0.85)";
+    ctx.fillText(label, c2 * cw + 12, r2 * ch + 6 + (px + 8) / 2 + 1);
+  }
+  ctx.restore();
+}
+
 /* ---------------- Scene renderer ----------------
- * Draws the base frame for time t plus the active effect. Used by both
- * the live preview and the exporter, so they can never drift apart. */
+ * Draws the base frame for time t plus the active mode's content. Used
+ * by both the live preview and the exporter, so they can never drift
+ * apart. showSelection is true only for the preview: it enables the
+ * position grid, selection outlines and drag hit-rects. */
 
 var baseCanvas = document.createElement("canvas");
 var baseCtx = baseCanvas.getContext("2d");
@@ -1041,24 +1121,41 @@ function renderScene(ctx, W, H, tMs, showSelection) {
   } else if (state.kind === "still" && state.stillImg) {
     ctx.drawImage(state.stillImg, 0, dims.topBar, state.width, state.height);
   }
-  var p = state.loopMs ? (tMs % state.loopMs) / state.loopMs : 0;
+  var tt = tMs % state.loopMs;
+  var p = state.loopMs ? tt / state.loopMs : 0;
   if (state.mode === "packs") {
-    var pk = PACK_BY_ID[state.packId];
-    var texts = {};
-    pk.slots.forEach(function (s) {
-      var v = state.packTexts[state.packId] && state.packTexts[state.packId][s.key];
-      texts[s.key] = (v === undefined ? s.def : v).toString().slice(0, 42);
-    });
     ctx.save();
     if (dims.topBar) ctx.translate(0, dims.topBar);
-    pk.draw(ctx, state.width, state.height, tMs % state.loopMs, p, texts, state.packSizePct / 100);
+    drawSceneDecor(ctx, state.width, state.height, tt, p);
+    if (showSelection) state.layerRects = [];
+    state.layers.forEach(function (L, i) {
+      if (!L.text) { if (showSelection) state.layerRects[i] = null; return; }
+      var a = layerAnchor(L, state.width, state.height);
+      var draw = FX_DRAW[L.fx] || fxPlain;
+      var bb = draw(ctx, state.width, state.height, tt, p, L, a.x, a.y, i) || { w: 0, h: 0 };
+      if (showSelection) {
+        state.layerRects[i] = bb.w > 0
+          ? { x: a.x - bb.w / 2, y: a.y - bb.h / 2, w: bb.w, h: bb.h }
+          : null;
+      }
+    });
+    if (showSelection && state.gridOn) drawPositionGrid(ctx, state.width, state.height);
+    var lr = state.layerRects[state.selLayer];
+    if (showSelection && lr && state.layers.length) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(240,179,94,0.9)";
+      ctx.setLineDash([7, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(lr.x - 5, lr.y - 5, lr.w + 10, lr.h + 10);
+      ctx.restore();
+    }
     ctx.restore();
   } else if (state.mode === "free") {
     if (showSelection) state.stickerRects = [];
     ctx.save();
     if (dims.topBar) ctx.translate(0, dims.topBar);
     state.stickers.forEach(function (st, i) {
-      drawSticker(ctx, state.width, state.height, tMs % state.loopMs, st, !!showSelection, i);
+      drawSticker(ctx, state.width, state.height, tt, st, !!showSelection, i);
     });
     /* selection outline for the active sticker (preview only) */
     var r = state.stickerRects[state.selSticker];
@@ -1096,6 +1193,7 @@ fileInput.addEventListener("change", function () {
   if (fileInput.files && fileInput.files.length) loadFile(fileInput.files[0]);
   fileInput.value = "";
 });
+changeFileBtn.addEventListener("click", function () { fileInput.click(); });
 
 function looksLikeGif(buf, file) {
   var b = new Uint8Array(buf.slice(0, 4));
@@ -1120,6 +1218,7 @@ async function loadFile(file) {
   fileInfo.hidden = false;
   fileInfo.textContent = file.name + " — reading...";
   workspace.hidden = true;
+  var metaLine = "";
   try {
     if (looksLikeGif(buf, file)) {
       var frames = await extractGif(buf);
@@ -1130,9 +1229,10 @@ async function loadFile(file) {
       state.height = frames[0].imageData.height;
       state.hasTransparency = detectTransparency(frames);
       state.loopMs = frames.reduce(function (a, f) { return a + f.delayMs; }, 0);
-      fileInfo.textContent = file.name + " — " + state.width + "×" + state.height + " · " +
+      metaLine = state.width + " × " + state.height + " · " +
         frames.length + (frames.length === 1 ? " frame" : " frames") + " · " +
-        fmtDur(state.loopMs) + " loop · " + fmtSize(state.fileSize);
+        frames[0].delayMs + " ms per frame · " + fmtDur(state.loopMs) + " total";
+      fileInfo.textContent = file.name + " — " + metaLine + " · " + fmtSize(state.fileSize);
     } else if (/^image\//.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name)) {
       var url = URL.createObjectURL(file);
       var img = await new Promise(function (resolve, reject) {
@@ -1149,9 +1249,9 @@ async function loadFile(file) {
       state.height = Math.max(1, Math.round(img.naturalHeight * scale));
       state.hasTransparency = false;
       state.loopMs = STILL_LOOP_MS;
-      fileInfo.textContent = file.name + " — " + state.width + "×" + state.height +
-        " · still image · " + fmtSize(state.fileSize) +
+      metaLine = state.width + " × " + state.height + " · still image" +
         (scale < 1 ? " (scaled down from " + img.naturalWidth + "×" + img.naturalHeight + ")" : "");
+      fileInfo.textContent = file.name + " — " + metaLine + " · " + fmtSize(state.fileSize);
     } else {
       fileInfo.hidden = true;
       showError("That file is not a GIF or an image this browser can read. For video, Video to GIF is up top — make the GIF first, then bring it here.");
@@ -1161,6 +1261,15 @@ async function loadFile(file) {
     if (state.resultUrl) { URL.revokeObjectURL(state.resultUrl); state.resultUrl = ""; }
     resultWrap.hidden = true;
     sendStatus.textContent = "";
+    /* file bar (mockup): thumbnail + name + meta, dropzone steps aside */
+    if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+    state.thumbUrl = URL.createObjectURL(file);
+    filebarThumb.src = state.thumbUrl;
+    filebarName.textContent = file.name;
+    filebarSub.textContent = metaLine;
+    filebar.hidden = false;
+    fileInfo.hidden = true;
+    dropzone.hidden = true;
     workspace.hidden = false;
     exportBtn.textContent = state.kind === "gif" ? "EXPORT GIF" : "EXPORT PNG";
     exportNote.textContent = state.kind === "gif"
@@ -1241,7 +1350,15 @@ function updatePreviewMeta() {
   var dims = outputDims();
   previewMeta.textContent = dims.w + "×" + dims.h + " · " +
     (state.kind === "gif" ? state.frames.length + " frames · " + fmtDur(state.loopMs) + " loop" : "still · 2s effect loop");
-  dragHint.hidden = state.mode !== "free" || !state.stickers.length;
+  if (state.mode === "free") {
+    dragHint.hidden = !state.stickers.length;
+    dragHint.textContent = "Drag the selected sticker to move it.";
+  } else if (state.mode === "packs") {
+    dragHint.hidden = !state.layers.length;
+    dragHint.textContent = "How placing works: pick a zone and the word snaps into it — then drag the word on the preview to nudge it anywhere, pixel by pixel. The zone is the starting point, never a cage.";
+  } else {
+    dragHint.hidden = true;
+  }
 }
 
 function previewTick(now) {
@@ -1253,9 +1370,10 @@ function previewTick(now) {
 }
 requestAnimationFrame(previewTick);
 
-/* ---------------- Drag stickers on the preview ---------------- */
+/* ---------------- Drag on the preview (layers + stickers) ---------------- */
 
-var dragState = null;
+var dragState = null;   // free stickers
+var layerDrag = null;   // packs layers
 function canvasPos(e) {
   var r = previewCanvas.getBoundingClientRect();
   return {
@@ -1264,18 +1382,36 @@ function canvasPos(e) {
   };
 }
 previewCanvas.addEventListener("pointerdown", function (e) {
-  if (state.mode !== "free" || !state.stickers.length || state.busy) return;
+  if (state.busy || !state.width) return;
   var pos = canvasPos(e);
   var dims = outputDims();
   var lx = pos.x, ly = pos.y - dims.topBar;
-  for (var i = state.stickers.length - 1; i >= 0; i--) {
-    var r = state.stickerRects[i];
-    if (r && lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h) {
-      state.selSticker = i;
+  if (state.mode === "packs" && state.layers.length) {
+    for (var i = state.layers.length - 1; i >= 0; i--) {
+      var r = state.layerRects[i];
+      if (r && lx >= r.x - 6 && lx <= r.x + r.w + 6 && ly >= r.y - 6 && ly <= r.y + r.h + 6) {
+        state.selLayer = i;
+        layerDrag = {
+          i: i, startX: pos.x / state.width, startY: (pos.y - dims.topBar) / state.height,
+          ox: state.layers[i].ox, oy: state.layers[i].oy
+        };
+        previewCanvas.setPointerCapture(e.pointerId);
+        renderLayers();
+        e.preventDefault();
+        return;
+      }
+    }
+    return;
+  }
+  if (state.mode !== "free" || !state.stickers.length) return;
+  for (var j = state.stickers.length - 1; j >= 0; j--) {
+    var sr = state.stickerRects[j];
+    if (sr && lx >= sr.x && lx <= sr.x + sr.w && ly >= sr.y && ly <= sr.y + sr.h) {
+      state.selSticker = j;
       dragState = {
-        i: i,
-        dx: lx / state.width - state.stickers[i].x,
-        dy: ly / state.height - state.stickers[i].y
+        i: j,
+        dx: lx / state.width - state.stickers[j].x,
+        dy: ly / state.height - state.stickers[j].y
       };
       previewCanvas.setPointerCapture(e.pointerId);
       renderStickerList();
@@ -1285,15 +1421,21 @@ previewCanvas.addEventListener("pointerdown", function (e) {
   }
 });
 previewCanvas.addEventListener("pointermove", function (e) {
-  if (!dragState) return;
   var pos = canvasPos(e);
   var dims = outputDims();
+  if (layerDrag) {
+    var L = state.layers[layerDrag.i];
+    L.ox = clamp(layerDrag.ox + (pos.x / state.width - layerDrag.startX), -0.8, 0.8);
+    L.oy = clamp(layerDrag.oy + ((pos.y - dims.topBar) / state.height - layerDrag.startY), -0.8, 0.8);
+    return;
+  }
+  if (!dragState) return;
   var st = state.stickers[dragState.i];
   st.x = clamp((pos.x) / state.width - dragState.dx, -0.1, 1.1);
   st.y = clamp((pos.y - dims.topBar) / state.height - dragState.dy, -0.1, 1.1);
 });
 ["pointerup", "pointercancel"].forEach(function (ev) {
-  previewCanvas.addEventListener(ev, function () { dragState = null; });
+  previewCanvas.addEventListener(ev, function () { dragState = null; layerDrag = null; });
 });
 
 /* ---------------- Mode tabs ---------------- */
@@ -1318,7 +1460,7 @@ tabBtns.forEach(function (b) {
   b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
 });
 
-/* ---------------- Pack grid + slot inputs ---------------- */
+/* ---------------- Pack grid (presets) ---------------- */
 
 PACKS.forEach(function (pk) {
   var btn = document.createElement("button");
@@ -1340,43 +1482,194 @@ function selectPack(id) {
     b.classList.toggle("mm-pack-on", on);
     b.setAttribute("aria-checked", String(on));
   });
-  buildSlotInputs();
+  applyPreset(id);
   state.playStart = performance.now();
 }
 
-function packText(id, key, def) {
-  if (!state.packTexts[id]) state.packTexts[id] = {};
-  if (state.packTexts[id][key] === undefined) state.packTexts[id][key] = def;
-  return state.packTexts[id][key];
-}
+/* ---------------- Text layers UI ---------------- */
 
-function buildSlotInputs() {
-  var pk = PACK_BY_ID[state.packId];
-  packSlots.innerHTML = "";
-  pk.slots.forEach(function (slot) {
-    var row = document.createElement("div");
-    row.className = "mm-row";
-    var label = document.createElement("label");
-    label.className = "mm-field mm-grow";
-    label.textContent = slot.label;
+function renderLayers() {
+  layerList.innerHTML = "";
+  state.layers.forEach(function (L, i) {
+    var box = document.createElement("div");
+    box.className = "mm-layer" + (i === state.selLayer ? " mm-layer-on" : "");
+    box.addEventListener("click", function () {
+      if (state.selLayer !== i) { state.selLayer = i; renderLayers(); }
+    });
+    /* head: LAYER n · zone chip · delete */
+    var head = document.createElement("div");
+    head.className = "mm-layer-head";
+    var no = document.createElement("span");
+    no.className = "mm-layer-no";
+    no.textContent = "LAYER " + (i + 1);
+    var chip = document.createElement("span");
+    chip.className = "mm-zone-chip";
+    chip.textContent = ZONES[L.zone];
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "mm-layer-del";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Delete layer " + (i + 1));
+    del.addEventListener("click", function (e) {
+      e.stopPropagation();
+      state.layers.splice(i, 1);
+      state.selLayer = Math.max(0, Math.min(state.selLayer, state.layers.length - 1));
+      renderLayers();
+      updatePreviewMeta();
+    });
+    head.appendChild(no);
+    head.appendChild(chip);
+    head.appendChild(del);
+    box.appendChild(head);
+    /* words */
     var input = document.createElement("input");
     input.type = "text";
     input.className = "mm-text";
     input.maxLength = 42;
-    input.value = packText(pk.id, slot.key, slot.def);
-    input.addEventListener("input", function () {
-      if (!state.packTexts[pk.id]) state.packTexts[pk.id] = {};
-      state.packTexts[pk.id][slot.key] = input.value;
+    input.value = L.text;
+    input.setAttribute("aria-label", "Layer " + (i + 1) + " text");
+    input.addEventListener("input", function () { L.text = input.value; });
+    input.addEventListener("click", function (e) { e.stopPropagation(); });
+    box.appendChild(input);
+    /* controls row */
+    var controls = document.createElement("div");
+    controls.className = "mm-layer-controls";
+    /* position picker */
+    var posCtl = document.createElement("div");
+    var posLabel = document.createElement("span");
+    posLabel.className = "mm-ctl-label";
+    posLabel.textContent = "POSITION — TAP A CELL";
+    var posWrap = document.createElement("div");
+    posWrap.className = "mm-pos-wrap";
+    var pick = document.createElement("div");
+    pick.className = "mm-pospick";
+    for (var z = 0; z < 9; z++) {
+      (function (zone) {
+        var b = document.createElement("button");
+        b.type = "button";
+        if (zone === L.zone) b.className = "on";
+        b.setAttribute("aria-label", "Place layer " + (i + 1) + " in " + ZONES[zone]);
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          L.zone = zone;
+          L.ox = 0; L.oy = 0;
+          state.selLayer = i;
+          renderLayers();
+        });
+        pick.appendChild(b);
+      })(z);
+    }
+    var posName = document.createElement("span");
+    posName.className = "mm-pos-name";
+    posName.textContent = ZONES[L.zone];
+    posWrap.appendChild(pick);
+    posWrap.appendChild(posName);
+    posCtl.appendChild(posLabel);
+    posCtl.appendChild(posWrap);
+    controls.appendChild(posCtl);
+    /* effect */
+    var fxCtl = document.createElement("div");
+    var fxLabel = document.createElement("span");
+    fxLabel.className = "mm-ctl-label";
+    fxLabel.textContent = "EFFECT";
+    var sel = document.createElement("select");
+    sel.className = "mm-fx-select";
+    sel.setAttribute("aria-label", "Layer " + (i + 1) + " effect");
+    FX_OPTIONS.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.id;
+      opt.textContent = o.label;
+      if (o.id === L.fx) opt.selected = true;
+      sel.appendChild(opt);
     });
-    label.appendChild(input);
-    row.appendChild(label);
-    packSlots.appendChild(row);
+    sel.addEventListener("click", function (e) { e.stopPropagation(); });
+    sel.addEventListener("change", function () {
+      L.fx = sel.value;
+      state.selLayer = i;
+    });
+    fxCtl.appendChild(fxLabel);
+    fxCtl.appendChild(sel);
+    controls.appendChild(fxCtl);
+    /* colour: 5 swatches + custom picker */
+    var colCtl = document.createElement("div");
+    var colLabel = document.createElement("span");
+    colLabel.className = "mm-ctl-label";
+    colLabel.textContent = "COLOUR";
+    var swWrap = document.createElement("div");
+    swWrap.className = "mm-swatches";
+    SWATCHES.forEach(function (c) {
+      var sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "mm-sw" + (L.color.toLowerCase() === c ? " on" : "");
+      sw.style.background = c;
+      sw.setAttribute("aria-label", "Colour " + c);
+      sw.addEventListener("click", function (e) {
+        e.stopPropagation();
+        L.color = c;
+        state.selLayer = i;
+        renderLayers();
+      });
+      swWrap.appendChild(sw);
+    });
+    var cinput = document.createElement("input");
+    cinput.type = "color";
+    cinput.className = "mm-color-input";
+    cinput.value = /^#[0-9a-f]{6}$/i.test(L.color) ? L.color : "#ffffff";
+    cinput.setAttribute("aria-label", "Custom colour");
+    cinput.addEventListener("click", function (e) { e.stopPropagation(); });
+    cinput.addEventListener("input", function () { L.color = cinput.value; });
+    cinput.addEventListener("change", function () { renderLayers(); });
+    swWrap.appendChild(cinput);
+    colCtl.appendChild(colLabel);
+    colCtl.appendChild(swWrap);
+    controls.appendChild(colCtl);
+    /* size */
+    var sizeCtl = document.createElement("div");
+    var sizeLabel = document.createElement("span");
+    sizeLabel.className = "mm-ctl-label";
+    sizeLabel.textContent = "TEXT SIZE";
+    var sizeWrap = document.createElement("div");
+    sizeWrap.className = "mm-size-ctl";
+    var range = document.createElement("input");
+    range.type = "range";
+    range.className = "mm-slider";
+    range.min = "50"; range.max = "180"; range.step = "5";
+    range.value = String(L.size);
+    range.setAttribute("aria-label", "Layer " + (i + 1) + " text size percent");
+    var val = document.createElement("span");
+    val.className = "mm-val";
+    val.textContent = L.size + "%";
+    range.addEventListener("click", function (e) { e.stopPropagation(); });
+    range.addEventListener("input", function () {
+      L.size = Number(range.value) || 100;
+      val.textContent = L.size + "%";
+    });
+    sizeWrap.appendChild(range);
+    sizeWrap.appendChild(val);
+    sizeCtl.appendChild(sizeLabel);
+    sizeCtl.appendChild(sizeWrap);
+    controls.appendChild(sizeCtl);
+    box.appendChild(controls);
+    layerList.appendChild(box);
   });
-  packNote.textContent = pk.note;
 }
-packSize.addEventListener("input", function () {
-  state.packSizePct = Number(packSize.value) || 100;
-  packSizeVal.textContent = state.packSizePct + "%";
+
+addLayerBtn.addEventListener("click", function () {
+  state.layers.push(makeLayer({
+    text: "NEW TEXT", zone: 4, fx: "plain", color: "#ffffff", size: 100
+  }));
+  state.selLayer = state.layers.length - 1;
+  renderLayers();
+  updatePreviewMeta();
+});
+
+/* ---------------- Position grid toggle ---------------- */
+
+gridToggle.addEventListener("click", function () {
+  state.gridOn = !state.gridOn;
+  gridToggle.textContent = "POSITION GRID: " + (state.gridOn ? "ON" : "OFF");
+  gridToggle.classList.toggle("off", !state.gridOn);
+  gridToggle.setAttribute("aria-pressed", String(state.gridOn));
 });
 
 /* ---------------- Free sticker UI ---------------- */
@@ -1545,7 +1838,13 @@ var exportCanvas = document.createElement("canvas");
 var exportCtx = exportCanvas.getContext("2d", { willReadFrequently: true });
 
 function modeSuffix() {
-  if (state.mode === "packs") return "-" + state.packId;
+  if (state.mode === "packs") {
+    if (!state.layers.length) return "-meme";
+    var seen = {};
+    state.layers.forEach(function (L) { seen[L.fx] = true; });
+    var keys = Object.keys(seen);
+    return keys.length === 1 ? "-" + keys[0] : "-layers";
+  }
   if (state.mode === "free") return "-stickers";
   return "-caption";
 }
@@ -1707,10 +2006,6 @@ sendBtn.addEventListener("click", async function () {
 
 state.stickers = [defaultSticker("WOW")];
 state.selSticker = 0;
-PACKS.forEach(function (pk) {
-  state.packTexts[pk.id] = {};
-  pk.slots.forEach(function (s) { state.packTexts[pk.id][s.key] = s.def; });
-});
-buildSlotInputs();
+applyPreset(state.packId);
 renderStickerList();
 ensureFonts();

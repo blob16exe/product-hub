@@ -59,6 +59,7 @@
 <section class="mm-hero">
   <h1 class="mm-title">MEME MAKER</h1>
   <p class="mm-tagline">NINE ANIMATED EFFECT PACKS FOR YOUR GIFS — FREE, IN YOUR BROWSER</p>
+  <span class="mm-v2-badge">NEW IN V2 — TEXT LAYERS BY POSITION</span>
 </section>
 
 <div id="mm-drop" class="mm-drop" tabindex="0" role="button" aria-label="Drop a GIF or image file here, or press Enter to browse">
@@ -68,6 +69,14 @@
   <input type="file" id="mm-file-input" accept="image/gif,image/png,image/jpeg,image/webp,.gif,.png,.jpg,.jpeg,.webp" hidden>
 </div>
 <p id="mm-fileinfo" class="mm-fileinfo" hidden></p>
+<div id="mm-filebar" class="mm-filebar" hidden>
+  <img id="mm-filebar-thumb" alt="Loaded file thumbnail">
+  <div class="mm-filebar-meta">
+    <div id="mm-filebar-name" class="mm-filebar-name"></div>
+    <div id="mm-filebar-sub" class="mm-filebar-sub"></div>
+  </div>
+  <button type="button" id="mm-change-file" class="mm-ghost-btn mm-change-btn">CHANGE FILE</button>
+</div>
 <p id="mm-error" class="mm-error" role="alert" hidden></p>
 
 <div id="mm-workspace" hidden>
@@ -80,15 +89,15 @@
   <!-- PACKS -->
   <div id="mm-panel-packs">
     <div id="mm-pack-grid" class="mm-pack-grid" role="radiogroup" aria-label="Effect packs"></div>
-    <div class="mm-card">
-      <div id="mm-pack-slots"></div>
-      <div class="mm-row">
-        <span class="mm-field">TEXT SIZE:
-          <input type="range" id="mm-pack-size" class="mm-slider" min="60" max="160" step="5" value="100" aria-label="Text size percent">
-          <span id="mm-pack-size-val" class="mm-val">100%</span>
-        </span>
+    <p class="mm-pack-note"><b>A pack is only a starting point.</b> Picking one drops in a starter set of text layers below — after that, every layer is yours: add more, delete them, change the effect, the colour, the size, and put each word exactly where you want it.</p>
+    <div class="mm-card mm-layers-card">
+      <div class="mm-layers-head">
+        <h3>TEXT LAYERS</h3>
+        <span class="mm-layers-sub">Layers are placed by <span class="mm-amber">position</span> — never locked to a colour. The colour is just paint; the position is yours to pick.</span>
       </div>
-      <p id="mm-pack-note" class="mm-note"></p>
+      <div id="mm-layer-list"></div>
+      <button type="button" id="mm-add-layer" class="mm-add-text">+ ADD TEXT<small>another layer, anywhere on the picture — no limit</small></button>
+      <p class="mm-note">Every layer carries its own words, position, effect, colour and size. Nothing is tied to the pack you started from — swap a layer's effect or drag it somewhere else and the pack never notices.</p>
     </div>
   </div>
 
@@ -129,7 +138,7 @@
 
   <!-- PREVIEW -->
   <div class="mm-stage-card">
-    <p class="mm-panel-label">LIVE PREVIEW — <span id="mm-preview-meta">—</span></p>
+    <p class="mm-panel-label mm-stage-label">LIVE PREVIEW — <span id="mm-preview-meta">—</span><button type="button" id="mm-grid-toggle" class="mm-grid-toggle" aria-pressed="true">POSITION GRID: ON</button></p>
     <div class="mm-stage">
       <canvas id="mm-canvas" width="498" height="498"></canvas>
     </div>
@@ -162,10 +171,10 @@
   <h3 style="margin-top:0">How to use</h3>
   <ol class="mm-howto">
     <li><strong>Drop a GIF or an image.</strong> Animated GIFs keep their frames and timing; still images work too. Nothing is uploaded — everything is decoded and drawn right here, on your machine.</li>
-    <li><strong>Pick a mode.</strong> EFFECT PACKS gives you nine animated text styles — comic explosions, glitch splits, neon glow, speed streaks — each with slots for your own words. FREE STICKERS lets you place up to four texts by hand. CAPTION is the classic top-and-bottom meme format.</li>
-    <li><strong>Type, watch, nudge.</strong> The preview plays your GIF with the effect live, animated exactly as it will export. Change the words, drag the size slider, and it redraws instantly.</li>
-    <li><strong>Export.</strong> For a GIF, every frame is re-rendered with the effect at that frame's moment and re-encoded with the original timing. For a still image you get a PNG of the composed frame.</li>
-    <li><strong>Download — or keep going.</strong> Save the meme as-is, or send it to SnipGIF to cut out the background and turn it into a transparent sticker.</li>
+    <li><strong>Pick a pack — or don't.</strong> A pack drops in a starter set of text layers. From there the layers are yours: the pack is a shortcut, not a template you are stuck with. FREE STICKERS and CAPTION still work the way they always did.</li>
+    <li><strong>Build your layers.</strong> Each layer has its own words, a position picked on the 3 × 3 grid (top left, centre, bottom right…), its own effect, colour and size. Hit <strong>+ ADD TEXT</strong> for another layer — there is no limit.</li>
+    <li><strong>Nudge on the preview.</strong> Zones place the word; dragging fine-tunes it, pixel by pixel. What you see playing is exactly what exports.</li>
+    <li><strong>Export.</strong> Every frame is re-rendered with your layers at that frame's moment, then re-encoded with the original timing. For a still image you get a PNG of the composed frame. Download it — or send it to SnipGIF to cut out the background and turn it into a transparent sticker.</li>
   </ol>
 </section>
 
