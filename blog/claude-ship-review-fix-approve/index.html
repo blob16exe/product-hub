@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li><b>Claude Ship</b> is a multi-agent pipeline inside <b>Claude Code</b>: one agent writes code, a <b>reviewer agent</b> reads the diff like a hostile reviewer, a <b>fixer agent</b> applies the feedback, and an <b>approval agent</b> signs off. <span class="src">(Anthropic)</span></li>
-      <li>Setup is <b>~30 minutes</b>: a <code>.claude/</code> folder, a <b>policy file</b> (the article's example runs to <b>~200 lines</b>), and a runner script; runs take <b>~40 minutes</b> unattended, or <b>~10 minutes</b> in the lightest supervised mode.</li>
-      <li>Of <b>three runs</b> the article documents, one merged, one got stuck in a <b>fix loop</b>, and one was <b>approved with a known flaw</b> the approval agent documented but waved through.</li>
-      <li><b>Four failure modes</b> recur: reviewer and writer share the same blind spots, fix loops, approval rubber-stamping, and policy files that rot.</li>
-      <li>The article's floor for trusting it: a <b>written policy file</b>, <b>tests the agents cannot edit</b>, and a <b>kill switch</b> — and you must be able to explain, in one sentence, why each agent approved.</li>
+      <li><b>Anthropic</b> shipped <b>Claude Ship</b> on <b>November 23, 2026</b>: agents that review, fix and — if a team-written policy file allows — <b>approve pull requests</b> on their own (Anthropic)</li>
+      <li>The pipeline has <b>three separated agents</b>: <b>Code Review</b> (generally available), <b>PR Steward</b> (beta, fixes but cannot approve or merge), and <b>Claude Approvals</b> (beta, applies the policy file)</li>
+      <li>On Anthropic's own Claude Code team, merged PRs <b>more than doubled from June to September</b> while the share of PRs later reverted <b>fell by more than 40%</b> — self-reported figures for the review component only (Anthropic)</li>
+      <li>Anthropic recommends starting Approvals in <b>observe-only mode</b>; usage is <b>token-billed</b> even in observe mode, with at least <b>$10,000 in Ship credits</b> for eligible Enterprise organizations claimed by <b>January 15, 2027</b></li>
+      <li>Claude Ship is <b>unavailable</b> to organizations with <b>Zero Data Retention</b>, the <b>HIPAA</b> configuration, or <b>customer-managed encryption keys</b>; the full assembly line is a <b>Team and Enterprise</b> product</li>
     </ul>
   </div>
 

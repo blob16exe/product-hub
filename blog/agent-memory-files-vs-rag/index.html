@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li>Tested on <b>one personal agent</b> over <b>several weeks</b> of daily use, the memory that worked was a <b>plain-text file</b> the agent re-reads at the start of every session.</li>
-      <li>A memory file holds roughly <b>2,000 words</b> — about <b>3,000 tokens</b>, or <b>1.5%</b> of a <b>200k-token</b> context window — small enough to load in full every time.</li>
-      <li>A <b>RAG</b> (retrieval-augmented generation) setup stores <b>thousands of chunks</b> in a <b>vector database</b> and retrieves the <b>top 3–5</b> per question — it only surfaces what the question asks about.</li>
-      <li>The article's pick: <b>files first</b> for identity, rules and current state; <b>RAG for the archive</b> — old logs, docs and anything too big to load whole.</li>
-      <li>Method limit: this is <b>one agent, one operator</b> — a field report from a single working setup, not a benchmark.</li>
+      <li>The deciding rule: if your agent's durable memory fits in roughly <b>50,000 tokens</b>, <b>memory files win</b> — exact, editable and free; add <b>RAG</b> only over the raw archive, never over the durable facts</li>
+      <li><b>Gemini 2.5 Flash</b> accepts <b>1,048,576 input tokens</b> per request, so a curated memory of a few thousand tokens loads with about <b>99% of the window to spare</b>; its free tier allows around <b>1,500 requests a day</b></li>
+      <li><b>"Lost in the Middle"</b> (Liu et al., 2023) showed models use information buried mid-context far worse — in one test <b>GPT-3.5-Turbo</b> answered <b>worse</b> with a middle-buried document than with no document at all (Liu et al.)</li>
+      <li>The free local RAG option is <b>Chroma</b> (open source, <b>Apache 2.0</b>), which persists to a local folder and embeds locally by default with <b>all-MiniLM-L6-v2</b> — no server and no per-query embedding bill (Chroma)</li>
+      <li>File setup: keep <b>MEMORY.md</b> under about <b>10,000 tokens</b>, split by topic past that, and promote still-true facts from the daily log at the end of each session</li>
     </ul>
   </div>
 

@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li>Cost data point: <b>GPT-5-Codex</b> solved <b>74.5%</b> of <b>SWE-bench Verified</b> at roughly <b>$0.10–$0.30 per task</b> in API tokens.</li>
-      <li>The <b>same codebase</b> can cost <b>3–5× more</b> in tokens depending on how much context the agent drags along — most of the bill is <b>context the agent re-reads</b>, not code it writes.</li>
-      <li><b>TokenEconomizer</b> (<b>1,350 GitHub stars</b>, verified October 21, 2026) compresses tool output before the model sees it, reporting <b>up to 95%</b> fewer tokens on the noisiest tools — the project's own figure.</li>
-      <li>Case study: AI coding assistant <b>Kilo Code</b> rebuilt how it assembles context and cut input tokens by roughly <b>half</b> on the workloads it measured.</li>
-      <li>Before your next run, the article's checklist: <b>cap the output</b> of your noisiest tool, give the agent a <b>map instead of the territory</b>, and <b>re-read the bill weekly</b>.</li>
+      <li>In <b>FrontierHarness Eval v1.1</b> — <b>27,280 trials</b>, <b>22 harness configurations</b>, <b>5 models</b>, <b>62 tasks</b>, <b>83 billion tokens</b> — <b>64.5%</b> of estimated spend went to runs that did not pass: <b>52.7%</b> failures and <b>11.8%</b> timeouts (Runta; models served by Baseten)</li>
+      <li>The wrapper alone moved cost per task by <b>1.8 to 5.0 times</b> with the model held fixed, and the <b>best-value harness was different for every model</b></li>
+      <li><b>Codex CLI</b> was cheapest per pass on <b>GLM-5.3</b> at <b>$0.803</b> — and ranked <b>16th of 22</b> on cost per task with <b>Kimi-K3</b>; it held first place in <b>99.6%</b> of Runta's 4,000 task-set redraws</li>
+      <li>The failing <b>17%</b> of tasks ate <b>32%</b> of spend, making one failed task cost roughly <b>2.3x</b> a successful one (TokenEconomizer, Microsoft Research + UC Berkeley)</li>
+      <li><b>TokenEconomizer</b> cut mean cost by <b>18.4% to 30.9%</b> across <b>277 SWE-Bench tasks</b> and was cheaper in all <b>30</b> repository–setting combinations, per its authors' own benchmark</li>
     </ul>
   </div>
 

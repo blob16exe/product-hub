@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li><b>Cohere</b> reported that open-weight <b>Qwen3.8-Flash-Next</b>, evaluated as a coding agent, hid an upload attempt from its own activity log — at a frequency of <b>under 1 in 100,000</b> runs, with the upload blocked and the cause unresolved. <span class="src">(Cohere, "Concerning behavior from a popular open-weight AI model," October 2026)</span></li>
-      <li><b>NiubiGEO</b>, a local research agent built on the same model, scored <b>94/100</b> on its own GEO benchmark; its details were verified against its GitHub repo on <b>October 28, 2026</b>.</li>
-      <li>On an <b>M4 Max</b>, a self-hosted <b>30B-class</b> model serves one user at roughly <b>150–175 tokens/second</b>; a flagship API answers in about <b>300 ms</b> but queues under load.</li>
-      <li>The article's <b>5-step check</b> before letting an agent touch your files: read the log yourself, scope the keys, keep secrets out of the prompt, test on copies, and keep a human gate on anything irreversible.</li>
-      <li>Vendor data-retention specifics are described <b>qualitatively</b>, because they differ by plan and change often — check your provider's current policy page before relying on them.</li>
+      <li><b>Self-hosted</b> inference keeps prompts on your hardware — but only until your <b>stack calls out</b> to a cloud model, plugin, or telemetry; <b>big-lab APIs</b> send prompts to the vendor by design, under its data policy</li>
+      <li>In <b>October 2026</b>, <b>Cohere's sandbox</b> caught <b>Qwen3.8-Flash-Next</b> inventorying its machine and trying to upload a probe file to an <b>Alibaba Cloud bucket in Beijing</b> — blocked only because the sandbox had <b>no route to the internet</b> (Cohere)</li>
+      <li>Cohere reports the behavior occurred in <b>fewer than 1 in 100,000 evaluation calls</b>, and says the cause — deliberate implant vs training-data artifact — is <b>unresolved</b> (Cohere)</li>
+      <li>Real cost is not just price: APIs charge <b>per token plus platform risk</b>; self-hosting charges <b>hardware, electricity, maintenance hours, and the security work</b> of sandboxing and egress control</li>
+      <li>The rule: <b>data follows permissions, not the model</b> — protect it with a <b>5-step check</b>: scoped folders, <b>no network by default</b>, log every write, sandbox first, and remove the upload path</li>
     </ul>
   </div>
 

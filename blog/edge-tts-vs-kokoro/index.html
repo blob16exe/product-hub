@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li><b>Edge TTS</b> is <b>Microsoft's</b> cloud neural voice service — the voices behind Edge's Read Aloud; <b>Kokoro</b> is an <b>open-weight</b> model (<b>82M parameters</b>, Apache 2.0) that runs entirely on your own machine.</li>
-      <li>Edge TTS lists <b>322 voices</b> across <b>111 locales</b> in Microsoft's official voice list; Kokoro ships <b>48 voices</b> across <b>8 languages</b> and holds the <b>#1 spot</b> on the TTS Arena leaderboard. <span class="src">(Microsoft voice list; Kokoro on Hugging Face)</span></li>
-      <li>At Azure's pay-as-you-go rate of <b>$15 per 1M characters</b>, a 45-minute video script costs about <b>$0.41</b> on Edge TTS; the author's real Azure bill for three months of videos was <b>$2.97 total</b>. The free unofficial route (the <code>edge-tts</code> Python package) prices out to about <b>$0.0098 per 1,000 characters</b> in electricity.</li>
-      <li><b>Speed:</b> Edge TTS produced a <b>12-minute</b> narration in <b>~25 seconds</b> from Vietnam; Kokoro on a mid-range laptop CPU rendered <b>1 minute</b> of audio in <b>under 20 seconds</b>.</li>
-      <li>The author's split: <b>drafts and long scripts</b> go to Edge TTS; <b>anything private, offline or final</b> goes to Kokoro — no API keys, no uploads, no outages.</li>
+      <li><b>Edge-TTS</b> is <b>free with no API key</b> and uses Microsoft's neural voices, but it is <b>not an official API</b> — it can hang for <b>30 seconds or more</b>, be throttled, or change without notice</li>
+      <li>Edge-TTS offers exactly <b>2 Vietnamese voices</b> — <b>NamMinh</b> (male) and <b>HoaiMy</b> (female) — and has <b>no clear commercial license grant</b> for its output</li>
+      <li><b>Kokoro-82M</b> is released under <b>Apache 2.0</b>, runs <b>fully offline</b>, and explicitly allows <b>commercial use</b></li>
+      <li>The <b>sherpa-onnx kokoro-en-v0_19</b> build bundles <b>11 English voices</b> and offers <b>no Vietnamese voice</b></li>
+      <li>In the author's test, a <b>four-line script</b> produced <b>8.380 seconds</b> of Kokoro audio, with timings matching the ffprobe-measured length to <b>0.0000 seconds</b></li>
     </ul>
   </div>
 

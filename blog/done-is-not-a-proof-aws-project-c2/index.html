@@ -75,11 +75,11 @@
       <div class="fb-note">Built to be cited</div>
     </div>
     <ul>
-      <li><b>AWS Project C2</b> (Project Code Confidence), announced at <b>re:Invent</b>, pairs an LLM with mathematical proof tools including the <b>Lean theorem prover</b> to find bugs models miss. <span class="src">(SiliconANGLE, November 30, 2026)</span></li>
-      <li>Tested on <b>AWS's own code</b> — the <b>AWS SDK for Java</b> and the <b>s2n-tls</b> encryption library — Project C2 surfaced <b>2 security issues and 11 correctness issues</b> that existing tools had missed.</li>
-      <li>One flagship find was a <b>race condition</b> in the SDK for Java's endpoint cache that AWS's own post later called "<b>very difficult for traditional tools to catch</b>."</li>
-      <li>C2 writes a formal spec, generates candidate code, and keeps only output a <b>theorem prover verifies</b> — a failed proof discards the change, so "done" is never the evidence; the proof is.</li>
-      <li>Caveats from the article: the testing ran on <b>AWS's own codebase</b>, outside users <b>cannot try it yet</b>, and there are <b>no independent benchmarks</b> and <b>no published false-positive rate</b>.</li>
+      <li><b>AWS Project C2</b> (Project Code Confidence), announced at <b>re:Invent</b>, pairs an LLM with mathematical proof tools including the <b>Lean theorem prover</b> to find bugs models miss (SiliconANGLE, November 30, 2026)</li>
+      <li>Tested on <b>22 open-source projects</b>, C2 reported <b>over 800 bugs</b> in code humans had reviewed and models had read (AWS, via FourWeekMBA)</li>
+      <li>One round of agreement between three machines in a distributed system can occur in <b>over 90,000 different orders</b> — a proof covers all of them at once, sampling cannot</li>
+      <li>Findings included <b>nine thread-safety flaws</b> in a widely used Rust profiling library and a <b>lease-revocation bug</b> that could charge a customer <b>twice for one transaction</b></li>
+      <li>C2 is in <b>early access for a limited number of customers</b>; AWS already uses the same technique on <b>Aurora, DynamoDB and Elastic Block Store</b></li>
     </ul>
   </div>
 
