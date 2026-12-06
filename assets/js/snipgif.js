@@ -31,14 +31,19 @@
  * people holding props). The chosen model is always reported in the UI.
  *
  * Limits (stated in the UI): animations (GIF / animated WebP) are capped
- * at ~15 seconds and 120 frames; still images (PNG / JPG / WebP) are cut
+ * at ~15 seconds and 200 frames; still images (PNG / JPG / WebP) are cut
  * as a single frame and exported as one transparent PNG; video files
  * (MP4 / WebM) are capped at 60 seconds and 300 sampled frames, with
  * user-picked resolution (original / 720p / 480p) and sampling rate
- * (auto / 15 / 10 fps). Frames wider than 1280px are downscaled, and very
- * long animations are downscaled further to keep browser memory sane.
- * Processing can be cancelled between frames; a cancelled file returns
- * to the queue with its partial output discarded.
+ * (auto / 30 / 24 / 15 / 10 fps). Frames wider than 1280px are
+ * downscaled, and very long animations are downscaled further to keep
+ * browser memory sane. Processing can be cancelled between frames; a
+ * cancelled file returns to the queue with its partial output discarded.
+ *
+ * Multi-frame clips are cut with clip-global mask statistics and
+ * temporal mask smoothing (see processClip): per-frame normalization
+ * used to re-gain every frame independently, and the GIF encoder's
+ * 1-bit alpha snap turned that wobble into visible edge flicker.
  */
 
 "use strict";
@@ -78,7 +83,7 @@ var MODELS = {
 };
 
 var MAX_DURATION_MS = 15500;   // ~15 s cap for animations, small grace included
-var MAX_FRAMES = 120;
+var MAX_FRAMES = 200;
 var VIDEO_MAX_DURATION_MS = 60500; // 60 s cap for video files, small grace included
 var VIDEO_MAX_FRAMES = 300;        // sampled-frame budget for video files
 var MAX_WIDTH = 1280;
@@ -106,6 +111,7 @@ var dropzone = $("dropzone"), fileInput = $("file-input"),
     fxIntensity = $("fx-intensity"), fxIntensityVal = $("fx-intensity-val");
 var cancelBtn = $("cancel-btn"), downloadPngSingleBtn = $("download-png-single"),
     vresSelect = $("vres-select"), vfpsSelect = $("vfps-select");
+var capWarning = $("cap-warning"), exportDimsEl = $("export-dims");
 var afterLabel = document.querySelector(".sg-label-after");
 var fxChips = {
   none: $("fx-none"), wobble: $("fx-wobble"),
@@ -142,7 +148,7 @@ var state = {
   threads: 1,          // WASM threads actually in use (set in getSession)
   cancelRequested: false, // set by the CANCEL button; checked between frames
   videoRes: "orig",    // 'orig' | '720' | '480' — video extraction height cap
-  videoFps: "auto"     // 'auto' | '15' | '10' — video sampling rate
+  videoFps: "auto"     // 'auto' | '30' | '24' | '15' | '10' — video sampling rate
 };
 
 function activeItem() {
@@ -491,7 +497,9 @@ async function readItemFrames(item, file) {
   if (totalMs > capMs && item.kind !== "image") {
     throw new Error("Runs " + (totalMs / 1000).toFixed(1) + "s — over the " + (type === "video" ? "60s" : "~15s") + " cap.");
   }
+  item.origFrameCount = frames.length;
   if (item.kind !== "video") frames = capFrames(frames);
+  item.cappedTo = frames.length;
 
   // Memory/size guards: max width, then a total-memory budget.
   var w = frames[0].imageData.width, h = frames[0].imageData.height;
@@ -556,7 +564,10 @@ function renderQueue() {
     if (it.status === "reading") meta = "reading...";
     else if (it.status === "error") meta = it.error || "Could not read this file.";
     else if (it.kind === "image") meta = "image · " + it.width + "×" + it.height;
-    else meta = it.frameCount + " frames · " + it.width + "×" + it.height;
+    else meta = it.frameCount + " frames · " + it.width + "×" + it.height +
+      (it.cappedTo && it.origFrameCount > it.cappedTo
+        ? " · ⚠ merged down from " + it.origFrameCount + " frames (cap " + it.cappedTo + ")"
+        : "");
     var statusHtml = "", statusCls = "sg-qstatus";
     if (it.status === "done") { statusHtml = "&#10003; DONE"; statusCls += " sg-done"; }
     else if (it.status === "processing") { statusHtml = "PROCESSING " + (it.progress || 0) + "%"; statusCls += " sg-proc"; }
@@ -602,6 +613,21 @@ function updateProcessBtn() {
 
 function updateFileInfo() {
   var c = queueCounts();
+  // Frame-cap warning: shown as soon as a file is read, before the user
+  // hits REMOVE BACKGROUND, whenever frames were merged down to the cap.
+  if (capWarning) {
+    var cappedItem = null;
+    state.queue.forEach(function (it) {
+      if (!cappedItem && it.cappedTo && it.origFrameCount > it.cappedTo) cappedItem = it;
+    });
+    capWarning.hidden = !cappedItem;
+    if (cappedItem) {
+      capWarning.textContent = "⚠ Heads-up: " + cappedItem.name + " has " + cappedItem.origFrameCount +
+        " frames — over the " + MAX_FRAMES + "-frame processing cap, so frames were merged down to " +
+        cappedItem.cappedTo + " before cutting. The total duration is kept; the motion just gets " +
+        "fewer, longer steps.";
+    }
+  }
   if (!state.queue.length) { fileInfo.hidden = true; return; }
   fileInfo.hidden = false;
   if (state.queue.length === 1) {
@@ -681,6 +707,7 @@ async function addFiles(fileList) {
       status: "reading", error: "", progress: 0,
       type: "", kind: "anim",
       frames: null, firstFrame: null, delays: [], frameCount: 0,
+      origFrameCount: 0, cappedTo: 0,
       width: 0, height: 0, totalMs: 0,
       outputs: null, cumMs: null, totalOutMs: 0, thumb: ""
     };
@@ -875,6 +902,260 @@ async function predictMask(session, imageData, model) {
   return result;
 }
 
+/* ---------------- Clip processing (multi-frame items) ----------------
+ * predictMask above normalizes every frame on its own: the input is
+ * scaled by that frame's own max and the mask is min-max stretched per
+ * frame. On a clip that re-gains the mask slightly differently each
+ * frame, and the GIF encoder then snaps alpha at 128 — pixels hovering
+ * near the threshold blink on and off, which reads as jerky, flickering
+ * edges (measured on soft-edged content at ~8-10x the shape deviation
+ * of hard-edged content). Multi-frame items therefore go through
+ * processClip instead:
+ *   1. Up to CLIP_SAMPLE_MAX sampled frames are inferred first, to fix
+ *      ONE input scale and ONE mask normalization range for the whole
+ *      clip (histogram percentiles of the sampled raw outputs, so a
+ *      single hot pixel cannot stretch the contrast).
+ *   2. Each frame's grayscale mask is temporally smoothed against the
+ *      previous frame's smoothed mask: the previous mask is resampled
+ *      shifted by the subject's centroid motion (a moving subject is
+ *      not smeared), and the blend weight collapses per pixel wherever
+ *      the two aligned masks genuinely differ — real moving edges pass
+ *      through untouched, stationary noise gets averaged away. A scene
+ *      change (large mean difference after alignment) skips blending
+ *      for that frame entirely.
+ * Single-frame items keep the exact legacy predictMask path. */
+
+var CLIP_SAMPLE_MAX = 6;
+var SMOOTH_PREV_WEIGHT = 0.6; // max share of the previous smoothed mask
+var SMOOTH_GATE_SIGMA = 0.18;  // mask difference scale at which trust in the previous frame fades
+var SMOOTH_SCENE_MAD = 0.22;   // mean |diff| after alignment above which blending is skipped
+
+/* The canvas half of preprocess(): the frame drawn at model size, plus
+ * the max byte value (preprocess's input scale). */
+function modelSizePixels(imageData, model) {
+  var S = model.size;
+  var src = document.createElement("canvas");
+  src.width = imageData.width; src.height = imageData.height;
+  src.getContext("2d").putImageData(imageData, 0, 0);
+  var small = document.createElement("canvas");
+  small.width = S; small.height = S;
+  var sctx = small.getContext("2d", { willReadFrequently: true });
+  sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = "high";
+  sctx.drawImage(src, 0, 0, S, S);
+  var px = sctx.getImageData(0, 0, S, S).data;
+  var max = 0;
+  for (var i = 0; i < px.length; i++) if (px[i] > max) max = px[i];
+  return { data: px, max: max || 1 };
+}
+
+function tensorFromPixels(px, model, scaleMax) {
+  var S = model.size;
+  var input = new Float32Array(3 * S * S);
+  for (var p = 0; p < S * S; p++) {
+    for (var c = 0; c < 3; c++) {
+      input[c * S * S + p] = (px[p * 4 + c] / scaleMax - model.mean[c]) / model.std[c];
+    }
+  }
+  return input;
+}
+
+async function runRawMask(session, px, model, scaleMax) {
+  var S = model.size;
+  var feeds = {};
+  feeds[session.inputNames[0]] = new ort.Tensor("float32", tensorFromPixels(px, model, scaleMax), [1, 3, S, S]);
+  var out = await session.run(feeds);
+  return out[session.outputNames[0]].data;
+}
+
+/* Clip-global normalization range from the sampled raw outputs:
+ * 0.1% / 99.9% histogram percentiles — robust, and one range for every
+ * frame, so frame-to-frame gain wobble disappears. */
+function clipMaskRange(rawList) {
+  var min = Infinity, max = -Infinity;
+  rawList.forEach(function (raw) {
+    for (var i = 0; i < raw.length; i++) {
+      if (raw[i] < min) min = raw[i];
+      if (raw[i] > max) max = raw[i];
+    }
+  });
+  if (!(max > min)) return { lo: min || 0, hi: (min || 0) + 1 };
+  var BINS = 1024;
+  var hist = new Float64Array(BINS);
+  var total = 0;
+  rawList.forEach(function (raw) {
+    for (var i = 0; i < raw.length; i++) {
+      var b = Math.floor((raw[i] - min) / (max - min) * BINS);
+      hist[Math.min(BINS - 1, Math.max(0, b))]++;
+      total++;
+    }
+  });
+  function pct(q) {
+    var need = total * q, acc = 0;
+    for (var b = 0; b < BINS; b++) {
+      acc += hist[b];
+      if (acc >= need) return min + (b + 0.5) / BINS * (max - min);
+    }
+    return max;
+  }
+  var lo = pct(0.001), hi = pct(0.999);
+  if (!(hi > lo)) { lo = min; hi = max; }
+  return { lo: lo, hi: hi };
+}
+
+function grayFromRaw(raw, range) {
+  var g = new Float32Array(raw.length);
+  var span = (range.hi - range.lo) || 1;
+  for (var i = 0; i < raw.length; i++) {
+    var v = (raw[i] - range.lo) / span;
+    g[i] = v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+  return g;
+}
+
+function maskCentroid(gray, S) {
+  var sw = 0, sx = 0, sy = 0;
+  for (var y = 0; y < S; y++) {
+    for (var x = 0; x < S; x++) {
+      var v = gray[y * S + x];
+      if (v > 0.02) { sw += v; sx += v * x; sy += v * y; }
+    }
+  }
+  if (sw <= 0) return null;
+  return { x: sx / sw, y: sy / sw };
+}
+
+/* Bilinear sample of a grayscale mask at fractional coordinates;
+ * null outside the mask (no previous-frame information there). */
+function sampleGray(gray, S, x, y) {
+  if (x < 0 || y < 0 || x > S - 1 || y > S - 1) return null;
+  var x0 = Math.floor(x), y0 = Math.floor(y);
+  var x1 = Math.min(S - 1, x0 + 1), y1 = Math.min(S - 1, y0 + 1);
+  var fx = x - x0, fy = y - y0;
+  var a = gray[y0 * S + x0], b = gray[y0 * S + x1];
+  var c = gray[y1 * S + x0], d = gray[y1 * S + x1];
+  return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+}
+
+function smoothGrayMask(cur, prevGray, S) {
+  if (!prevGray) return cur;
+  var cc = maskCentroid(cur, S), pc = maskCentroid(prevGray, S);
+  var dx = (cc && pc) ? cc.x - pc.x : 0;
+  var dy = (cc && pc) ? cc.y - pc.y : 0;
+  // Scene-change gate: mean absolute difference after alignment,
+  // sampled on a half-resolution grid (plenty for a gate).
+  var mad = 0, cnt = 0;
+  for (var gy = 0; gy < S; gy += 2) {
+    for (var gx = 0; gx < S; gx += 2) {
+      var pv0 = sampleGray(prevGray, S, gx - dx, gy - dy);
+      if (pv0 !== null) { mad += Math.abs(cur[gy * S + gx] - pv0); cnt++; }
+    }
+  }
+  mad = cnt ? mad / cnt : 0;
+  if (mad > SMOOTH_SCENE_MAD) return cur;
+  var out = new Float32Array(cur.length);
+  var inv = 1 / (SMOOTH_GATE_SIGMA * SMOOTH_GATE_SIGMA);
+  for (var y = 0; y < S; y++) {
+    for (var x = 0; x < S; x++) {
+      var i = y * S + x;
+      var p = sampleGray(prevGray, S, x - dx, y - dy);
+      if (p === null) { out[i] = cur[i]; continue; }
+      var d = cur[i] - p;
+      var w = SMOOTH_PREV_WEIGHT * Math.exp(-d * d * inv);
+      out[i] = cur[i] + w * (p - cur[i]);
+    }
+  }
+  return out;
+}
+
+/* Render a 0..1 grayscale mask at model resolution onto a source frame
+ * as its alpha channel — the same resize + composite predictMask does. */
+function applyGrayMask(imageData, gray, model) {
+  var S = model.size;
+  var maskCanvas = document.createElement("canvas");
+  maskCanvas.width = S; maskCanvas.height = S;
+  var mctx = maskCanvas.getContext("2d", { willReadFrequently: true });
+  var mid = mctx.createImageData(S, S);
+  for (var j = 0; j < gray.length; j++) {
+    var g = Math.round(gray[j] * 255);
+    mid.data[j * 4] = g; mid.data[j * 4 + 1] = g; mid.data[j * 4 + 2] = g; mid.data[j * 4 + 3] = 255;
+  }
+  mctx.putImageData(mid, 0, 0);
+  var w = imageData.width, h = imageData.height;
+  var full = document.createElement("canvas");
+  full.width = w; full.height = h;
+  var fctx = full.getContext("2d", { willReadFrequently: true });
+  fctx.imageSmoothingEnabled = true; fctx.imageSmoothingQuality = "high";
+  fctx.drawImage(maskCanvas, 0, 0, w, h);
+  var maskPx = fctx.getImageData(0, 0, w, h).data;
+  var result = new ImageData(w, h);
+  var srcPx = imageData.data;
+  for (var k = 0; k < srcPx.length; k += 4) {
+    result.data[k] = srcPx[k];
+    result.data[k + 1] = srcPx[k + 1];
+    result.data[k + 2] = srcPx[k + 2];
+    result.data[k + 3] = maskPx[k];
+  }
+  return result;
+}
+
+/* Cut one queue item's frames the clip-consistent way. hooks.onFrame
+ * reports progress; hooks.shouldStop is polled between inferences so
+ * CANCEL keeps working. Resolves to the outputs array, or null when
+ * stopped (the caller then returns the item to the queue untouched). */
+async function processClip(session, item, model, hooks) {
+  var frames = item.frames;
+  var n = frames.length;
+  if (n === 1) {
+    hooks.onFrame(0, 1);
+    var single = await predictMask(session, frames[0].imageData, model);
+    return [{ imageData: single, delayMs: frames[0].delayMs }];
+  }
+  hooks.onFrame(0, n);
+  // Sampled frames first: one input scale + one mask range per clip.
+  var sampleIdx = [];
+  if (n <= CLIP_SAMPLE_MAX) {
+    for (var s0 = 0; s0 < n; s0++) sampleIdx.push(s0);
+  } else {
+    for (var s1 = 0; s1 < CLIP_SAMPLE_MAX; s1++) {
+      var idx = Math.round(s1 * (n - 1) / (CLIP_SAMPLE_MAX - 1));
+      if (sampleIdx.indexOf(idx) < 0) sampleIdx.push(idx);
+    }
+  }
+  var rawCache = {}, pixCache = {}, inMax = 1, rawList = [];
+  for (var a = 0; a < sampleIdx.length; a++) {
+    var mp = modelSizePixels(frames[sampleIdx[a]].imageData, model);
+    pixCache[sampleIdx[a]] = mp;
+    if (mp.max > inMax) inMax = mp.max;
+  }
+  for (var b = 0; b < sampleIdx.length; b++) {
+    var raw = await runRawMask(session, pixCache[sampleIdx[b]].data, model, inMax);
+    delete pixCache[sampleIdx[b]];
+    rawCache[sampleIdx[b]] = raw;
+    rawList.push(raw);
+    if (hooks.shouldStop()) return null;
+  }
+  var range = clipMaskRange(rawList);
+  rawList = null;
+
+  var outputs = [];
+  var prevGray = null;
+  for (var i = 0; i < n; i++) {
+    hooks.onFrame(i, n);
+    var rawF = rawCache[i];
+    if (rawF) {
+      delete rawCache[i];
+    } else {
+      var mpF = modelSizePixels(frames[i].imageData, model);
+      rawF = await runRawMask(session, mpF.data, model, inMax);
+    }
+    var gray = smoothGrayMask(grayFromRaw(rawF, range), prevGray, model.size);
+    prevGray = gray;
+    outputs.push({ imageData: applyGrayMask(frames[i].imageData, gray, model), delayMs: frames[i].delayMs });
+    if (hooks.shouldStop()) return null;
+  }
+  return outputs;
+}
+
 /* AUTO heuristic: dark middle frame -> ISNet, otherwise u2net. */
 function pickAutoModel(item) {
   var frames = (item && item.frames) || state.frames;
@@ -946,23 +1227,19 @@ async function processAll() {
       modelStatus.textContent = "Mode: " + (mode === "auto" ? "AUTO → " : "") + model.label +
         ". Running on your device" + (state.threads > 1 ? " with " + state.threads + " threads" : "") + "...";
 
-      var outputs = [];
-      var n = item.frames.length;
-      for (var i = 0; i < n; i++) {
-        var pct = Math.round(i / n * 100);
-        var label = (pending.length > 1 ? "Processing file " + (qi + 1) + " of " + pending.length + " — frame " : "Processing... frame ") +
-          i + " / " + n + " · " + pct + "%" + (state.threads > 1 ? " · " + state.threads + " threads" : "");
-        setProgress((qi + i / n) / pending.length, label);
-        item.progress = pct;
-        if (i % 4 === 0) renderQueue();
-        outputs.push({
-          imageData: await predictMask(session, item.frames[i].imageData, model),
-          delayMs: item.frames[i].delayMs
-        });
-        await yieldToUI();
-        if (state.cancelRequested) break;
-      }
-      if (state.cancelRequested) {
+      var outputs = await processClip(session, item, model, {
+        onFrame: function (fi, total) {
+          var pct = Math.round(fi / total * 100);
+          var label = (pending.length > 1 ? "Processing file " + (qi + 1) + " of " + pending.length + " — frame " : "Processing... frame ") +
+            fi + " / " + total + " · " + pct + "%" + (state.threads > 1 ? " · " + state.threads + " threads" : "");
+          setProgress((qi + fi / total) / pending.length, label);
+          item.progress = pct;
+          if (fi % 4 === 0) renderQueue();
+        },
+        shouldStop: function () { return state.cancelRequested; }
+      });
+      await yieldToUI();
+      if (outputs === null) {
         item.status = "queued";
         item.progress = 0;
         item.outputs = null;
@@ -1017,6 +1294,7 @@ function showResults() {
   afterCanvas.width = dims.w; afterCanvas.height = dims.h;
   checkWebmSupport();
   updateDownloadAll();
+  updateExportDims();
   startPlayback();
 }
 
@@ -1114,6 +1392,24 @@ function onFxChanged() {
   afterCanvas.width = dims.w; afterCanvas.height = dims.h;
   drawFrame(state.playIndex || 0);
   checkWebmSupport();
+  updateExportDims();
+}
+
+/* The export size, shown next to the download buttons BEFORE anything
+ * is downloaded whenever it differs from the source size (the sticker
+ * effect's transparent margin makes exports bigger — 204x200 in,
+ * 242x238 out surprised people). After a download, the status line
+ * confirms the same numbers from the actual export frames. */
+function updateExportDims() {
+  if (!exportDimsEl) return;
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) { exportDimsEl.hidden = true; return; }
+  var dims = exportDimsFor(item);
+  if (dims.w === item.width && dims.h === item.height) { exportDimsEl.hidden = true; return; }
+  exportDimsEl.hidden = false;
+  exportDimsEl.textContent = "Export size: " + dims.w + "×" + dims.h + " — the source frames are " +
+    item.width + "×" + item.height + "; the sticker effect adds a transparent margin so the motion " +
+    "has room. Every download below comes out at exactly " + dims.w + "×" + dims.h + ".";
 }
 
 /* ---------------- Preview playback ---------------- */
@@ -1212,9 +1508,11 @@ downloadPngBtn.addEventListener("click", async function () {
   try {
     var zip = new JSZip();
     await addPngFramesToZip(zip, item);
+    var exp = getExportFrames(item);
     var out = await zip.generateAsync({ type: "blob", compression: "STORE" });
     downloadBlob(out, item.baseName + "-cutout-png.zip");
-    downloadStatus.textContent = "ZIP downloaded — " + item.outputs.length + " transparent PNG frames.";
+    downloadStatus.textContent = "ZIP downloaded — " + item.outputs.length + " transparent PNG frames, " +
+      exp.width + "×" + exp.height + " each.";
   } catch (e) {
     downloadStatus.textContent = "ZIP failed: " + (e.message || e);
   }
@@ -1285,9 +1583,10 @@ downloadGifBtn.addEventListener("click", async function () {
   downloadStatus.textContent = "Encoding the GIF...";
   try {
     var blob = await encodeGifBlob(item, "Encoding the GIF...");
+    var exp = getExportFrames(item);
     downloadBlob(blob, item.baseName + "-cutout.gif");
     downloadStatus.textContent = "GIF downloaded — transparent, " + item.outputs.length + " frames, " +
-      (blob.size / 1048576).toFixed(1) + " MB.";
+      exp.width + "×" + exp.height + ", " + (blob.size / 1048576).toFixed(1) + " MB.";
   } catch (e) {
     downloadStatus.textContent = "GIF encoding failed: " + (e.message || e);
   }
@@ -1373,8 +1672,10 @@ downloadWebmBtn.addEventListener("click", async function () {
   downloadStatus.textContent = "Encoding the WebM...";
   try {
     var blob = await encodeWebmBlob(item, "Encoding the WebM...");
+    var exp = getExportFrames(item);
     downloadBlob(blob, item.baseName + "-cutout-alpha.webm");
-    downloadStatus.textContent = "WebM downloaded — VP9 with a real alpha channel.";
+    downloadStatus.textContent = "WebM downloaded — VP9 with a real alpha channel, " +
+      exp.width + "×" + exp.height + ".";
   } catch (e) {
     downloadStatus.textContent = "WebM encoding failed in this browser (" + (e.message || e) + "). The PNG sequence above always works.";
   }

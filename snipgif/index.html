@@ -92,6 +92,7 @@
 </div>
 <p class="fr-note-strip"><b>Options appear after you drop a file</b> · Runs in this browser · nothing uploaded</p>
 <p id="file-info" class="sg-fileinfo" hidden></p>
+<p id="cap-warning" class="sg-capwarn" hidden></p>
 <p id="error-box" class="sg-error" role="alert" hidden></p>
 
 <div id="pane-remove" class="sg-tabpane">
@@ -132,11 +133,13 @@
   <label class="sg-field">VIDEO FPS:
     <select id="vfps-select" class="sg-select">
       <option value="auto" selected>AUTO</option>
+      <option value="30">30 FPS</option>
+      <option value="24">24 FPS</option>
       <option value="15">15 FPS</option>
       <option value="10">10 FPS</option>
     </select>
   </label>
-  <span class="sg-field">Video files only — a smaller size or fewer frames per second cuts long clips much faster.</span>
+  <span class="sg-field">Video files only — a smaller size or fewer frames per second cuts long clips much faster. Higher FPS keeps more motion but takes longer to process, and the 300-frame sampling budget is spread over the whole clip: the full rate only fits clips up to ~10s at 30 FPS (~12.5s at 24 FPS, ~20s at 15 FPS) — a 60s clip lands near 5 FPS whatever you pick.</span>
 </div>
 
 <div class="sg-fx">
@@ -188,6 +191,7 @@
   <p id="gif-note" class="sg-note">Heads-up: GIF transparency is 1-bit, so cut edges look slightly harder than in PNG/WebM. For video overlays the WebM or PNG sequence stays cleaner.</p>
   <p id="webm-note" class="sg-note" hidden>WebM alpha export needs a browser with WebCodecs VP9-alpha encoding (recent Chrome works). The PNG sequence works in every browser and every editor.</p>
   <p class="sg-note">Batch downloads pack every finished file into one .zip, each in its own folder, in the format picked by the OUTPUT chips above, with the sticker effect already applied.</p>
+  <p id="export-dims" class="sg-note" hidden></p>
   <p id="download-status" class="sg-note"></p>
 </div>
 </div><!-- /pane-remove -->
@@ -321,7 +325,7 @@
     <li><strong>Drop your files.</strong> Drag in a GIF, an animated WebP, a still image (PNG, JPG or WebP) or a video (MP4 or WebM, up to 60 seconds) — or several at once to batch them (up to 5 files). They appear in the batch queue; a file that cannot be read is flagged there and the rest still process. Nothing is uploaded: everything runs on your device.</li>
     <li><strong>Pick a mode.</strong> AUTO chooses the model for you. PERSON + PROPS keeps objects held in hands; DARK SCENE handles dark footage but runs much slower.</li>
     <li><strong>Cutting a photo?</strong> A still image is processed as a single frame — no settings to change. It downloads as one transparent PNG, ready to drop into any design or video edit.</li>
-    <li><strong>Cutting a video?</strong> VIDEO SIZE and VIDEO FPS control how much work your machine does: the original size at AUTO fps is the full-quality default, while MAX 480P at 10 FPS cuts a long clip far faster. Videos are sampled at up to 300 frames; the export keeps the clip's real duration.</li>
+    <li><strong>Cutting a video?</strong> VIDEO SIZE and VIDEO FPS control how much work your machine does: the original size at AUTO fps is the full-quality default, 24 or 30 FPS keeps more motion on short clips (at a longer processing time), while MAX 480P at 10 FPS cuts a long clip far faster. Videos are sampled at up to 300 frames spread over the whole clip; the export keeps the clip's real duration.</li>
     <li><strong>Optional: add a sticker effect.</strong> WOBBLE, SHAKE or BOUNCE, with an intensity slider. The preview plays with the effect on, and the effect is baked into every export — what you see is exactly what you download.</li>
     <li><strong>Hit REMOVE BACKGROUND.</strong> The first run downloads the AI model once (~176 MB) and keeps it cached in your browser; a whole batch shares that single download. Then each file is cut frame by frame on your own machine, with a live percentage per file. Changed your mind mid-run? CANCEL stops between frames — finished files keep their cutouts, the file being cut goes back to the queue.</li>
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
@@ -345,7 +349,7 @@
   <ul>
     <li>The first run downloads a ~176 MB AI model — one time only, then it stays cached in your browser. On a slow connection that takes a while; afterwards it is a one-time cost.</li>
     <li>Phones work, but a mid-range phone will chew through a 37-frame GIF slowly. A desktop browser is the intended home.</li>
-    <li>Animations (GIF, animated WebP) are capped at about 15 seconds (max 120 frames). Videos (MP4, WebM) are capped at 60 seconds and sampled at up to 300 frames, with size and fps options to trade quality for speed. Still images have no duration to cap. Frames wider than 1280 px are downscaled. This is a subject-cutting tool, not a video editor.</li>
+    <li>Animations (GIF, animated WebP) are capped at about 15 seconds (max 200 frames — a longer file's frames are merged down to the cap before cutting, and the page says so up front when that happens). Videos (MP4, WebM) are capped at 60 seconds and sampled at up to 300 frames, with size and fps options to trade quality for speed. Still images have no duration to cap. Frames wider than 1280 px are downscaled. This is a subject-cutting tool, not a video editor.</li>
     <li>GIF transparency is 1-bit, so cut edges look slightly harder in a GIF than in PNG or WebM. For video overlays, the WebM or PNG sequence stays cleaner. The alpha WebM export needs a browser with WebCodecs VP9-alpha encoding (recent Chrome works).</li>
   </ul>
   <p>If it eats a prop, smears an edge, or refuses a file it should accept, that is a bug worth reporting — the tool gets better the same way the channel's pipeline did: one real file at a time.</p>

@@ -32,6 +32,11 @@
   border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
   padding: .6rem .9rem; margin: .6rem 0;
 }
+.sg-capwarn {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ffc44d;
+  border: 1px solid #8a6d1f; border-radius: 8px; background: #241d0d;
+  padding: .6rem .9rem; margin: .6rem 0;
+}
 
 .sg-controls {
   display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center;
