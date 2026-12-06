@@ -459,7 +459,7 @@ downloadBtn.addEventListener("click", function () {
   a.remove();
 });
 
-function handoffPut(blob, name) {
+function handoffPut(blob, name, key) {
   return new Promise(function (resolve, reject) {
     var req = indexedDB.open("blob-tools", 1);
     req.onupgradeneeded = function () {
@@ -474,7 +474,7 @@ function handoffPut(blob, name) {
         var tx = db.transaction("handoff", "readwrite");
         tx.objectStore("handoff").put(
           { blob: blob, name: name, ts: Date.now() },
-          "snipgif-incoming"
+          key || "snipgif-incoming"
         );
         tx.oncomplete = function () { db.close(); resolve(); };
         tx.onerror = function () { db.close(); reject(tx.error); };
@@ -485,6 +485,23 @@ function handoffPut(blob, name) {
     };
   });
 }
+
+function chainSend(btnId, key, url, label) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    if (!state.resultBlob) return;
+    sendStatus.textContent = "Sending to " + label + "...";
+    try {
+      await handoffPut(state.resultBlob, state.resultName, key);
+      window.location.href = url;
+    } catch (e) {
+      sendStatus.textContent = "Could not hand the GIF over — download it and drop it into " + label + " manually, same result.";
+    }
+  });
+}
+chainSend("vg-chain-gt", "gif-tools-incoming", "/gif-tools/", "GIF Tools");
+chainSend("vg-chain-mm", "meme-maker-incoming", "/meme-maker/", "Meme Maker");
 
 sendBtn.addEventListener("click", async function () {
   if (!state.resultBlob) return;
@@ -508,7 +525,7 @@ sendBtn.addEventListener("click", async function () {
  * is checked first so an explicit send wins over an older routed drop.
  * Best-effort: any failure is silent and changes nothing else. */
 (function () {
-  var KEYS = ["video-to-gif-incoming", "snipgif-incoming"];
+  var KEYS = ["video-to-gif-incoming"];
   function takeNext(db, i) {
     if (i >= KEYS.length) { db.close(); return; }
     var key = KEYS[i];

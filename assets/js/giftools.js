@@ -25,6 +25,45 @@ var afterLabel = document.getElementById("gt-after-label");
 var afterImg = document.getElementById("gt-after-img");
 var downloadBtn = document.getElementById("gt-download");
 
+function chainHandoff(blob, name, key) {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open("blob-tools", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("handoff")) {
+        req.result.createObjectStore("handoff");
+      }
+    };
+    req.onerror = function () { reject(req.error || new Error("IndexedDB unavailable")); };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        var tx = db.transaction("handoff", "readwrite");
+        tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, key);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      } catch (e) { db.close(); reject(e); }
+    };
+  });
+}
+
+function gtChain(btnId, key, url, label) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    if (!state.resultBlob) return;
+    var st = document.getElementById("gt-chain-status");
+    if (st) st.textContent = "Sending to " + label + "...";
+    try {
+      await chainHandoff(state.resultBlob, state.resultName, key);
+      window.location.href = url;
+    } catch (e) {
+      if (st) st.textContent = "Handoff failed — download the GIF and drop it into " + label + " instead.";
+    }
+  });
+}
+gtChain("gt-chain-mm", "meme-maker-incoming", "/meme-maker/", "Meme Maker");
+gtChain("gt-chain-sg", "snipgif-incoming", "/snipgif/", "SnipGIF");
+
 var resizeResult = document.getElementById("gt-resize-result");
 var resizeSlider = document.getElementById("gt-scale");
 var resizeVal = document.getElementById("gt-scale-val");
@@ -490,6 +529,8 @@ function setResult(blob, suffix, afterText) {
   afterLabel.textContent = afterText;
   afterWrap.hidden = false;
   downloadBtn.hidden = false;
+  var cb = document.getElementById("gt-chainbar");
+  if (cb) cb.hidden = false;
 }
 
 function beginWork(label) {
@@ -660,10 +701,10 @@ setTab("resize");
       if (!db.objectStoreNames.contains("handoff")) { db.close(); return; }
       var tx = db.transaction("handoff", "readwrite");
       var store = tx.objectStore("handoff");
-      var getReq = store.get("snipgif-incoming");
+      var getReq = store.get("gif-tools-incoming");
       getReq.onsuccess = function () {
         var entry = getReq.result;
-        store.delete("snipgif-incoming");
+        store.delete("gif-tools-incoming");
         tx.oncomplete = function () { db.close(); };
         if (!entry || !entry.blob || !entry.ts) return;
         if (Date.now() - entry.ts > 10 * 60 * 1000) return;

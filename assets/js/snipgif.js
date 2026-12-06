@@ -1576,6 +1576,47 @@ async function encodeGifFrames(frames, w, h, statusPrefix, statusEl) {
   return new Blob([gif.bytes()], { type: "image/gif" });
 }
 
+function sgHandoff(blob, name, key) {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open("blob-tools", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("handoff")) {
+        req.result.createObjectStore("handoff");
+      }
+    };
+    req.onerror = function () { reject(req.error || new Error("IndexedDB unavailable")); };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        var tx = db.transaction("handoff", "readwrite");
+        tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, key);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      } catch (e) { db.close(); reject(e); }
+    };
+  });
+}
+function sgChain(btnId, key, url, label) {
+  var btn = $(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    var item = activeItem();
+    if (!item || !item.outputs || !item.outputs.length) return;
+    btn.disabled = true;
+    downloadStatus.textContent = "Encoding the GIF for " + label + "...";
+    try {
+      var blob = await encodeGifBlob(item, "Encoding the GIF...");
+      await sgHandoff(blob, item.baseName + "-cutout.gif", key);
+      window.location.href = url;
+    } catch (e) {
+      downloadStatus.textContent = "Could not hand the GIF over — download it and drop it into " + label + " manually, same result.";
+      btn.disabled = false;
+    }
+  });
+}
+sgChain("sg-chain-mm", "meme-maker-incoming", "/meme-maker/", "Meme Maker");
+sgChain("sg-chain-gt", "gif-tools-incoming", "/gif-tools/", "GIF Tools");
+
 downloadGifBtn.addEventListener("click", async function () {
   var item = activeItem();
   if (!item || !item.outputs || !item.outputs.length) return;

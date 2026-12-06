@@ -1948,6 +1948,8 @@ function setResult(blob, name, label, isGif) {
   resultLabel.textContent = label;
   downloadBtn.textContent = "DOWNLOAD " + name.split(".").pop().toUpperCase();
   sendBtn.hidden = !isGif;
+  var sendGtBtn = document.getElementById("mm-send-gt");
+  if (sendGtBtn) sendGtBtn.hidden = !isGif;
   sendStatus.textContent = "";
   resultWrap.hidden = false;
 }
@@ -1963,7 +1965,7 @@ downloadBtn.addEventListener("click", function () {
 });
 
 /* SnipGIF handoff — same IndexedDB pattern as Video to GIF. */
-function handoffPut(blob, name) {
+function handoffPut(blob, name, key) {
   return new Promise(function (resolve, reject) {
     var req = indexedDB.open("blob-tools", 1);
     req.onupgradeneeded = function () {
@@ -1978,7 +1980,7 @@ function handoffPut(blob, name) {
         var tx = db.transaction("handoff", "readwrite");
         tx.objectStore("handoff").put(
           { blob: blob, name: name, ts: Date.now() },
-          "snipgif-incoming"
+          key || "snipgif-incoming"
         );
         tx.oncomplete = function () { db.close(); resolve(); };
         tx.onerror = function () { db.close(); reject(tx.error); };
@@ -1987,6 +1989,20 @@ function handoffPut(blob, name) {
         reject(e);
       }
     };
+  });
+}
+
+var sendGtBtnEl = document.getElementById("mm-send-gt");
+if (sendGtBtnEl) {
+  sendGtBtnEl.addEventListener("click", async function () {
+    if (!state.resultBlob) return;
+    sendStatus.textContent = "Sending to GIF Tools...";
+    try {
+      await handoffPut(state.resultBlob, state.resultName, "gif-tools-incoming");
+      window.location.href = "/gif-tools/";
+    } catch (e) {
+      sendStatus.textContent = "Could not hand the GIF over — download it and drop it into GIF Tools manually, same result.";
+    }
   });
 }
 

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/snipgif/">
 <link rel="stylesheet" href="/assets/css/snipgif.css">
 <link rel="stylesheet" href="/assets/css/frame2.css">
-<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/v3.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@
 
 <!-- ================= NAVBAR ================= -->
 <nav class="nav">
-  <div class="wrap nav-in">
+  <div class="nav-in">
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="/#tools">Tools</a>
@@ -43,7 +43,7 @@
     <div class="nav-right">
       <div class="fr-search">
         <div class="search">
-          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
           <span class="kbd">Ctrl K</span>
         </div>
         <div class="fr-search-results" id="fr-search-results" hidden></div>
@@ -54,19 +54,24 @@
 </nav>
 
   <!-- ================= MAIN ================= -->
-  <main class="f2-main">
-    <div class="fr-crumb">
-      <span>Tools</span><span>/</span><b>SnipGIF</b>
-      <span class="fr-badge-local"><i></i>Local</span>
-    </div>
-
-    <div class="f2-tool-head">
-      <div class="f2-tool-icon" style="background:var(--fr-green); color:#06130a;">GIF</div>
-      <div>
-        <h1 class="sg-title">SNIPGIF</h1>
-        <p class="fr-tool-sub"><b>Background remover</b> for GIFs, images &amp; short videos · Free · No upload · No sign-up</p>
+  <main>
+    <div class="tool-head">
+      <p class="crumb"><a href="/">home</a> / <a href="/#tools">tools</a> / snipgif</p>
+      <span class="tag">SNIPGIF · MAIN TOOL · FREE · RUNS IN YOUR BROWSER</span>
+      <h1>Cut the background out of anything.</h1>
+      <p class="sub">Background remover for GIFs, images &amp; short videos · Free · No upload · No sign-up</p>
+      <div class="stats">
+        <div class="stat"><div class="num">3</div><div class="lbl">input kinds — GIF, still image, short video</div></div>
+        <div class="stat"><div class="num y">200</div><div class="lbl">frames per GIF, cut one by one (video: up to 300 sampled frames, 60 s)</div></div>
+        <div class="stat"><div class="num c">0</div><div class="lbl">uploads — the AI model runs on your device</div></div>
+        <div class="stat"><div class="num">$0</div><div class="lbl">no watermark, no account, batches of up to 5 files</div></div>
       </div>
-      <button type="button" class="fr-fav-btn" data-fav-toggle="snipgif" aria-pressed="false"><span class="fr-star-glyph">☆</span><span class="fr-fav-label">Add to favorites</span></button>
+      <div class="samples-strip">
+        <span class="ss-lbl">NO FILE HANDY? TRY A SAMPLE:</span>
+        <button type="button" class="mini-btn" data-sample-load="/assets/samples/bean.gif" data-sample-name="bean.gif">MR BEAN GIF</button>
+        <button type="button" class="mini-btn" data-sample-load="/assets/samples/wojak.jpg" data-sample-name="wojak.jpg">WOJAK STILL</button>
+        <span class="ss-note">— loads straight into the tool below.</span>
+      </div>
     </div>
 
     <div class="sg-shell">
@@ -188,6 +193,8 @@
   <button type="button" id="download-png" class="btn btn-ghost">DOWNLOAD PNG SEQUENCE (.ZIP)</button>
   <button type="button" id="download-webm" class="btn btn-ghost">DOWNLOAD WEBM (ALPHA)</button>
   <button type="button" id="download-all" class="btn btn-ghost" hidden>DOWNLOAD ALL (.ZIP)</button>
+  <button type="button" id="sg-chain-mm" class="btn btn-ghost">SEND TO MEME MAKER →</button>
+  <button type="button" id="sg-chain-gt" class="btn btn-ghost">SEND TO GIF TOOLS →</button>
   <p id="gif-note" class="sg-note">Heads-up: GIF transparency is 1-bit, so cut edges look slightly harder than in PNG/WebM. For video overlays the WebM or PNG sequence stays cleaner.</p>
   <p id="webm-note" class="sg-note" hidden>WebM alpha export needs a browser with WebCodecs VP9-alpha encoding (recent Chrome works). The PNG sequence works in every browser and every editor.</p>
   <p class="sg-note">Batch downloads pack every finished file into one .zip, each in its own folder, in the format picked by the OUTPUT chips above, with the sticker effect already applied.</p>
@@ -371,49 +378,118 @@
 </p>
     </div><!-- /sg-shell -->
 
-<div class="footer-zone">
-  <div class="wrap">
-    <footer class="footer-panel">
-      <div class="foot-grid">
-        <div class="foot-col">
-          <h4>Tools</h4>
-          <a href="/snipgif/">SnipGIF</a>
-          <a href="/video-to-gif/">Video to GIF</a>
-          <a href="/gif-tools/">GIF Tools</a>
-          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
-          <a href="/video-frame-grabber/">Video Frame Grabber</a>
-          <a href="/meme-maker/">Meme Maker</a>
-          <a href="/thumbnail-checker/">Thumbnail Checker</a>
-          <a href="/images-to-gif/">Images to GIF</a>
-          <a href="/screen-recorder/">Screen Recorder</a>
-        </div>
-        <div class="foot-col">
-          <h4>Explore</h4>
-          <a href="/blog/">Blog &amp; Agents</a>
-          <a href="/about/">About</a>
-          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
-          <a href="https://github.com/blob16exe">GitHub</a>
-        </div>
-        <div class="promo">
-          <div class="promo-box">
-            <h4>Join the Drift</h4>
-            <p>Watch Blob build in public — new videos every week.</p>
-            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
-          </div>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <div class="flogo">BLOB<span class="dot">.</span></div>
-        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
-      </div>
-    </footer>
+  <!-- ================= BEFORE / AFTER (real cutout pair) ================= -->
+  <div class="sec-head" style="margin-top:44px"><span class="sec-num">▸</span><h2>See it first — drag the handle</h2></div>
+  <p class="sec-sub">A real pair, cut by this page's own pipeline: the Mr Bean sample on the left, its cutout on the right.</p>
+  <div class="ba" id="ba">
+    <img src="/assets/samples/bean.gif" alt="Mr Bean sample, original">
+    <div class="ba-after" id="ba-after">
+      <div class="ba-checker"></div>
+      <img src="/assets/samples/bean-cutout.gif" alt="Mr Bean sample, background removed">
+    </div>
+    <span class="ba-tag before">BEFORE</span>
+    <span class="ba-tag after">AFTER — BACKGROUND GONE</span>
+    <div class="ba-handle" id="ba-handle"><div class="ba-knob">&#10231;</div></div>
+    <input type="range" id="ba-range" min="0" max="100" value="58" aria-label="Compare before and after">
   </div>
-</div>
+  <div class="rel">
+    <a class="card mini" href="/video-to-gif/"><div class="top"><div class="tile" style="background:#f0b35e">V</div><span class="cat">Pairs well with</span></div><h3>Video to GIF</h3><p class="desc">Make the GIF from a clip first, then cut it here.</p><span class="open">OPEN →</span></a>
+    <a class="card mini" href="/gif-tools/"><div class="top"><div class="tile" style="background:#4fe3a5">G</div><span class="cat">Pairs well with</span></div><h3>GIF Tools</h3><p class="desc">Shrink the cutout afterwards for Discord or Telegram.</p><span class="open">OPEN →</span></a>
+  </div>
+
+  <!-- ================= WHAT IT DOES ================= -->
+  <div class="sec-head" style="margin-top:44px"><span class="sec-num">▸</span><h2>What SnipGIF actually does</h2></div>
+  <div class="card" style="padding:6px 22px">
+    <table class="tbl">
+      <tr><th style="width:26%">You drop</th><th style="width:30%">What happens</th><th>You get</th></tr>
+      <tr><td class="ttl">A GIF or animated WebP</td><td>Every frame cut, one by one</td><td>Transparent GIF · PNG sequence · WebM with alpha</td></tr>
+      <tr><td class="ttl">A photo or screenshot</td><td>Cut as a single frame</td><td>One transparent PNG</td></tr>
+      <tr><td class="ttl">A video (up to 60 s)</td><td>Sampled at up to 300 frames, each one cut</td><td>Transparent GIF or WebM overlay</td></tr>
+      <tr><td class="ttl">Any cutout, in the Sticker tab</td><td>Outline + shadow + motion effect added</td><td>Telegram 512 × 512 · Discord 320 × 320</td></tr>
+    </table>
+  </div>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
   </main>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module" src="/assets/js/snipgif.js"></script>
+
+<script>
+/* Before/after slider */
+(function () {
+  var range = document.getElementById("ba-range");
+  var after = document.getElementById("ba-after");
+  var handle = document.getElementById("ba-handle");
+  if (!range || !after || !handle) return;
+  function setBA(v) {
+    after.style.clipPath = "inset(0 0 0 " + v + "%)";
+    handle.style.left = v + "%";
+  }
+  range.addEventListener("input", function () { setBA(range.value); });
+  setBA(range.value);
+})();
+/* Sample strip: fetch a sample file and feed it into the tool's own input */
+document.querySelectorAll("[data-sample-load]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    btn.disabled = true;
+    fetch(btn.getAttribute("data-sample-load"))
+      .then(function (r) { return r.blob(); })
+      .then(function (blob) {
+        var f = new File([blob], btn.getAttribute("data-sample-name"), { type: blob.type });
+        var input = document.getElementById("file-input");
+        var dt = new DataTransfer();
+        dt.items.add(f);
+        input.files = dt.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        document.getElementById("dropzone").scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(function () {})
+      .finally(function () { btn.disabled = false; });
+  });
+});
+/* Landing pages deep-link the sticker tab: /snipgif/?tab=sticker */
+(function () {
+  try {
+    if (new URLSearchParams(window.location.search).get("tab") === "sticker") {
+      var t = document.getElementById("tab-sticker");
+      if (t) t.click();
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

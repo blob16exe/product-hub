@@ -10,7 +10,7 @@
 <meta property="og:description" content="Scrub to the moment, step frame by frame, capture a full-resolution PNG — or let the built-in scanner find the 3 sharpest frames in the video. No uploads, no watermark, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/video-frame-grabber/">
-<link rel="stylesheet" href="/assets/css/home-frame.css">
+<link rel="stylesheet" href="/assets/css/v3.css">
 <link rel="stylesheet" href="/assets/css/vidgrab.css">
 <script type="application/ld+json">
 {
@@ -30,7 +30,7 @@
 </head>
 <body>
 <nav class="nav">
-  <div class="wrap nav-in">
+  <div class="nav-in">
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="/#tools">Tools</a>
@@ -40,7 +40,7 @@
     <div class="nav-right">
       <div class="fr-search">
         <div class="search">
-          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
           <span class="kbd">Ctrl K</span>
         </div>
         <div class="fr-search-results" id="fr-search-results" hidden></div>
@@ -50,13 +50,13 @@
   </div>
 </nav>
 
-<main class="wrap">
-<p class="breadcrumb"><a href="/">home</a> / video-frame-grabber</p>
-
-<section class="vg-hero">
-  <h1 class="vg-title">VIDEO FRAME GRABBER</h1>
-  <p class="vg-tagline">PULL A PERFECT STILL FROM ANY VIDEO — FULL-QUALITY PNG</p>
-</section>
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / video-frame-grabber</p>
+  <span class="tag">VIDEO FRAME GRABBER · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>The perfect still is in there. Grab it.</h1>
+  <p class="sub">Pull a perfect still from any video — full-quality PNG</p>
+</div>
 
 <div id="vg-drop" class="vg-drop" tabindex="0" role="button" aria-label="Drop a video file here, or press Enter to browse">
   <p class="vg-drop-big">DROP A VIDEO HERE</p>
@@ -108,6 +108,7 @@
     <div class="vg-caps-head">
       <h3>CAPTURED</h3><span id="vg-caps-note">0 stills from this video</span>
       <button type="button" class="btn ghost vg-all" id="vg-download-all">Download all (ZIP)</button>
+      <span class="chainbar" style="margin:0 0 0 10px"><span class="cb-lbl">SEND LATEST STILL TO:</span><button type="button" class="mini-btn" id="vg2-chain-sg">SNIPGIF →</button><button type="button" class="mini-btn" id="vg2-chain-mm">MEME MAKER →</button><span class="cb-status" id="vg-chain-status"></span></span>
     </div>
     <div id="vg-cgrid" class="vg-cgrid"></div>
   </div>
@@ -142,47 +143,42 @@
 </p>
 </main>
 
-<div class="footer-zone">
-  <div class="wrap">
-    <footer class="footer-panel">
-      <div class="foot-grid">
-        <div class="foot-col">
-          <h4>Tools</h4>
-          <a href="/snipgif/">SnipGIF</a>
-          <a href="/video-to-gif/">Video to GIF</a>
-          <a href="/gif-tools/">GIF Tools</a>
-          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
-          <a href="/video-frame-grabber/">Video Frame Grabber</a>
-          <a href="/meme-maker/">Meme Maker</a>
-          <a href="/thumbnail-checker/">Thumbnail Checker</a>
-          <a href="/images-to-gif/">Images to GIF</a>
-          <a href="/screen-recorder/">Screen Recorder</a>
-        </div>
-        <div class="foot-col">
-          <h4>Explore</h4>
-          <a href="/blog/">Blog &amp; Agents</a>
-          <a href="/about/">About</a>
-          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
-          <a href="https://github.com/blob16exe">GitHub</a>
-        </div>
-        <div class="promo">
-          <div class="promo-box">
-            <h4>Join the Drift</h4>
-            <p>Watch Blob build in public — new videos every week.</p>
-            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
-          </div>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <div class="flogo">BLOB<span class="dot">.</span></div>
-        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
-      </div>
-    </footer>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
   </div>
-</div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="/assets/js/receiver.js" data-key="video-frame-grabber-incoming" data-input="vg-file-input"></script>
 <script type="module" src="/assets/js/vidgrab.js"></script>
 </body>
 </html>

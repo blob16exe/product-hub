@@ -525,3 +525,43 @@ dropzone.addEventListener("drop", function (e) {
 });
 document.addEventListener("dragover", function (e) { e.preventDefault(); });
 document.addEventListener("drop", function (e) { e.preventDefault(); });
+
+function chainHandoff(blob, name, key) {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open("blob-tools", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("handoff")) {
+        req.result.createObjectStore("handoff");
+      }
+    };
+    req.onerror = function () { reject(req.error || new Error("IndexedDB unavailable")); };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        var tx = db.transaction("handoff", "readwrite");
+        tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, key);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      } catch (e) { db.close(); reject(e); }
+    };
+  });
+}
+
+function vgChain(btnId, key, url, label) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    if (!state.captures.length) return;
+    var cap = state.captures[state.captures.length - 1];
+    var st = document.getElementById("vg-chain-status");
+    if (st) st.textContent = "Sending latest still to " + label + "...";
+    try {
+      await chainHandoff(cap.blob, cap.name, key);
+      window.location.href = url;
+    } catch (e) {
+      if (st) st.textContent = "Handoff failed — download the still and drop it into " + label + " instead.";
+    }
+  });
+}
+vgChain("vg2-chain-sg", "snipgif-incoming", "/snipgif/", "SnipGIF");
+vgChain("vg2-chain-mm", "meme-maker-incoming", "/meme-maker/", "Meme Maker");

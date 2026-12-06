@@ -296,3 +296,18 @@
   background: #17171f; border: 2px solid #3a3a46; border-radius: 12px;
   box-shadow: 6px 6px 0 #000; padding: 1.6rem 1.8rem;
 }
+
+/* ---- v3 compat: legacy frame blocks kept on the SnipGIF page ---- */
+.fr-note-strip{font-family:var(--font-vt);font-size:19px;color:var(--ink-dim);margin:12px 2px 0}
+.fr-note-strip b{color:var(--green)}
+.fr-faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.fr-faq-item{background:var(--panel);border:2px solid var(--line);padding:18px 20px}
+.fr-faq-item h4{margin:0 0 8px;font-size:17px}
+.fr-faq-item p{margin:0;color:var(--ink-dim)}
+.fr-txt h2{font-family:var(--font-ps);font-size:19px;margin:34px 0 16px}
+.fr-related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fr-rcard{display:block;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.55);padding:16px 18px;color:#171208;text-decoration:none}
+.fr-rcard h4{font-family:var(--font-ps);font-size:13px;margin:8px 0 6px;color:#171208}
+.fr-rcard p{margin:0;font-size:14.5px;color:#26221a}
+.fr-rcard .fr-tag{font-family:var(--font-vt);font-size:15px;letter-spacing:.06em;background:rgba(0,0,0,.16);padding:1px 7px;color:#171208}
+@media(max-width:920px){.fr-faq,.fr-related{grid-template-columns:1fr}}

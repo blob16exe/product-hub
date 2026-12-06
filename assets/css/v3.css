@@ -217,11 +217,10 @@ ol.steps li strong{color:var(--ink)}
 .vid .vmeta{font-family:"VT323",monospace;font-size:1rem;color:var(--ink-faint)}
 
 /* ---------- TOOL PAGE ---------- */
-.tool-head{display:flex;gap:20px;align-items:center;margin-bottom:22px}
-.tool-head .tile{width:60px;height:60px;font-size:1.35rem}
-.tool-head h1{font-family:"Press Start 2P",monospace;font-size:clamp(1.3rem,4vw,1.8rem);margin:0 0 8px;line-height:1.4}
-.tool-head .tagline{font-family:"VT323",monospace;font-size:1.45rem;color:var(--green);line-height:1.25;text-transform:uppercase}
-.tool-head .sub{color:var(--ink-dim);font-size:.98rem;margin-top:4px}
+.tool-head{padding:26px 0 6px;margin-bottom:22px}
+.tool-head h1{font-family:"Press Start 2P",monospace;font-size:clamp(1.5rem,4.4vw,2.1rem);margin:16px 0 12px;line-height:1.35}
+.tool-head .sub{color:var(--ink-dim);font-size:1.05rem;margin:0;max-width:640px}
+.tool-head .stats{margin-top:22px}
 .rel h3{font-size:1rem;margin:0 0 5px}
 .rel p{color:var(--ink-dim);font-size:.9rem;margin:0 0 10px}
 .rel .meta{font-family:"VT323",monospace;font-size:.98rem;color:var(--amber);margin-bottom:14px}
@@ -342,3 +341,13 @@ footer.site{margin-top:56px;border:var(--card-border);background:var(--panel);bo
   .hero{padding:22px 16px}
   .card{padding:16px}
 }
+
+.btn-ghost{background:var(--panel2);color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+
+/* BA stage sizing (portrait samples must not stretch the page) */
+.ba{aspect-ratio:16/9.5}
+.ba>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* BA: cutout image must paint above the checker layer */
+.ba .ba-after img{position:relative;z-index:1}
+.ba>img,.ba .ba-after img{object-position:center 25%}

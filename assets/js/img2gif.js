@@ -27,6 +27,45 @@ var resultLabel = document.getElementById("ig-result-label");
 var resultImg = document.getElementById("ig-result-img");
 var downloadBtn = document.getElementById("ig-download");
 
+function chainHandoff(blob, name, key) {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open("blob-tools", 1);
+    req.onupgradeneeded = function () {
+      if (!req.result.objectStoreNames.contains("handoff")) {
+        req.result.createObjectStore("handoff");
+      }
+    };
+    req.onerror = function () { reject(req.error || new Error("IndexedDB unavailable")); };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        var tx = db.transaction("handoff", "readwrite");
+        tx.objectStore("handoff").put({ blob: blob, name: name, ts: Date.now() }, key);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      } catch (e) { db.close(); reject(e); }
+    };
+  });
+}
+
+function igChain(btnId, key, url, label) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    if (!resultBlob) return;
+    var st = document.getElementById("ig-chain-status");
+    if (st) st.textContent = "Sending to " + label + "...";
+    try {
+      await chainHandoff(resultBlob, "images-to-gif.gif", key);
+      window.location.href = url;
+    } catch (e) {
+      if (st) st.textContent = "Handoff failed — download the GIF and drop it into " + label + " instead.";
+    }
+  });
+}
+igChain("ig-chain-sg", "snipgif-incoming", "/snipgif/", "SnipGIF");
+igChain("ig-chain-gt", "gif-tools-incoming", "/gif-tools/", "GIF Tools");
+
 var images = [];
 var delayMs = 500;
 var widthChoice = "480";
