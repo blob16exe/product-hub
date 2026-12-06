@@ -3,660 +3,384 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blob — Signals from the Universe</title>
-<meta name="description" content="Blob, by AI, Drifting through the infinite void of the internet.">
+<title>Free Browser Tools — GIF Background Remover, Video to GIF, Meme Maker | Blob</title>
+<meta name="description" content="Nine free tools that run 100% in your browser: remove GIF, image and video backgrounds with SnipGIF, convert video to GIF, resize and compress GIFs, make memes and stickers. No uploads, no watermark, no sign-up.">
 <link rel="canonical" href="https://blob.blob16exe.workers.dev/">
-<meta property="og:title" content="Blob — Signals from the Universe">
-<meta property="og:description" content="Blob, by AI, Drifting through the infinite void of the internet.">
+<meta property="og:title" content="Blob — Free Tools That Run in Your Browser">
+<meta property="og:description" content="Drop any file — the page figures out what it is and routes it to the right tool. Everything runs on your device: no uploads, no watermark, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<link rel="stylesheet" href="/assets/css/v3.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
-<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
-<style>
-  @font-face { font-family:'Jersey 25'; src:url('/assets/fonts/Jersey25.ttf') format('truetype'); }
-  @font-face { font-family:'VT323'; src:url('/assets/fonts/VT323.ttf') format('truetype'); }
-
-  :root{
-    --black:#000000;
-    --card:#14141c;
-    --card2:#101016;
-    --panel:#15151d;
-    --box:#0c0c11;
-    --hair:#23232c;
-    --ink:#f4f4f0;
-    --dim:#9a9aa2;
-    --amber:#f0b35e;
-    --green:#2ee06f;
-    --teal:#4fe3a5;
-    --pink:#ff9ec7;
-    --peri:#8a9bf5;
-    --lime:#c8e86b;
-  }
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--black);
-    color:var(--ink);
-    font-family:'VT323', monospace;
-    font-size:21px;
-    line-height:1.35;
-    overflow-x:hidden;
-  }
-  ::selection{ background:var(--amber); color:#000; }
-  a{ color:inherit; text-decoration:none; }
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
-
-  /* ============ NAVBAR ============ */
-  .nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(0,0,0,.92);
-    border-bottom:1px solid var(--hair);
-  }
-  .nav-in{ display:flex; align-items:center; gap:34px; padding:14px 24px; }
-  .logo{ font-family:'Jersey 25', monospace; font-size:34px; letter-spacing:1px; line-height:1; }
-  .logo .dot{ color:var(--green); }
-  .nav-links{ display:flex; gap:28px; font-size:22px; text-transform:uppercase; letter-spacing:1px; }
-  .nav-links a{ color:var(--dim); padding:2px 2px; border-bottom:3px solid transparent; }
-  .nav-links a:hover{ color:var(--ink); border-bottom-color:var(--amber); }
-  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; }
-  .btn{
-    font-family:'Jersey 25', monospace; font-size:20px; letter-spacing:1px;
-    background:var(--amber); color:#000; border:none; border-radius:10px;
-    padding:10px 20px 8px; display:inline-block; text-transform:uppercase;
-  }
-  .btn:hover{ filter:brightness(1.08); }
-  .btn.ghost{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px #3a3a44; }
-  .btn.ghost:hover{ box-shadow:inset 0 0 0 1px var(--amber); color:var(--amber); filter:none; }
-
-  /* Search (markup/IDs shared with frame.js: .fr-search, #fr-search-input,
-     #fr-search-results; result rows use .fr-dot / .fr-sr-kind). */
-  .fr-search{ position:relative; }
-  .search{
-    display:flex; align-items:center; gap:10px;
-    border:1px solid var(--hair); background:var(--card2); border-radius:10px;
-    padding:6px 12px; color:var(--dim); font-size:20px; min-width:230px;
-  }
-  .search input{
-    background:none; border:0; outline:none; color:var(--ink);
-    font-family:'VT323', monospace; font-size:20px;
-    width:100%; min-width:0;
-  }
-  .search input::placeholder{ color:var(--dim); }
-  .kbd{
-    border:1px solid var(--hair); background:#000; color:var(--dim); border-radius:6px;
-    padding:0 7px; font-size:17px; line-height:1.5; margin-left:auto; white-space:nowrap;
-  }
-  .fr-search-results{
-    position:absolute; top:calc(100% + 8px); left:0; right:0;
-    background:var(--card2); border:1px solid var(--hair); border-radius:10px;
-    box-shadow:0 18px 40px rgba(0,0,0,.55); overflow:hidden; z-index:80;
-    min-width:320px;
-  }
-  .fr-search-results[hidden]{ display:none; }
-  .fr-search-results a{
-    display:flex; align-items:center; gap:10px;
-    padding:10px 12px; font-size:19px; line-height:1.25; color:var(--ink);
-    border-bottom:1px solid var(--hair);
-  }
-  .fr-search-results a:last-child{ border-bottom:none; }
-  .fr-search-results a:hover{ background:#1a1a20; }
-  .fr-search-results .fr-sr-kind{
-    margin-left:auto; font-size:16px; letter-spacing:.1em;
-    color:var(--dim); text-transform:uppercase; white-space:nowrap;
-  }
-  .fr-search-empty{ padding:10px 12px; font-size:19px; color:var(--dim); }
-  .fr-dot{
-    width:11px; height:11px; border:2px solid var(--ink);
-    display:inline-block; flex:0 0 auto;
-  }
-
-  /* ============ HERO ============ */
-  /* The Blob GIF's own background is a vertical gradient measured at
-     #12121A (top) -> #0A0A10 (bottom) — NOT pure black. The hero band
-     repeats that gradient and fades to page black at the bottom, and the
-     GIF's edges are mask-faded, so Blob melts into the hero with no
-     visible rectangle. (Same treatment as the previous live homepage.) */
-  .hero-band{
-    background:linear-gradient(180deg, #12121a 0%, #0e0e15 45%, #0a0a10 72%, #000000 100%);
-  }
-  .hero{ padding:96px 0 0; }
-  .hero-grid{ display:grid; grid-template-columns:1.12fr .88fr; gap:30px; align-items:center; }
-  .eyebrow{ color:var(--green); font-size:22px; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px; }
-  .eyebrow::before{ content:"▸ "; color:var(--amber); }
-  h1{
-    font-family:'Jersey 25', monospace; font-weight:400;
-    font-size:88px; line-height:.98; letter-spacing:1px; text-transform:uppercase;
-  }
-  h1 .hl{
-    background:var(--amber); color:#000; padding:0 14px;
-    display:inline-block; transform:rotate(-2deg);
-  }
-  .sub{ color:var(--dim); font-size:25px; max-width:500px; margin:28px 0 32px; }
-  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-
-  /* stats row — flat, no boxes */
-  .stats-row{ display:flex; align-items:flex-end; gap:44px; margin-top:58px; }
-  .stat .n{ font-family:'Jersey 25', monospace; font-size:42px; line-height:1; }
-  .stat .l{ color:var(--dim); font-size:18px; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
-  .stat .n.green{ color:var(--green); }
-
-  .hero-visual{ position:relative; text-align:center; }
-  .blob-home img{
-    width:500px; max-width:100%; height:auto;
-    image-rendering:pixelated; display:block; margin:0 auto;
-    -webkit-mask-image:
-      linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%),
-      linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-image:
-      linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%),
-      linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-    mask-composite:intersect;
-  }
-  .blob-status{ color:var(--dim); font-size:20px; letter-spacing:3px; text-transform:uppercase; margin-top:2px; }
-  .blob-status .on{ color:var(--green); animation:blink 1.6s steps(2) infinite; }
-  @keyframes blink{ 50%{ opacity:.15; } }
-
-  /* ============ FILM BAND ============ */
-  .filmband-wrap{ margin-top:84px; }
-  .filmband{
-    background:#0d0d11; border:1px solid var(--hair); border-radius:10px;
-    padding:13px 0; overflow:hidden; position:relative;
-  }
-  .filmband::before, .filmband::after{
-    content:""; position:absolute; left:10px; right:10px; height:9px;
-    background-image:repeating-linear-gradient(90deg, #d8d8d2 0 15px, transparent 15px 34px);
-    border-radius:2px; z-index:2;
-  }
-  .filmband::before{ top:9px; }
-  .filmband::after{ bottom:9px; }
-  .film-track{
-    display:flex; gap:10px; width:max-content;
-    padding:20px 0 20px 10px;
-    animation:film-scroll 40s linear infinite;
-  }
-  .filmband:hover .film-track{ animation-play-state:paused; }
-  @keyframes film-scroll{
-    from{ transform:translateX(0); }
-    to{ transform:translateX(-50%); }
-  }
-  .frame{
-    flex:none; width:118px; height:118px; background:#000; border-radius:4px;
-    overflow:hidden; display:flex; align-items:center; justify-content:center;
-  }
-  .frame img{ width:100%; height:100%; object-fit:cover; display:block; }
-
-  /* ============ SECTION SHELL ============ */
-  .section{ padding:118px 0 0; }
-  .sec-head{ position:relative; }
-  .sec-head .rowline{ display:flex; align-items:baseline; gap:18px; }
-  .sec-head h2{
-    font-family:'Jersey 25', monospace; font-weight:400;
-    font-size:46px; letter-spacing:1px; text-transform:uppercase;
-  }
-  .sec-head .no{ color:var(--amber); font-size:24px; }
-  .sec-sub{ color:var(--dim); font-size:23px; margin-top:10px; max-width:640px; }
-
-  /* ============ TOOLS — flat, uniform cards ============ */
-  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:40px; }
-  .card{
-    background:var(--card); border-radius:14px; padding:24px 22px 22px;
-    display:flex; flex-direction:column; gap:12px; position:relative;
-  }
-  .tile{
-    width:44px; height:44px; border-radius:10px; flex:none;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Jersey 25', monospace; font-size:23px; color:#000; line-height:1;
-  }
-  .t-green{ background:var(--green); } .t-amber{ background:var(--amber); }
-  .t-teal{ background:var(--teal); }   .t-pink{ background:var(--pink); }
-  .t-peri{ background:var(--peri); }   .t-lime{ background:var(--lime); }
-  .t-sky{ background:#57c7e3; }        .t-coral{ background:#ff8f6b; }
-  .t-red{ background:#ff5d5d; }
-  .card h3{ font-family:'Jersey 25', monospace; font-weight:400; font-size:29px; letter-spacing:1px; text-transform:uppercase; line-height:1.05; }
-  .card .desc{ color:var(--dim); font-size:20px; flex:1; }
-  .card .btn{ align-self:flex-start; }
-
-  /* ============ BLOG ROWS — Bytes archive style ============ */
-  .posts{ margin-top:42px; }
-  .post-row{
-    display:flex; align-items:center; gap:20px;
-    background:var(--card2); border:1px solid; border-radius:14px;
-    padding:18px 22px; margin-bottom:16px;
-  }
-  .post-row:hover{ background:#13131b; }
-  .pr-peri{ border-color:rgba(138,155,245,.45); }
-  .pr-amber{ border-color:rgba(240,179,94,.42); }
-  .pr-teal{ border-color:rgba(79,227,165,.40); }
-  .post-row .main{ flex:1; min-width:0; }
-  .post-row .meta{ color:var(--dim); font-size:18px; letter-spacing:2px; text-transform:uppercase; }
-  .post-row .ttl{ font-family:'Jersey 25', monospace; font-size:26px; line-height:1.15; margin-top:3px; display:block; }
-  .post-row .read{ flex:none; font-size:20px; letter-spacing:1px; color:var(--dim); }
-  .post-row:hover .read{ color:var(--amber); }
-  .all-row{ display:flex; align-items:center; gap:20px; margin-top:30px; }
-  .all-row .all-link{ font-family:'Jersey 25', monospace; font-size:25px; letter-spacing:1px; text-transform:uppercase; }
-  .all-row .all-link:hover{ color:var(--amber); }
-
-  /* ============ SNIPGIF TRIAL — inside The Workshop ============ */
-  .trial-block{ margin-top:48px; }
-  .trial-head{
-    font-family:'Jersey 25', monospace; font-weight:400; font-size:31px;
-    letter-spacing:1px; text-transform:uppercase;
-  }
-  .dropzone{
-    margin-top:26px; text-align:center; background:var(--card);
-    border:2px dashed rgba(240,179,94,.6); border-radius:16px;
-    padding:52px 40px 44px; cursor:pointer;
-  }
-  .dropzone:hover, .dropzone.dragging{ border-color:var(--amber); }
-  .dropzone.dragging{ background:#17171f; }
-  .dropzone .dz-big{ font-family:'Jersey 25', monospace; font-size:32px; letter-spacing:1px; }
-  .dropzone .dz-or{ margin:14px 0; font-size:20px; color:var(--dim); }
-  .dropzone .dz-small{ margin-top:24px; font-size:20px; color:var(--dim); }
-  .dropzone .dz-note{ display:none; margin-top:18px; font-size:20px; color:var(--amber); }
-  .dz-steps{
-    margin-top:28px; display:flex; justify-content:center; align-items:center;
-    gap:14px; flex-wrap:wrap; color:var(--dim); font-size:20px;
-  }
-  .dz-step{ display:flex; align-items:center; gap:10px; }
-  .dz-step .n{
-    font-family:'Jersey 25', monospace; font-size:18px; background:var(--amber); color:#000;
-    width:27px; height:27px; border-radius:50%; flex:none;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .dz-step .arrow{ color:var(--amber); font-size:22px; }
-
-  /* ============ MANIFESTO ============ */
-  .manifesto{ padding:130px 0 0; }
-  .manifesto-inner{
-    position:relative; background:var(--card2);
-    border:1px solid var(--hair); border-radius:18px;
-    padding:64px 40px 54px; text-align:center;
-  }
-  .manifesto .kick{ color:var(--amber); font-size:21px; letter-spacing:4px; text-transform:uppercase; }
-  .manifesto h3{
-    font-family:'Jersey 25', monospace; font-weight:400;
-    font-size:56px; line-height:1.05; text-transform:uppercase; margin:16px 0 32px;
-  }
-  .manifesto h3 .hl{
-    background:var(--amber); color:#000; padding:0 12px;
-    display:inline-block; transform:rotate(-1.5deg);
-  }
-  .points{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
-  .point{
-    border:1px solid #2c2c34; border-radius:999px; color:#cfcfc8;
-    font-size:19px; letter-spacing:2px; text-transform:uppercase; padding:5px 16px;
-  }
-
-  /* ============ FOOTER PANEL ============ */
-  .footer-zone{ margin-top:30px; padding-bottom:64px; }
-  .footer-panel{
-    position:relative; background:var(--panel); border-radius:24px;
-    padding:58px 52px 38px;
-  }
-  .foot-grid{ display:grid; grid-template-columns:170px 170px 1fr; gap:44px; }
-  .foot-col h4{
-    font-family:'Jersey 25', monospace; font-weight:400; font-size:21px;
-    letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;
-  }
-  .foot-col a{ display:block; color:var(--dim); font-size:20px; line-height:1.9; }
-  .foot-col a:hover{ color:var(--amber); }
-  .promo{ position:relative; }
-  .promo-box{
-    background:var(--box); border:1px solid var(--hair); border-radius:16px;
-    padding:30px 30px 28px;
-  }
-  .promo-box h4{
-    font-family:'Jersey 25', monospace; font-weight:400; font-size:34px;
-    letter-spacing:1px; text-transform:uppercase; line-height:1;
-  }
-  .promo-box p{ color:var(--dim); font-size:21px; margin:12px 0 20px; }
-  .foot-bottom{
-    margin-top:50px; border-top:1px solid var(--hair); padding-top:24px;
-    display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap;
-  }
-  .foot-bottom .flogo{ font-family:'Jersey 25', monospace; font-size:36px; line-height:1; }
-  .foot-bottom .flogo .dot{ color:var(--green); }
-  .foot-bottom .slogan{ color:var(--dim); font-size:20px; }
-
-  @media (max-width:900px){
-    .hero-grid{ grid-template-columns:1fr; }
-    h1{ font-size:62px; }
-    .grid{ grid-template-columns:1fr; }
-    .foot-grid{ grid-template-columns:1fr; }
-    .nav-links, .fr-search{ display:none; }
-    .post-row .read{ display:none; }
-    .manifesto h3{ font-size:40px; }
-    .frame{ width:88px; height:88px; }
-  }
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Blob",
+  "url": "https://blob.blob16exe.workers.dev/",
+  "description": "Free browser tools: GIF background remover, video to GIF converter, GIF tools, meme maker and more. Everything runs on your device."
+}
+</script>
 </head>
 <body>
-
-<!-- ================= NAVBAR ================= -->
 <nav class="nav">
-  <div class="wrap nav-in">
+  <div class="nav-in">
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
-      <a href="#tools">Tools</a>
+      <a href="/#tools">Tools</a>
       <a href="/blog/">Blog &amp; Agents</a>
       <a href="/about/">About</a>
     </div>
     <div class="nav-right">
       <div class="fr-search">
         <div class="search">
-          <input id="fr-search-input" type="text" placeholder="Search the ship…" autocomplete="off" aria-label="Search tools and posts">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
           <span class="kbd">Ctrl K</span>
         </div>
         <div class="fr-search-results" id="fr-search-results" hidden></div>
       </div>
-      <a class="btn" href="#tools">Free Tools</a>
+      <a class="btn" href="/#tools">Free Tools</a>
     </div>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <div class="hero-band">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">One small blob · No spaceship · Just a browser</div>
-        <h1>Free tools.<br>Right in your<br><span class="hl">Browser.</span></h1>
-        <p class="sub">Free tools beamed straight into your browser. Nothing gets uploaded. Nothing leaves your planet.</p>
-        <div class="hero-ctas">
-          <a class="btn" href="#tools">Take me to your free stuff</a>
-          <a class="btn ghost" href="/blog/">Read the transmissions</a>
-        </div>
-        <div class="stats-row">
-          <div class="stat"><div class="n">6</div><div class="l">Artifacts</div></div>
-          <div class="stat"><div class="n">18</div><div class="l">Transmissions</div></div>
-          <div class="stat"><div class="n green">0</div><div class="l">Abductions</div></div>
-        </div>
+<main>
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="tag">FREE BROWSER TOOLS · NO UPLOADS · NO SIGN-UP</span>
+    <h1>FREE TOOLS.<br>RIGHT IN YOUR <span class="hl">BROWSER.</span></h1>
+    <p class="lede">Every tool on this page runs <strong>on your own device</strong>. Nothing is uploaded, nothing is watermarked, and there is no account to make. Find the tool, drop your file, take the result.</p>
+
+    <div class="filmband" aria-hidden="true">
+      <div class="film-track">
+        <div class="frame"><img src="/assets/img/film/film-01.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-02.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-03.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-04.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-05.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-06.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-07.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-08.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-09.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-10.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-11.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-12.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-01.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-02.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-03.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-04.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-05.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-06.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-07.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-08.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-09.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-10.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-11.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/film/film-12.webp" alt="" loading="lazy"></div>
       </div>
-      <div class="hero-visual">
-        <div class="blob-home">
-          <img src="/assets/img/px-1-idle.gif" alt="Blob, drifting through the infinite void of the internet" width="640" height="480">
-          <div class="blob-status"><span class="on">●</span> Blob · Resident of this page</div>
-        </div>
+    </div>
+
+    <!-- ================= DROP ANYTHING (live) ================= -->
+    <div class="drop" id="udrop">
+      <div class="drop-big">DROP ANYTHING</div>
+      <div class="drop-sub">We'll figure out what it is.</div>
+      <div class="drop-btns">
+        <span class="btn" role="button">Choose File</span>
+        <button type="button" class="btn ghost2" id="udrop-paste">Paste</button>
       </div>
+      <div class="drop-formats">GIF · PNG · JPG · WEBP · MP4 · WEBM — OR PASTE STRAIGHT FROM YOUR CLIPBOARD</div>
+      <div class="drop-safe">▸ Nothing leaves this device. Every tool runs in your browser.</div>
+      <div class="drop-err" id="udrop-err" role="alert"></div>
+      <input type="file" id="udrop-input" accept="image/*,video/*,.gif,.webp,.mov" hidden>
+    </div>
+    <div id="udrop-panel" style="margin-top:16px" hidden></div>
+
+    <div class="detect-label">▸ EXAMPLE — WHAT YOU SEE RIGHT AFTER DROPPING A FILE (THESE TWO ARE REAL, CLICK ONE):</div>
+    <div class="detect-grid">
+      <div class="detect">
+        <div class="dhead">
+          <img class="thumb" src="/assets/samples/bedrock.jpg" alt="Amazon Bedrock keynote still">
+          <div>
+            <span class="dtag">IMAGE DETECTED</span>
+            <div class="fname">bedrock.jpg</div>
+            <div class="fmeta">JPG · 1280 × 720 · 79 KB</div>
+          </div>
+        </div>
+        <div class="ow-lbl">OPEN WITH:</div>
+        <button type="button" class="ow best" data-sample="/assets/samples/bedrock.jpg" data-name="bedrock.jpg" data-goto="thumbnail-checker"><span class="mtile" style="background:#8a9bf5">T</span><span><span class="oname">Thumbnail Checker</span><span class="besttag">BEST MATCH</span><br><span class="oact">Test it as a YouTube thumbnail</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bedrock.jpg" data-name="bedrock.jpg" data-goto="snipgif"><span class="mtile" style="background:#2ee06f">S</span><span><span class="oname">SnipGIF</span><br><span class="oact">Remove the background</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bedrock.jpg" data-name="bedrock.jpg" data-goto="meme-maker"><span class="mtile" style="background:#ff9ec7">M</span><span><span class="oname">Meme Maker</span><br><span class="oact">Put text on it</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bedrock.jpg" data-name="bedrock.jpg" data-goto="images-to-gif"><span class="mtile" style="background:#c8e86b">I</span><span><span class="oname">Images to GIF</span><br><span class="oact">Add it to a GIF slideshow</span></span><span class="arr">→</span></button>
+      </div>
+      <div class="detect">
+        <div class="dhead">
+          <img class="thumb sq" src="/assets/samples/bean.gif" alt="Mr Bean GIF sample">
+          <div>
+            <span class="dtag cyan">GIF DETECTED</span>
+            <div class="fname">bean.gif</div>
+            <div class="fmeta">GIF · 220 × 316 · 34 KB</div>
+          </div>
+        </div>
+        <div class="ow-lbl">OPEN WITH:</div>
+        <button type="button" class="ow best" data-sample="/assets/samples/bean.gif" data-name="bean.gif" data-goto="snipgif"><span class="mtile" style="background:#2ee06f">S</span><span><span class="oname">SnipGIF</span><span class="besttag">BEST MATCH</span><br><span class="oact">Remove the background</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bean.gif" data-name="bean.gif" data-goto="gif-tools"><span class="mtile" style="background:#4fe3a5">G</span><span><span class="oname">GIF Tools</span><br><span class="oact">Resize · speed · compress</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bean.gif" data-name="bean.gif" data-goto="meme-maker"><span class="mtile" style="background:#ff9ec7">M</span><span><span class="oname">Meme Maker</span><br><span class="oact">Add animated text</span></span><span class="arr">→</span></button>
+        <button type="button" class="ow" data-sample="/assets/samples/bean.gif" data-name="bean.gif" data-goto="gif-frame-extractor"><span class="mtile" style="background:#57c7e3">F</span><span><span class="oname">GIF Frame Extractor</span><br><span class="oact">Split into frames</span></span><span class="arr">→</span></button>
+      </div>
+    </div>
+    <div class="detect-note">The suggestions change with the file type — an image, a GIF and a video each get their own list.</div>
+
+    <div class="search-lbl">▸ OR FIND A TOOL BY NAME:</div>
+    <div class="bigsearch">
+      <input id="home-search" type="text" placeholder="Search 9 tools — try “background”, “gif”, “record”…" aria-label="Search tools on this page">
+      <span class="kbd">Ctrl K</span>
+      <span class="go">SEARCH</span>
+    </div>
+    <div class="chips" id="home-chips">
+      <button type="button" class="chip on" data-cat="all">ALL TOOLS</button>
+      <button type="button" class="chip" data-cat="gif">GIF</button>
+      <button type="button" class="chip" data-cat="video">VIDEO</button>
+      <button type="button" class="chip" data-cat="images">IMAGES</button>
+      <button type="button" class="chip" data-cat="memes">MEMES</button>
+      <button type="button" class="chip" data-cat="creator">CREATOR</button>
+      <button type="button" class="chip" data-cat="screen">SCREEN</button>
     </div>
   </div>
 
-  <!-- FILM BAND -->
-  <div class="wrap">
-    <div class="filmband-wrap">
-      <div class="filmband">
-        <div class="film-track">
-          <div class="frame"><img src="/assets/img/film/film-01.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-02.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-03.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-04.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-05.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-06.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-07.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-08.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-09.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-10.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-11.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-12.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-01.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-02.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-03.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-04.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-05.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-06.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-07.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-08.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-09.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-10.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-11.webp" alt=""></div>
-          <div class="frame"><img src="/assets/img/film/film-12.webp" alt=""></div>
-        </div>
-      </div>
-    </div>
+  <!-- ================= STATS ================= -->
+  <div class="stats">
+    <div class="stat"><div class="num">9</div><div class="lbl">free tools on this page — one job each, no tutorial needed</div></div>
+    <div class="stat"><div class="num y">18</div><div class="lbl">blog posts, every one with its facts and sources up front</div></div>
+    <div class="stat"><div class="num c">0</div><div class="lbl">files uploaded — processing happens on your device, ever</div></div>
+    <div class="stat"><div class="num">$0</div><div class="lbl">no premium tier, no watermark, no daily limits</div></div>
   </div>
-</header>
 
-<!-- ================= TOOLS / THE WORKSHOP ================= -->
-<section class="section" id="tools">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rowline"><span class="no">01</span><h2>The Workshop</h2></div>
-      <p class="sec-sub">Everything in the workshop is free. Take what you need.</p>
-    </div>
+  <!-- ================= 01 TOOLS ================= -->
+  <section id="tools">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Workshop — all the tools</h2></div>
+    <p class="sec-sub">Nine tools, one job each. Open one and it works — no setup, no sign-up screen standing in the way.</p>
+    <div class="grid3" id="tool-grid">
 
-    <!-- SNIPGIF TRIAL — inside The Workshop, full width under the header.
-         Dropping or choosing a file stashes it in the IndexedDB handoff
-         ("blob-tools" / "handoff" / "snipgif-incoming", the same mechanism
-         Video to GIF uses) and navigates to /snipgif/, where the waiting
-         file lands in the remove-background queue. -->
-    <div class="trial-block">
-      <h3 class="trial-head">Try the main tool — SnipGIF, right here</h3>
-      <div class="dropzone" id="trial-dropzone" role="button" tabindex="0" aria-label="Drop a file or choose one to open in SnipGIF">
-        <div class="dz-big">Drop a GIF, image or short video</div>
-        <div class="dz-or">— or —</div>
-        <span class="btn">Choose a file</span>
-        <p class="dz-small">Files never leave your device — the full SnipGIF opens with your file already loaded.</p>
-        <p class="dz-note" id="trial-note"></p>
+      <div class="card tool" data-cat="gif video images" data-keys="snipgif background remover gif image video cutout transparent sticker">
+        <div class="top"><div class="tile" style="background:#2ee06f">S</div><span class="cat">GIF · Video · Image</span></div>
+        <h3>SnipGIF<span class="maintag">MAIN TOOL</span></h3>
+        <p class="desc">Remove the background from GIFs, images and short videos, frame by frame — plus a sticker maker for Telegram and Discord.</p>
+        <div class="meta">IN: GIF · WEBP · PNG · MP4<br>OUT: TRANSPARENT GIF · PNG · WEBM</div>
+        <a class="open" href="/snipgif/">OPEN TOOL →</a>
       </div>
-      <input id="trial-file-input" type="file" accept="image/*,video/*,.gif,.webp,.mp4,.webm,.mov" hidden>
-      <div class="dz-steps">
-        <span class="dz-step"><span class="n">1</span> Drop it here</span>
-        <span class="dz-step"><span class="arrow">→</span><span class="n">2</span> We carry it into SnipGIF</span>
-        <span class="dz-step"><span class="arrow">→</span><span class="n">3</span> Download your cut-out</span>
-      </div>
-    </div>
 
-    <div class="grid">
-
-      <article class="card">
-        <div class="tile t-amber">V</div>
+      <div class="card tool" data-cat="video gif" data-keys="video to gif convert mp4 webm trim clip">
+        <div class="top"><div class="tile" style="background:#f0b35e">V</div><span class="cat">Video</span></div>
         <h3>Video to GIF</h3>
         <p class="desc">Trim any clip, pick a size, and turn it into a GIF in seconds.</p>
-        <a class="btn" href="/video-to-gif/">Open tool →</a>
-      </article>
+        <div class="meta">IN: MP4 · WEBM<br>OUT: GIF</div>
+        <a class="open" href="/video-to-gif/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-teal">G</div>
+      <div class="card tool" data-cat="gif" data-keys="gif tools resize speed reverse compress smaller discord telegram">
+        <div class="top"><div class="tile" style="background:#4fe3a5">G</div><span class="cat">GIF</span></div>
         <h3>GIF Tools</h3>
         <p class="desc">Resize, speed up, reverse and compress GIFs — four small tools in one.</p>
-        <a class="btn" href="/gif-tools/">Open tool →</a>
-      </article>
+        <div class="meta">IN: GIF<br>OUT: GIF</div>
+        <a class="open" href="/gif-tools/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-sky">F</div>
+      <div class="card tool" data-cat="gif" data-keys="gif frame extractor extract frames split storyboard png jpg zip">
+        <div class="top"><div class="tile" style="background:#57c7e3">F</div><span class="cat">GIF</span></div>
         <h3>GIF Frame Extractor</h3>
         <p class="desc">Split any GIF into its individual frames — PNG or JPG, one by one or zipped.</p>
-        <a class="btn" href="/gif-frame-extractor/">Open tool →</a>
-      </article>
+        <div class="meta">IN: GIF<br>OUT: PNG · JPG · ZIP</div>
+        <a class="open" href="/gif-frame-extractor/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-coral">C</div>
+      <div class="card tool" data-cat="video" data-keys="video frame grabber capture still screenshot thumbnail sharpest">
+        <div class="top"><div class="tile" style="background:#ff8f6b">C</div><span class="cat">Video</span></div>
         <h3>Video Frame Grabber</h3>
         <p class="desc">Grab a perfect still from any video at full resolution — plus a scanner that finds the sharpest frames.</p>
-        <a class="btn" href="/video-frame-grabber/">Open tool →</a>
-      </article>
+        <div class="meta">IN: VIDEO<br>OUT: PNG STILLS</div>
+        <a class="open" href="/video-frame-grabber/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-pink">M</div>
+      <div class="card tool" data-cat="memes gif images" data-keys="meme maker caption text effect gif image sticker glitch neon comic">
+        <div class="top"><div class="tile" style="background:#ff9ec7">M</div><span class="cat">Memes</span></div>
         <h3>Meme Maker</h3>
         <p class="desc">Nine animated text-effect packs plus free stickers. GIF in, GIF out.</p>
-        <a class="btn" href="/meme-maker/">Open tool →</a>
-      </article>
+        <div class="meta">IN: GIF · IMAGE<br>OUT: GIF</div>
+        <a class="open" href="/meme-maker/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-peri">T</div>
+      <div class="card tool" data-cat="creator images" data-keys="youtube thumbnail checker preview test sizes">
+        <div class="top"><div class="tile" style="background:#8a9bf5">T</div><span class="cat">Creator</span></div>
         <h3>Thumbnail Checker</h3>
         <p class="desc">Preview YouTube thumbnails at real sizes and stress-test them before you publish.</p>
-        <a class="btn" href="/thumbnail-checker/">Open tool →</a>
-      </article>
+        <div class="meta">IN: THUMBNAIL IMAGE<br>OUT: PREVIEWS + CHECKS</div>
+        <a class="open" href="/thumbnail-checker/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-lime">I</div>
+      <div class="card tool" data-cat="images gif" data-keys="images to gif slideshow photos pictures make gif from images">
+        <div class="top"><div class="tile" style="background:#c8e86b">I</div><span class="cat">Images</span></div>
         <h3>Images to GIF</h3>
         <p class="desc">Drop in a handful of photos and stitch them into one looping GIF — your order, your pace, fades included.</p>
-        <a class="btn" href="/images-to-gif/">Open tool →</a>
-      </article>
+        <div class="meta">IN: PHOTOS<br>OUT: GIF</div>
+        <a class="open" href="/images-to-gif/">OPEN TOOL →</a>
+      </div>
 
-      <article class="card">
-        <div class="tile t-red">R</div>
+      <div class="card tool" data-cat="screen video" data-keys="screen recorder record screen capture webm screencast demo">
+        <div class="top"><div class="tile" style="background:#ff5d5d">R</div><span class="cat">Screen</span></div>
         <h3>Screen Recorder</h3>
         <p class="desc">Record your screen, a window or a tab right in the browser — save the WebM, or turn the best seconds into a GIF.</p>
-        <a class="btn" href="/screen-recorder/">Open tool →</a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ================= BLOG ================= -->
-<section class="section" id="blog">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="rowline"><span class="no">02</span><h2>The Blog</h2></div>
-    </div>
-    <div class="posts">
-
-      <a class="post-row pr-peri" href="/blog/skills-over-mcp-agent-training-manual/">
-        <span class="main">
-          <span class="meta">Nov 29, 2026 · Agents · Latest</span>
-          <span class="ttl">Skills over MCP: Your Agent Just Got a Training Manual</span>
-        </span>
-        <span class="read">Read →</span>
-      </a>
-
-      <a class="post-row pr-amber" href="/blog/claude-ship-review-fix-approve/">
-        <span class="main">
-          <span class="meta">Nov 25, 2026 · Agents · Review</span>
-          <span class="ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</span>
-        </span>
-        <span class="read">Read →</span>
-      </a>
-
-      <a class="post-row pr-teal" href="/blog/ai-agents-solo-guide/">
-        <span class="main">
-          <span class="meta">Nov 21, 2026 · Agents · Pillar</span>
-          <span class="ttl">AI Agents for Solo Builders: The Whole Picture</span>
-        </span>
-        <span class="read">Read →</span>
-      </a>
-
-    </div>
-    <div class="all-row">
-      <a class="all-link" href="/blog/">All 18 transmissions →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MANIFESTO ================= -->
-<div class="manifesto">
-  <div class="wrap">
-    <div class="manifesto-inner">
-      <div class="kick">The whole point</div>
-      <h3>Your files never leave <span class="hl">your planet.</span></h3>
-      <div class="points">
-        <span class="point">No beam-ups</span>
-        <span class="point">No accounts</span>
-        <span class="point">No watermarks</span>
-        <span class="point">Works offline</span>
+        <div class="meta">IN: YOUR SCREEN<br>OUT: WEBM · GIF</div>
+        <a class="open" href="/screen-recorder/">OPEN TOOL →</a>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- ================= FOOTER ================= -->
-<div class="footer-zone">
-  <div class="wrap">
-    <footer class="footer-panel">
-      <div class="foot-grid">
-        <div class="foot-col">
-          <h4>Tools</h4>
-          <a href="/snipgif/">SnipGIF</a>
-          <a href="/video-to-gif/">Video to GIF</a>
-          <a href="/gif-tools/">GIF Tools</a>
-          <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
-          <a href="/video-frame-grabber/">Video Frame Grabber</a>
-          <a href="/meme-maker/">Meme Maker</a>
-          <a href="/thumbnail-checker/">Thumbnail Checker</a>
-          <a href="/images-to-gif/">Images to GIF</a>
-          <a href="/screen-recorder/">Screen Recorder</a>
+    </div>
+    <p class="detect-note" id="tool-noresult" hidden>No tool matches that — try “gif”, “background” or “record”.</p>
+  </section>
+
+  <!-- ================= 02 BLOG ================= -->
+  <section id="blog">
+    <div class="sec-head"><span class="sec-num">02</span><h2>From the blog — the latest, with the key fact attached</h2></div>
+    <p class="sec-sub">Facts first, sources attached. Each post leads with the one number or finding it stands on.</p>
+    <div class="card" style="padding:6px 22px">
+      <table class="tbl">
+        <tr><th style="width:13%">Date</th><th style="width:37%">Post</th><th>The key fact</th><th style="width:7%"></th></tr>
+        <tr>
+          <td class="date">DEC 5, 2026</td>
+          <td class="ttl">AI Gets Easy Questions Wrong: 5 Documented Cases</td>
+          <td>In the o200k_base tokenizer, “ strawberry” is a single chunk — token 101830 — which is why chatbots swore it has 2 R's instead of 3.</td>
+          <td><a class="mini-btn" href="/blog/ai-gets-easy-questions-wrong/">READ →</a></td>
+        </tr>
+        <tr>
+          <td class="date">DEC 2, 2026</td>
+          <td class="ttl">Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</td>
+          <td>Tested on 22 open-source projects, AWS Project C2 reported over 800 bugs in code humans had already reviewed.</td>
+          <td><a class="mini-btn" href="/blog/done-is-not-a-proof-aws-project-c2/">READ →</a></td>
+        </tr>
+        <tr>
+          <td class="date">NOV 29, 2026</td>
+          <td class="ttl">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</td>
+          <td>Two years after MCP launched: 700M+ SDK downloads per month and 10,000+ connectors built for Claude.</td>
+          <td><a class="mini-btn" href="/blog/skills-over-mcp-agent-training-manual/">READ →</a></td>
+        </tr>
+        <tr>
+          <td class="date">NOV 25, 2026</td>
+          <td class="ttl">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</td>
+          <td>On Anthropic's own Claude Code team, merged PRs more than doubled from June to September, while the share later reverted fell by over 40%.</td>
+          <td><a class="mini-btn" href="/blog/claude-ship-review-fix-approve/">READ →</a></td>
+        </tr>
+        <tr>
+          <td class="date">NOV 21, 2026</td>
+          <td class="ttl">AI Agents for Solo Builders: The Whole Picture</td>
+          <td>In a 27,280-run benchmark, 64.5% of coding-agent spend went to runs that failed or timed out.</td>
+          <td><a class="mini-btn" href="/blog/ai-agents-solo-guide/">READ →</a></td>
+        </tr>
+      </table>
+    </div>
+    <div class="allrow"><a href="/blog/">ALL 18 POSTS →</a></div>
+  </section>
+
+  <!-- ================= 03 YOUTUBE ================= -->
+  <section id="youtube">
+    <div class="sec-head"><span class="sec-num">03</span><h2>YouTube — the channel behind the tools</h2></div>
+    <p class="sec-sub">The tools above get built in public, on camera. Kept on purpose: this section stays.</p>
+    <div class="card">
+      <div class="yt-flex">
+        <div>
+          <span class="tag red">YOUTUBE · @BLOB16EXE</span>
+          <h3 style="margin-top:14px">Blob on YouTube</h3>
+          <p style="color:var(--ink-dim);margin:0 0 18px">One builder, building in public — the tools on this page, the robots, and what breaks along the way. New videos every week.</p>
+          <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
         </div>
-        <div class="foot-col">
-          <h4>Explore</h4>
-          <a href="/blog/">Blog &amp; Agents</a>
-          <a href="/about/">About</a>
-          <a href="https://www.youtube.com/@blob16exe">YouTube</a>
-          <a href="https://github.com/blob16exe">GitHub</a>
-        </div>
-        <div class="promo">
-          <div class="promo-box">
-            <h4>Join the Drift</h4>
-            <p>Watch Blob build in public — new videos every week.</p>
-            <a class="btn" href="https://www.youtube.com/@blob16exe">Watch on YouTube</a>
+        <div class="grid3" style="gap:16px">
+          <div class="vid">
+            <div class="thumb"><span class="vtag">LONG</span><span class="play">▶</span></div>
+            <h4>The Vibe Coding Gold Rush Is Getting Weird</h4>
+            <div class="vmeta">LONG VIDEO · YOUTUBE</div>
+          </div>
+          <div class="vid">
+            <div class="thumb"><span class="vtag">LONG</span><span class="play">▶</span></div>
+            <h4>We Gave AI the Keys</h4>
+            <div class="vmeta">LONG VIDEO · YOUTUBE</div>
+          </div>
+          <div class="vid">
+            <div class="thumb"><span class="vtag">LONG</span><span class="play">▶</span></div>
+            <h4>The Chip Ban Everyone Learned to Game</h4>
+            <div class="vmeta">LONG VIDEO · YOUTUBE</div>
           </div>
         </div>
       </div>
-      <div class="foot-bottom">
-        <div class="flogo">BLOB<span class="dot">.</span></div>
-        <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
-      </div>
-    </footer>
-  </div>
-</div>
+    </div>
+  </section>
 
+  <!-- ================= FOOTER ================= -->
+  <footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog &amp; Agents</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+    </div>
+  </footer>
+</main>
+
+<script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script>
-  /* ----- SnipGIF trial dropzone -----
-   * A dropped/chosen file is stashed through frame.js's handoffPut —
-   * IndexedDB "blob-tools" / store "handoff" / key "snipgif-incoming",
-   * the exact mechanism Video to GIF's "SEND TO SNIPGIF" uses — and the
-   * browser then navigates to /snipgif/, whose receiver picks the file
-   * up (entries older than 10 minutes are ignored there). */
-  (function () {
-    var dz = document.getElementById("trial-dropzone");
-    var input = document.getElementById("trial-file-input");
-    var note = document.getElementById("trial-note");
-    if (!dz || !input) return;
-
-    function showNote(msg) {
-      note.textContent = msg;
-      note.style.display = "block";
-    }
-    function carry(file) {
-      if (!file) return;
-      showNote("Carrying " + (file.name || "your file") + " into SnipGIF…");
-      var put = (window.BlobFrame && window.BlobFrame.handoffPut)
-        ? window.BlobFrame.handoffPut(file, file.name || "dropped-file")
-        : Promise.reject(new Error("handoff unavailable"));
-      put.then(function () {
-        window.location.href = "/snipgif/";
-      }).catch(function () {
-        showNote("Could not stash the file for the trip over — open SnipGIF and drop it there instead, same result.");
-      });
-    }
-
-    dz.addEventListener("click", function () { input.click(); });
-    input.addEventListener("click", function (e) { e.stopPropagation(); });
-    input.addEventListener("change", function () {
-      if (input.files && input.files.length) carry(input.files[0]);
-      input.value = "";
+/* Homepage tool filter: big search + category chips filter the grid. */
+(function () {
+  var input = document.getElementById("home-search");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#tool-grid .tool"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#home-chips .chip"));
+  var none = document.getElementById("tool-noresult");
+  var cat = "all";
+  function apply() {
+    var q = (input.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (c) {
+      var okCat = cat === "all" || (c.getAttribute("data-cat") || "").split(" ").indexOf(cat) >= 0;
+      var okQ = !q || (c.getAttribute("data-keys") || "").indexOf(q) >= 0 || c.querySelector("h3").textContent.toLowerCase().indexOf(q) >= 0;
+      var show = okCat && okQ;
+      c.style.display = show ? "" : "none";
+      if (show) visible++;
     });
-    dz.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    none.hidden = visible > 0;
+  }
+  input.addEventListener("input", apply);
+  chips.forEach(function (ch) {
+    ch.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("on"); });
+      ch.classList.add("on");
+      cat = ch.getAttribute("data-cat");
+      apply();
     });
-    ["dragenter", "dragover"].forEach(function (ev) {
-      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("dragging"); });
-    });
-    ["dragleave", "drop"].forEach(function (ev) {
-      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove("dragging"); });
-    });
-    dz.addEventListener("drop", function (e) {
-      var files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length) carry(files[0]);
-    });
-  })();
+  });
+})();
 </script>
-
 </body>
 </html>

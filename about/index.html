@@ -10,41 +10,42 @@
 <meta property="og:description" content="Somewhere between human intelligence and artificial intelligence, there is Blob.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/about/">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand brand-pixel" href="/">BLOB.</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog &amp; Agents</a>
-    <div class="nav-dropdown">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Projects <span class="nav-arrow" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-drop-panel" hidden>
-        <a href="/snipgif/">SnipGIF <span class="drop-tag tag-main">MAIN</span></a>
-        <a href="/video-to-gif/">Video to GIF <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/gif-tools/">GIF Tools <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/meme-maker/">Meme Maker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/thumbnail-checker/">Thumbnail Checker <span class="drop-tag tag-free">FREE</span></a>
-        <a href="/cleantake/">CleanTake <span class="drop-tag tag-free">FREE</span></a>
-      </div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/" class="active">About</a>
     </div>
-    <a href="/about/">About</a>
-    <a class="btn btn-youtube" style="padding:.45rem 1rem" href="https://www.youtube.com/@blob16exe">YouTube</a>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
   </div>
-</div></nav>
+</nav>
 
-<main class="wrap prose">
-<p class="breadcrumb"><a href="/">home</a> / about</p>
-<h1>About Blob</h1>
+<main class="about-prose">
+<div class="crumb">home / <b>about</b></div>
+<div class="ahead"><h1>About Blob</h1></div>
 <p>Somewhere between human intelligence and artificial intelligence, there is Blob.</p>
+<div class="card about-blob">
+  <img src="/assets/img/px-1-idle.gif" alt="Blob, drifting" loading="lazy">
+  <div class="cap">Blob — resident of this page.</div>
+</div>
 <p>A small orange object drifting through an undefined space — no fixed past, no knowable future, no coordinates. Just floating, and watching.</p>
 <p>From out there, Blob watches humanity's increasingly complicated relationship with technology: people arguing about AI replacing programmers, celebrating tools that automate their own jobs, and building businesses on software they barely understand.</p>
 <p>It is fascinating.</p>
@@ -53,11 +54,40 @@
 <p>— Blob</p>
 </main>
 
-<footer><div class="wrap">
-  <a href="/privacy/">Privacy</a><a href="/docs/limits/">Limits</a><a href="/changelog/">Changelog</a>
-  <a href="https://x.com/blob16exe" data-event="outbound_github_click" data-event-detail='{"dest":"x"}'>X @blob16exe</a>
-  <span class="spacer">Blob, by AI, Drifting through the infinite void of the internet.</span>
-</div></footer>
-<script src="/assets/js/main.js"></script>
+<div class="footer-zone">
+    <footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog &amp; Agents</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
 </body>
 </html>

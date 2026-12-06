@@ -25,6 +25,7 @@
     { slug: "screen-recorder", name: "Screen Recorder", url: "/screen-recorder/", color: "#ff5d5d", pill: "REC", keys: "screen recorder record screen capture video webm browser recording screencast demo" },
   ];
   var POSTS = [
+    { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },
     { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
     { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/" },
     { title: "Claude Ship Just Removed Humans From Code Review. Should You Trust It?", url: "/blog/claude-ship-review-fix-approve/" },
@@ -285,73 +286,226 @@
     });
   }
 
-  /* ---------------- Universal Drop (homepage) ---------------- */
-  function routeKind(file) {
-    var type = file.type || "";
-    var name = file.name || "";
-    if (type.indexOf("video/") === 0 || /\.(mp4|webm|mov|m4v)$/i.test(name)) return "video";
-    if (type === "image/gif" || /\.gif$/i.test(name)) return "gif";
-    if (type.indexOf("image/") === 0 || /\.(png|jpe?g|webp)$/i.test(name)) return "image";
-    return null;
+  /* ---------------- Universal Drop (homepage) ----------------
+   * DROP ANYTHING: sniff the real format (magic bytes first, then
+   * MIME / extension), show a detect card (thumbnail, format,
+   * dimensions, size) and route the file into the chosen tool via
+   * the IndexedDB handoff under "<slug>-incoming". */
+  var ROUTES = {
+    image: [
+      { slug: "snipgif", act: "Remove the background", best: true },
+      { slug: "images-to-gif", act: "Turn it into a GIF slideshow" },
+      { slug: "meme-maker", act: "Put text on it" },
+      { slug: "thumbnail-checker", act: "Test it as a YouTube thumbnail" }
+    ],
+    gif: [
+      { slug: "snipgif", act: "Remove the background", best: true },
+      { slug: "gif-tools", act: "Resize · speed · compress" },
+      { slug: "meme-maker", act: "Add animated text" },
+      { slug: "gif-frame-extractor", act: "Split into frames" }
+    ],
+    video: [
+      { slug: "video-to-gif", act: "Convert it to a GIF", best: true },
+      { slug: "video-frame-grabber", act: "Grab still frames" },
+      { slug: "snipgif", act: "Remove the background" }
+    ]
+  };
+  var KIND_TAG = { image: "IMAGE DETECTED", gif: "GIF DETECTED", video: "VIDEO DETECTED" };
+
+  function fmtBytes(n) {
+    if (!n && n !== 0) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
   }
+  function sniffKind(file) {
+    var name = (file.name || "").toLowerCase();
+    function byName() {
+      if (/\.(mp4|webm|mov|m4v)$/.test(name) || (file.type || "").indexOf("video/") === 0) return { kind: "video", fmt: (name.split(".").pop() || "video").toUpperCase() };
+      if (/\.gif$/.test(name) || file.type === "image/gif") return { kind: "gif", fmt: "GIF" };
+      if (/\.(png|jpe?g|webp)$/.test(name) || (file.type || "").indexOf("image/") === 0) {
+        var f = /\.png$/.test(name) ? "PNG" : /\.webp$/.test(name) ? "WEBP" : "JPG";
+        return { kind: "image", fmt: f };
+      }
+      return { kind: null, fmt: "" };
+    }
+    if (!file.slice) return Promise.resolve(byName());
+    return file.slice(0, 131072).arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf);
+      function str(off, len) { var s = ""; for (var i = 0; i < len; i++) s += String.fromCharCode(b[off + i]); return s; }
+      if (b.length >= 6 && str(0, 3) === "GIF") return { kind: "gif", fmt: "GIF" };
+      if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { kind: "image", fmt: "PNG" };
+      if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { kind: "image", fmt: "JPG" };
+      if (b.length >= 12 && str(0, 4) === "RIFF" && str(8, 4) === "WEBP") {
+        var head = "";
+        var lim = Math.min(b.length, 4096);
+        for (var i = 0; i < lim; i++) head += String.fromCharCode(b[i]);
+        if (head.indexOf("ANIM") >= 0 || head.indexOf("ANMF") >= 0) return { kind: "gif", fmt: "WEBP" };
+        return { kind: "image", fmt: "WEBP" };
+      }
+      if (b.length >= 8 && str(4, 4) === "ftyp") {
+        var brand = str(8, 4);
+        return { kind: "video", fmt: /qt/i.test(brand) ? "MOV" : "MP4" };
+      }
+      if (b.length >= 4 && b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return { kind: "video", fmt: "WEBM" };
+      return byName();
+    }).catch(function () { return byName(); });
+  }
+  function probeDims(file, kind) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var done = false;
+      function finish(w, h) { if (done) return; done = true; try { URL.revokeObjectURL(url); } catch (e) {} resolve(w && h ? { w: w, h: h } : null); }
+      setTimeout(function () { finish(null); }, 2500);
+      try {
+        if (kind === "video") {
+          var v = document.createElement("video");
+          v.muted = true; v.preload = "metadata";
+          v.addEventListener("loadedmetadata", function () { finish(v.videoWidth, v.videoHeight); });
+          v.addEventListener("error", function () { finish(null); });
+          v.src = url;
+        } else {
+          var img = new Image();
+          img.onload = function () { finish(img.naturalWidth, img.naturalHeight); };
+          img.onerror = function () { finish(null); };
+          img.src = url;
+        }
+      } catch (e) { finish(null); }
+    });
+  }
+
   function initUniversalDrop() {
     var drop = document.getElementById("udrop");
     if (!drop) return;
     var input = document.getElementById("udrop-input");
     var panel = document.getElementById("udrop-panel");
-    var nameEl = document.getElementById("udrop-filename");
-    var subEl = document.getElementById("udrop-sub");
-    var btnsEl = document.getElementById("udrop-btns");
     var errEl = document.getElementById("udrop-err");
+    var pasteBtn = document.getElementById("udrop-paste");
     var current = null;
 
-    function toolButton(slug, label) {
+    function setErr(msg) { if (errEl) errEl.textContent = msg || ""; }
+
+    function routeTo(slug, btn) {
+      if (!current) return;
       var t = TOOL_BY_SLUG[slug];
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "fr-route-btn";
-      b.innerHTML = '<span class="fr-dot" style="background:' + t.color + '"></span>';
-      b.appendChild(document.createTextNode(label));
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (!current) return;
-        b.disabled = true;
-        errEl.textContent = "";
-        handoffPut(current, current.name || "dropped-file")
-          .then(function () { window.location.href = t.url; })
-          .catch(function () {
-            b.disabled = false;
-            errEl.textContent = "Could not stash the file for the trip over — open " + t.name +
-              " and drop it there instead, same result.";
-          });
-      });
-      return b;
+      if (!t) return;
+      if (btn) btn.disabled = true;
+      setErr("");
+      handoffPut(current, current.name || "dropped-file", slug + "-incoming")
+        .then(function () { window.location.href = t.url; })
+        .catch(function () {
+          if (btn) btn.disabled = false;
+          setErr("Could not stash the file for the trip over — open " + t.name + " and drop it there instead, same result.");
+        });
     }
+
+    function buildCard(file, info, dims, thumbUrl) {
+      panel.innerHTML = "";
+      var card = document.createElement("div");
+      card.className = "detect";
+      var head = document.createElement("div");
+      head.className = "dhead";
+      if (thumbUrl) {
+        var im = document.createElement("img");
+        im.className = "thumb" + (info.kind === "gif" ? " sq" : "");
+        im.src = thumbUrl; im.alt = "";
+        head.appendChild(im);
+      }
+      var meta = document.createElement("div");
+      var tag = document.createElement("span");
+      if (info.kind) {
+        tag.className = "dtag" + (info.kind === "gif" ? " cyan" : "");
+        tag.textContent = KIND_TAG[info.kind];
+      } else {
+        tag.className = "dtag red";
+        tag.textContent = "THAT'S A NEW ONE";
+      }
+      meta.appendChild(tag);
+      var fn = document.createElement("div");
+      fn.className = "fname";
+      fn.textContent = file.name || "Pasted file";
+      meta.appendChild(fn);
+      var fm = document.createElement("div");
+      fm.className = "fmeta";
+      var parts = [];
+      if (info.fmt) parts.push(info.fmt);
+      if (dims) parts.push(dims.w + " × " + dims.h);
+      parts.push(fmtBytes(file.size));
+      fm.textContent = parts.join(" · ");
+      meta.appendChild(fm);
+      head.appendChild(meta);
+      card.appendChild(head);
+
+      if (info.kind && ROUTES[info.kind]) {
+        var lbl = document.createElement("div");
+        lbl.className = "ow-lbl";
+        lbl.textContent = "OPEN WITH:";
+        card.appendChild(lbl);
+        ROUTES[info.kind].forEach(function (r) {
+          var t = TOOL_BY_SLUG[r.slug];
+          if (!t) return;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ow" + (r.best ? " best" : "");
+          var tile = document.createElement("span");
+          tile.className = "mtile";
+          tile.style.background = t.color;
+          tile.textContent = t.name.charAt(0);
+          b.appendChild(tile);
+          var txt = document.createElement("span");
+          var nm = document.createElement("span");
+          nm.className = "oname";
+          nm.textContent = t.name;
+          txt.appendChild(nm);
+          if (r.best) {
+            var bt = document.createElement("span");
+            bt.className = "besttag";
+            bt.textContent = "BEST MATCH";
+            txt.appendChild(bt);
+          }
+          txt.appendChild(document.createElement("br"));
+          var ac = document.createElement("span");
+          ac.className = "oact";
+          ac.textContent = r.act;
+          txt.appendChild(ac);
+          b.appendChild(txt);
+          var arr = document.createElement("span");
+          arr.className = "arr";
+          arr.textContent = "→";
+          b.appendChild(arr);
+          b.addEventListener("click", function (ev) { ev.stopPropagation(); routeTo(r.slug, b); });
+          card.appendChild(b);
+        });
+      } else {
+        var p = document.createElement("p");
+        p.style.color = "var(--ink-dim)";
+        p.style.margin = "4px 0 10px";
+        p.textContent = "The tools here speak GIF, image and video — that file is none of those. Everything on this page is in the workshop below:";
+        card.appendChild(p);
+        var link = document.createElement("a");
+        link.className = "mini-btn";
+        link.href = "#tools";
+        link.textContent = "SEE ALL 9 TOOLS →";
+        card.appendChild(link);
+      }
+      panel.appendChild(card);
+      panel.hidden = false;
+    }
+
     function showRouting(file) {
       current = file;
-      errEl.textContent = "";
-      btnsEl.innerHTML = "";
-      var kind = routeKind(file);
-      nameEl.textContent = file.name || "Pasted file";
-      if (kind === "gif") {
-        subEl.textContent = "That's a GIF. Where should it go?";
-        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
-        btnsEl.appendChild(toolButton("gif-tools", "Resize / speed / compress — GIF Tools"));
-        btnsEl.appendChild(toolButton("meme-maker", "Add text & FX — Meme Maker"));
-      } else if (kind === "image") {
-        subEl.textContent = "That's an image. Where should it go?";
-        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
-        btnsEl.appendChild(toolButton("meme-maker", "Add text & FX — Meme Maker"));
-      } else if (kind === "video") {
-        subEl.textContent = "That's a video. Where should it go?";
-        btnsEl.appendChild(toolButton("snipgif", "Cut background — SnipGIF"));
-        btnsEl.appendChild(toolButton("video-to-gif", "Convert to GIF — Video to GIF"));
-      } else {
-        subEl.textContent = "The tools here speak GIF, image and video — that file is none of those.";
-      }
-      panel.hidden = false;
+      setErr("");
+      panel.hidden = true;
       recordFile(file);
+      sniffKind(file).then(function (info) {
+        var thumbUrl = null;
+        if (info.kind === "image" || info.kind === "gif") {
+          try { thumbUrl = URL.createObjectURL(file); } catch (e) {}
+        }
+        probeDims(file, info.kind).then(function (dims) { buildCard(file, info, dims, thumbUrl); });
+      });
     }
+
     ["dragenter", "dragover"].forEach(function (ev) {
       drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("fr-dragging"); });
     });
@@ -362,16 +516,70 @@
       var files = e.dataTransfer && e.dataTransfer.files;
       if (files && files.length) showRouting(files[0]);
     });
-    drop.addEventListener("click", function () { if (input) input.click(); });
+    drop.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("button, a")) return;
+      if (input) input.click();
+    });
     if (input) {
       input.addEventListener("change", function () {
         if (input.files && input.files.length) showRouting(input.files[0]);
         input.value = "";
       });
     }
+    if (pasteBtn) {
+      pasteBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        setErr("");
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          setErr("This browser won't hand over the clipboard — click the drop zone and press Ctrl+V instead.");
+          return;
+        }
+        navigator.clipboard.read().then(function (items) {
+          for (var i = 0; i < items.length; i++) {
+            var types = items[i].types || [];
+            for (var j = 0; j < types.length; j++) {
+              if (types[j].indexOf("image/") === 0 || types[j].indexOf("video/") === 0) {
+                (function (it, ty) {
+                  it.getType(ty).then(function (blob) {
+                    var ext = ty.split("/")[1] || "png";
+                    showRouting(new File([blob], "pasted-file." + ext, { type: ty }));
+                  });
+                })(items[i], types[j]);
+                return;
+              }
+            }
+          }
+          setErr("Nothing image-shaped on the clipboard — copy an image or video first.");
+        }).catch(function () {
+          setErr("Clipboard blocked — click the drop zone and press Ctrl+V instead.");
+        });
+      });
+    }
     document.addEventListener("paste", function (e) {
       var files = e.clipboardData && e.clipboardData.files;
       if (files && files.length) showRouting(files[0]);
+    });
+  }
+
+  /* ---------------- Sample-file routing (example cards) ---------------- */
+  function initSamples() {
+    document.querySelectorAll("[data-sample]").forEach(function (el) {
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var slug = el.getAttribute("data-goto");
+        var t = TOOL_BY_SLUG[slug];
+        if (!t || el.disabled) return;
+        el.disabled = true;
+        fetch(el.getAttribute("data-sample"))
+          .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.blob(); })
+          .then(function (blob) {
+            var f = new File([blob], el.getAttribute("data-name") || "sample", { type: blob.type });
+            return handoffPut(f, f.name, slug + "-incoming");
+          })
+          .then(function () { window.location.href = t.url; })
+          .catch(function () { el.disabled = false; });
+      });
     });
   }
 
@@ -461,6 +669,7 @@
     paintFavorites();
     paintRecents();
     initUniversalDrop();
+    initSamples();
     initSnipgifRecents();
     initSearch();
   }
