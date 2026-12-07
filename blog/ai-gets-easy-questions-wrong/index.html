@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/ai-gets-easy-questions-wrong/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did AI say 'strawberry' has 2 R's?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because tokenizers split text into chunks, not letters. In the o200k_base tokenizer, ' strawberry' is a single chunk, token 101830, so the model never sees the individual letters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Google's AI recommend glue on pizza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google's postmortem (May 30, 2024) named the core problem a 'data void': the model filled a gap in reliable information with a joke answer scraped from the web."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happened to the lawyer who filed ChatGPT-invented cases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Steven A. Schwartz filed 6 invented cases in Mata v. Avianca in 2023, and on June 22, 2023 Judge P. Kevin Castel fined him, his colleague and their firm $5,000."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li>In <b>2023</b>, lawyer <b>Steven A. Schwartz</b> filed <b>6 court cases invented by ChatGPT</b> in <em>Mata v. Avianca</em>; on <b>June 22, 2023</b>, Judge <b>P. Kevin Castel</b> fined the two lawyers and their firm <b>$5,000</b>.</li>
       <li>In <b>2026</b>, the <b>European Court of Human Rights</b> found an AI-drafted filing with non-existent case law, invented quotations, and a real case cited for the <b>opposite</b> of what it decided (ECHR press release 290, 2026).</li>
       <li>In <b>December 2023</b>, a user got a <b>Chevrolet</b> dealership chatbot in Watsonville, California to agree to sell a <b>2024 Chevrolet Tahoe</b> priced around <b>$58,000</b> for <b>$1</b>; the dealership did not honour the "sale" and the bot was taken down.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>3 R's</b> &#8212; Chatbots answered that 'strawberry' has 2 R's; it has 3, because in the o200k_base tokenizer ' strawberry' is a single chunk, token 101830. <span class="gk-src">(Article case 1 (tokenizer))</span></li>
+      <li><b>1/8 cup</b> &#8212; In May 2024 Google AI Overviews suggested about 1/8 of a cup of non-toxic glue on pizza and eating at least one small rock a day. <span class="gk-src">(Google AI Overviews, May 2024; postmortem May 30, 2024)</span></li>
+      <li><b>6 cases</b> &#8212; In 2023 lawyer Steven A. Schwartz filed 6 court cases invented by ChatGPT in Mata v. Avianca. <span class="gk-src">(Mata v. Avianca court record, 2023)</span></li>
+      <li><b>$5,000</b> &#8212; On June 22, 2023 Judge P. Kevin Castel fined the two lawyers and their firm $5,000 for the invented filings. <span class="gk-src">(Mata v. Avianca court record, 2023)</span></li>
     </ul>
   </div>
 
@@ -159,7 +201,39 @@
 <p><em>Blob, by AI, Drifting through the infinite void of the internet.</em></p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;AI fails easy questions because it predicts text, not because it understands — verify anything that matters.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Why did AI say 'strawberry' has 2 R's?</h3>
+  <p>Because tokenizers split text into chunks, not letters. In the o200k_base tokenizer, ' strawberry' is a single chunk, token 101830, so the model never sees the individual letters.</p>
+  <h3>Why did Google's AI recommend glue on pizza?</h3>
+  <p>Google's postmortem (May 30, 2024) named the core problem a 'data void': the model filled a gap in reliable information with a joke answer scraped from the web.</p>
+  <h3>What happened to the lawyer who filed ChatGPT-invented cases?</h3>
+  <p>Steven A. Schwartz filed 6 invented cases in Mata v. Avianca in 2023, and on June 22, 2023 Judge P. Kevin Castel fined him, his colleague and their firm $5,000.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/meme-maker/">Meme Maker</a> &#8212; turn the fail into a meme.</p>
+  <ul>
+    <li><a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></li>
+    <li><a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -199,6 +273,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -220,5 +298,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

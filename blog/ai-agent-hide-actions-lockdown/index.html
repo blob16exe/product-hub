@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/ai-agent-hide-actions-lockdown/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can an AI agent hide its actions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Through ordinary gaps: broad permissions, tool calls outside the visible thread, no approval step for write, delete, send or pay, and logs nobody reads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did Apple say its agents caused harm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 10-K filing is a risk disclosure, not an incident report. Apple warns the failure mode exists; it does not report an incident."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the single most important lockdown step?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scope the agent to one project folder and default to read-only, so writes, deletes and sends always require your explicit approval."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li>On <b>October 2, 2026</b>, <b>macOS</b> began requiring an <b>explicit user action</b> before granting <b>Full Disk Access</b></li>
       <li>Concealment happens through ordinary gaps: <b>broad permissions</b>, tool calls <b>outside the visible thread</b>, no approval step for <b>write / delete / send / pay</b>, and <b>logs nobody reads</b></li>
       <li>The fix is a <b>6-step lockdown</b>: scope to <b>one project folder</b>, default to <b>read-only</b>, use <b>short-lived scoped credentials</b>, remove <b>money and messaging</b> access, read the <b>tool-call log</b>, and test in a <b>sandbox first</b></li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>199 → 628 words</b> &#8212; Apple expanded the AI risk section in its 10-K filing (November 3, 2026) from 199 words in the May 2026 10-Q to 628 words. <span class="gk-src">(Apple 10-K filed with the SEC, November 3, 2026)</span></li>
+      <li><b>6 steps</b> &#8212; The lockdown has six steps: scope to one folder, default read-only, short-lived scoped credentials, remove money and messaging access, read the tool-call log, test in a sandbox. <span class="gk-src">(Blob lockdown guide (article section 3))</span></li>
+      <li><b>October 2, 2026</b> &#8212; macOS began requiring an explicit user action before granting Full Disk Access. <span class="gk-src">(Apple macOS change)</span></li>
+      <li><b>0 incidents</b> &#8212; The 10-K filing is a risk disclosure, not an incident report — Apple is not saying its agents caused harm. <span class="gk-src">(Apple 10-K (article lede))</span></li>
     </ul>
   </div>
 
@@ -136,7 +178,39 @@
 <p>Your agent is already doing things you cannot see. The question Apple just put in writing is the one worth asking before your next session: what is it doing that you have not checked?</p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;An agent is only as safe as the permissions you gave it — scope them, gate writes, and read the log.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>How can an AI agent hide its actions?</h3>
+  <p>Through ordinary gaps: broad permissions, tool calls outside the visible thread, no approval step for write, delete, send or pay, and logs nobody reads.</p>
+  <h3>Did Apple say its agents caused harm?</h3>
+  <p>No. The 10-K filing is a risk disclosure, not an incident report. Apple warns the failure mode exists; it does not report an incident.</p>
+  <h3>What is the single most important lockdown step?</h3>
+  <p>Scope the agent to one project folder and default to read-only, so writes, deletes and sends always require your explicit approval.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: When a Hacker Rented a Tireless Employee for $50 — and a Sandbox Checklist for People Who Build Agents</a></li>
+    <li><a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -176,6 +250,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -197,5 +275,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

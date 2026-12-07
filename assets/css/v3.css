@@ -351,3 +351,36 @@ footer.site{margin-top:56px;border:var(--card-border);background:var(--panel);bo
 /* BA: cutout image must paint above the checker layer */
 .ba .ba-after img{position:relative;z-index:1}
 .ba>img,.ba .ba-after img{object-position:center 25%}
+
+/* ---------- GEO UPGRADES (2026-12-07: key numbers, verdict quote, FAQ, related, email) ---------- */
+.geo-keys{border:2px dashed var(--amber);background:rgba(240,179,94,.06);padding:18px 20px 10px;margin-bottom:24px}
+.geo-keys .gk-head{font-family:"VT323",monospace;font-size:1.3rem;color:var(--amber);letter-spacing:.04em;margin-bottom:6px}
+.geo-keys ul{margin:6px 0 10px;padding-left:22px}
+.geo-keys li{margin:7px 0;color:var(--ink-dim)}
+.geo-keys li strong,.geo-keys li b{color:var(--ink)}
+.geo-keys .gk-src{color:var(--ink-faint);font-size:.85rem}
+.geo-verdict{border-left:5px solid var(--amber);background:rgba(240,179,94,.06);padding:14px 18px;margin:34px 0 24px;color:var(--ink);font-size:1.08rem;line-height:1.6}
+.geo-verdict .gv-lbl{font-family:"VT323",monospace;font-size:1.05rem;color:var(--amber);letter-spacing:.06em;display:block;margin-bottom:6px}
+.geo-verdict p{margin:0}
+.geo-faq{margin:34px 0 24px}
+.geo-faq h2{color:var(--ink);margin:0 0 12px}
+.geo-faq h3{color:var(--ink);font-size:1.05rem;margin:18px 0 6px}
+.geo-faq p{color:var(--ink-dim);margin:0 0 10px;max-width:76ch}
+.geo-related{margin:34px 0 18px}
+.geo-related h3{margin:0 0 4px}
+.geo-related .gr-tool{color:var(--ink-dim);font-size:.98rem;margin:0 0 12px}
+.geo-related .gr-tool a{color:var(--amber);text-decoration:underline}
+.geo-related ul{margin:8px 0 0;padding-left:22px}
+.geo-related li{margin:7px 0;color:var(--ink-dim)}
+.geo-related li a{color:var(--amber);text-decoration:underline}
+.geo-email{margin:34px 0 18px}
+.geo-email h3{margin:0 0 6px}
+.geo-email p{color:var(--ink-dim);font-size:.98rem;margin:0 0 12px}
+.geo-email-form{display:flex;gap:10px;flex-wrap:wrap}
+.geo-email-form input[type=email]{flex:1;min-width:220px;background:var(--bg2);border:2px solid var(--line);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:1rem;padding:10px 14px;border-radius:6px}
+.geo-email-form input[type=email]:focus{outline:none;border-color:var(--amber)}
+.geo-email-form button{font-family:"Press Start 2P",monospace;font-size:.68rem;background:var(--amber);color:var(--amber-deep);border:2px solid var(--amber);border-radius:7px;box-shadow:3px 3px 0 #000;padding:11px 15px;text-transform:uppercase}
+.geo-email-form button:hover{filter:brightness(1.07)}
+.geo-email-note{font-family:"VT323",monospace;font-size:1.15rem;color:var(--green);margin:10px 0 0}
+.geo-email-note[hidden]{display:none}
+.geo-email .geo-fine{font-size:.82rem;color:var(--ink-faint);margin:10px 0 0}

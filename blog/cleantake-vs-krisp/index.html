@@ -29,7 +29,7 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-10-07",
-  "dateModified": "2026-10-07",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/cleantake-vs-krisp/"
@@ -88,6 +88,38 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is CleanTake a Krisp alternative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if your job is cleaning finished files. For live calls — the thing Krisp was built for — no. A file processor is not a substitute for a real-time virtual mic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Krisp free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is a free tier with a daily minutes cap, but third-party sources disagree on the exact number, so check krisp.ai/pricing. Paid plans start at $8/user/month billed annually ($16 month-to-month)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can CleanTake clean up a Zoom recording?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — after the call ends. Drop the recorded mp4 in and get the same video back with clean audio; the video stream is copied bit-for-bit. It cannot help during the live call itself."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="nav">
@@ -129,6 +161,16 @@
       <li>Per krisp.ai, <b>Krisp's</b> noise cancellation itself runs <b>on-device</b>; the product also lists transcription, AI meeting notes and action items, accent conversion, and call recording.</li>
       <li><b>CleanTake</b> is <b>free and open-source</b> at <b>$0 forever</b>, runs <b>100% locally</b> with <b>DeepFilterNet</b>, and has no account, subscription, credits or caps.</li>
       <li>On CleanTake's own test clip, the noise floor dropped from <b>−33dB to −59dB</b>; for mp4 files, the video stream is copied <b>bit-for-bit</b> and only the audio is replaced (tested October 7, 2026).</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>$8/user/month</b> &#8212; Krisp paid plans start at $8/user/month billed annually ($16 month-to-month), with a 7-day free trial. <span class="gk-src">(krisp.ai/pricing, checked October 7, 2026)</span></li>
+      <li><b>−33dB → −59dB</b> &#8212; On CleanTake's own test clip, the noise floor dropped from −33dB to −59dB, a reduction of about 26 dB. <span class="gk-src">(CleanTake (article's own test, October 7, 2026))</span></li>
+      <li><b>7-day free trial</b> &#8212; Krisp offers a 7-day free trial before the paid plans start. <span class="gk-src">(krisp.ai/pricing, checked October 7, 2026)</span></li>
+      <li><b>$0 forever</b> &#8212; CleanTake is free and open-source at $0 forever, runs 100% locally with DeepFilterNet, and has no account, subscription, credits or caps. <span class="gk-src">(CleanTake)</span></li>
     </ul>
   </div>
 
@@ -259,7 +301,39 @@
 <p class="form-note"><em>Prices and plan details for Krisp verified on krisp.ai/pricing, October 7, 2026. Krisp may change pricing — check their site for the latest. CleanTake numbers from our own test runs.</em></p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Krisp cleans live calls, CleanTake cleans finished files — different jobs, no overall winner.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Is CleanTake a Krisp alternative?</h3>
+  <p>Only if your job is cleaning finished files. For live calls — the thing Krisp was built for — no. A file processor is not a substitute for a real-time virtual mic.</p>
+  <h3>Is Krisp free?</h3>
+  <p>There is a free tier with a daily minutes cap, but third-party sources disagree on the exact number, so check krisp.ai/pricing. Paid plans start at $8/user/month billed annually ($16 month-to-month).</p>
+  <h3>Can CleanTake clean up a Zoom recording?</h3>
+  <p>Yes — after the call ends. Drop the recorded mp4 in and get the same video back with clean audio; the video stream is copied bit-for-bit. It cannot help during the live call itself.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/cleantake/">CleanTake</a> &#8212; clean up the audio from that session, locally — no upload.</p>
+  <ul>
+    <li><a href="/blog/cleantake-vs-descript-studio-sound/">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</a></li>
+    <li><a href="/blog/free-local-audio-denoiser/">Free local audio denoiser: clean voice recordings without uploading</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -299,6 +373,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -320,5 +398,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

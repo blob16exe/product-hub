@@ -1,0 +1,108 @@
+/* The hidden attribute must win over the flex/grid displays below. */
+#g2m-fileinfo[hidden], #g2m-error[hidden], #g2m-workspace[hidden],
+#g2m-progress-wrap[hidden], #g2m-after-wrap[hidden], #g2m-download[hidden],
+#g2m-mp4-note[hidden] { display: none; }
+
+/* GIF to MP4 / WebM page — same idiom as giftools.css: VT323 labels,
+   Press Start 2P main action, navy surfaces, amber CTA. */
+
+.g2m-drop {
+  border: 2px dashed #2ee06f; border-radius: 10px; background: #14141c;
+  text-align: center; padding: 2.4rem 1.2rem; margin: 1.4rem 0 .6rem;
+  cursor: pointer; outline: none;
+}
+.g2m-drop:hover, .g2m-drop:focus-visible, .g2m-drop.g2m-dragging { background: #17171f; border-color: #4fe3a5; }
+.g2m-drop-big { font-family: "VT323", monospace; font-size: 1.9rem; color: #fff; margin: 0 0 .3rem; }
+.g2m-drop-sub { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .3rem; }
+.g2m-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #2ee06f; margin: 0; }
+
+.g2m-fileinfo { font-family: "VT323", monospace; font-size: 1.2rem; color: var(--text); margin: .4rem 0; }
+.g2m-error {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff8f86;
+  border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
+  padding: .6rem .9rem; margin: .6rem 0;
+}
+
+/* Controls */
+.g2m-card {
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  padding: .9rem 1rem; margin-top: 1rem;
+}
+.g2m-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .7rem; margin: .45rem 0; }
+.g2m-field { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; }
+.g2m-result-line { font-family: "VT323", monospace; font-size: 1.3rem; color: #4fe3a5; }
+.g2m-chip {
+  font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
+  background: #14141c; color: var(--muted); border: 1px solid #23232c;
+  border-radius: 999px; padding: .3rem .8rem;
+}
+.g2m-chip:hover { color: #fff; }
+.g2m-chip-on { color: #f0b35e; border-color: #f0b35e; background: #23232e; }
+.g2m-chip:disabled { opacity: .35; cursor: not-allowed; }
+.g2m-chip:disabled:hover { color: var(--muted); }
+.g2m-note { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin: .45rem 0 0; line-height: 1.45; }
+#g2m-mp4-note { color: #ffc44d; margin: 0; }
+
+.g2m-apply {
+  font-family: "Press Start 2P", monospace; font-size: .85rem; line-height: 1.6;
+  display: block; width: 100%; margin: 1.2rem 0 0; padding: 1rem 1.2rem;
+  text-align: center; cursor: pointer;
+  background: #f0b35e; color: #141414; border: none; border-radius: 10px;
+}
+.g2m-apply:hover { background: #ffc478; }
+.g2m-apply:disabled { opacity: .45; cursor: not-allowed; }
+
+.g2m-progress-wrap { margin: 1.2rem 0 0; }
+.g2m-progress-text { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0 0 .45rem; }
+.g2m-progress {
+  height: 20px; border: 1px solid #23232c; border-radius: 4px;
+  background: #14141c; overflow: hidden;
+}
+.g2m-progress-bar {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(90deg, #f0b35e 0 14px, #14141c 14px, #14141c 18px);
+  transition: width .2s;
+}
+
+/* Before / after compare */
+.g2m-compare { display: flex; gap: 1rem; margin-top: 1.2rem; }
+.g2m-panel {
+  flex: 1; border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  padding: .9rem 1rem; min-width: 0;
+}
+.g2m-panel-label { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .6rem; }
+.g2m-label-after { color: #4fe3a5; }
+.g2m-stage {
+  border-radius: 8px; background: #101016; min-height: 200px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.g2m-stage img, .g2m-stage video { max-width: 100%; max-height: 340px; display: block; }
+
+.g2m-dl {
+  font-family: "VT323", monospace; font-size: 1.3rem; cursor: pointer;
+  display: block; width: 100%; padding: .7rem; margin-top: 1rem;
+  background: #f0b35e; color: #141414; border: 1px solid #f0b35e; border-radius: 10px;
+}
+.g2m-dl:hover { background: #ffc478; }
+
+.g2m-crosslink {
+  display: block; margin-top: 1.2rem; text-align: center;
+  border: 1px dashed #4fe3a5; border-radius: 10px; padding: .8rem 1rem;
+  color: #4fe3a5; font-family: "VT323", monospace; font-size: 1.3rem;
+  letter-spacing: .04em;
+}
+.g2m-crosslink a { color: #4fe3a5; text-decoration: none; }
+.g2m-crosslink a:hover { text-decoration: underline; }
+
+.g2m-howto { line-height: 1.55; padding-left: 1.35rem; margin: .4rem 0 .2rem; }
+.g2m-howto li { margin: .5rem 0; }
+.g2m-story { margin-top: 2.2rem; }
+.g2m-footnotes {
+  text-align: center; font-family: "VT323", monospace; font-size: 1.25rem;
+  color: var(--muted); line-height: 1.5; margin: 2.4rem 0 0;
+}
+
+@media (max-width: 700px) {
+  .g2m-apply { font-size: .65rem; }
+  .g2m-compare { flex-direction: column; }
+}

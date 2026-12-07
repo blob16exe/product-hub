@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon Generator — make a favicon.ico + PNG icons free in your browser | Blob</title>
+<meta name="description" content="Free favicon generator that runs 100% in your browser: upload one image and get a favicon.ico plus PNG favicons in 16, 32, 48, 180, 192 and 512 px, with the HTML snippet to paste into your site. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/favicon-generator/">
+<meta property="og:title" content="Favicon Generator — one image, every favicon size, free in your browser">
+<meta property="og:description" content="Upload one image, get a real favicon.ico plus PNG icons at 16, 32, 48, 180, 192 and 512 px — and the HTML snippet to paste into your site. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/favicon-generator/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<link rel="stylesheet" href="/assets/css/favicon-gen.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Favicon Generator",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free favicon generator that runs 100% in the browser: upload one PNG or JPG and it produces a favicon.ico containing 16, 32 and 48 px icons plus PNG favicons at 16, 32, 48, 180, 192 and 512 px, with a copy-paste HTML snippet. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / favicon-generator</p>
+  <span class="tag">FAVICON GENERATOR · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>One image, every favicon your site needs.</h1>
+  <p class="sub">Upload a logo, get a real favicon.ico + every PNG size — free, in your browser</p>
+</div>
+
+<div id="fg-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop an image file here, or press Enter to browse">
+  <p class="gt-drop-big">DROP YOUR LOGO HERE</p>
+  <p class="gt-drop-sub">or click to browse — PNG or JPG, square works best</p>
+  <p class="gt-drop-note">Your files never leave your device.</p>
+  <input type="file" id="fg-file-input" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
+</div>
+<p id="fg-fileinfo" class="gt-fileinfo" hidden></p>
+<p id="fg-error" class="gt-error" role="alert" hidden></p>
+
+<div id="fg-workspace" hidden>
+  <div class="gt-card">
+    <p class="gt-field" style="margin:.2rem 0 .8rem">YOUR FAVICONS — <span id="fg-src-note" class="gt-result-line"></span></p>
+    <div id="fg-grid" class="fg-grid"></div>
+  </div>
+
+  <button type="button" id="fg-download-all" class="gt-apply">DOWNLOAD ALL (.ZIP)</button>
+  <p id="fg-zip-note" class="gt-note" style="margin-top:.6rem">The ZIP packs all 6 PNGs plus favicon.ico. It is built with JSZip from a CDN — if that library fails to load, the message below says so and every single-file download above still works.</p>
+  <p id="fg-zip-error" class="gt-error" role="alert" hidden></p>
+
+  <div class="gt-card" style="margin-top:1.2rem">
+    <p class="gt-field" style="margin:.2rem 0 .6rem">PASTE THIS INTO YOUR SITE'S &lt;head&gt;</p>
+    <textarea id="fg-snippet" class="fg-snippet" rows="8" readonly spellcheck="false"></textarea>
+    <button type="button" id="fg-copy" class="gt-dl" style="margin-top:.7rem">COPY HTML SNIPPET</button>
+    <p id="fg-copy-status" class="gt-result-line" style="margin:.5rem 0 0" aria-live="polite"></p>
+    <p class="gt-note">Put the files in your site's root folder next to index.html, then paste this block into the &lt;head&gt; of every page. The 180 px file is what iPhones and iPads show when someone saves your site to their home screen; the 192 and 512 px files are what Android and installable web apps use.</p>
+  </div>
+</div>
+
+<div class="gt-crosslink">CHECK HOW YOUR SITE LOOKS WHEN SHARED? <a href="/og-preview-checker/">OG PREVIEW CHECKER &#10148;</a> · NEED A THUMBNAIL THAT READS AT 120PX? <a href="/thumbnail-checker/">THUMBNAIL CHECKER &#10148;</a> · MADE THE LOGO FROM A VIDEO? <a href="/video-frame-grabber/">VIDEO FRAME GRABBER &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Drop one image.</strong> A PNG or JPG of your logo, ideally square and at least 512 &times; 512 px. Nothing is uploaded: the image is resized right here, on your machine.</li>
+    <li><strong>Check the previews.</strong> Every size is shown at its true pixel size, so you can see what the 16 px icon — the one that actually sits in the browser tab — really looks like. If it is a blurry smudge, simplify the logo before you ship it.</li>
+    <li><strong>Download.</strong> Grab single files, or DOWNLOAD ALL to get a ZIP with all 6 PNGs plus the real favicon.ico (16, 32 and 48 px inside one file).</li>
+    <li><strong>Paste the snippet.</strong> Put the files in your site's root folder, copy the HTML block above into your pages' &lt;head&gt;, and you are done — no build step, no plugin.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>A 512 px logo shrunk to 16 px loses detail — that is physics, not a bug. If the 16 px preview is unreadable, redraw a simpler version of the mark for small sizes instead of hoping the resize saves it.</li>
+    <li>If your source image is smaller than 512 px, the 512 px file is an upscale of a smaller image: it will look soft. Start from the biggest source you have.</li>
+    <li>The ICO file contains 16, 32 and 48 px only — that is what browsers actually read from a favicon.ico. The larger sizes live in the PNG files, which is why the snippet links them separately.</li>
+    <li>Non-square images are centre-cropped to a square first, so a wide logo loses its edges. Feed the tool a square image if you can.</li>
+    <li>Transparency is kept in the PNGs. The ICO keeps it too, but some very old browsers render semi-transparent pixels as solid — test the 16 px icon in a real tab before you call it done.</li>
+  </ul>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Read next: <a href="/blog/wordcraft-vs-microsoft-word/">WordCraft vs Microsoft Word: A Free Rust Clone — How It Works, and What to Actually Use It For</a></p>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="/assets/js/favicon-gen.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>

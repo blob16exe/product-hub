@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG Preview Checker — see your link card on X, Facebook &amp; LinkedIn before you share | Blob</title>
+<meta name="description" content="Free OG preview checker that runs 100% in your browser: paste a URL or fill in your title, description and OG image by hand, and see how your link card will look on X (Twitter), Facebook, LinkedIn and Slack/Discord — with honest warnings when the title or image will be cut off. No uploads, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/og-preview-checker/">
+<meta property="og:title" content="OG Preview Checker — see your link card before you share it">
+<meta property="og:description" content="Paste a URL or fill in the tags by hand, and see your link card the way X, Facebook, LinkedIn and Slack will render it — with warnings when your title, description or image will be cut. Free, in your browser, no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/og-preview-checker/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<link rel="stylesheet" href="/assets/css/ogcheck.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OG Preview Checker",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free OG preview checker that runs in the browser: it tries to fetch a page's Open Graph tags, or lets you enter title, description and OG image by hand, then renders simulated link-card previews for X (Twitter), Facebook, LinkedIn and Slack/Discord, with warnings for over-long titles and wrong image sizes. No uploads, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / og-preview-checker</p>
+  <span class="tag">OG PREVIEW CHECKER · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>See your link card before you share it.</h1>
+  <p class="sub">Paste a URL or type the tags by hand — see the card on X, Facebook, LinkedIn &amp; Slack, free in your browser</p>
+</div>
+
+<div class="gt-card oc-fetch">
+  <p class="gt-field" style="margin:.2rem 0 .6rem">OPTION A — FETCH THE TAGS FROM A LIVE URL</p>
+  <div class="oc-urlrow">
+    <input type="url" id="oc-url" class="oc-input" placeholder="https://example.com/my-page" aria-label="Page URL to fetch Open Graph tags from" spellcheck="false">
+    <button type="button" id="oc-fetch-btn" class="oc-btn">FETCH TAGS</button>
+  </div>
+  <p class="gt-note">Honest warning first: most sites block cross-origin reads (CORS), so the fetch usually fails — that is a real browser limit, not a bug in this tool. When it fails, the page says so and you just fill in Option B by hand. It works on sites that allow it, and on pages served from this same site.</p>
+  <p id="oc-fetch-status" class="oc-status" aria-live="polite" hidden></p>
+</div>
+
+<div class="gt-card oc-manual">
+  <p class="gt-field" style="margin:.2rem 0 .6rem">OPTION B — TYPE THE TAGS BY HAND</p>
+  <label class="oc-label" for="oc-title">TITLE <span class="oc-count" id="oc-title-count">0 / 60</span></label>
+  <input type="text" id="oc-title" class="oc-input" placeholder="The title people see on the card" maxlength="200" autocomplete="off">
+  <label class="oc-label" for="oc-desc">DESCRIPTION <span class="oc-count" id="oc-desc-count">0 / 160</span></label>
+  <textarea id="oc-desc" class="oc-input oc-textarea" rows="3" placeholder="One or two sentences that make someone click" maxlength="400"></textarea>
+  <label class="oc-label" for="oc-image-url">OG IMAGE URL <span class="oc-hint">or upload a file below — ideal 1200 × 630</span></label>
+  <input type="url" id="oc-image-url" class="oc-input" placeholder="https://example.com/og-image.png" spellcheck="false">
+  <div class="oc-imagerow">
+    <button type="button" id="oc-image-browse" class="oc-btn oc-btn-ghost">UPLOAD OG IMAGE…</button>
+    <span id="oc-image-info" class="oc-image-info">No image yet — previews use a placeholder.</span>
+    <input type="file" id="oc-image-input" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
+  </div>
+  <label class="oc-label" for="oc-card">TWITTER CARD TYPE</label>
+  <select id="oc-card" class="oc-input oc-select">
+    <option value="summary_large_image" selected>summary_large_image — big image card</option>
+    <option value="summary">summary — small square thumbnail</option>
+  </select>
+</div>
+
+<p id="oc-error" class="gt-error" role="alert" hidden></p>
+
+<div id="oc-warnings" class="oc-warnings" hidden></div>
+
+<div id="oc-workspace" hidden>
+  <p class="gt-field oc-prev-head">HOW YOUR CARD WILL LOOK — SIMULATED PREVIEWS</p>
+  <div class="oc-previews">
+    <div class="oc-plat">
+      <p class="oc-plat-name">X (TWITTER) — LARGE CARD</p>
+      <div class="oc-card oc-x">
+        <div class="oc-card-img"><img id="oc-x-img" alt="OG image preview for X"></div>
+        <div class="oc-card-body">
+          <p class="oc-card-domain" id="oc-x-domain">example.com</p>
+          <p class="oc-card-title" id="oc-x-title"></p>
+          <p class="oc-card-desc" id="oc-x-desc"></p>
+        </div>
+      </div>
+    </div>
+    <div class="oc-plat">
+      <p class="oc-plat-name">FACEBOOK</p>
+      <div class="oc-card oc-fb">
+        <div class="oc-card-img"><img id="oc-fb-img" alt="OG image preview for Facebook"></div>
+        <div class="oc-card-body">
+          <p class="oc-card-domain" id="oc-fb-domain">EXAMPLE.COM</p>
+          <p class="oc-card-title" id="oc-fb-title"></p>
+          <p class="oc-card-desc" id="oc-fb-desc"></p>
+        </div>
+      </div>
+    </div>
+    <div class="oc-plat">
+      <p class="oc-plat-name">LINKEDIN</p>
+      <div class="oc-card oc-li">
+        <div class="oc-card-img"><img id="oc-li-img" alt="OG image preview for LinkedIn"></div>
+        <div class="oc-card-body">
+          <p class="oc-card-title" id="oc-li-title"></p>
+          <p class="oc-card-domain" id="oc-li-domain">example.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="oc-plat">
+      <p class="oc-plat-name">SLACK / DISCORD</p>
+      <div class="oc-card oc-slack">
+        <div class="oc-card-body">
+          <p class="oc-card-domain" id="oc-slack-domain">example.com</p>
+          <p class="oc-card-title" id="oc-slack-title"></p>
+          <p class="oc-card-desc" id="oc-slack-desc"></p>
+        </div>
+        <div class="oc-card-img oc-card-img-side"><img id="oc-slack-img" alt="OG image preview for Slack and Discord"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gt-card" style="margin-top:1.2rem">
+    <p class="gt-field" style="margin:.2rem 0 .6rem">PASTE THESE META TAGS INTO YOUR PAGE'S &lt;head&gt;</p>
+    <textarea id="oc-snippet" class="oc-snippet" rows="10" readonly spellcheck="false"></textarea>
+    <button type="button" id="oc-copy" class="gt-dl" style="margin-top:.7rem">COPY META TAGS</button>
+    <p id="oc-copy-status" class="gt-result-line" style="margin:.5rem 0 0" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="gt-crosslink">NEED THE FAVICON TO MATCH? <a href="/favicon-generator/">FAVICON GENERATOR &#10148;</a> · THUMBNAIL THAT READS AT 120PX? <a href="/thumbnail-checker/">THUMBNAIL CHECKER &#10148;</a> · OG IMAGE TOO BIG FOR DISCORD? <a href="/gif-tools/">GIF TOOLS &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Try the URL first.</strong> Paste your page URL and hit FETCH TAGS. If the site allows it, the title, description and image fill themselves in. If it does not — and most sites do not — the tool says so plainly and you move to Option B.</li>
+    <li><strong>Or type it by hand.</strong> Fill in the title and description exactly as they appear in your page's meta tags, and paste the OG image URL or upload the image file. The previews update live as you type.</li>
+    <li><strong>Read the warnings.</strong> Titles over 60 characters get cut on most platforms; descriptions over 160 get cut too. An image that is not 1200 &times; 630 (ratio 1.91:1) gets cropped or letterboxed by the platform — the checker measures your real image and tells you.</li>
+    <li><strong>Copy the meta tags.</strong> When the card looks right, hit COPY META TAGS and paste the block into your page's &lt;head&gt;. Then share the link once somewhere private and look at the real card — these previews are close, not pixel-perfect.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>These previews are simulations built from each platform's public card layout — every platform renders a little differently, and they all change their layout without warning. The only true test is sharing the link once and looking at the real card.</li>
+    <li>Fetching tags from another site usually fails because browsers block cross-origin reads (CORS) unless the site explicitly allows them. That is normal and expected — it is why the manual form exists.</li>
+    <li>Platforms cache link cards aggressively. If you fix your tags and the old card still shows, the old version is cached on their side — use each platform's debugger (X Card Validator, Facebook Sharing Debugger, LinkedIn Post Inspector) to force a re-scrape.</li>
+    <li>This tool checks the tags you give it. It cannot see your server: a page that needs JavaScript to render its tags, or a page behind a login, will show nothing to the platform's crawler either.</li>
+    <li>The uploaded image is measured in your browser only — it is never sent anywhere, and the preview uses a local copy, so the image URL field stays empty until you paste one.</li>
+  </ul>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Read next: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></p>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/ogcheck.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>

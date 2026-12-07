@@ -1,0 +1,100 @@
+/* The hidden attribute must win over the flex/grid displays below. */
+#sr-fileinfo[hidden], #sr-error[hidden], #sr-workspace[hidden],
+#sr-pad-row[hidden], #sr-quality-wrap[hidden] { display: none; }
+
+/* Social Image Resizer page — same idiom as giftools.css: VT323 labels,
+   Press Start 2P main action, navy surfaces, amber CTA. */
+
+.sr-drop {
+  border: 2px dashed #2ee06f; border-radius: 10px; background: #14141c;
+  text-align: center; padding: 2.4rem 1.2rem; margin: 1.4rem 0 .6rem;
+  cursor: pointer; outline: none;
+}
+.sr-drop:hover, .sr-drop:focus-visible, .sr-drop.sr-dragging { background: #17171f; border-color: #4fe3a5; }
+.sr-drop-big { font-family: "VT323", monospace; font-size: 1.9rem; color: #fff; margin: 0 0 .3rem; }
+.sr-drop-sub { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .3rem; }
+.sr-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #2ee06f; margin: 0; }
+
+.sr-fileinfo { font-family: "VT323", monospace; font-size: 1.2rem; color: var(--text); margin: .4rem 0; }
+.sr-error {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff8f86;
+  border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
+  padding: .6rem .9rem; margin: .6rem 0;
+}
+
+/* Controls */
+.sr-card {
+  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  padding: .9rem 1rem; margin-top: 1rem;
+}
+.sr-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .7rem; margin: .45rem 0; }
+.sr-field { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; }
+.sr-result-line { font-family: "VT323", monospace; font-size: 1.3rem; color: #4fe3a5; }
+.sr-chip {
+  font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
+  background: #14141c; color: var(--muted); border: 1px solid #23232c;
+  border-radius: 999px; padding: .3rem .8rem;
+}
+.sr-chip:hover { color: #fff; }
+.sr-chip-on { color: #f0b35e; border-color: #f0b35e; background: #23232e; }
+.sr-chip:disabled { opacity: .35; cursor: not-allowed; }
+.sr-slider { accent-color: #f0b35e; width: 140px; vertical-align: middle; }
+.sr-val { font-family: "VT323", monospace; font-size: 1.25rem; color: #f0b35e; min-width: 3em; }
+.sr-note { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin: .45rem 0 0; line-height: 1.45; }
+.sr-swatch {
+  width: 30px; height: 30px; border: 2px solid #23232c; border-radius: 6px;
+  cursor: pointer; padding: 0;
+}
+.sr-swatch:hover { border-color: #fff; }
+.sr-swatch-on { border-color: #f0b35e; box-shadow: 0 0 0 1px #f0b35e; }
+.sr-color {
+  width: 44px; height: 30px; padding: 0; border: 2px solid #23232c;
+  border-radius: 6px; background: #14141c; cursor: pointer; vertical-align: middle;
+}
+
+/* Before / after compare */
+.sr-compare { display: flex; gap: 1rem; margin-top: 1.2rem; }
+.sr-panel {
+  flex: 1; border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  padding: .9rem 1rem; min-width: 0;
+}
+.sr-panel-label { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .6rem; }
+.sr-label-after { color: #4fe3a5; }
+.sr-stage {
+  border-radius: 8px; background: #101016; min-height: 200px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.sr-stage img { max-width: 100%; max-height: 340px; display: block; }
+.sr-stage canvas {
+  max-width: 100%; max-height: 340px; display: block;
+  cursor: grab; touch-action: none;
+}
+.sr-stage canvas:active { cursor: grabbing; }
+
+.sr-dl {
+  font-family: "VT323", monospace; font-size: 1.3rem; cursor: pointer;
+  display: block; width: 100%; padding: .7rem; margin-top: 1rem;
+  background: #f0b35e; color: #141414; border: 1px solid #f0b35e; border-radius: 10px;
+}
+.sr-dl:hover { background: #ffc478; }
+
+.sr-crosslink {
+  display: block; margin-top: 1.2rem; text-align: center;
+  border: 1px dashed #4fe3a5; border-radius: 10px; padding: .8rem 1rem;
+  color: #4fe3a5; font-family: "VT323", monospace; font-size: 1.3rem;
+  letter-spacing: .04em;
+}
+.sr-crosslink a { color: #4fe3a5; text-decoration: none; }
+.sr-crosslink a:hover { text-decoration: underline; }
+
+.sr-howto { line-height: 1.55; padding-left: 1.35rem; margin: .4rem 0 .2rem; }
+.sr-howto li { margin: .5rem 0; }
+.sr-story { margin-top: 2.2rem; }
+.sr-footnotes {
+  text-align: center; font-family: "VT323", monospace; font-size: 1.25rem;
+  color: var(--muted); line-height: 1.5; margin: 2.4rem 0 0;
+}
+
+@media (max-width: 700px) {
+  .sr-compare { flex-direction: column; }
+}

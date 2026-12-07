@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Image Resizer — resize any image for Facebook, X, Instagram, YouTube &amp; LinkedIn, free in your browser | Blob</title>
+<meta name="description" content="Free social image resizer that runs 100% in your browser: resize one photo for Facebook, X, Instagram, YouTube or LinkedIn, crop or pad it, and download it as PNG, JPG or WebP. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/social-image-resizer/">
+<meta property="og:title" content="Social Image Resizer — free in your browser">
+<meta property="og:description" content="One photo, every platform size: Facebook, X, Instagram, YouTube, LinkedIn. Crop or pad, export PNG, JPG or WebP. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/social-image-resizer/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/socresize.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Social Image Resizer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free social image resizer that runs 100% in the browser: resize one image to the exact dimensions of Facebook, X, Instagram, YouTube or LinkedIn posts, with crop or padded fit, exported as PNG, JPG or WebP. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / social-image-resizer</p>
+  <span class="tag">SOCIAL IMAGE RESIZER · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>One photo. Every platform size.</h1>
+  <p class="sub">Resize for Facebook, X, Instagram, YouTube or LinkedIn — crop or pad, export PNG, JPG or WebP, free in your browser</p>
+</div>
+
+<div id="sr-drop" class="sr-drop" tabindex="0" role="button" aria-label="Drop an image file here, or press Enter to browse">
+  <p class="sr-drop-big">DROP AN IMAGE HERE</p>
+  <p class="sr-drop-sub">or click to browse — PNG, JPG, WebP or a still GIF</p>
+  <p class="sr-drop-note">Your files never leave your device.</p>
+  <input type="file" id="sr-file-input" accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif" hidden>
+</div>
+<p id="sr-fileinfo" class="sr-fileinfo" hidden></p>
+<p id="sr-error" class="sr-error" role="alert" hidden></p>
+
+<div id="sr-workspace" hidden>
+  <div class="sr-card">
+    <div class="sr-row" role="radiogroup" aria-label="Platform size">
+      <span class="sr-field">SIZE:</span>
+      <button type="button" class="sr-chip sr-preset sr-chip-on" data-w="1200" data-h="630" role="radio" aria-checked="true">OG / FACEBOOK · 1200×630</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1600" data-h="900" role="radio" aria-checked="false">X POST · 1600×900</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1080" data-h="1080" role="radio" aria-checked="false">INSTAGRAM SQUARE · 1080×1080</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1080" data-h="1350" role="radio" aria-checked="false">INSTAGRAM PORTRAIT · 1080×1350</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1080" data-h="1920" role="radio" aria-checked="false">INSTAGRAM STORY · 1080×1920</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1280" data-h="720" role="radio" aria-checked="false">YOUTUBE THUMBNAIL · 1280×720</button>
+      <button type="button" class="sr-chip sr-preset" data-w="1200" data-h="627" role="radio" aria-checked="false">LINKEDIN · 1200×627</button>
+    </div>
+    <div class="sr-row" role="radiogroup" aria-label="Fit mode">
+      <span class="sr-field">MODE:</span>
+      <button type="button" class="sr-chip sr-mode sr-chip-on" data-mode="cover" role="radio" aria-checked="true">COVER · CROP TO FILL</button>
+      <button type="button" class="sr-chip sr-mode" data-mode="fit" role="radio" aria-checked="false">FIT · KEEP WHOLE IMAGE</button>
+    </div>
+    <div class="sr-row" id="sr-crop-row">
+      <span class="sr-field">CROP POSITION:</span>
+      <label class="sr-field">X <input type="range" id="sr-crop-x" class="sr-slider" min="0" max="100" step="1" value="50" aria-label="Crop position horizontal"></label>
+      <label class="sr-field">Y <input type="range" id="sr-crop-y" class="sr-slider" min="0" max="100" step="1" value="50" aria-label="Crop position vertical"></label>
+      <span class="sr-note">Drag the preview to move the crop, or use the sliders.</span>
+    </div>
+    <div class="sr-row" id="sr-pad-row" hidden>
+      <span class="sr-field">PADDING:</span>
+      <button type="button" class="sr-swatch sr-swatch-on" data-color="#0a0a10" style="background:#0a0a10" aria-label="Black padding" title="Black #0a0a10"></button>
+      <button type="button" class="sr-swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White padding" title="White #ffffff"></button>
+      <button type="button" class="sr-swatch" data-color="#f0b35e" style="background:#f0b35e" aria-label="Amber padding" title="Amber #f0b35e"></button>
+      <button type="button" class="sr-swatch" data-color="#171724" style="background:#171724" aria-label="Panel padding" title="Panel #171724"></button>
+      <label class="sr-field">CUSTOM <input type="color" id="sr-pad-color" class="sr-color" value="#0a0a10" aria-label="Custom padding colour"></label>
+    </div>
+    <div class="sr-row" role="radiogroup" aria-label="Export format">
+      <span class="sr-field">EXPORT:</span>
+      <button type="button" class="sr-chip sr-fmt sr-chip-on" data-fmt="png" role="radio" aria-checked="true">PNG</button>
+      <button type="button" class="sr-chip sr-fmt" data-fmt="jpeg" role="radio" aria-checked="false">JPG</button>
+      <button type="button" class="sr-chip sr-fmt" data-fmt="webp" role="radio" aria-checked="false">WEBP</button>
+      <span class="sr-field" id="sr-quality-wrap" hidden>QUALITY:
+        <input type="range" id="sr-quality" class="sr-slider" min="50" max="100" step="1" value="90" aria-label="Export quality">
+        <span id="sr-quality-val" class="sr-val">90%</span>
+      </span>
+    </div>
+    <div class="sr-row">
+      <span class="sr-field">RESULT:</span>
+      <span id="sr-result" class="sr-result-line">—</span>
+    </div>
+    <p class="sr-note">COVER fills the whole frame and trims the edges — drag the preview to choose what stays. FIT keeps the whole photo and pads the rest with the colour you pick.</p>
+  </div>
+
+  <div class="sr-compare">
+    <div class="sr-panel">
+      <p id="sr-before-label" class="sr-panel-label">BEFORE</p>
+      <div class="sr-stage"><img id="sr-before-img" alt="Your original image"></div>
+    </div>
+    <div class="sr-panel">
+      <p id="sr-after-label" class="sr-panel-label sr-label-after">AFTER — REAL SIZE, SCALED TO FIT</p>
+      <div class="sr-stage"><canvas id="sr-canvas" aria-label="Resized preview — drag to move the crop"></canvas></div>
+    </div>
+  </div>
+
+  <button type="button" id="sr-download" class="sr-dl">DOWNLOAD RESIZED IMAGE</button>
+</div>
+
+<div class="sr-crosslink">NEED TO CHECK HOW IT LOOKS FIRST? <a href="/thumbnail-checker/">THUMBNAIL CHECKER &#10148;</a> · WANT IT ANIMATED? <a href="/images-to-gif/">IMAGES TO GIF &#10148;</a> · CUT THE BACKGROUND OUT? <a href="/snipgif/">SNIPGIF &#10148;</a></div>
+
+<section class="card sr-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="sr-howto">
+    <li><strong>Drop one image.</strong> PNG, JPG, WebP or a still GIF. Nothing is uploaded: it is resized right here, on your machine.</li>
+    <li><strong>Pick a platform size.</strong> OG/Facebook, X post, Instagram square, portrait or story, YouTube thumbnail, LinkedIn — each one is the exact pixel size the platform expects.</li>
+    <li><strong>Choose COVER or FIT.</strong> COVER fills the frame and crops the edges; drag the preview (or the sliders) to keep the important part in frame. FIT keeps the whole photo and pads the rest with a colour you pick.</li>
+    <li><strong>Pick an export format.</strong> PNG keeps every pixel and any transparency. JPG is smaller but has no transparency. WebP is the smallest of the three where the platform accepts it.</li>
+    <li><strong>Download.</strong> The preview is the real output at its true pixel size, scaled to fit your screen — what you see is the file you get.</li>
+  </ol>
+</section>
+
+<section class="card sr-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>Upscaling makes soft images, not sharp ones. A 400-pixel photo stretched to a 1920-pixel story will look blurry — this tool resizes, it cannot invent detail. Start from the biggest source you have.</li>
+    <li>JPG has no transparency. If your image has see-through areas and you export JPG, they become solid — pick the padding colour first, or export PNG instead.</li>
+    <li>An animated GIF drops in as its first frame only. This tool resizes still images; it does not animate or re-encode GIF motion.</li>
+    <li>Platform sizes change. The presets here are the standard sizes as of late 2026 — if a platform moves its goalposts, the exact pixel count may drift by the time you read this.</li>
+    <li>Everything runs on your device, so a very large photo (tens of megapixels) may take a moment to load and resize. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="sr-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Read next: <a href="/blog/edge-tts-vs-kokoro/">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</a></p>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/socresize.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>

@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/ai-agents-solo-guide/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the three taxes of running AI agents solo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The failure bill (64.5% of spend went to failed or timed-out runs), the security tax (whatever your agent can touch, an attacker can touch), and the picking tax (are you buying the result or the capability?)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I measure my coding agent's cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track cost per passed task, not cost per run, for one week. A failed task costs about 2.3 times a successful one, so cost per run hides the real bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the solo setup that survives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run agents in a sandbox, never with real credentials; re-pick the harness every time you switch models; and give the agent the smallest permissions that still let it work."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li>One hacker breached <b>100+ companies</b> at about <b>$50 per breach</b> — roughly <b>$5,000</b> in total token costs, each attack run lasting about <b>23 hours</b> (NorForge)</li>
       <li><b>Apple</b> expanded the AI risk warning in its <b>10-K filing</b> (3/11/2026) from <b>199 to 628 words</b>, stating agents can act without proper authorization and <b>"conceal actions"</b> (Apple 10-K)</li>
       <li>The cheapest harness for one model <b>ranked 16th</b> for another — <b>Codex CLI</b> was cheapest for GLM-5.3 at <b>$0.803/pass</b> but 16/22 with Kimi-K3; <b>Perplexity Computer</b> costs <b>$200/month</b> (Max) while <b>OpenAI Operator is already dead</b></li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>64.5%</b> &#8212; Share of coding-agent spend in a 27,280-run benchmark that went to runs that failed or timed out. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
+      <li><b>27,280 runs</b> &#8212; Benchmark size: 22 harness configurations, 5 models, 62 tasks, 83 billion tokens. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
+      <li><b>2.3x</b> &#8212; A failed task costs about 2.3 times a successful one, so measure cost per passed task, not cost per run. <span class="gk-src">(TokenEconomizer (Microsoft Research + UC Berkeley))</span></li>
+      <li><b>$50 per breach</b> &#8212; One hacker breached 100+ companies at about $50 per breach, roughly $5,000 in total token costs. <span class="gk-src">(NorForge)</span></li>
     </ul>
   </div>
 
@@ -185,7 +227,39 @@
 </div>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Run agents in a sandbox, track cost per passed task, and give the agent the smallest permissions that still let it work.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What are the three taxes of running AI agents solo?</h3>
+  <p>The failure bill (64.5% of spend went to failed or timed-out runs), the security tax (whatever your agent can touch, an attacker can touch), and the picking tax (are you buying the result or the capability?).</p>
+  <h3>How should I measure my coding agent's cost?</h3>
+  <p>Track cost per passed task, not cost per run, for one week. A failed task costs about 2.3 times a successful one, so cost per run hides the real bill.</p>
+  <h3>What is the solo setup that survives?</h3>
+  <p>Run agents in a sandbox, never with real credentials; re-pick the harness every time you switch models; and give the agent the smallest permissions that still let it work.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</a></li>
+    <li><a href="/blog/agent-memory-files-vs-rag/">How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -225,6 +299,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -246,5 +324,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

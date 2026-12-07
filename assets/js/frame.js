@@ -23,6 +23,10 @@
     { slug: "thumbnail-checker", name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", pill: "YT", keys: "youtube thumbnail preview checker title sizes" },
     { slug: "images-to-gif", name: "Images to GIF", url: "/images-to-gif/", color: "#c8e86b", pill: "GIF", keys: "images to gif slideshow photos pictures png jpg webp make gif from images photo gif maker" },
     { slug: "screen-recorder", name: "Screen Recorder", url: "/screen-recorder/", color: "#ff5d5d", pill: "REC", keys: "screen recorder record screen capture video webm browser recording screencast demo" },
+    { slug: "gif-to-mp4", name: "GIF to MP4 / WebM", url: "/gif-to-mp4/", color: "#b78cff", pill: "MP4", keys: "gif to mp4 webm converter convert gif video discord telegram" },
+    { slug: "social-image-resizer", name: "Social Image Resizer", url: "/social-image-resizer/", color: "#ffd166", pill: "OG", keys: "social image resizer resize image og twitter instagram linkedin facebook crop" },
+    { slug: "favicon-generator", name: "Favicon Generator", url: "/favicon-generator/", color: "#5eead4", pill: "ICO", keys: "favicon generator icon ico apple touch png website" },
+    { slug: "og-preview-checker", name: "OG Preview Checker", url: "/og-preview-checker/", color: "#fda4af", pill: "OG", keys: "og preview checker open graph twitter card facebook linkedin social preview meta tags" },
   ];
   var POSTS = [
     { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },

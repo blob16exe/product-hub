@@ -21,7 +21,7 @@
   "author": {"@type": "Person", "name": "Blob"},
   "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
   "datePublished": "2026-10-01",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/free-local-audio-denoiser/"},
   "inLanguage": "en"
 }
@@ -29,6 +29,38 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does CleanTake actually remove?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CleanTake removes steady room noise — fan and air-conditioner hum — from recorded voice files entirely on your computer, with no upload, no account and no subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it separate two people talking at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It cannot separate overlapping voices, work on real-time calls, or handle music. CleanTake v1.0.1 is a file-cleanup tool for recorded voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much noise does it actually remove?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a real 25-second recording tested September 28, 2026, it cut environmental noise by about 32 dB while the voice stayed intact; a stricter re-check measured an 18–26 dB reduction."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="nav">
@@ -70,6 +102,16 @@
       <li>A re-check on <b>September 30, 2026</b> measured the noise floor in speech pauses dropping from <b>−33.0 dB</b> to <b>−51.1/−59.3 dB</b> — an <b>18–26 dB</b> reduction under a stricter metric.</li>
       <li>The pipeline is <b>ffmpeg → DeepFilterNet 0.5.6</b> → loudness normalize to <b>−16 LUFS</b>, and it processed the 25-second clip in about <b>5 seconds</b> on a standard CPU with no GPU.</li>
       <li>It <b>cannot</b> separate overlapping voices, work on real-time calls, or handle music; <b>CleanTake v1.0.1</b> is a free Windows download as a portable ZIP or one-click installer.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>32 dB</b> &#8212; On a real 25-second recording, CleanTake cut environmental noise by about 32 dB while the voice stayed intact. <span class="gk-src">(CleanTake (article's own test, September 28, 2026))</span></li>
+      <li><b>−33.0 dB → −59.3 dB</b> &#8212; A stricter re-check measured the noise floor in speech pauses dropping from −33.0 dB to −51.1/−59.3 dB, an 18–26 dB reduction. <span class="gk-src">(CleanTake re-check, September 30, 2026)</span></li>
+      <li><b>~5 seconds</b> &#8212; The pipeline (ffmpeg → DeepFilterNet 0.5.6 → loudness normalize to −16 LUFS) processed the 25-second clip in about 5 seconds on a standard CPU with no GPU. <span class="gk-src">(CleanTake (article section 4))</span></li>
+      <li><b>25 seconds</b> &#8212; The length of the real recording used for the before-and-after test. <span class="gk-src">(CleanTake (article's own test, September 28, 2026))</span></li>
     </ul>
   </div>
 
@@ -159,7 +201,39 @@
 <p class="form-note">Competing products named above were checked 2026-09-30 and described as found. CleanTake v1.0.1 is released for Windows; macOS/Linux builds are planned.</p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;CleanTake cut room noise by about 32 dB locally — no upload, no account, no subscription.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What does CleanTake actually remove?</h3>
+  <p>CleanTake removes steady room noise — fan and air-conditioner hum — from recorded voice files entirely on your computer, with no upload, no account and no subscription.</p>
+  <h3>Can it separate two people talking at once?</h3>
+  <p>No. It cannot separate overlapping voices, work on real-time calls, or handle music. CleanTake v1.0.1 is a file-cleanup tool for recorded voice.</p>
+  <h3>How much noise does it actually remove?</h3>
+  <p>On a real 25-second recording tested September 28, 2026, it cut environmental noise by about 32 dB while the voice stayed intact; a stricter re-check measured an 18–26 dB reduction.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/cleantake/">CleanTake</a> &#8212; clean up the audio from that session, locally — no upload.</p>
+  <ul>
+    <li><a href="/blog/cleantake-vs-krisp/">CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</a></li>
+    <li><a href="/blog/edge-tts-vs-kokoro/">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -199,6 +273,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -220,5 +298,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

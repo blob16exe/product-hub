@@ -145,3 +145,37 @@
   .post-row .thumb{ width:56px; height:56px; }
   .post-row{ padding:12px; gap:12px; }
 }
+
+/* ============ HUB PAGE (2026-12-07, mockup hub-v1-topics) ============ */
+.stats.cols3{ grid-template-columns:repeat(3,1fr); }
+.hubs{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.hub .top{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:12px; }
+.hub .count{ font-family:"VT323",monospace; font-size:1.05rem; color:var(--ink-faint); letter-spacing:.05em; }
+.hub h3{ font-family:"Press Start 2P",monospace; font-size:.95rem; line-height:1.6; margin:0 0 8px; }
+.hub .desc{ color:var(--ink-dim); font-size:.95rem; margin:0 0 14px; }
+.hub ul{ margin:0; padding-left:0; list-style:none; }
+.hub ul li{ font-family:"VT323",monospace; font-size:1.25rem; line-height:1.35; margin:7px 0; }
+.hub ul li::before{ content:"› "; color:var(--amber); }
+.hub ul li a:hover{ color:var(--amber); text-decoration:underline; }
+
+/* evergreen list rows — no links until a list ships (no 404s) */
+.list-row{ display:flex; align-items:center; gap:18px; border:1.5px solid var(--line); background:var(--panel2); padding:14px 18px; margin-bottom:12px; }
+.list-row .n{ font-family:"Press Start 2P",monospace; font-size:.7rem; color:var(--amber-deep); background:var(--amber); border:2px solid var(--amber); padding:6px 8px; box-shadow:2px 2px 0 #000; white-space:nowrap; }
+.list-row .main{ flex:1; min-width:0; }
+.list-row .ttl{ font-weight:700; font-size:1rem; line-height:1.4; }
+.list-row .meta{ font-family:"VT323",monospace; font-size:1.05rem; color:var(--ink-faint); }
+.list-row .meta b{ color:var(--amber); font-weight:400; }
+.list-row .coming{ font-family:"VT323",monospace; font-size:1.05rem; letter-spacing:.05em; color:var(--ink-faint); border:2px solid var(--line); background:var(--panel); padding:4px 12px; border-radius:6px; white-space:nowrap; }
+
+/* build queue chips */
+.queue{ display:flex; gap:10px; flex-wrap:wrap; }
+.queue .chip{ text-decoration:none; }
+.queue .chip.last{ border-color:var(--ink-faint); color:var(--ink-faint); }
+.queue a.chip.on:hover{ filter:brightness(1.08); }
+
+@media (max-width:640px){
+  .hubs{ grid-template-columns:1fr; }
+  .stats.cols3{ grid-template-columns:1fr 1fr; }
+  .list-row{ flex-wrap:wrap; }
+  .list-row .coming{ display:none; }
+}

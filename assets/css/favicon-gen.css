@@ -1,0 +1,52 @@
+/* Favicon Generator page — same idiom as giftools.css: VT323 labels,
+   Press Start 2P title and main action, navy surfaces, amber CTA. */
+
+#fg-fileinfo[hidden], #fg-error[hidden], #fg-workspace[hidden],
+#fg-zip-error[hidden] { display: none; }
+
+/* Favicon size grid */
+.fg-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+}
+.fg-cell {
+  border: 1px solid #23232c; border-radius: 8px; background: #101016;
+  padding: 1rem .8rem .8rem; text-align: center; min-width: 0;
+}
+.fg-cell.fg-ico { border-color: #f0b35e; }
+.fg-stage {
+  min-height: 120px; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  background: repeating-conic-gradient(#1a1a26 0% 25%, #101018 0% 50%) 0 0/28px 28px;
+  margin-bottom: .7rem; padding: .8rem;
+}
+.fg-stage img { display: block; image-rendering: auto; }
+.fg-name {
+  font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0 0 .1rem;
+}
+.fg-meta {
+  font-family: "VT323", monospace; font-size: 1.1rem; color: var(--muted);
+  margin: 0 0 .7rem; line-height: 1.4; word-break: break-word;
+}
+.fg-dl {
+  font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
+  display: inline-block; padding: .35rem 1rem;
+  background: #14141c; color: #f0b35e; border: 1px solid #f0b35e; border-radius: 999px;
+}
+.fg-dl:hover { background: #f0b35e; color: #141414; }
+
+/* HTML snippet box */
+.fg-snippet {
+  width: 100%; resize: vertical; min-height: 150px;
+  font-family: "VT323", monospace; font-size: 1.15rem; line-height: 1.5;
+  background: #101016; color: #4fe3a5; border: 1px solid #23232c;
+  border-radius: 8px; padding: .8rem 1rem;
+}
+.fg-snippet:focus { outline: none; border-color: #2ee06f; }
+
+@media (max-width: 700px) {
+  .fg-grid { grid-template-columns: 1fr 1fr; }
+  .fg-stage { min-height: 96px; }
+}
+@media (max-width: 480px) {
+  .fg-grid { grid-template-columns: 1fr; }
+}

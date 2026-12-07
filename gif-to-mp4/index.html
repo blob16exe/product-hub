@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF to MP4 / WebM Converter — turn a GIF into a video, free in your browser | Blob</title>
+<meta name="description" content="Free GIF to MP4 and WebM converter that runs 100% in your browser: drop a GIF, pick WebM or MP4, and download a real video file you can post anywhere GIFs are not allowed. No uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/gif-to-mp4/">
+<meta property="og:title" content="GIF to MP4 / WebM Converter — free in your browser">
+<meta property="og:description" content="Drop a GIF, get a video back. WebM everywhere, MP4 where your browser supports it. No uploads, no watermark, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/gif-to-mp4/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/gif2mp4.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GIF to MP4 / WebM Converter",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free GIF to MP4 and WebM converter that runs 100% in the browser: decode a GIF frame by frame and re-record it as a video file. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / gif-to-mp4</p>
+  <span class="tag">GIF TO MP4 / WEBM · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>GIF in. Video out.</h1>
+  <p class="sub">Turn a GIF into an MP4 or WebM you can post where GIFs are not allowed — free, in your browser</p>
+</div>
+
+<div id="g2m-drop" class="g2m-drop" tabindex="0" role="button" aria-label="Drop a GIF file here, or press Enter to browse">
+  <p class="g2m-drop-big">DROP A GIF HERE</p>
+  <p class="g2m-drop-sub">or click to browse — one GIF, one video back</p>
+  <p class="g2m-drop-note">Your files never leave your device.</p>
+  <input type="file" id="g2m-file-input" accept="image/gif,.gif" hidden>
+</div>
+<p id="g2m-fileinfo" class="g2m-fileinfo" hidden></p>
+<p id="g2m-error" class="g2m-error" role="alert" hidden></p>
+
+<div id="g2m-workspace" hidden>
+  <div class="g2m-card">
+    <div class="g2m-row" role="radiogroup" aria-label="Output format">
+      <span class="g2m-field">FORMAT:</span>
+      <button type="button" class="g2m-chip g2m-fmt g2m-chip-on" data-fmt="webm" role="radio" aria-checked="true">WEBM</button>
+      <button type="button" class="g2m-chip g2m-fmt" data-fmt="mp4" role="radio" aria-checked="false" id="g2m-mp4-chip">MP4</button>
+      <span id="g2m-mp4-note" class="g2m-note" hidden>MP4 not supported in this browser — WebM works everywhere.</span>
+    </div>
+    <div class="g2m-row" role="radiogroup" aria-label="Video quality">
+      <span class="g2m-field">QUALITY:</span>
+      <button type="button" class="g2m-chip g2m-bit" data-bit="2000000" role="radio" aria-checked="false">2 MBPS · SMALL</button>
+      <button type="button" class="g2m-chip g2m-bit g2m-chip-on" data-bit="5000000" role="radio" aria-checked="true">5 MBPS · BALANCED</button>
+      <button type="button" class="g2m-chip g2m-bit" data-bit="10000000" role="radio" aria-checked="false">10 MBPS · SHARP</button>
+    </div>
+    <div class="g2m-row">
+      <span class="g2m-field">RESULT:</span>
+      <span id="g2m-result" class="g2m-result-line">—</span>
+    </div>
+    <p class="g2m-note">The GIF is replayed frame by frame — with its real delays — and recorded straight off the canvas. A still GIF becomes a short video clip held on its one frame.</p>
+  </div>
+
+  <button type="button" id="g2m-convert" class="g2m-apply">CONVERT TO WEBM</button>
+
+  <div id="g2m-progress-wrap" class="g2m-progress-wrap" hidden>
+    <p id="g2m-progress-text" class="g2m-progress-text">Working... frame 0 / 0</p>
+    <div class="g2m-progress"><div id="g2m-progress-bar" class="g2m-progress-bar"></div></div>
+  </div>
+
+  <div class="g2m-compare">
+    <div class="g2m-panel">
+      <p id="g2m-before-label" class="g2m-panel-label">BEFORE</p>
+      <div class="g2m-stage"><img id="g2m-before-img" alt="Your original GIF"></div>
+    </div>
+    <div class="g2m-panel" id="g2m-after-wrap" hidden>
+      <p id="g2m-after-label" class="g2m-panel-label g2m-label-after">AFTER</p>
+      <div class="g2m-stage"><video id="g2m-after-video" controls loop playsinline></video></div>
+    </div>
+  </div>
+
+  <button type="button" id="g2m-download" class="g2m-dl" hidden>DOWNLOAD VIDEO</button>
+</div>
+
+<div class="g2m-crosslink">NEED TO FIX THE GIF FIRST? <a href="/gif-tools/">GIF TOOLS &#10148;</a> · MADE THE GIF FROM A VIDEO? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · WANT JUST ONE FRAME? <a href="/gif-frame-extractor/">GIF FRAME EXTRACTOR &#10148;</a></div>
+
+<section class="card g2m-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="g2m-howto">
+    <li><strong>Drop one GIF.</strong> Drag in any GIF — animated or a single frame. Nothing is uploaded: it is decoded right here, on your machine.</li>
+    <li><strong>Check the details.</strong> The page shows the GIF's real size, frame count and total duration, so you know exactly what is being converted.</li>
+    <li><strong>Pick a format.</strong> WebM works in every modern browser. MP4 appears only when this browser can actually record it — if it is missing, the page says so instead of pretending.</li>
+    <li><strong>Pick a quality and hit CONVERT.</strong> Higher bitrate means a sharper video and a bigger file. The GIF is replayed at its true speed and recorded live, with a progress count.</li>
+    <li><strong>Watch and download.</strong> The AFTER panel plays the real video file — what you see is the file you get. Download it and post it anywhere video is accepted.</li>
+  </ol>
+</section>
+
+<section class="card g2m-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>A GIF holds at most 256 colours per frame, and the video inherits that palette — converting to MP4 or WebM cannot add colours the GIF never had. Gradients may band a little.</li>
+    <li>GIFs have no sound, so the video has no sound either. If you need audio, add it in a video editor after converting.</li>
+    <li>MP4 recording depends on the browser, not on this page. Chrome and Edge on desktop usually support it; Firefox and Safari often do not, and then WebM is the honest answer.</li>
+    <li>Transparent pixels in a GIF become solid black in the video — video formats do not carry GIF-style transparency the way players expect.</li>
+    <li>The conversion replays the GIF in real time, so a 30-second GIF takes about 30 seconds to convert. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="g2m-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Read next: <a href="/blog/free-local-audio-denoiser/">Free local audio denoiser: clean voice recordings without uploading</a></p>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/gif2mp4.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>

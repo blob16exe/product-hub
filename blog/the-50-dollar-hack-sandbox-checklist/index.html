@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-10-21",
-  "dateModified": "2026-10-21",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/the-50-dollar-hack-sandbox-checklist/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What was the $50 hack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A hacker breached more than 100 companies — including John Deere, SharkNinja and Cummins — at about $50 per breach, with each attack run lasting roughly 23 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tools did the hacker use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The stack was Claude Code calling a cheap DeepSeek V4.1 Flash model, orchestrated through the open-source Cairn harness, from an initial instruction of under 100 Chinese characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 5-point sandbox checklist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sandbox every agent, give one key per tool with least privilege, set spending limits, put a human gate before production, and keep audit logs you actually read."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -83,6 +115,16 @@
     </ul>
   </div>
 
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>$50 per breach</b> &#8212; A hacker breached more than 100 companies at about $50 per breach. <span class="gk-src">(NorForge, via aiweekly.co)</span></li>
+      <li><b>100+ companies</b> &#8212; Companies breached included John Deere, SharkNinja and Cummins. <span class="gk-src">(NorForge, via aiweekly.co)</span></li>
+      <li><b>1,200+ websites</b> &#8212; The campaign, running from late September 2026, probed 1,200+ websites across the US, Canada, Australia and Japan. <span class="gk-src">(NorForge, via aiweekly.co)</span></li>
+      <li><b>23 hours</b> &#8212; Each attack run lasted roughly 23 hours, for a total token bill of about $5,000. <span class="gk-src">(NorForge, via aiweekly.co)</span></li>
+    </ul>
+  </div>
+
   <div class="prose">
 <p class="lede">A hacker breached more than 100 companies — including John Deere, SharkNinja, and Cummins — and each breach cost him about fifty dollars. Not fifty thousand. Fifty. That's the headline. The interesting part is the economics behind it, and what it means for anyone building with AI agents today.</p>
 
@@ -109,7 +151,39 @@
 <p class="form-note">Based on reporting by aiweekly.co (NorForge / Snorre Fagerland) and TechCrunch's coverage of Microsoft Guardian Agents (October 19, 2026). All figures are as reported by those sources. This post is the long-form companion to our Short "The $50 Hack" on the Blob YouTube channel.</p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Sandbox every agent, give one key per tool, and read the audit logs — $50 bought a hacker 100 companies.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What was the $50 hack?</h3>
+  <p>A hacker breached more than 100 companies — including John Deere, SharkNinja and Cummins — at about $50 per breach, with each attack run lasting roughly 23 hours.</p>
+  <h3>What tools did the hacker use?</h3>
+  <p>The stack was Claude Code calling a cheap DeepSeek V4.1 Flash model, orchestrated through the open-source Cairn harness, from an initial instruction of under 100 Chinese characters.</p>
+  <h3>What is the 5-point sandbox checklist?</h3>
+  <p>Sandbox every agent, give one key per tool with least privilege, set spending limits, put a human gate before production, and keep audit logs you actually read.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/ai-agent-hide-actions-lockdown/">Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.</a></li>
+    <li><a href="/blog/cursor-fireworks-malware-extension/">One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -149,6 +223,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -170,5 +248,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

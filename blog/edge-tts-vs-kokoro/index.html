@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-11-11",
-  "dateModified": "2026-11-11",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/edge-tts-vs-kokoro/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the real difference between Edge-TTS and Kokoro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Edge-TTS: free, no API key, Microsoft neural voices, but not an official API — it can hang, be throttled, or change without notice. Kokoro-82M: Apache 2.0, fully offline, explicitly allows commercial use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one has Vietnamese voices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Edge-TTS offers exactly 2 Vietnamese voices — NamMinh (male) and HoaiMy (female). The sherpa-onnx kokoro-en-v0_19 build bundles 11 English voices and offers no Vietnamese voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one is safe for commercial video work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kokoro. It is released under Apache 2.0, runs fully offline, and explicitly allows commercial use. Edge-TTS has no clear commercial license grant for its output."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li><b>Kokoro-82M</b> is released under <b>Apache 2.0</b>, runs <b>fully offline</b>, and explicitly allows <b>commercial use</b></li>
       <li>The <b>sherpa-onnx kokoro-en-v0_19</b> build bundles <b>11 English voices</b> and offers <b>no Vietnamese voice</b></li>
       <li>In the author's test, a <b>four-line script</b> produced <b>8.380 seconds</b> of Kokoro audio, with timings matching the ffprobe-measured length to <b>0.0000 seconds</b></li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>2 Vietnamese voices</b> &#8212; Edge-TTS offers exactly 2 Vietnamese voices: NamMinh (male) and HoaiMy (female). <span class="gk-src">(Edge-TTS (article section 2))</span></li>
+      <li><b>11 English voices</b> &#8212; The sherpa-onnx kokoro-en-v0_19 build bundles 11 English voices and offers no Vietnamese voice. <span class="gk-src">(sherpa-onnx kokoro-en-v0_19 build)</span></li>
+      <li><b>8.380 seconds</b> &#8212; A four-line script produced 8.380 seconds of Kokoro audio, with timings matching the ffprobe-measured length to 0.0000 seconds. <span class="gk-src">(Article's own test (ffprobe))</span></li>
+      <li><b>30+ seconds</b> &#8212; Edge-TTS is not an official API: it can hang for 30 seconds or more, be throttled, or change without notice. <span class="gk-src">(Edge-TTS (article section 2))</span></li>
     </ul>
   </div>
 
@@ -146,7 +188,39 @@
 <p>Free is a price. It just isn't always the whole cost.</p>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Edge-TTS gives the best free voices on someone else's terms; Kokoro gives fewer voices that are entirely yours.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What is the real difference between Edge-TTS and Kokoro?</h3>
+  <p>Edge-TTS: free, no API key, Microsoft neural voices, but not an official API — it can hang, be throttled, or change without notice. Kokoro-82M: Apache 2.0, fully offline, explicitly allows commercial use.</p>
+  <h3>Which one has Vietnamese voices?</h3>
+  <p>Edge-TTS offers exactly 2 Vietnamese voices — NamMinh (male) and HoaiMy (female). The sherpa-onnx kokoro-en-v0_19 build bundles 11 English voices and offers no Vietnamese voice.</p>
+  <h3>Which one is safe for commercial video work?</h3>
+  <p>Kokoro. It is released under Apache 2.0, runs fully offline, and explicitly allows commercial use. Edge-TTS has no clear commercial license grant for its output.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/free-local-audio-denoiser/">Free local audio denoiser: clean voice recordings without uploading</a></li>
+    <li><a href="/blog/cleantake-vs-descript-studio-sound/">CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -186,6 +260,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -207,5 +285,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

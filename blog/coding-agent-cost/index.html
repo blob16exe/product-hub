@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-11-18",
-  "dateModified": "2026-11-18",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/coding-agent-cost/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much coding-agent spend goes to failed runs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In FrontierHarness Eval v1.1, 64.5% of estimated spend went to runs that did not pass: 52.7% failures and 11.8% timeouts, across 27,280 trials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the harness really change the cost that much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The wrapper alone moved cost per task by 1.8 to 5.0 times with the model held fixed, and the best-value harness was different for every model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I measure my own coding-agent cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track cost per passed task, not cost per run. Failed runs are also more expensive than successful ones, so cost per run hides the real bill."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li><b>Codex CLI</b> was cheapest per pass on <b>GLM-5.3</b> at <b>$0.803</b> — and ranked <b>16th of 22</b> on cost per task with <b>Kimi-K3</b>; it held first place in <b>99.6%</b> of Runta's 4,000 task-set redraws</li>
       <li>The failing <b>17%</b> of tasks ate <b>32%</b> of spend, making one failed task cost roughly <b>2.3x</b> a successful one (TokenEconomizer, Microsoft Research + UC Berkeley)</li>
       <li><b>TokenEconomizer</b> cut mean cost by <b>18.4% to 30.9%</b> across <b>277 SWE-Bench tasks</b> and was cheaper in all <b>30</b> repository–setting combinations, per its authors' own benchmark</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>64.5%</b> &#8212; Share of estimated spend that went to runs that did not pass: 52.7% failures and 11.8% timeouts. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
+      <li><b>27,280 trials</b> &#8212; Benchmark scale: 22 harness configurations, 5 models, 62 tasks, 83 billion tokens. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
+      <li><b>1.8–5.0x</b> &#8212; The wrapper alone moved cost per task by 1.8 to 5.0 times with the model held fixed. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
+      <li><b>$0.803/pass</b> &#8212; Codex CLI was cheapest per pass on GLM-5.3 at $0.803, yet ranked 16th of 22 on cost per task with Kimi-K3. <span class="gk-src">(Runta / FrontierHarness Eval v1.1)</span></li>
     </ul>
   </div>
 
@@ -189,7 +231,39 @@
 </div>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Measure cost per passed task, not per run, and pick the harness per model — the wrapper moves cost 1.8 to 5.0 times.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>How much coding-agent spend goes to failed runs?</h3>
+  <p>In FrontierHarness Eval v1.1, 64.5% of estimated spend went to runs that did not pass: 52.7% failures and 11.8% timeouts, across 27,280 trials.</p>
+  <h3>Does the harness really change the cost that much?</h3>
+  <p>Yes. The wrapper alone moved cost per task by 1.8 to 5.0 times with the model held fixed, and the best-value harness was different for every model.</p>
+  <h3>How should I measure my own coding-agent cost?</h3>
+  <p>Track cost per passed task, not cost per run. Failed runs are also more expensive than successful ones, so cost per run hides the real bill.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></li>
+    <li><a href="/blog/claude-ship-review-fix-approve/">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -229,6 +303,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -250,5 +328,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

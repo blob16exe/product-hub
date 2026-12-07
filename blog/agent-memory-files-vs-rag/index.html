@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/agent-memory-files-vs-rag/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When should I use memory files instead of RAG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use memory files when your durable memory fits in roughly 50,000 tokens. They are exact, editable and free, and they cover everything a personal agent needs to remember day to day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does RAG make sense for a personal agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add RAG only when the raw archive gets big enough that grep stops finding things. Point it at the archive, never at the durable facts, which should live in the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a bigger context window fix bad recall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Liu et al.'s 'Lost in the Middle' (2023) showed models use information buried mid-context far worse; in one test GPT-3.5-Turbo answered worse with a middle-buried document than with no document at all."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li><b>"Lost in the Middle"</b> (Liu et al., 2023) showed models use information buried mid-context far worse — in one test <b>GPT-3.5-Turbo</b> answered <b>worse</b> with a middle-buried document than with no document at all (Liu et al.)</li>
       <li>The free local RAG option is <b>Chroma</b> (open source, <b>Apache 2.0</b>), which persists to a local folder and embeds locally by default with <b>all-MiniLM-L6-v2</b> — no server and no per-query embedding bill (Chroma)</li>
       <li>File setup: keep <b>MEMORY.md</b> under about <b>10,000 tokens</b>, split by topic past that, and promote still-true facts from the daily log at the end of each session</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>50,000 tokens</b> &#8212; If your agent's durable memory fits in roughly 50,000 tokens, memory files win over RAG. <span class="gk-src">(Blob rule of thumb (article section 3))</span></li>
+      <li><b>1,048,576 tokens</b> &#8212; Gemini 2.5 Flash accepts this many input tokens per request, so a curated memory loads with about 99% of the window to spare. <span class="gk-src">(Gemini 2.5 Flash docs via fast.io)</span></li>
+      <li><b>1,500 requests/day</b> &#8212; The approximate free-tier daily limit for Gemini 2.5 Flash in AI Studio, enough for a personal agent's daily use. <span class="gk-src">(Google AI Studio (limits are project-specific))</span></li>
+      <li><b>10,000 tokens</b> &#8212; Keep MEMORY.md under about this size; split it by topic once it grows past that. <span class="gk-src">(Blob build guide (article section 5))</span></li>
     </ul>
   </div>
 
@@ -208,7 +250,39 @@
 </div>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Start with memory files; add RAG only over the raw archive, never over the durable facts.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>When should I use memory files instead of RAG?</h3>
+  <p>Use memory files when your durable memory fits in roughly 50,000 tokens. They are exact, editable and free, and they cover everything a personal agent needs to remember day to day.</p>
+  <h3>When does RAG make sense for a personal agent?</h3>
+  <p>Add RAG only when the raw archive gets big enough that grep stops finding things. Point it at the archive, never at the durable facts, which should live in the file.</p>
+  <h3>Does a bigger context window fix bad recall?</h3>
+  <p>No. Liu et al.'s 'Lost in the Middle' (2023) showed models use information buried mid-context far worse; in one test GPT-3.5-Turbo answered worse with a middle-buried document than with no document at all.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></li>
+    <li><a href="/blog/skills-over-mcp-agent-training-manual/">Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -248,6 +322,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -269,5 +347,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>

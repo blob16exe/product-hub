@@ -31,12 +31,44 @@
     "url": "https://blob.blob16exe.workers.dev/"
   },
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://blob.blob16exe.workers.dev/blog/done-is-not-a-proof-aws-project-c2/"
   },
   "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is AWS Project C2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Project C2 (Project Code Confidence), announced at re:Invent, pairs an LLM with mathematical proof tools including the Lean theorem prover to find bugs models miss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a proof different from a test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A test samples one path; a proof covers all of them at once. One round of agreement between three machines can occur in over 90,000 different orders, and a proof covers every ordering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Project C2 today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is in early access for a limited number of customers; AWS already uses the same technique on Aurora, DynamoDB and Elastic Block Store."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -80,6 +112,16 @@
       <li>One round of agreement between three machines in a distributed system can occur in <b>over 90,000 different orders</b> — a proof covers all of them at once, sampling cannot</li>
       <li>Findings included <b>nine thread-safety flaws</b> in a widely used Rust profiling library and a <b>lease-revocation bug</b> that could charge a customer <b>twice for one transaction</b></li>
       <li>C2 is in <b>early access for a limited number of customers</b>; AWS already uses the same technique on <b>Aurora, DynamoDB and Elastic Block Store</b></li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>800+ bugs</b> &#8212; Tested on 22 open-source projects, C2 reported over 800 bugs in code humans had reviewed and models had read. <span class="gk-src">(AWS, via FourWeekMBA (November 30, 2026))</span></li>
+      <li><b>22 projects</b> &#8212; The open-source projects C2 was tested on when it reported over 800 bugs. <span class="gk-src">(AWS, via FourWeekMBA (November 30, 2026))</span></li>
+      <li><b>90,000 orderings</b> &#8212; One round of agreement between three machines in a distributed system can occur in over 90,000 different orders; a proof covers all of them at once. <span class="gk-src">(AWS Project C2 write-up (Brooker and Kong))</span></li>
+      <li><b>9 flaws</b> &#8212; Findings included nine thread-safety flaws in a widely used Rust profiling library. <span class="gk-src">(AWS, via FourWeekMBA (November 30, 2026))</span></li>
     </ul>
   </div>
 
@@ -153,7 +195,39 @@
 </div>
   </div>
 
-  <section class="keep">
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Done is not a proof: a test samples one path, a proof covers all 90,000 orderings at once.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What is AWS Project C2?</h3>
+  <p>Project C2 (Project Code Confidence), announced at re:Invent, pairs an LLM with mathematical proof tools including the Lean theorem prover to find bugs models miss.</p>
+  <h3>How is a proof different from a test?</h3>
+  <p>A test samples one path; a proof covers all of them at once. One round of agreement between three machines can occur in over 90,000 different orders, and a proof covers every ordering.</p>
+  <h3>Can I use Project C2 today?</h3>
+  <p>It is in early access for a limited number of customers; AWS already uses the same technique on Aurora, DynamoDB and Elastic Block Store.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/screen-recorder/">Screen Recorder</a> &#8212; record a session and review what actually happened.</p>
+  <ul>
+    <li><a href="/blog/claude-ship-review-fix-approve/">Claude Ship Just Removed Humans From Code Review. Should You Trust It?</a></li>
+    <li><a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
     <div class="sec-head">
       <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
       <p class="sec-sub">Same standard: facts first, sources attached.</p>
@@ -193,6 +267,10 @@
         <a href="/thumbnail-checker/">Thumbnail Checker</a>
         <a href="/images-to-gif/">Images to GIF</a>
         <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
       </div>
       <div class="foot-col">
         <h4>EXPLORE</h4>
@@ -214,5 +292,6 @@
     </footer>
 </div>
 <script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
 </body>
 </html>
