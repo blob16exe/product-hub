@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress a GIF for Discord — Get Under 10 MB, Free | Blob</title>
+<meta name="description" content="Shrink a GIF until it fits Discord's 10 MB upload limit. The compressor walks a ladder of smaller versions and keeps the first one that fits. Free, in your browser, no uploads.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/compress-gif-for-discord/">
+<meta property="og:title" content="Compress a GIF for Discord — Get Under 10 MB, Free | Blob">
+<meta property="og:description" content="Shrink a GIF until it fits Discord's 10 MB upload limit. The compressor walks a ladder of smaller versions and keeps the first one that fits. Free, in your browser, no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/compress-gif-for-discord/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GIF Tools",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free GIF tools that run 100% in the browser: resize a GIF, change its playback speed, reverse it or make a boomerang, and compress it under a target file size such as Discord's 10 MB or Telegram's 512 KB limit. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Discord's GIF size limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "10 MB for free accounts. Pick the DISCORD target in the COMPRESS tab and the tool aims under it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the compressor actually change?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Colour count first, then dimensions, and frame count only at the strongest steps. It always starts from your original file, so run one pass per download rather than chaining passes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the quality drop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A little \u2014 a GIF frame holds at most 256 colours, so heavy compression can band gradients. The ladder stops at the first step that fits, so you lose as little as possible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my GIF uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The re-encoding happens on your own device, in this page."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / gif-tools</p>
+  <span class="tag">GIF TOOLS · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Shrink your GIF until Discord says yes.</h1>
+  <p class="sub">GIF Tools' COMPRESS tab — already open below — walks a ladder of smaller and smaller versions of your GIF until one fits the limit you pick. It runs in your browser; nothing is uploaded.</p>
+</div>
+
+<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Discord's free upload limit is 10 MB. The compressor tries the gentle steps first (fewer colours, a light scale-down) and only drops frames at the strongest steps — and if even those cannot reach the target, it keeps the smallest version it managed and tells you so.</p></div>
+<div id="gt-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a GIF file here, or press Enter to browse">
+  <p class="gt-drop-big">DROP A GIF HERE</p>
+  <p class="gt-drop-sub">or click to browse — one GIF, four fixes</p>
+  <p class="gt-drop-note">Your files never leave your device.</p>
+  <input type="file" id="gt-file-input" accept="image/gif,.gif" hidden>
+</div>
+<p id="gt-fileinfo" class="gt-fileinfo" hidden></p>
+<p id="gt-error" class="gt-error" role="alert" hidden></p>
+
+<div id="gt-workspace" hidden>
+  <div class="gt-tabs" role="tablist" aria-label="GIF tools">
+    <button type="button" class="gt-tab gt-tab-on" data-tab="resize" role="tab" aria-selected="true">RESIZE<small>change the dimensions</small></button>
+    <button type="button" class="gt-tab" data-tab="speed" role="tab" aria-selected="false">SPEED<small>faster or slower</small></button>
+    <button type="button" class="gt-tab" data-tab="reverse" role="tab" aria-selected="false">REVERSE<small>play it backwards + boomerang</small></button>
+    <button type="button" class="gt-tab" data-tab="compress" role="tab" aria-selected="false">COMPRESS<small>shrink under a size limit</small></button>
+  </div>
+
+  <div class="gt-card">
+    <div id="gt-panel-resize">
+      <div class="gt-row" role="radiogroup" aria-label="Output width">
+        <span class="gt-field">WIDTH:</span>
+        <button type="button" class="gt-chip gt-rw gt-chip-on" data-w="orig" role="radio" aria-checked="true">ORIGINAL</button>
+        <button type="button" class="gt-chip gt-rw" data-w="720" role="radio" aria-checked="false">720</button>
+        <button type="button" class="gt-chip gt-rw" data-w="480" role="radio" aria-checked="false">480</button>
+        <button type="button" class="gt-chip gt-rw" data-w="320" role="radio" aria-checked="false">320</button>
+        <button type="button" class="gt-chip gt-rw" data-w="240" role="radio" aria-checked="false">240</button>
+        <span class="gt-field" style="margin-left:.8rem">SCALE:
+          <input type="range" id="gt-scale" class="gt-slider" min="10" max="100" step="1" value="100" aria-label="Scale percent">
+          <span id="gt-scale-val" class="gt-val">100%</span>
+        </span>
+      </div>
+      <div class="gt-row">
+        <span class="gt-field">RESULT:</span>
+        <span id="gt-resize-result" class="gt-result-line">—</span>
+      </div>
+      <p class="gt-note">The GIF is redrawn at the new size, frame by frame, with its timing untouched. Widths at or above the original are disabled — these tools shrink, they do not upscale.</p>
+    </div>
+
+    <div id="gt-panel-speed" hidden>
+      <div class="gt-row" role="radiogroup" aria-label="Speed factor">
+        <span class="gt-field">SPEED:</span>
+        <button type="button" class="gt-chip gt-sp" data-f="0.25" role="radio" aria-checked="false">0.25×</button>
+        <button type="button" class="gt-chip gt-sp" data-f="0.5" role="radio" aria-checked="false">0.5×</button>
+        <button type="button" class="gt-chip gt-sp" data-f="0.75" role="radio" aria-checked="false">0.75×</button>
+        <button type="button" class="gt-chip gt-sp" data-f="1.5" role="radio" aria-checked="false">1.5×</button>
+        <button type="button" class="gt-chip gt-sp gt-chip-on" data-f="2" role="radio" aria-checked="true">2×</button>
+        <button type="button" class="gt-chip gt-sp" data-f="3" role="radio" aria-checked="false">3×</button>
+      </div>
+      <div class="gt-row">
+        <span class="gt-field">RESULT:</span>
+        <span id="gt-speed-result" class="gt-result-line">—</span>
+      </div>
+      <p class="gt-note">Slower speeds stretch the frame delays. Faster speeds drop frames evenly and rescale the delays, so the total duration lands on the original divided by the factor — motion stays smooth, just quicker.</p>
+    </div>
+
+    <div id="gt-panel-reverse" hidden>
+      <div class="gt-row" role="radiogroup" aria-label="Reverse mode">
+        <span class="gt-field">MODE:</span>
+        <button type="button" class="gt-chip gt-rv gt-chip-on" data-mode="reverse" role="radio" aria-checked="true">REVERSE ONLY</button>
+        <button type="button" class="gt-chip gt-rv" data-mode="boomerang" role="radio" aria-checked="false">BOOMERANG</button>
+      </div>
+      <div class="gt-row">
+        <span class="gt-field">RESULT:</span>
+        <span id="gt-reverse-result" class="gt-result-line">—</span>
+      </div>
+      <p class="gt-note">Reverse plays the frames backwards. Boomerang appends the reversed run to the forward run and drops the duplicated junction frames, so the loop swings back and forth with no jump.</p>
+    </div>
+
+    <div id="gt-panel-compress" hidden>
+      <div class="gt-row" role="radiogroup" aria-label="Target size">
+        <span class="gt-field">TARGET:</span>
+        <button type="button" class="gt-chip gt-ct" data-t="discord" role="radio" aria-checked="false">DISCORD ≤10 MB</button>
+        <button type="button" class="gt-chip gt-ct gt-chip-on" data-t="telegram" role="radio" aria-checked="true">TELEGRAM ≤512 KB</button>
+        <button type="button" class="gt-chip gt-ct" data-t="email" role="radio" aria-checked="false">EMAIL ≤2 MB</button>
+        <button type="button" class="gt-chip gt-ct" data-t="custom" role="radio" aria-checked="false">CUSTOM</button>
+        <label class="gt-field"><input type="number" id="gt-custom-mb" class="gt-num" min="0.1" step="0.1" value="1"> MB</label>
+      </div>
+      <div class="gt-row">
+        <span class="gt-field">RESULT:</span>
+        <span id="gt-compress-result" class="gt-result-line">—</span>
+      </div>
+      <p class="gt-note">Compress walks a ladder from least to most visual harm — fewer palette colours, then every 2nd frame, then smaller dimensions — re-encoding and re-measuring after each step, and stops the moment the GIF fits. The step log shows exactly what was spent.</p>
+    </div>
+  </div>
+
+  <button type="button" id="gt-apply" class="gt-apply">APPLY — RESIZE</button>
+
+  <div id="gt-progress-wrap" class="gt-progress-wrap" hidden>
+    <p id="gt-progress-text" class="gt-progress-text">Working... frame 0 / 0</p>
+    <div class="gt-progress"><div id="gt-progress-bar" class="gt-progress-bar"></div></div>
+  </div>
+
+  <div id="gt-steplog" class="gt-steplog" hidden></div>
+
+  <div class="gt-compare">
+    <div class="gt-panel">
+      <p id="gt-before-label" class="gt-panel-label">BEFORE</p>
+      <div class="gt-stage"><img id="gt-before-img" alt="Your original GIF"></div>
+    </div>
+    <div class="gt-panel" id="gt-after-wrap" hidden>
+      <p id="gt-after-label" class="gt-panel-label gt-label-after">AFTER</p>
+      <div class="gt-stage"><img id="gt-after-img" alt="Your processed GIF"></div>
+    </div>
+  </div>
+
+  <button type="button" id="gt-download" class="gt-dl" hidden>DOWNLOAD GIF</button>
+  <div class="chainbar" id="gt-chainbar" hidden><span class="cb-lbl">KEEP GOING:</span><button type="button" class="mini-btn" id="gt-chain-mm">MEME MAKER →</button><button type="button" class="mini-btn" id="gt-chain-sg">SNIPGIF →</button><span class="cb-status" id="gt-chain-status"></span></div>
+</div>
+
+<div class="gt-crosslink">NEED THE BACKGROUND GONE INSTEAD? <a href="/snipgif/">SNIPGIF &#10148;</a> · MADE THE GIF FROM A VIDEO? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · WANT ANIMATED WORDS ON IT? <a href="/meme-maker/">MEME MAKER &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Drop one GIF.</strong> Drag in any GIF — animated or a single frame. Nothing is uploaded: it is decoded right here, on your machine.</li>
+    <li><strong>Pick a fix.</strong> RESIZE changes the pixel dimensions. SPEED rewrites the timing, from quarter-speed slow motion to 3× fast-forward. REVERSE plays it backwards, or BOOMERANG swings it forward and back in one seamless loop. COMPRESS shrinks it under a size limit you pick.</li>
+    <li><strong>Check the result line.</strong> Every tab shows what you will get — output dimensions, frame count, new duration, or the target size — before you commit.</li>
+    <li><strong>Hit APPLY.</strong> The GIF is re-encoded on your own machine, frame by frame, with a live progress count. Compress shows a step log of every size it tried.</li>
+    <li><strong>Download.</strong> The AFTER panel plays the real result with its true dimensions and file size — what you see is the file you get.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>A GIF frame holds at most 256 colours, and re-encoding rebuilds that palette — a gradient-heavy GIF can band a little more each time it is re-saved. These tools start from your original every time, so run one fix per download rather than chaining them.</li>
+    <li>GIF transparency is 1-bit: a pixel is fully see-through or fully solid. Soft, anti-aliased edges in a transparent GIF get snapped at the halfway point when re-encoded, the same trade SnipGIF makes.</li>
+    <li>Compress trades quality for bytes on purpose. It spends the cheapest quality first and stops as soon as the target fits — but a huge, long, full-motion GIF aimed at 512 KB will come out small and crunchy, and if even the strongest step cannot reach a target, the page says so and hands you the smallest version instead of pretending.</li>
+    <li>Frame delays under 20 ms are floored at 20 ms — some browsers throttle faster GIFs anyway, so the timing you set is the timing that plays.</li>
+    <li>Everything runs on your device, so a several-hundred-frame GIF will take a while to re-encode. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What is Discord's GIF size limit?</h4><p>10 MB for free accounts. Pick the DISCORD target in the COMPRESS tab and the tool aims under it.</p><h4>What does the compressor actually change?</h4><p>Colour count first, then dimensions, and frame count only at the strongest steps. It always starts from your original file, so run one pass per download rather than chaining passes.</p><h4>Will the quality drop?</h4><p>A little — a GIF frame holds at most 256 colours, so heavy compression can band gradients. The ladder stops at the first step that fits, so you lose as little as possible.</p><h4>Is my GIF uploaded anywhere?</h4><p>No. The re-encoding happens on your own device, in this page.</p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/giftools.js"></script>
+
+<script>
+/* Landing page: open on the COMPRESS tab */
+(function () {
+  function go() {
+    var t = document.querySelector('.gt-tab[data-tab="compress"]');
+    if (t) setTimeout(function () { t.click(); }, 60);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
+})();
+</script>
+</body>
+</html>

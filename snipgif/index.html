@@ -481,14 +481,20 @@ document.querySelectorAll("[data-sample-load]").forEach(function (btn) {
       .finally(function () { btn.disabled = false; });
   });
 });
-/* Landing pages deep-link the sticker tab: /snipgif/?tab=sticker */
+/* Landing pages deep-link the sticker tab: /snipgif/?tab=sticker.
+   The click waits for DOMContentLoaded: the tool module is deferred
+   and only attaches its tab listeners as it evaluates. */
 (function () {
-  try {
-    if (new URLSearchParams(window.location.search).get("tab") === "sticker") {
-      var t = document.getElementById("tab-sticker");
-      if (t) t.click();
-    }
-  } catch (e) {}
+  function go() {
+    try {
+      if (new URLSearchParams(window.location.search).get("tab") === "sticker") {
+        var t = document.getElementById("tab-sticker");
+        if (t) setTimeout(function () { t.click(); }, 60);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
 })();
 </script>
 </body>

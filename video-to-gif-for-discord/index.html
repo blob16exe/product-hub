@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to GIF for Discord — Trim, Convert, Post | Blob</title>
+<meta name="description" content="Convert a video clip to a GIF sized for Discord: trim the moment, pick a width and frame rate, watch the size estimate live. Free, in your browser, no uploads, no watermark.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/video-to-gif-for-discord/">
+<meta property="og:title" content="Video to GIF for Discord — Trim, Convert, Post | Blob">
+<meta property="og:description" content="Convert a video clip to a GIF sized for Discord: trim the moment, pick a width and frame rate, watch the size estimate live. Free, in your browser, no uploads, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/video-to-gif-for-discord/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/vid2gif.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video to GIF Converter",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free video to GIF converter that runs 100% in the browser: drop an MP4, WebM or MOV, trim the moment, choose a width and frame rate, and download a GIF. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long can the clip be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Selections are capped at 30 seconds and 600 frames. A GIF is a moment, not a movie \u2014 and GIFs carry no sound, so the audio track is dropped. That is the format, not a bug."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What settings keep a GIF under 10 MB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "480 px wide at 10\u201315 FPS keeps most short clips under Discord's 10 MB line. The estimate line updates as you change width and frame rate, so you can tune before converting."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which video formats work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "MP4, WebM and MOV \u2014 anything your browser can play. An exotic codec in a .mov wrapper may not load; re-export it as MP4 and try again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my video uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The GIF is encoded on your own machine, frame by frame, with a live progress count."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / video-to-gif</p>
+  <span class="tag">VIDEO TO GIF · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Turn a clip into a GIF Discord will accept.</h1>
+  <p class="sub">Trim the moment, pick a width and frame rate, and watch the size estimate before you convert — then download a GIF that fits Discord. All in your browser, nothing uploaded.</p>
+</div>
+
+<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Discord's free upload limit is 10 MB. This converter shows a live estimate (frame count and rough size) before you commit, and selections cap at 30 seconds and 600 frames — the two levers that keep a GIF postable.</p></div>
+<div id="vg-drop" class="vg-drop" tabindex="0" role="button" aria-label="Drop a video file here, or press Enter to browse">
+  <p class="vg-drop-big">DROP AN MP4 / WEBM / MOV HERE</p>
+  <p class="vg-drop-sub">or click to browse — pick the moment, set the size, get a GIF</p>
+  <p class="vg-drop-note">Your files never leave your device.</p>
+  <input type="file" id="vg-file-input" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
+</div>
+<p id="vg-fileinfo" class="vg-fileinfo" hidden></p>
+<p id="vg-error" class="vg-error" role="alert" hidden></p>
+
+<div id="vg-workspace" hidden>
+  <div class="vg-player">
+    <video id="vg-video" playsinline preload="metadata"></video>
+    <div class="vg-playbar">
+      <button type="button" id="vg-playbtn" class="vg-playbtn" aria-label="Play or pause">&#9654;</button>
+      <span id="vg-curtime" class="vg-time">0:00</span>
+      <div id="vg-track" class="vg-track" role="slider" aria-label="Trim range">
+        <div id="vg-track-sel" class="vg-track-sel"></div>
+        <div id="vg-playhead" class="vg-playhead"></div>
+        <button type="button" id="vg-handle-start" class="vg-handle" aria-label="Start handle"></button>
+        <button type="button" id="vg-handle-end" class="vg-handle" aria-label="End handle"></button>
+      </div>
+      <span id="vg-durtime" class="vg-time">0:00</span>
+    </div>
+  </div>
+
+  <div class="vg-card">
+    <div class="vg-row">
+      <span class="vg-field">TRIM:</span>
+      <label class="vg-field">START <input type="number" id="vg-start" class="vg-num" min="0" step="0.1" value="0"></label>
+      <label class="vg-field">END <input type="number" id="vg-end" class="vg-num" min="0" step="0.1" value="0"></label>
+      <span id="vg-seldur" class="vg-seldur">= 0.0 SECONDS</span>
+      <button type="button" id="vg-loop" class="vg-chip vg-chip-teal" aria-pressed="false">&#8635; LOOP PREVIEW</button>
+    </div>
+    <p id="vg-clamp-note" class="vg-clamp" hidden>Selections are capped at 30 seconds — the range was pulled in to fit.</p>
+    <div class="vg-row" role="radiogroup" aria-label="Output width">
+      <span class="vg-field">WIDTH:</span>
+      <button type="button" class="vg-chip vg-w" data-w="orig" role="radio" aria-checked="false">ORIGINAL</button>
+      <button type="button" class="vg-chip vg-w vg-chip-on" data-w="720" role="radio" aria-checked="true">720</button>
+      <button type="button" class="vg-chip vg-w" data-w="480" role="radio" aria-checked="false">480</button>
+      <button type="button" class="vg-chip vg-w" data-w="320" role="radio" aria-checked="false">320</button>
+      <span class="vg-field" style="margin-left:.8rem">FPS:</span>
+      <span role="radiogroup" aria-label="Frames per second" style="display:inline-flex;gap:.55rem">
+        <button type="button" class="vg-chip vg-f" data-fps="10" role="radio" aria-checked="false">10</button>
+        <button type="button" class="vg-chip vg-f vg-chip-on" data-fps="15" role="radio" aria-checked="true">15</button>
+        <button type="button" class="vg-chip vg-f" data-fps="20" role="radio" aria-checked="false">20</button>
+        <button type="button" class="vg-chip vg-f" data-fps="25" role="radio" aria-checked="false">25</button>
+      </span>
+    </div>
+    <p id="vg-estimate" class="vg-estimate">ESTIMATE: —</p>
+    <p class="vg-note">GIFs carry no sound — the audio track is dropped. Long or wide clips make heavy GIFs: if the estimate looks big, lower the width or FPS. Turn on LOOP PREVIEW and the selected range plays on a loop so you can check the moment before converting.</p>
+  </div>
+
+  <button type="button" id="vg-convert" class="vg-convert">CONVERT TO GIF</button>
+
+  <div id="vg-progress-wrap" class="vg-progress-wrap" hidden>
+    <p id="vg-progress-text" class="vg-progress-text">Converting... frame 0 / 0</p>
+    <div class="vg-progress"><div id="vg-progress-bar" class="vg-progress-bar"></div></div>
+    <p style="margin:.6rem 0 0"><button type="button" id="vg-cancel" class="vg-chip">CANCEL</button></p>
+  </div>
+
+  <div id="vg-result" hidden>
+    <div class="vg-result-panel">
+      <p id="vg-result-label" class="vg-result-label">YOUR GIF</p>
+      <div class="vg-stage"><img id="vg-result-img" alt="Your converted GIF"></div>
+      <button type="button" id="vg-download" class="vg-dl">DOWNLOAD GIF</button>
+      <button type="button" id="vg-send" class="vg-dl vg-dl-ghost">&#9986; SEND TO SNIPGIF — CUT THE BACKGROUND<small>turn this GIF into a transparent cutout or sticker</small></button>
+      <p id="vg-send-status" class="vg-note"></p>
+      <div class="chainbar"><span class="cb-lbl">KEEP GOING:</span><button type="button" class="mini-btn" id="vg-chain-gt">GIF TOOLS →</button><button type="button" class="mini-btn" id="vg-chain-mm">MEME MAKER →</button></div>
+    </div>
+  </div>
+</div>
+
+<a class="vg-crosslink" href="/snipgif/">MADE A GIF? CUT ITS BACKGROUND WITH SNIPGIF &#10148;</a>
+
+<a class="vg-crosslink" href="/gif-tools/">GOT A GIF THAT NEEDS RESIZING, REVERSING OR SHRINKING? GIF TOOLS &#10148;</a>
+
+<a class="vg-crosslink" href="/meme-maker/">WANT ANIMATED WORDS ON IT? MEME MAKER &#10148;</a>
+
+<section class="card vg-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="vg-howto">
+    <li><strong>Drop a video.</strong> Drag in an MP4, WebM or MOV your browser can play. Nothing is uploaded — the file is opened locally, on your machine only.</li>
+    <li><strong>Pick the moment.</strong> Drag the two handles on the timeline (or type the start and end times in seconds) to isolate the moment — up to 30 seconds. Turn on LOOP PREVIEW and just that range plays on repeat, so you can check it before converting.</li>
+    <li><strong>Pick a width and frame rate.</strong> 720 wide at 15 FPS is the sweet spot for chat and social posts; 480 at 10 FPS makes small, light GIFs for comments. The estimate line shows the frame count and a rough GIF size before you commit.</li>
+    <li><strong>Hit CONVERT TO GIF.</strong> The GIF is encoded on your own machine, frame by frame, with a live progress count — and a CANCEL button if you change your mind.</li>
+    <li><strong>Download — or keep going.</strong> Save the GIF as-is, or hit SEND TO SNIPGIF and it lands in SnipGIF's queue, ready to have its background cut out or be turned into a sticker.</li>
+  </ol>
+</section>
+
+<section class="card vg-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li>GIFs have no sound. The audio track is dropped, always — that is the format, not a bug.</li>
+    <li>Selections are capped at 30 seconds and 600 frames. A GIF is a moment, not a movie: long, wide, high-FPS clips make files heavy enough that chats and pages refuse them.</li>
+    <li>The size estimate is rough by design — real GIF size depends on how much moves in the frame. The result panel always shows the true size.</li>
+    <li>Only formats your browser can play will load. MP4 and WebM work everywhere modern; an exotic codec in a .mov wrapper may not — re-export it as MP4 and try again.</li>
+    <li>Everything runs on your device, so a long selection on a slow phone will take a while. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="vg-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>How long can the clip be?</h4><p>Selections are capped at 30 seconds and 600 frames. A GIF is a moment, not a movie — and GIFs carry no sound, so the audio track is dropped. That is the format, not a bug.</p><h4>What settings keep a GIF under 10 MB?</h4><p>480 px wide at 10–15 FPS keeps most short clips under Discord's 10 MB line. The estimate line updates as you change width and frame rate, so you can tune before converting.</p><h4>Which video formats work?</h4><p>MP4, WebM and MOV — anything your browser can play. An exotic codec in a .mov wrapper may not load; re-export it as MP4 and try again.</p><h4>Is my video uploaded?</h4><p>No. The GIF is encoded on your own machine, frame by frame, with a live progress count.</p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/vid2gif.js"></script>
+</body>
+</html>
