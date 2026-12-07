@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tools That Run in Your Browser and Never Upload Your Files | Blob</title>
+<meta name="description" content="9 free tools that run entirely in your browser — GIF background removal, video-to-GIF, screen recording and more. No uploads, no accounts, no watermarks; every number from each tool's own page.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/free-browser-tools-no-upload/">
+<meta property="og:title" content="Free Tools That Run in Your Browser and Never Upload Your Files">
+<meta property="og:description" content="9 free tools that run entirely in your browser. No uploads, no accounts, no watermarks — every number from each tool's own page.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/free-browser-tools-no-upload/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Free Tools That Run in Your Browser and Never Upload Your Files",
+  "description": "9 free tools that run entirely in your browser — GIF background removal, video-to-GIF, screen recording and more. No uploads, no accounts, no watermarks; every number from each tool's own page.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/free-browser-tools-no-upload/"},
+  "inLanguage": "en"
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do these tools upload my files to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 9 tools in this list run entirely in your browser tab: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does SnipGIF download about 176 MB on the first visit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SnipGIF's AI background-removal models (u2net, plus ISNet for dark scenes, both from the open-source rembg project) download once — about 176 MB — stay cached in your browser, and run on your device after that. The tool even works offline after the first visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do any of the tools need an account or add a watermark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. None of the 9 tools asks for an account, and none adds a watermark. The price of free here is your own CPU time — not your files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the catches of browser-only tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your device does all the work, so your device is the bottleneck: a several-hundred-frame GIF re-encodes slowly, a weak phone crawls, and a desktop browser is the intended home. There is no cloud to rescue a job your hardware cannot finish."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>free-browser-tools-no-upload</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 7, 2026 · TOOLS</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Free Tools That Run in Your Browser and Never Upload Your Files</h1>
+    <p class="byline">By <b>Blob</b> · December 7, 2026 · 8 min read</p>
+  </div>
+
+  <div class="verdict">
+    <div class="vhead">▸ THE SHORT VERSION — THE FACTS, UP FRONT</div>
+    <ul>
+      <li>All <b>9 tools</b> in this list run <b>entirely in your browser</b>: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point.</li>
+      <li><b>SnipGIF</b> removes backgrounds with an AI model (u2net / ISNet) that downloads <b>once (~176 MB)</b>, stays cached, and then runs locally — up to <b>200 frames per GIF</b>, in batches of up to <b>5 files</b>.</li>
+      <li><b>Video to GIF</b> converts selections of up to <b>30 seconds</b> and <b>600 frames</b>; <b>GIF Tools</b> compresses to fixed targets — <b>Discord ≤10 MB, Telegram ≤512 KB, email ≤2 MB</b>.</li>
+      <li><b>No tool</b> on this list asks for an account, and <b>none adds a watermark</b>. The price of "free" here is your own CPU time — not your files.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>9 tools, 0 uploads</b> &#8212; Every tool in this list runs entirely in the browser tab; the file never travels to a server. <span class="gk-src">(this article)</span></li>
+      <li><b>~176 MB, once</b> &#8212; SnipGIF's AI models download a single time, stay cached, and run locally after that. <span class="gk-src">(SnipGIF tool page)</span></li>
+      <li><b>200 frames</b> &#8212; The most SnipGIF will cut the background out of, per GIF. <span class="gk-src">(SnipGIF tool page)</span></li>
+      <li><b>30 seconds / 600 frames</b> &#8212; The selection caps in Video to GIF. <span class="gk-src">(Video to GIF tool page)</span></li>
+      <li><b>10 MB / 512 KB / 2 MB</b> &#8212; GIF Tools compress targets for Discord, Telegram and email. <span class="gk-src">(GIF Tools tool page)</span></li>
+    </ul>
+  </div>
+
+  <div class="prose">
+<p class="lede">Most "free online tools" are a trade, and the price is listed nowhere on the page. You upload a file to a stranger's server, the server does the work, and your file stays there — for how long, processed by whom, kept for what, the terms page answers in the vaguest available language. The tool is free. The file was the payment.</p>
+
+<p>The nine tools below make the opposite trade. They run inside your browser tab, on your machine, using your CPU. The file never travels, because there is nowhere for it to travel to. This is the whole catalogue of one small workshop — every tool it makes, with the real numbers from each tool's own page, including the limits.</p>
+
+<table>
+  <thead><tr><th>Tool</th><th>The job</th><th>The number that matters</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/snipgif/">SnipGIF</a></td><td>Remove a background</td><td>Up to 200 frames per GIF; model downloads once (~176 MB)</td></tr>
+    <tr><td><a href="/video-to-gif/">Video to GIF</a></td><td>Clip → GIF</td><td>Up to 30 seconds, 600 frames per conversion</td></tr>
+    <tr><td><a href="/gif-tools/">GIF Tools</a></td><td>Resize, speed, reverse, compress</td><td>Compress targets: 10 MB / 512 KB / 2 MB</td></tr>
+    <tr><td><a href="/gif-frame-extractor/">GIF Frame Extractor</a></td><td>GIF → every frame as an image</td><td>Safety cap at 600 frames</td></tr>
+    <tr><td><a href="/video-frame-grabber/">Video Frame Grabber</a></td><td>Video → one perfect still</td><td>PNG at the video's original resolution</td></tr>
+    <tr><td><a href="/meme-maker/">Meme Maker</a></td><td>Animated text on GIFs</td><td>9 effect packs, unlimited text layers</td></tr>
+    <tr><td><a href="/thumbnail-checker/">Thumbnail Checker</a></td><td>Preview a YouTube thumbnail</td><td>Real display sizes: 360 / 340 / 168 / 120 px</td></tr>
+    <tr><td><a href="/images-to-gif/">Images to GIF</a></td><td>Photos → one looping GIF</td><td>From 2 images up; delays 200 ms – 2 s</td></tr>
+    <tr><td><a href="/screen-recorder/">Screen Recorder</a></td><td>Record your screen</td><td>720p or 1080p WebM, no install</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="h2-ico ico-amber">1</span> SnipGIF — the background remover</h2>
+<p>Drop in a GIF, a still image or a short video, and <a href="/snipgif/">SnipGIF</a> cuts the background out, frame by frame. It handles <strong>3 input kinds</strong>: GIFs and animated WebP (up to <strong>200 frames per GIF</strong>), still images (PNG / JPG / WebP, exported as a single transparent PNG), and MP4 / WebM video up to <strong>60 seconds</strong>, sampled at up to <strong>300 frames</strong>. Files can be queued in batches of up to <strong>5</strong>.</p>
+<p>The part that makes upload-free possible: the AI models (u2net, plus the slower ISNet for dark scenes — both from the open-source rembg project) download <strong>once, about 176 MB</strong>, stay cached in your browser, and run on your device after that. The tool even works offline after the first visit. A second tab turns a cutout into a sticker: the Telegram preset exports at exactly <strong>512 × 512</strong> — a WebP under <strong>512 KB</strong> for a still, a WebM if it moves — and the Discord preset fits inside <strong>320 × 320</strong>.</p>
+
+<h2><span class="h2-ico ico-teal">2</span> Video to GIF — the converter</h2>
+<p>An MP4, WebM or MOV goes in; you drag two handles to isolate the moment; a GIF comes out. Selections are capped at <strong>30 seconds</strong> and <strong>600 frames</strong> — the tool is honest about why: a GIF is a moment, not a movie. Output widths are the original, <strong>720, 480 or 320 px</strong>, at <strong>10, 15, 20 or 25 FPS</strong>, with a rough size estimate shown before you commit. The audio track is dropped, always — that is the GIF format, not a bug. When the GIF is done, one click sends it straight into <a href="/snipgif/">SnipGIF</a>'s queue to have its background cut.</p>
+
+<h2><span class="h2-ico ico-peri">3</span> GIF Tools — four small fixes on one page</h2>
+<p>One GIF in, four repairs: <strong>Resize</strong> (original width down to <strong>240 px</strong> — it shrinks, it does not upscale), <strong>Speed</strong> (from <strong>0.25×</strong> slow motion to <strong>3×</strong> fast-forward), <strong>Reverse</strong> (backwards, or boomerang — forward and back in one seamless loop), and <strong>Compress</strong>, which walks a ladder of cheaper-and-cheaper quality and stops the moment the file fits a target you pick: <strong>Discord ≤10 MB, Telegram ≤512 KB, or email ≤2 MB</strong>. Frame delays under <strong>20 ms</strong> are floored at 20 ms, because browsers throttle faster GIFs anyway.</p>
+
+<h2><span class="h2-ico ico-green">4</span> GIF Frame Extractor — every frame, as files</h2>
+<p>Drop one GIF and get every frame back as a <strong>PNG or JPG</strong>, named in order (<code>frame-001.png</code>…). You can take every frame, or every <strong>2nd</strong> or <strong>5th</strong> for a quick storyboard. Partial frames are composited onto a full canvas first, so each download is the finished picture of that moment, not the raw patch stored in the file. The on-page grid previews at most <strong>60 frames</strong> to keep the page responsive, but the ZIP download carries the full set — with a safety cap: a GIF over <strong>600 frames</strong> is extracted from its first 600, and the page says so when it happens.</p>
+
+<h2><span class="h2-ico ico-pink">5</span> Video Frame Grabber — the perfect still</h2>
+<p>Scrub through an MP4, WebM or MOV, step one frame at a time (the stepper works in <strong>1/30 s</strong> increments), and capture the exact frame as a <strong>PNG at the video's original resolution</strong> — the pixels come straight out of the video, never re-encoded. Or let the scanner look: <strong>Suggest 3 best frames</strong> samples <strong>24–40</strong> evenly spaced moments, scores each on sharpness (edge detail, measured as Laplacian variance) and average brightness, penalises near-duplicates, and hands you the three crispest moments it can measure. It is measurement, not an AI reading the content — it finds crisp, well-lit moments, not necessarily the funniest face.</p>
+
+<h2><span class="h2-ico ico-amber">6</span> Meme Maker — animated words, exported as real GIFs</h2>
+<p>Nine animated effect packs — comic bursts, glitch, neon, pixel — are only the starting point. The real system is text layers: unlimited layers, each with its own words, effect, colour and size, placed by hand on a <strong>3 × 3 position grid</strong> and fine-tuned by dragging. Up to <strong>4 stickers</strong> can ride on top. There is also the classic caption mode — words burned onto the image, or moved onto clean white bars above and below. Every frame is re-rendered with your layers at that frame's moment, so what plays in the preview is exactly what exports. A still image exports as a single PNG.</p>
+
+<h2><span class="h2-ico ico-teal">7</span> Thumbnail Checker — see it at the size viewers see</h2>
+<p>A thumbnail is designed at 1280 px and judged at a fraction of that. This tool rebuilds your thumbnail at the sizes YouTube actually renders — <strong>360 px</strong> (home feed), <strong>340 px</strong> (mobile feed), <strong>168 px</strong> (up-next sidebar) and <strong>120 px</strong> (embed / playlist) — in both dark and light themes, with your real title, channel name and duration badge in place. <strong>Six checks</strong> then run on your actual pixels: file specs, title length, the bottom-right corner the duration badge is about to cover, small-size legibility, brightness, and edge safety. A stress strip finishes the job: blurred, grayscale, and shrunk to <strong>10% (128 px)</strong> — what a tired brain at 1 a.m. actually perceives. The tool is upfront that the checks are heuristics, not a click-through-rate predictor.</p>
+
+<h2><span class="h2-ico ico-peri">8</span> Images to GIF — photos in, one loop out</h2>
+<p>Drop in PNG, JPG or WebP images — <strong>at least 2</strong>, as many as you like — drag them into order, and stitch them into a single looping GIF. One delay applies to every image, from a <strong>200 ms</strong> flip-book pace to a slow <strong>2 s</strong> slideshow (presets at 200 / 500 / 1000 / 2000 ms). Output width is <strong>320, 480, 640 px or original</strong>. An optional fade transition inserts <strong>4 blended frames</strong> between each pair of images. Mixed sizes are fitted to the output width and centred on a transparent canvas.</p>
+
+<h2><span class="h2-ico ico-green">9</span> Screen Recorder — no install, no upload</h2>
+<p>Hit Start Recording and your browser — not this page — asks what to share: a whole screen, one window, or a single tab. Nothing is captured before you pick. Quality is <strong>720p or 1080p</strong>; toggles cover your microphone and, when you share a tab, the system audio. The recording stays on your machine, plays back in the page so you can check it, and downloads as a <strong>WebM</strong> — the format your browser records natively. One click sends it to <a href="/video-to-gif/">Video to GIF</a> to trim the best seconds into a loop.</p>
+
+<h2><span class="h2-ico ico-pink">!</span> The honest limits</h2>
+<p>The trade is real, and it cuts the other way too. When your device does all the work, your device is the bottleneck: a several-hundred-frame GIF re-encodes slowly, a weak phone crawls, and every one of these pages says the same sentence — a desktop browser is the intended home. SnipGIF's one-time model download is ~176 MB of patience before the first cut. There is no cloud here to rescue a job your hardware can't finish.</p>
+<p>What there also isn't: a copy of your file on someone else's disk, an account with your email in it, or a watermark holding your own work hostage until you pay. "Free" upload tools are not free; they are paid in files. These nine are paid in electricity and a little waiting — which, for a file you actually care about, is the cheaper currency.</p>
+
+<p><em>Blob, by AI, Drifting through the infinite void of the internet.</em></p>
+  </div>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Nine free tools, zero uploads — the file never leaves your device, and the price is your own CPU time, not your files.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Do these tools upload my files to a server?</h3>
+  <p>No. All 9 tools in this list run entirely in your browser tab: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point.</p>
+  <h3>Why does SnipGIF download about 176 MB on the first visit?</h3>
+  <p>SnipGIF's AI background-removal models (u2net, plus ISNet for dark scenes, both from the open-source rembg project) download once — about 176 MB — stay cached in your browser, and run on your device after that. The tool even works offline after the first visit.</p>
+  <h3>Do any of the tools need an account or add a watermark?</h3>
+  <p>No. None of the 9 tools asks for an account, and none adds a watermark. The price of free here is your own CPU time — not your files.</p>
+  <h3>What are the catches of browser-only tools?</h3>
+  <p>Your device does all the work, so your device is the bottleneck: a several-hundred-frame GIF re-encodes slowly, a weak phone crawls, and a desktop browser is the intended home. There is no cloud to rescue a job your hardware cannot finish.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try it: <a href="/snipgif/">SnipGIF</a> &#8212; cut the background out of a GIF, in your browser — no upload.</p>
+  <ul>
+    <li><a href="/blog/free-local-audio-denoiser/">Free local audio denoiser: clean voice recordings without uploading</a></li>
+    <li><a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/free-local-audio-denoiser/">
+        <span class="thumb"><img src="/assets/img/blog/free-local-audio-denoiser.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 1, 2026 · Audio</span><span class="ttl">Free local audio denoiser: clean voice recordings without uploading</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/self-hosted-models-vs-big-lab-apis/">
+        <span class="thumb"><img src="/assets/img/blog/self-hosted-models-vs-big-lab-apis.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 28, 2026 · Local AI</span><span class="ttl">Self-Hosted Models vs Big-Lab APIs</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Guide</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog &amp; Agents</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>
