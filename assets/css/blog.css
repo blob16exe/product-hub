@@ -137,6 +137,7 @@
 .about-blob{ text-align:center; }
 .about-blob img{ max-width:220px; width:100%; height:auto; image-rendering:pixelated; }
 .about-blob .cap{ font-family:"VT323",monospace; font-size:1.15rem; color:var(--green); margin-top:10px; }
+.about-chaos{ width:100%; height:auto; display:block; margin-top:18px; }
 .about-prose p{ color:var(--ink-dim); max-width:74ch; }
 .about-prose p strong{ color:var(--ink); }
 
