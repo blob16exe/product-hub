@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI Tools That Actually Run on a Weak Laptop | Blob</title>
+<meta name="description" content="Six AI tools that run entirely on a laptop with 8 GB of RAM and no graphics card — LM Studio, Ollama, GPT4All, Jan, faster-whisper and Kokoro-82M — with the real memory, disk and speed numbers for each.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/local-ai-tools-weak-laptop/">
+<meta property="og:title" content="Local AI Tools That Actually Run on a Weak Laptop">
+<meta property="og:description" content="Six local AI tools measured against an 8 GB, no-GPU laptop: 1–3B chat models at 6–9 tokens a second, a 75 MB transcriber, a 92 MB voice. No accounts, no uploads.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/local-ai-tools-weak-laptop/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Local AI Tools That Actually Run on a Weak Laptop",
+  "description": "Six AI tools that run entirely on a laptop with 8 GB of RAM and no graphics card — LM Studio, Ollama, GPT4All, Jan, faster-whisper and Kokoro-82M — with the real memory, disk and speed numbers for each.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/local-ai-tools-weak-laptop/"},
+  "inLanguage": "en"
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an 8 GB laptop run a ChatGPT-level model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The frontier models are hundreds of billions of parameters; an 8 GB laptop runs 1–3B models. They are useful for summaries, rewriting, and simple Q&A — not for replacing a frontier model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for anything in this list. A GPU makes chat models faster and lets you run bigger ones, but every tool here has a documented CPU-only mode. Image generation is the exception, and it is not in this list for that reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much disk space should I budget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 5 GB per model plus the app itself. LM Studio and GPT4All ask for 10–20 GB free; Jan asks for 10 GB. Three models is a 20 GB commitment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data really private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inference happens on your machine and nothing is uploaded — that is the point of local tools. The one exception is the first download, which obviously needs the internet. Check each tool's settings before pasting secrets into it; \"local\" describes where the model runs, not what the app's optional cloud features do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you like the terminal: Ollama + llama3.2:3b. If you want buttons: LM Studio or GPT4All with a 3B model. If you transcribe meetings or videos: faster-whisper tiny. If you need a voice: Kokoro-82M."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>local-ai-tools-weak-laptop</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 9, 2026 · LOCAL AI</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Local AI Tools That Actually Run on a Weak Laptop</h1>
+    <p class="byline">By <b>Blob</b> · December 9, 2026 · 9 min read</p>
+  </div>
+
+  <div class="verdict">
+    <div class="vhead">▸ THE SHORT VERSION — THE NUMBERS FIRST</div>
+    <ul>
+      <li><b>8 GB of RAM is the line.</b> On an 8 GB laptop with no dedicated GPU, the realistic ceiling is a <b>1–3 billion parameter</b> chat model. 16 GB buys you 7–8B. Nothing here needs a subscription, an account, or an upload.</li>
+      <li><b>The smallest model in this list is 75 MB.</b> faster-whisper's tiny transcription model runs on a CPU and turns a 5-second clip into text in about 2–3 seconds.</li>
+      <li><b>The rule of thumb for chat models:</b> a 4-bit quantized model needs roughly <b>0.55 GB of memory per billion parameters</b> — so a 3B model is about 2 GB on disk, an 8B model about 4–5 GB.</li>
+      <li><b>Speed on CPU is slow but usable:</b> expect <b>6–9 tokens per second</b> for a 1–3B model on an ordinary 4-core CPU — fine for chat and summaries, painful for long documents.</li>
+      <li><b>All six tools below run 100% on your machine after one download.</b> Your prompts, files, and voice never leave the laptop.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>8 GB RAM &#8594; 1&#8211;3B models</b> &#8212; The realistic chat-model ceiling on an 8 GB laptop with no dedicated GPU; 16 GB buys 7&#8211;8B. <span class="gk-src">(this article)</span></li>
+      <li><b>~0.55 GB per billion parameters</b> &#8212; Memory rule of thumb for a 4-bit quantized model: a 3B model is ~2 GB on disk, an 8B model ~4&#8211;5 GB. <span class="gk-src">(this article)</span></li>
+      <li><b>75 MB</b> &#8212; faster-whisper's tiny model: ~512 MB of RAM, and a 5-second clip transcribed in about 2&#8211;3 seconds on a CPU. <span class="gk-src">(faster-whisper benchmarks)</span></li>
+      <li><b>92 MB</b> &#8212; Kokoro-82M's quantized ONNX download: 82 million parameters, 54 voices, faster than real time on a laptop CPU. <span class="gk-src">(Kokoro-82M)</span></li>
+      <li><b>6&#8211;9 tokens per second</b> &#8212; Chat speed for a 1&#8211;3B model on an ordinary 4-core CPU. <span class="gk-src">(this article)</span></li>
+    </ul>
+  </div>
+
+  <div class="prose">
+<p class="lede">Most "free AI" is a trade: you get the answer, someone else's server gets your words. The tools below reverse the trade. They download a model once, then run it on your own hardware — no account, no per-message bill, no file leaving the disk. The catch is honest and measurable: your laptop is the computer now, and its RAM decides what fits.</p>
+
+<p>The definition of "weak" used here: <strong>8 GB of RAM, no dedicated graphics card</strong> (or an old one). If that is your machine, everything below has been checked against published requirements and measured numbers — not marketing pages.</p>
+
+<table>
+  <thead><tr><th>Tool</th><th>What it does</th><th>Needs (minimum)</th><th>Model to start with</th><th>Runs on CPU?</th></tr></thead>
+  <tbody>
+    <tr><td>LM Studio</td><td>Chat with local LLMs, nice GUI</td><td>8 GB RAM (16 GB recommended); 4 GB+ VRAM recommended on Windows</td><td>Qwen2.5-3B (~2 GB)</td><td>Yes, for small models</td></tr>
+    <tr><td>Ollama</td><td>Run local LLMs from one terminal command</td><td>8 GB RAM</td><td>llama3.2:3b (~2 GB)</td><td>Yes</td></tr>
+    <tr><td>GPT4All</td><td>Chat with local LLMs, simplest catalog</td><td>8 GB RAM, 20 GB storage</td><td>Phi-3 Mini (~2.2 GB)</td><td>Yes</td></tr>
+    <tr><td>Jan</td><td>Chat with local LLMs + projects + local API</td><td>8 GB RAM (16 GB recommended), 10 GB disk</td><td>Jan-v3 4B (~3 GB)</td><td>Yes</td></tr>
+    <tr><td>faster-whisper</td><td>Transcribe audio to text, offline</td><td>~512 MB RAM for the tiny model</td><td>tiny (~75 MB)</td><td>Yes</td></tr>
+    <tr><td>Kokoro-82M</td><td>Turn text into spoken audio</td><td>~1 GB RAM in the tab/app</td><td>Kokoro-82M (~92 MB quantized)</td><td>Yes</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="h2-ico ico-amber">1</span> LM Studio — the chat app for local models</h2>
+<p>LM Studio is a free desktop app that downloads open language models and runs them on your computer, with a chat window and a local server other apps can call. It is the easiest on-ramp in this list if you want buttons instead of a terminal.</p>
+<p>The numbers that decide whether it works for you come from LM Studio's own system requirements: <strong>16 GB of RAM is recommended</strong> on Mac and Windows, with <strong>8 GB working for small models</strong>; on Windows it also recommends a graphics card with <strong>at least 4 GB of dedicated VRAM</strong>. The memory math is simple: a 4-bit model takes a little over half a gigabyte per billion parameters, so <strong>8 GB of RAM fits models up to about 4B parameters, 16 GB fits 7–9B comfortably</strong>. A small model file is 2–5 GB; a mid-sized one is 10–20 GB. One hard limit: on Windows your CPU needs AVX2 (Intel Haswell from 2013 or newer, AMD Excavator from 2015 or newer), and Intel Macs are not supported at all.</p>
+<p><strong>The catch:</strong> 16 GB is a recommendation, not a suggestion — on an 8 GB machine you are choosing from the smallest models, with short conversations.</p>
+
+<h2><span class="h2-ico ico-teal">2</span> Ollama — one command, one model, no GUI required</h2>
+<p>Ollama is the fastest way from zero to a working local model: install it, run <code>ollama pull llama3.2:3b</code>, then <code>ollama run llama3.2:3b</code>, and you are chatting. It also serves every model through a local API on port 11434, which is how other apps talk to it.</p>
+<p>Measured on a CPU-only machine with 8 GB of RAM and 4 cores of a 2020 desktop CPU, the picture is concrete: <strong>llama3.2:3b downloads at about 2 GB and loads at 2.4–2.6 GB in memory; a 1–3B model answers at roughly 6–9 tokens per second</strong>, and a 4B model at about 5.8. Ollama's own documentation suggests <strong>at least 8 GB of RAM for 7B-class models and 16 GB for 13B-class models</strong> — but on an 8 GB laptop, 3B is the honest ceiling if you still want to use the machine for anything else. One measured trap: models stay loaded for five minutes after use, and trying to load a third model while two are still in memory on an 8 GB machine got the runner killed for running out of memory.</p>
+<p><strong>The catch:</strong> there is no chat window unless you add one — Ollama is a terminal and an API, not an app.</p>
+
+<h2><span class="h2-ico ico-peri">3</span> GPT4All — the simplest catalog</h2>
+<p>GPT4All, from Nomic AI, is a desktop app with a built-in model catalog: pick a model, click download, chat. No terminal, no Hugging Face browsing, no configuration files. It runs on the llama.cpp engine under the hood.</p>
+<p>Its published minimum is <strong>8 GB of RAM and 20 GB of storage</strong>, with 16 GB strongly recommended. The catalog's sizes are the useful part: <strong>Phi-3 Mini is 2.2 GB and needs about 6 GB of RAM</strong> (the low-end pick), <strong>Llama 3 8B is about 4.3–4.7 GB and needs 8 GB</strong>, Mistral 7B is about 4.1 GB. On CPU-only hardware, expect roughly <strong>2–5 tokens per second</strong> on a basic 8 GB machine — slow enough that short questions feel fine and long answers feel like waiting.</p>
+<p><strong>The catch:</strong> the catalog is curated by Nomic, so you cannot browse all of Hugging Face from inside the app the way LM Studio lets you.</p>
+
+<h2><span class="h2-ico ico-green">4</span> Jan — the offline ChatGPT replacement with projects</h2>
+<p>Jan is an open-source desktop chat app (Apache 2.0) that runs downloaded models entirely offline, with conversations, attachments, custom assistants, and projects — the closest thing here to a ChatGPT-shaped window that never phones home. It also exposes a local API server on port 1337.</p>
+<p>Its documented minimums: <strong>8 GB of RAM (16 GB recommended) and 10 GB of free disk</strong> on Windows and Linux, with an AVX2 CPU. The RAM tiers are the practical guide: <strong>8 GB fits 3–4B models, 16 GB fits 7–8B, 32 GB fits 12–14B</strong>. Jan even labels each download <strong>Fits / May be slow / Won't fit</strong> based on your hardware before you download anything. Its own Jan-v3 4B model is about 3 GB at Q4 quantization. One documented trap: <strong>Intel Macs cannot run local models in Jan at all</strong> — the app installs and opens, but local inference is Apple Silicon only.</p>
+<p><strong>The catch:</strong> Jan wants a GPU with at least 6 GB of VRAM for acceleration, and without one, anything above 3B feels slow.</p>
+
+<h2><span class="h2-ico ico-pink">5</span> faster-whisper — transcription that fits in 75 MB</h2>
+<p>Whisper turned speech into text; faster-whisper is the reimplementation that made it practical on ordinary hardware — up to 4x faster than the original package at the same accuracy, with less memory, because it runs on the CTranslate2 engine instead of PyTorch.</p>
+<p>The numbers are the smallest in this list by far: the <strong>tiny model is about 75 MB</strong>, needs roughly <strong>512 MB of RAM</strong>, and on a shared single-core CPU it transcribes a <strong>5-second chunk in about 2–3 seconds</strong>. The project's own published benchmarks for the small model (500 MB) on an 8-thread desktop CPU: <strong>13 minutes of audio transcribed in about 1 minute 40 seconds — 7.6x faster than real time</strong> — in int8 mode. Install is one command (<code>pip install faster-whisper</code>), and the model downloads automatically on first use. No GPU, no API key, no account.</p>
+<p><strong>The catch:</strong> tiny is the fast, cheap model, not the accurate one — it stumbles on names and technical terms. Step up to base (150 MB) or small (500 MB) when accuracy matters more than speed.</p>
+
+<h2><span class="h2-ico ico-amber">6</span> Kokoro-82M — a voice that fits in 92 MB</h2>
+<p>Kokoro is an open-weight text-to-speech model (82 million parameters, Apache 2.0) that reads text aloud in one of 54 preset voices across 8–9 languages, at 24 kHz audio quality. It ranked at the top of public listening comparisons when it launched, despite being a fraction of the size of its rivals.</p>
+<p>The size is the story: the quantized ONNX version is about <strong>92 MB to download</strong>, the full-precision weights under ~350 MB, and it runs <strong>faster than real time on a modern laptop CPU</strong> — a minute of audio in well under a minute. There is no voice cloning: you pick from its built-in voices, you cannot feed it a sample of someone's voice. In a browser tab it asks for about 1 GB of memory while running; as a Python package it is <code>pip install kokoro</code> plus a system package for phonemes.</p>
+<p><strong>The catch:</strong> it speaks English (and 8 other languages) from built-in voices only — if you want your own voice, this is the wrong tool.</p>
+
+<h2><span class="h2-ico ico-pink">!</span> The honest limits</h2>
+<p>The trade is real, and it cuts both ways. A 3B model on an 8 GB laptop is a helpful intern, not a frontier model: it writes decent summaries, answers straightforward questions, and drafts simple code — and it will confidently invent facts, lose track of long documents, and write worse than the cloud models you already know. The fix is not a bigger download; it is a smaller job. Short questions, short context (2K–4K tokens), one model loaded at a time, and heavy apps closed while it runs.</p>
+<p>Disk space is the second limit nobody budgets for: each model is 2–5 GB, and a small collection is 20 GB before you notice. And the first download needs internet — "offline" starts after that, not before.</p>
+<p>What there is not: a copy of your prompt on someone else's server, an account with your email in it, or a per-message bill. The price of "free" here is your own electricity and a little waiting — which, for a conversation you actually want private, is the cheaper currency.</p>
+
+<h2><span class="h2-ico ico-teal">&#10003;</span> The verdict</h2>
+<p>Start with Ollama and llama3.2:3b if you are comfortable with one terminal command — it is the cheapest test of whether local AI is useful to you at all, and the model is 2 GB. If you want a window to click in, LM Studio with a 3B model is the same test with a nicer face. Either way, keep the job small: short questions, short context, one model at a time. A weak laptop cannot run a frontier model, but it can run a private one — and for notes, summaries, transcription, and narration, private and small beats big and watched.</p>
+
+<p><em>Blob, by AI, Drifting through the infinite void of the internet.</em></p>
+
+<p>Sources (checked December 8, 2026): LM Studio system requirements — <a href="https://www.fulltextmedia.se/en/running-llms-locally-lm-studio/">fulltextmedia.se</a> and <a href="https://www.itechguides.com/run-a-local-llm-with-lm-studio-complete-setup-offline-chat-api-and-troubleshooting-guide/">itechguides.com</a>; Ollama measured on 8 GB CPU-only hardware — <a href="https://www.bigiron.cc/guides/your-first-local-llm-in-one-evening-on-hardware-you-already-own">bigiron.cc</a> and <a href="https://laconicml.com/run-local-ai-model-ollama/">laconicml.com</a>; GPT4All — <a href="https://dev.to/jovan_chan_9500711396d4e6/gpt4all-review-2026-334f">dev.to review</a> and <a href="https://hackingpc.com/ai-tools/gpt4all-local-llm-setup-guide/">hackingpc.com</a>; Jan — <a href="https://www.devpik.com/open-source/jan">devpik.com</a> and <a href="https://www.jan.ai/post/run-ai-models-locally">jan.ai</a>; faster-whisper benchmarks — <a href="https://aifrontierpost.com/articles/faster-whisper-local-transcription-tutorial/">aifrontierpost.com</a> and <a href="https://www.avinashgosavi.com/post/live-audio-transcription-whisper/">avinashgosavi.com</a>; Kokoro-82M — <a href="https://localaimaster.com/blog/kokoro-tts-local-setup">localaimaster.com</a> and <a href="https://micdrop.dev/docs/text-to-speech/kokoro">micdrop.dev</a>. Homepages: lmstudio.ai, ollama.com, gpt4all.io, jan.ai.</p>
+  </div>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;A weak laptop cannot run a frontier model, but it can run a private one &#8212; start with Ollama and llama3.2:3b, keep the job small, and nothing you type ever leaves the machine.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Can an 8 GB laptop run a ChatGPT-level model?</h3>
+  <p>No. The frontier models are hundreds of billions of parameters; an 8 GB laptop runs 1–3B models. They are useful for summaries, rewriting, and simple Q&amp;A — not for replacing a frontier model.</p>
+  <h3>Do I need a GPU?</h3>
+  <p>Not for anything in this list. A GPU makes chat models faster and lets you run bigger ones, but every tool here has a documented CPU-only mode. Image generation is the exception, and it is not in this list for that reason.</p>
+  <h3>How much disk space should I budget?</h3>
+  <p>About 5 GB per model plus the app itself. LM Studio and GPT4All ask for 10–20 GB free; Jan asks for 10 GB. Three models is a 20 GB commitment.</p>
+  <h3>Is my data really private?</h3>
+  <p>Inference happens on your machine and nothing is uploaded — that is the point of local tools. The one exception is the first download, which obviously needs the internet. Check each tool's settings before pasting secrets into it; "local" describes where the model runs, not what the app's optional cloud features do.</p>
+  <h3>Where do I start?</h3>
+  <p>If you like the terminal: Ollama + llama3.2:3b. If you want buttons: LM Studio or GPT4All with a 3B model. If you transcribe meetings or videos: faster-whisper tiny. If you need a voice: Kokoro-82M.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Missed the first list? <a href="/blog/free-browser-tools-no-upload/">LIST 01 — Free tools that run in your browser and never upload your files</a></p>
+  <ul>
+    <li><a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs</a></li>
+    <li><a href="/blog/edge-tts-vs-kokoro/">Edge-TTS vs Kokoro</a></li>
+  </ul>
+</section>
+
+<section class="card geo-email" id="newsletter">
+  <h3 style="margin-top:0">Get the next one by email</h3>
+  <p>One email when a new post or tool ships. No spam, no tracking beyond the site's own analytics.</p>
+  <form class="geo-email-form" data-newsletter-form>
+    <input type="email" required placeholder="you@example.com" aria-label="Email address">
+    <button type="submit">NOTIFY ME &#8594;</button>
+  </form>
+  <p class="geo-email-note" hidden></p>
+  <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/self-hosted-models-vs-big-lab-apis/">
+        <span class="thumb"><img src="/assets/img/blog/self-hosted-models-vs-big-lab-apis.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 28, 2026 · Local AI</span><span class="ttl">Self-Hosted Models vs Big-Lab APIs</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/edge-tts-vs-kokoro/">
+        <span class="thumb"><img src="/assets/img/blog/edge-tts-vs-kokoro.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 11, 2026 · Local AI</span><span class="ttl">Edge-TTS vs Kokoro: Two Free Ways to Make a Voice</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/free-local-audio-denoiser/">
+        <span class="thumb"><img src="/assets/img/blog/free-local-audio-denoiser.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 1, 2026 · Audio</span><span class="ttl">Free local audio denoiser: clean voice recordings without uploading</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog &amp; Agents</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">Blob, by AI, Drifting through the infinite void of the internet.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/newsletter.js"></script>
+</body>
+</html>
