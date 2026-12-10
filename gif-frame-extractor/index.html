@@ -24,6 +24,54 @@
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many frames can it extract?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Up to 600 frames from one GIF. If a GIF has more, the first 600 are extracted and the page tells you the cap was hit — nothing is silently dropped."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "PNG or JPG — which should I pick?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PNG is lossless and keeps transparency, so it is the right choice for editing and overlays. JPG is smaller for photo-like frames but flattens transparency onto a background and loses a little quality."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I download just one frame?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every frame is shown as a thumbnail — click one to download it on its own, or use the download-all button to get every frame in one ZIP file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it keep the frames in order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Files are numbered in playback order, so frame 1 is the first frame of the animation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser, on your own device — the file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
@@ -145,6 +193,8 @@
 </p>
 </main>
 
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The real numbers</h3><p>Frames are decoded on your device with the same GIF parser the other tools on this site use.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Frame cap</td><td>600 frames per GIF — the page says so when the cap is hit</td></tr><tr><td class="ttl" style="width:30%">Formats</td><td>PNG (lossless, keeps transparency) or JPG</td></tr><tr><td class="ttl" style="width:30%">Download</td><td>One frame at a time, or all frames in a single ZIP</td></tr><tr><td class="ttl" style="width:30%">Naming</td><td>Numbered in playback order</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>How many frames can it extract?</h4><p>Up to 600 frames from one GIF. If a GIF has more, the first 600 are extracted and the page tells you the cap was hit — nothing is silently dropped.</p><h4>PNG or JPG — which should I pick?</h4><p>PNG is lossless and keeps transparency, so it is the right choice for editing and overlays. JPG is smaller for photo-like frames but flattens transparency onto a background and loses a little quality.</p><h4>Can I download just one frame?</h4><p>Yes. Every frame is shown as a thumbnail — click one to download it on its own, or use the download-all button to get every frame in one ZIP file.</p><h4>Does it keep the frames in order?</h4><p>Yes. Files are numbered in playback order, so frame 1 is the first frame of the animation.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

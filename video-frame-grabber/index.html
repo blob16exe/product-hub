@@ -24,6 +24,62 @@
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What resolution are the stills?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The video's own full resolution — the grabber captures the actual frame at the playhead, with no upscaling and no downscaling. A 1920 × 1080 video gives you 1920 × 1080 stills."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which video formats work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any video your browser can play — MP4 and WebM everywhere, MOV in browsers that support it. If the browser can play it, the grabber can take stills from it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get the exact frame I want?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pause on it, or step through with the playback controls: the grabber waits for the seek to finish before capturing, so the still is the frame you see, never a half-loaded blur from mid-seek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I grab several frames?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — capture as many as you like. They collect under the player, each can be downloaded on its own, or all of them together as one ZIP."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What format are the stills?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PNG — lossless, so the still is exactly the frame, pixel for pixel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser, on your own device — the file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
@@ -146,6 +202,8 @@
 </p>
 </main>
 
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The real numbers</h3><p>Stills are captured from the video element at its native frame size — nothing is resized on the way out.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Capture size</td><td>The video's native resolution (its real width × height)</td></tr><tr><td class="ttl" style="width:30%">Format</td><td>PNG, lossless</td></tr><tr><td class="ttl" style="width:30%">Accuracy</td><td>Capture waits for the seek to complete — the still matches the frame on screen</td></tr><tr><td class="ttl" style="width:30%">Download</td><td>Single stills, or every capture in one ZIP</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What resolution are the stills?</h4><p>The video's own full resolution — the grabber captures the actual frame at the playhead, with no upscaling and no downscaling. A 1920 × 1080 video gives you 1920 × 1080 stills.</p><h4>Which video formats work?</h4><p>Any video your browser can play — MP4 and WebM everywhere, MOV in browsers that support it. If the browser can play it, the grabber can take stills from it.</p><h4>How do I get the exact frame I want?</h4><p>Pause on it, or step through with the playback controls: the grabber waits for the seek to finish before capturing, so the still is the frame you see, never a half-loaded blur from mid-seek.</p><h4>Can I grab several frames?</h4><p>Yes — capture as many as you like. They collect under the player, each can be downloaded on its own, or all of them together as one ZIP.</p><h4>What format are the stills?</h4><p>PNG — lossless, so the still is exactly the frame, pixel for pixel.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

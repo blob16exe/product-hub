@@ -149,6 +149,23 @@
   </tbody>
 </table>
 
+<h2>Which chat model fits your RAM?</h2>
+<p>The tool is only half the decision — the model file is the other half. These are real models from Ollama's library, with the download size Ollama itself lists for each default tag (checked December 2026). A model loads into RAM at a little more than its file size, and your operating system and browser want their share too, so "fits" below means "fits and leaves the laptop usable".</p>
+<table>
+  <thead><tr><th>Model (Ollama tag)</th><th>Download</th><th>8 GB RAM, no GPU</th><th>16 GB RAM</th><th>Run it</th></tr></thead>
+  <tbody>
+    <tr><td>qwen2.5:0.5b</td><td>398 MB</td><td>Yes — trivially</td><td>Yes</td><td><code>ollama run qwen2.5:0.5b</code></td></tr>
+    <tr><td>qwen2.5:1.5b</td><td>986 MB</td><td>Yes</td><td>Yes</td><td><code>ollama run qwen2.5:1.5b</code></td></tr>
+    <tr><td>llama3.2:1b</td><td>1.3 GB</td><td>Yes</td><td>Yes</td><td><code>ollama run llama3.2:1b</code></td></tr>
+    <tr><td>qwen2.5:3b</td><td>1.9 GB</td><td>Yes — the sweet spot</td><td>Yes</td><td><code>ollama run qwen2.5:3b</code></td></tr>
+    <tr><td>llama3.2:3b</td><td>2.0 GB</td><td>Yes — loads at 2.4–2.6 GB in memory</td><td>Yes</td><td><code>ollama run llama3.2:3b</code></td></tr>
+    <tr><td>qwen2.5:7b</td><td>4.7 GB</td><td>Borderline — loads, but expect swapping with a browser open</td><td>Yes, comfortably</td><td><code>ollama run qwen2.5:7b</code></td></tr>
+    <tr><td>llama3.1:8b</td><td>4.9 GB</td><td>Borderline — same warning</td><td>Yes, comfortably</td><td><code>ollama run llama3.1:8b</code></td></tr>
+    <tr><td>qwen2.5:14b</td><td>9.0 GB</td><td>No</td><td>Yes</td><td><code>ollama run qwen2.5:14b</code></td></tr>
+  </tbody>
+</table>
+<p>Read the table with the rule from the top of this article: at 4-bit quantization a model needs roughly 0.55 GB per billion parameters before overhead. That is why the honest ceiling on an 8 GB machine is a 3B model — not because a 7B file refuses to load, but because everything else on the laptop still needs to breathe.</p>
+
 <h2><span class="h2-ico ico-amber">1</span> LM Studio — the chat app for local models</h2>
 <p>LM Studio is a free desktop app that downloads open language models and runs them on your computer, with a chat window and a local server other apps can call. It is the easiest on-ramp in this list if you want buttons instead of a terminal.</p>
 <p>The numbers that decide whether it works for you come from LM Studio's own system requirements: <strong>16 GB of RAM is recommended</strong> on Mac and Windows, with <strong>8 GB working for small models</strong>; on Windows it also recommends a graphics card with <strong>at least 4 GB of dedicated VRAM</strong>. The memory math is simple: a 4-bit model takes a little over half a gigabyte per billion parameters, so <strong>8 GB of RAM fits models up to about 4B parameters, 16 GB fits 7–9B comfortably</strong>. A small model file is 2–5 GB; a mid-sized one is 10–20 GB. One hard limit: on Windows your CPU needs AVX2 (Intel Haswell from 2013 or newer, AMD Excavator from 2015 or newer), and Intel Macs are not supported at all.</p>

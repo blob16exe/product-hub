@@ -24,6 +24,62 @@
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What size should a YouTube thumbnail be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "1280 × 720 pixels (16:9) and under 2 MB — that is what YouTube asks for, and it is the first thing this checker verifies, along with whether your file is wide enough to stay sharp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the checker actually check?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Five things: the file specs (size, ratio, weight), your title's length, whether anything important sits in the bottom-right corner where the duration badge lands, whether the design still reads at 120 pixels wide, and the overall brightness and contrast."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long can a video title be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "YouTube allows 100 characters. Past roughly 50, the sidebar and mobile feeds clamp the title to two lines, so the checker warns you there — front-load the hook, because the tail may never be seen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the bottom-right corner matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is where YouTube stamps the video's duration on every surface. Text or a face under it gets covered. The checker analyses that corner and warns you if it is busy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why test at 120 pixels wide?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because that is close to how small your thumbnail appears in a fast-scrolling feed. If the shapes do not read at that size, they do not read in the feed either."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser, on your own device — the file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
@@ -280,6 +336,8 @@
 </p>
 </main>
 
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The numbers it checks against</h3><p>These are YouTube's own published requirements and display behaviour, checked locally against your file.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Thumbnail size</td><td>1280 × 720, 16:9, at least 1280 px wide</td></tr><tr><td class="ttl" style="width:30%">File weight</td><td>Under 2 MB</td></tr><tr><td class="ttl" style="width:30%">Title length</td><td>100 characters maximum; truncation risk past ~50</td></tr><tr><td class="ttl" style="width:30%">Danger zone</td><td>Bottom-right corner — the duration badge sits there</td></tr><tr><td class="ttl" style="width:30%">Small-size test</td><td>Readability at 120 px wide, the scrolling-feed size</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size should a YouTube thumbnail be?</h4><p>1280 × 720 pixels (16:9) and under 2 MB — that is what YouTube asks for, and it is the first thing this checker verifies, along with whether your file is wide enough to stay sharp.</p><h4>What does the checker actually check?</h4><p>Five things: the file specs (size, ratio, weight), your title's length, whether anything important sits in the bottom-right corner where the duration badge lands, whether the design still reads at 120 pixels wide, and the overall brightness and contrast.</p><h4>How long can a video title be?</h4><p>YouTube allows 100 characters. Past roughly 50, the sidebar and mobile feeds clamp the title to two lines, so the checker warns you there — front-load the hook, because the tail may never be seen.</p><h4>Why does the bottom-right corner matter?</h4><p>That is where YouTube stamps the video's duration on every surface. Text or a face under it gets covered. The checker analyses that corner and warns you if it is busy.</p><h4>Why test at 120 pixels wide?</h4><p>Because that is close to how small your thumbnail appears in a fast-scrolling feed. If the shapes do not read at that size, they do not read in the feed either.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

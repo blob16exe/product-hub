@@ -25,6 +25,62 @@
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which networks does it preview?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "X, Facebook, LinkedIn and Slack/Discord — each card is simulated at the size and layout that network uses, so you see the crop and the truncation before you share the link."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long should the title and description be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The checker counts as you type and flags a title over about 60 characters and a description over about 160 — past those, most networks start cutting the text off in the card."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it fetch my website?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You type the title and description and upload the image yourself — nothing is fetched from your site and nothing is uploaded anywhere. That also means it works for pages that are not live yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I copy the meta tags?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The checker writes the Open Graph and Twitter Card meta tags for the text you entered, ready to paste into your page's head."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What image should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One image that still reads when cropped differently by each network — the previews show you exactly those crops, so a face or a line of text at the edge is easy to catch before it is cut."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser, on your own device — the file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
@@ -196,6 +252,8 @@
 </section>
 </main>
 
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">What it simulates</h3><p>Four link-card layouts, rendered locally from the text and image you give it.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Previews</td><td>X, Facebook, LinkedIn, Slack/Discord</td></tr><tr><td class="ttl" style="width:30%">Title guide</td><td>Warns past ~60 characters</td></tr><tr><td class="ttl" style="width:30%">Description guide</td><td>Warns past ~160 characters</td></tr><tr><td class="ttl" style="width:30%">Output</td><td>Ready-to-paste Open Graph + Twitter Card meta tags</td></tr><tr><td class="ttl" style="width:30%">Fetching</td><td>None — manual entry and image upload only</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Which networks does it preview?</h4><p>X, Facebook, LinkedIn and Slack/Discord — each card is simulated at the size and layout that network uses, so you see the crop and the truncation before you share the link.</p><h4>How long should the title and description be?</h4><p>The checker counts as you type and flags a title over about 60 characters and a description over about 160 — past those, most networks start cutting the text off in the card.</p><h4>Does it fetch my website?</h4><p>No. You type the title and description and upload the image yourself — nothing is fetched from your site and nothing is uploaded anywhere. That also means it works for pages that are not live yet.</p><h4>Can I copy the meta tags?</h4><p>Yes. The checker writes the Open Graph and Twitter Card meta tags for the text you entered, ready to paste into your page's head.</p><h4>What image should I use?</h4><p>One image that still reads when cropped differently by each network — the previews show you exactly those crops, so a face or a line of text at the edge is easy to catch before it is cut.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

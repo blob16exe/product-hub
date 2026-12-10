@@ -24,6 +24,54 @@
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What can GIF Tools do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Four things, one page: RESIZE a GIF to new dimensions, change its SPEED, REVERSE it so it plays backwards, and COMPRESS it down to a target file size. Each tool works on the GIF you drop, in your browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does compress hit a target size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick a target — Discord (≤ 20 MB), Telegram (≤ 512 KB), email (≤ 2 MB) or your own number — and the compressor works down a ladder, least harm first: colour palette cuts, then frame dropping, then scaling. Every step is encoded and measured, and the walk stops the moment a step fits — then shows you the result and its real size before you download."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does reversing keep the timing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The frames play in reverse order with their delays intact, so a reversed GIF runs for the same duration as the original."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the biggest GIF it can handle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no upload limit, because there is no upload — the practical limit is your device's memory. Very large GIFs are decoded frame by frame, so an old phone will chew through them slowly; a desktop browser is the intended home."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser, on your own device — the file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
@@ -200,6 +248,8 @@
 </p>
 </main>
 
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The real numbers</h3><p>Four tools on one GIF, all running locally — the compress targets are the platforms' real limits.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Tools</td><td>Resize · Speed · Reverse · Compress</td></tr><tr><td class="ttl" style="width:30%">Compress targets</td><td>Discord ≤ 20 MB · Telegram ≤ 512 KB · Email ≤ 2 MB · or a custom size</td></tr><tr><td class="ttl" style="width:30%">Palette</td><td>Up to 256 colours per frame — the GIF format's own maximum</td></tr><tr><td class="ttl" style="width:30%">Uploads</td><td>None — decoding and re-encoding happen on your device</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What can GIF Tools do?</h4><p>Four things, one page: RESIZE a GIF to new dimensions, change its SPEED, REVERSE it so it plays backwards, and COMPRESS it down to a target file size. Each tool works on the GIF you drop, in your browser.</p><h4>How does compress hit a target size?</h4><p>Pick a target — Discord (≤ 20 MB), Telegram (≤ 512 KB), email (≤ 2 MB) or your own number — and the compressor works down a ladder, least harm first: colour palette cuts, then frame dropping, then scaling. Every step is encoded and measured, and the walk stops the moment a step fits — then shows you the result and its real size before you download.</p><h4>Does reversing keep the timing?</h4><p>Yes. The frames play in reverse order with their delays intact, so a reversed GIF runs for the same duration as the original.</p><h4>What is the biggest GIF it can handle?</h4><p>There is no upload limit, because there is no upload — the practical limit is your device's memory. Very large GIFs are decoded frame by frame, so an old phone will chew through them slowly; a desktop browser is the intended home.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

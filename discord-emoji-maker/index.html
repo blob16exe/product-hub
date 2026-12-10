@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Emoji Maker — 128×128, Under 256 KiB, Free | Blob</title>
+<meta name="description" content="Turn a GIF or image into a Discord-ready emoji (128 × 128, under 256 KiB) or sticker (320 × 320, under 512 KiB, max 5 seconds). Checked and fixed right here, in your browser — no uploads.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/discord-emoji-maker/">
+<meta property="og:title" content="Discord Emoji Maker — 128×128, Under 256 KiB, Free | Blob">
+<meta property="og:description" content="Turn a GIF or image into a Discord-ready emoji or sticker. Checked and fixed right here, in your browser — no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/discord-emoji-maker/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<style>
+#em-fileinfo[hidden], #em-error[hidden], #em-workspace[hidden],
+#em-progress-wrap[hidden], #em-after-wrap[hidden], #em-download[hidden],
+#em-steplog[hidden], #em-verdict[hidden] { display: none; }
+.em-verdict { white-space: pre-line; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Discord Emoji Maker",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free Discord emoji and sticker maker that runs 100% in the browser: drop a GIF or image and get back an emoji at exactly 128 x 128 pixels under Discord's 256 KiB cap, or a sticker at exactly 320 x 320 under 512 KiB and 5 seconds. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What size does a Discord emoji have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "128 × 128 pixels and at most 256 KiB (262,144 bytes), in PNG, JPG, WebP or GIF format. Animated emoji are GIFs under the same cap. This maker cover-fits your file to exactly 128 × 128 and compresses until it fits, or tells you honestly if it cannot."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What size does a Discord sticker have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker enforces all three numbers, trimming a longer GIF to its first 5 seconds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did Discord reject my emoji upload?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Almost always the file size: the cap is 256 KiB, which is 262,144 bytes — not 256,000 — and Discord checks the file you hand over. Other causes: an animated emoji with no free animated slot (those need the server to have Nitro-boosted slots or the uploader's Nitro), and a name under 2 characters or with spaces."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my GIF uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Decoding, resizing and re-encoding all happen on your own device, in this page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I make an emoji from a still image?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Drop a PNG, JPG or WebP and it becomes a single-frame GIF at the preset's exact dimensions — Discord accepts GIF for both emoji and sticker slots."
+   }
+  }
+ ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<!-- Pi Network SDK -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / discord-emoji-maker</p>
+  <span class="tag">DISCORD EMOJI MAKER · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>An emoji Discord will actually accept.</h1>
+  <p class="sub">Drop a GIF or image, pick EMOJI or STICKER, and get back a file that matches Discord's spec exactly — dimensions, bytes and duration checked and fixed in one pass, in your browser. Nothing is uploaded.</p>
+</div>
+
+<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBERS THAT MATTER</span><p style="margin:12px 0 2px;font-size:1.05rem">Custom emoji: <strong>128 × 128 px, at most 256 KiB</strong> (262,144 bytes — KiB, not KB). Custom stickers: <strong>exactly 320 × 320 px, at most 512 KiB</strong>, and animated ones run <strong>at most 5 seconds</strong>. Most "emoji makers" only resize and leave you to discover the byte cap at upload time; this one compresses until the file fits and shows you the verdict.</p></div>
+
+<div id="em-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a GIF or image file here, or press Enter to browse">
+  <p class="gt-drop-big">DROP A GIF OR IMAGE HERE</p>
+  <p class="gt-drop-sub">or click to browse — one file, made Discord-legal</p>
+  <p class="gt-drop-note">Your files never leave your device.</p>
+  <input type="file" id="em-file-input" accept="image/gif,image/png,image/jpeg,image/webp,.gif,.png,.jpg,.jpeg,.webp" hidden>
+</div>
+<p id="em-fileinfo" class="gt-fileinfo" hidden></p>
+<p id="em-error" class="gt-error" role="alert" hidden></p>
+
+<div id="em-workspace" hidden>
+  <div class="gt-card">
+    <div class="gt-row" role="radiogroup" aria-label="Preset">
+      <span class="gt-field">PRESET:</span>
+      <button type="button" class="gt-chip em-preset gt-chip-on" data-preset="emoji" role="radio" aria-checked="true">EMOJI · 128×128 · ≤256 KiB</button>
+      <button type="button" class="gt-chip em-preset" data-preset="sticker" role="radio" aria-checked="false">STICKER · 320×320 · ≤512 KiB</button>
+    </div>
+    <p id="em-preset-note" class="gt-note"></p>
+    <p class="gt-note">Frames are cover-fit onto the square canvas — scaled to fill it and centre-cropped — because Discord's emoji and sticker slots are square. A wide clip loses its edges; a tall clip loses its top and bottom.</p>
+  </div>
+
+  <button type="button" id="em-apply" class="gt-apply">MAKE MY EMOJI</button>
+
+  <div id="em-progress-wrap" class="gt-progress-wrap" hidden>
+    <p id="em-progress-text" class="gt-progress-text">Working... frame 0 / 0</p>
+    <div class="gt-progress"><div id="em-progress-bar" class="gt-progress-bar"></div></div>
+  </div>
+
+  <div id="em-steplog" class="gt-steplog" hidden></div>
+  <div id="em-verdict" class="gt-steplog em-verdict" hidden></div>
+
+  <div class="gt-compare">
+    <div class="gt-panel">
+      <p id="em-before-label" class="gt-panel-label">BEFORE</p>
+      <div class="gt-stage"><img id="em-before-img" alt="Your original file"></div>
+    </div>
+    <div class="gt-panel" id="em-after-wrap" hidden>
+      <p id="em-after-label" class="gt-panel-label gt-label-after">AFTER</p>
+      <div class="gt-stage"><img id="em-after-img" alt="Your Discord-ready file"></div>
+    </div>
+  </div>
+
+  <button type="button" id="em-download" class="gt-dl" hidden>DOWNLOAD</button>
+</div>
+
+<div class="gt-crosslink">GIF TOO BIG FOR CHAT INSTEAD? <a href="/compress-gif-for-discord/">COMPRESS FOR DISCORD &#10148;</a> · NEED THE BACKGROUND GONE FIRST? <a href="/snipgif/">SNIPGIF &#10148;</a> · MAKING IT FROM A VIDEO? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Drop a GIF or image.</strong> Animated or still — nothing is uploaded, the file is decoded right here.</li>
+    <li><strong>Pick the preset.</strong> EMOJI targets exactly 128 × 128 and 256 KiB. STICKER targets exactly 320 × 320 and 512 KiB, and trims an animated GIF to its first 5 seconds, because Discord caps animated stickers there.</li>
+    <li><strong>Hit the button.</strong> The maker cover-fits every frame onto the square canvas, then walks a ladder — fewer palette colours first, then fewer frames — re-measuring after each step and stopping at the first version that fits the cap.</li>
+    <li><strong>Read the verdict.</strong> Size, dimensions and (for stickers) duration are checked against Discord's spec and printed under the result. If even the strongest step cannot fit, the page says so and hands you the smallest version it managed.</li>
+    <li><strong>Download and upload.</strong> In Discord: Server Settings → Emoji (or Stickers) → Upload. The file already matches the spec, so it goes through as-is.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="rejected">
+  <h3 style="margin-top:0">Why Discord rejects emoji uploads</h3>
+  <ul>
+    <li><strong>The byte cap is in KiB.</strong> Discord's developer documentation caps emoji at 256 KiB — 262,144 bytes. Tools that aim for "256 KB" as 256,000 bytes leave margin on the table; tools that ignore the cap entirely leave you with an error at upload time.</li>
+    <li><strong>Too many frames.</strong> A 128 × 128 GIF with 100 busy frames can blow past 256 KiB no matter the palette. Short and calm beats long and chaotic — the ladder drops frames only after cheaper steps fail.</li>
+    <li><strong>Animated slots are gated.</strong> A server gets 50 static emoji slots; animated slots are extra and tied to Nitro. A perfect file still cannot upload into a slot that does not exist.</li>
+    <li><strong>The name rules.</strong> Emoji names need at least 2 characters, letters, numbers and underscores only — no spaces. Discord enforces this separately from the file itself.</li>
+    <li><strong>Stickers are stricter about shape.</strong> A sticker must be exactly 320 × 320 — not "about" 320 — and an animated one at most 5 seconds. Close does not count.</li>
+  </ul>
+</section>
+
+<section class="card gt-story" id="discord-limits">
+  <h3 style="margin-top:0">Discord's size limits, all in one table</h3>
+  <p>Checked against Discord's File Attachments FAQ and developer documentation in December 2026.</p>
+  <table>
+    <thead><tr><th>What you are uploading</th><th>Dimensions</th><th>Max file size</th><th>Formats</th></tr></thead>
+    <tbody>
+      <tr><td>Message attachment — free account</td><td>Any</td><td>20 MB per file</td><td>Any</td></tr>
+      <tr><td>Message attachment — Nitro Basic</td><td>Any</td><td>50 MB per file</td><td>Any</td></tr>
+      <tr><td>Message attachment — Nitro</td><td>Any</td><td>Up to 1 GB per file</td><td>Any</td></tr>
+      <tr><td>Custom emoji</td><td>128 × 128</td><td>256 KiB (262,144 bytes)</td><td>PNG, JPG, WebP, GIF (animated)</td></tr>
+      <tr><td>Custom sticker</td><td>Exactly 320 × 320</td><td>512 KiB</td><td>PNG, APNG, GIF · animated max 5 seconds</td></tr>
+      <tr><td>Profile avatar / profile banner</td><td>Square / wide</td><td>10 MB</td><td>PNG, JPG, GIF (animated needs Nitro)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size does a Discord emoji have to be?</h4><p>128 × 128 pixels and at most 256 KiB (262,144 bytes), in PNG, JPG, WebP or GIF format. Animated emoji are GIFs under the same cap. This maker cover-fits your file to exactly 128 × 128 and compresses until it fits, or tells you honestly if it cannot.</p><h4>What size does a Discord sticker have to be?</h4><p>Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker enforces all three numbers, trimming a longer GIF to its first 5 seconds.</p><h4>Why did Discord reject my emoji upload?</h4><p>Almost always the file size: the cap is 256 KiB, which is 262,144 bytes — not 256,000 — and Discord checks the file you hand over. Other causes: an animated emoji with no free animated slot (those are tied to Nitro), and a name under 2 characters or with spaces.</p><h4>Is my GIF uploaded to a server?</h4><p>No. Decoding, resizing and re-encoding all happen on your own device, in this page.</p><h4>Can I make an emoji from a still image?</h4><p>Yes. Drop a PNG, JPG or WebP and it becomes a single-frame GIF at the preset's exact dimensions — Discord accepts GIF for both emoji and sticker slots.</p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/emojimaker.js"></script>
+</body>
+</html>

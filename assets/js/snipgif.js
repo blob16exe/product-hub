@@ -1880,7 +1880,7 @@ var stk = {
   shadow: true,
   effect: "wobble",    // 'none' | 'wobble' | 'shake' | 'bounce'
   intensity: 5,        // 1..10
-  preset: "telegram",  // 'telegram' | 'discord' | 'original'
+  preset: "telegram",  // 'telegram' | 'whatsapp' | 'discord' | 'original'
   cache: null, cacheKey: "",
   playing: false, playTimer: null, playIndex: 0
 };
@@ -2033,14 +2033,14 @@ function silhouetteOf(content, color) {
  * the current preset's dimensions. */
 function buildStickerBase() {
   var sw = stk.width, sh = stk.height;
-  var outMax = stk.preset === "telegram" ? 512
+  var outMax = (stk.preset === "telegram" || stk.preset === "whatsapp") ? 512
     : stk.preset === "discord" ? 320 : Math.max(sw, sh);
   var rBase = stk.outline === "thick" ? 8 : stk.outline === "thin" ? 3 : 0;
   var r = rBase ? Math.max(1, Math.round(rBase * outMax / 512)) : 0;
   var margin = r + (stk.shadow ? 20 : 6) +
     (stk.effect !== "none" ? Math.round(outMax * 0.05) : 0) + 2;
   var W, H, s;
-  if (stk.preset === "telegram") {
+  if (stk.preset === "telegram" || stk.preset === "whatsapp") {
     W = 512; H = 512;
     s = Math.min((W - 2 * margin) / sw, (H - 2 * margin) / sh);
   } else if (stk.preset === "discord") {
@@ -2049,7 +2049,7 @@ function buildStickerBase() {
     s = 1;
   }
   var cw = Math.max(1, Math.round(sw * s)), ch = Math.max(1, Math.round(sh * s));
-  if (stk.preset !== "telegram") { W = cw + 2 * margin; H = ch + 2 * margin; }
+  if (stk.preset !== "telegram" && stk.preset !== "whatsapp") { W = cw + 2 * margin; H = ch + 2 * margin; }
   var cx = Math.round((W - cw) / 2), cy = Math.round((H - ch) / 2);
   var shadowDy = Math.max(4, Math.round(10 * outMax / 512));
   var shadowBlur = Math.max(2, Math.round(6 * outMax / 512));
@@ -2174,6 +2174,7 @@ stkPlaypause.addEventListener("click", function () {
 /* ----- Sticker controls wiring ----- */
 function stkChipGroup(map, current) {
   Object.keys(map).forEach(function (k) {
+    if (!map[k]) return; // chip not present on this page
     map[k].classList.toggle("sg-chip-on", k === current);
     map[k].setAttribute("aria-checked", String(k === current));
   });
@@ -2214,8 +2215,9 @@ stkIntensityInput.addEventListener("input", function () {
   stkIntensityVal.textContent = String(stk.intensity);
   onStkControlsChanged();
 });
-var stkPresetChips = { telegram: $("stk-pre-telegram"), discord: $("stk-pre-discord"), original: $("stk-pre-original") };
+var stkPresetChips = { telegram: $("stk-pre-telegram"), whatsapp: $("stk-pre-whatsapp"), discord: $("stk-pre-discord"), original: $("stk-pre-original") };
 Object.keys(stkPresetChips).forEach(function (k) {
+  if (!stkPresetChips[k]) return; // chip not present on this page
   stkPresetChips[k].addEventListener("click", function () {
     stk.preset = k; stkChipGroup(stkPresetChips, k); onStkControlsChanged();
   });
@@ -2229,6 +2231,11 @@ function updateStkMainBtn() {
     stkDlSub.textContent = animated
       ? "512×512 WebM video sticker · Telegram caps animated stickers at 256 KB — the final size is shown after encoding."
       : "512×512 · under 512 KB · ready for the @Stickers bot.";
+  } else if (stk.preset === "whatsapp") {
+    stkDlMain.textContent = animated ? "DOWNLOAD ANIMATED (.GIF)" : "DOWNLOAD WHATSAPP STICKER (.WEBP)";
+    stkDlSub.textContent = animated
+      ? "WhatsApp animated stickers are animated WebP under 500 KB, which browsers cannot encode — the GIF keeps the motion; see the note below the tool."
+      : "512×512 WebP · under 100 KB · the size WhatsApp's sticker rules demand.";
   } else if (stk.preset === "discord") {
     stkDlMain.textContent = "DOWNLOAD DISCORD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
     stkDlSub.textContent = "Fits inside 320×320, outline and shadow baked in.";
@@ -2274,6 +2281,29 @@ stkDlMain.addEventListener("click", async function () {
           (blob.size > 512 * 1024
             ? " — still over Telegram's 512 KB limit even at the lowest quality; a simpler cutout compresses better."
             : " — under Telegram's 512 KB limit, ready for the @Stickers bot.");
+      }
+    } else if (stk.preset === "whatsapp" && !animated) {
+      stkStatus.textContent = "Encoding the WebP...";
+      var wc = document.createElement("canvas");
+      wc.width = exp.width; wc.height = exp.height;
+      wc.getContext("2d").putImageData(exp.frames[0].imageData, 0, 0);
+      var wq = 0.95;
+      var wblob2 = await canvasWebpBlob(wc, wq);
+      while (wblob2 && wblob2.size > 100 * 1024 && wq > 0.15) {
+        wq = Math.max(0.1, wq - 0.15);
+        wblob2 = await canvasWebpBlob(wc, wq);
+      }
+      if (!wblob2) throw new Error("the browser returned no image");
+      if (wblob2.type !== "image/webp") {
+        downloadBlob(wblob2, stk.baseName + "-sticker.png");
+        stkStatus.textContent = "This browser cannot encode WebP, so a PNG came out instead — " +
+          exp.width + "×" + exp.height + ", " + Math.round(wblob2.size / 1024) + " KB. WhatsApp stickers must be WebP; a recent Chrome encodes it natively.";
+      } else {
+        downloadBlob(wblob2, stk.baseName + "-sticker.webp");
+        stkStatus.textContent = "WhatsApp sticker downloaded — 512×512 WebP, " + Math.round(wblob2.size / 1024) + " KB" +
+          (wblob2.size > 100 * 1024
+            ? " — still over WhatsApp's 100 KB static-sticker limit even at the lowest quality; a simpler cutout compresses better."
+            : " — under WhatsApp's 100 KB limit, ready to add to a sticker pack.");
       }
     } else if (stk.preset === "telegram" && animated) {
       if (!(await webmConfigOk(512, 512))) {
