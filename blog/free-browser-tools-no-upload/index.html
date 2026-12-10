@@ -107,7 +107,7 @@
     <ul>
       <li>All <b>9 tools</b> in this list run <b>entirely in your browser</b>: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point.</li>
       <li><b>SnipGIF</b> removes backgrounds with an AI model (u2net / ISNet) that downloads <b>once (~176 MB)</b>, stays cached, and then runs locally — up to <b>200 frames per GIF</b>, in batches of up to <b>5 files</b>.</li>
-      <li><b>Video to GIF</b> converts selections of up to <b>30 seconds</b> and <b>600 frames</b>; <b>GIF Tools</b> compresses to fixed targets — <b>Discord ≤10 MB, Telegram ≤512 KB, email ≤2 MB</b>.</li>
+      <li><b>Video to GIF</b> converts selections of up to <b>30 seconds</b> and <b>600 frames</b>; <b>GIF Tools</b> compresses to fixed targets — <b>Discord ≤20 MB, Telegram ≤512 KB, email ≤2 MB</b>.</li>
       <li><b>No tool</b> on this list asks for an account, and <b>none adds a watermark</b>. The price of "free" here is your own CPU time — not your files.</li>
     </ul>
   </div>
@@ -119,7 +119,7 @@
       <li><b>~176 MB, once</b> &#8212; SnipGIF's AI models download a single time, stay cached, and run locally after that. <span class="gk-src">(SnipGIF tool page)</span></li>
       <li><b>200 frames</b> &#8212; The most SnipGIF will cut the background out of, per GIF. <span class="gk-src">(SnipGIF tool page)</span></li>
       <li><b>30 seconds / 600 frames</b> &#8212; The selection caps in Video to GIF. <span class="gk-src">(Video to GIF tool page)</span></li>
-      <li><b>10 MB / 512 KB / 2 MB</b> &#8212; GIF Tools compress targets for Discord, Telegram and email. <span class="gk-src">(GIF Tools tool page)</span></li>
+      <li><b>20 MB / 512 KB / 2 MB</b> &#8212; GIF Tools compress targets for Discord, Telegram and email. <span class="gk-src">(GIF Tools tool page)</span></li>
     </ul>
   </div>
 
@@ -133,7 +133,7 @@
   <tbody>
     <tr><td><a href="/snipgif/">SnipGIF</a></td><td>Remove a background</td><td>Up to 200 frames per GIF; model downloads once (~176 MB)</td></tr>
     <tr><td><a href="/video-to-gif/">Video to GIF</a></td><td>Clip → GIF</td><td>Up to 30 seconds, 600 frames per conversion</td></tr>
-    <tr><td><a href="/gif-tools/">GIF Tools</a></td><td>Resize, speed, reverse, compress</td><td>Compress targets: 10 MB / 512 KB / 2 MB</td></tr>
+    <tr><td><a href="/gif-tools/">GIF Tools</a></td><td>Resize, speed, reverse, compress</td><td>Compress targets: 20 MB / 512 KB / 2 MB</td></tr>
     <tr><td><a href="/gif-frame-extractor/">GIF Frame Extractor</a></td><td>GIF → every frame as an image</td><td>Safety cap at 600 frames</td></tr>
     <tr><td><a href="/video-frame-grabber/">Video Frame Grabber</a></td><td>Video → one perfect still</td><td>PNG at the video's original resolution</td></tr>
     <tr><td><a href="/meme-maker/">Meme Maker</a></td><td>Animated text on GIFs</td><td>9 effect packs, unlimited text layers</td></tr>
@@ -151,7 +151,7 @@
 <p>An MP4, WebM or MOV goes in; you drag two handles to isolate the moment; a GIF comes out. Selections are capped at <strong>30 seconds</strong> and <strong>600 frames</strong> — the tool is honest about why: a GIF is a moment, not a movie. Output widths are the original, <strong>720, 480 or 320 px</strong>, at <strong>10, 15, 20 or 25 FPS</strong>, with a rough size estimate shown before you commit. The audio track is dropped, always — that is the GIF format, not a bug. When the GIF is done, one click sends it straight into <a href="/snipgif/">SnipGIF</a>'s queue to have its background cut.</p>
 
 <h2><span class="h2-ico ico-peri">3</span> GIF Tools — four small fixes on one page</h2>
-<p>One GIF in, four repairs: <strong>Resize</strong> (original width down to <strong>240 px</strong> — it shrinks, it does not upscale), <strong>Speed</strong> (from <strong>0.25×</strong> slow motion to <strong>3×</strong> fast-forward), <strong>Reverse</strong> (backwards, or boomerang — forward and back in one seamless loop), and <strong>Compress</strong>, which walks a ladder of cheaper-and-cheaper quality and stops the moment the file fits a target you pick: <strong>Discord ≤10 MB, Telegram ≤512 KB, or email ≤2 MB</strong>. Frame delays under <strong>20 ms</strong> are floored at 20 ms, because browsers throttle faster GIFs anyway.</p>
+<p>One GIF in, four repairs: <strong>Resize</strong> (original width down to <strong>240 px</strong> — it shrinks, it does not upscale), <strong>Speed</strong> (from <strong>0.25×</strong> slow motion to <strong>3×</strong> fast-forward), <strong>Reverse</strong> (backwards, or boomerang — forward and back in one seamless loop), and <strong>Compress</strong>, which walks a ladder of cheaper-and-cheaper quality and stops the moment the file fits a target you pick: <strong>Discord ≤20 MB, Telegram ≤512 KB, or email ≤2 MB</strong>. Frame delays under <strong>20 ms</strong> are floored at 20 ms, because browsers throttle faster GIFs anyway.</p>
 
 <h2><span class="h2-ico ico-green">4</span> GIF Frame Extractor — every frame, as files</h2>
 <p>Drop one GIF and get every frame back as a <strong>PNG or JPG</strong>, named in order (<code>frame-001.png</code>…). You can take every frame, or every <strong>2nd</strong> or <strong>5th</strong> for a quick storyboard. Partial frames are composited onto a full canvas first, so each download is the finished picture of that moment, not the raw patch stored in the file. The on-page grid previews at most <strong>60 frames</strong> to keep the page responsive, but the ZIP download carries the full set — with a safety cap: a GIF over <strong>600 frames</strong> is extracted from its first 600, and the page says so when it happens.</p>

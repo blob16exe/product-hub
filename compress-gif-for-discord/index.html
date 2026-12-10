@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress a GIF for Discord — Get Under 10 MB, Free | Blob</title>
-<meta name="description" content="Shrink a GIF until it fits Discord's 10 MB upload limit. The compressor walks a ladder of smaller versions and keeps the first one that fits. Free, in your browser, no uploads.">
+<title>Compress a GIF for Discord — Get Under 20 MB, Free | Blob</title>
+<meta name="description" content="Shrink a GIF until it fits Discord's current upload limits: 20 MB for chat attachments on free accounts, 256 KiB for custom emoji, 512 KiB for stickers. Free, in your browser, no uploads.">
 <link rel="canonical" href="https://blob.blob16exe.workers.dev/compress-gif-for-discord/">
-<meta property="og:title" content="Compress a GIF for Discord — Get Under 10 MB, Free | Blob">
-<meta property="og:description" content="Shrink a GIF until it fits Discord's 10 MB upload limit. The compressor walks a ladder of smaller versions and keeps the first one that fits. Free, in your browser, no uploads.">
+<meta property="og:title" content="Compress a GIF for Discord — Get Under 20 MB, Free | Blob">
+<meta property="og:description" content="Shrink a GIF until it fits Discord's current upload limits: 20 MB for chat attachments on free accounts, 256 KiB for custom emoji, 512 KiB for stickers. Free, in your browser, no uploads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/compress-gif-for-discord/">
 <link rel="stylesheet" href="/assets/css/v3.css">
@@ -19,7 +19,7 @@
   "name": "GIF Tools",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (web browser)",
-  "description": "Free GIF tools that run 100% in the browser: resize a GIF, change its playback speed, reverse it or make a boomerang, and compress it under a target file size such as Discord's 10 MB or Telegram's 512 KB limit. No uploads, no watermark, no sign-up.",
+  "description": "Free GIF tools that run 100% in the browser: resize a GIF, change its playback speed, reverse it or make a boomerang, and compress it under a target file size such as Discord's 20 MB or Telegram's 512 KB limit. No uploads, no watermark, no sign-up.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
 }
@@ -37,7 +37,23 @@
    "name": "What is Discord's GIF size limit?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "10 MB for free accounts. Pick the DISCORD target in the COMPRESS tab and the tool aims under it."
+    "text": "For a file you attach to a message: 20 MB per file on a free account (Discord raised it from 10 MB in August 2026), 50 MB with Nitro Basic and up to 1 GB with Nitro. Custom emoji and stickers have their own, much smaller limits. Pick the DISCORD target in the COMPRESS tab and the tool aims under 20 MB."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What size does a Discord custom emoji have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "128 × 128 pixels and no more than 256 KiB (262,144 bytes), as a PNG, JPG, WebP or GIF file. Animated emoji are GIFs under the same 256 KiB cap. To hit it here: RESIZE to width 128, then COMPRESS with a CUSTOM target of 0.25 MB."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What size does a Discord sticker have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Exactly 320 × 320 pixels and no more than 512 KiB, as a PNG, APNG or GIF file; animated stickers can be at most 5 seconds long. To hit it here: RESIZE to width 320, then COMPRESS with a CUSTOM target of 0.5 MB, and keep the clip under 5 seconds."
    }
   },
   {
@@ -101,7 +117,7 @@
   <p class="sub">GIF Tools' COMPRESS tab — already open below — walks a ladder of smaller and smaller versions of your GIF until one fits the limit you pick. It runs in your browser; nothing is uploaded.</p>
 </div>
 
-<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Discord's free upload limit is 10 MB. The compressor tries the gentle steps first (fewer colours, a light scale-down) and only drops frames at the strongest steps — and if even those cannot reach the target, it keeps the smallest version it managed and tells you so.</p></div>
+<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Discord's free upload limit is 20 MB per file — it went up from 10 MB in August 2026, and Discord says it is still experimenting, so some accounts may see a different number. The compressor tries the gentle steps first (fewer colours, a light scale-down) and only drops frames at the strongest steps — and if even those cannot reach the target, it keeps the smallest version it managed and tells you so. Making an emoji or a sticker instead? Those limits are far smaller — see the table below the tool.</p></div>
 <div id="gt-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a GIF file here, or press Enter to browse">
   <p class="gt-drop-big">DROP A GIF HERE</p>
   <p class="gt-drop-sub">or click to browse — one GIF, four fixes</p>
@@ -173,7 +189,7 @@
     <div id="gt-panel-compress" hidden>
       <div class="gt-row" role="radiogroup" aria-label="Target size">
         <span class="gt-field">TARGET:</span>
-        <button type="button" class="gt-chip gt-ct" data-t="discord" role="radio" aria-checked="false">DISCORD ≤10 MB</button>
+        <button type="button" class="gt-chip gt-ct" data-t="discord" role="radio" aria-checked="false">DISCORD ≤20 MB</button>
         <button type="button" class="gt-chip gt-ct gt-chip-on" data-t="telegram" role="radio" aria-checked="true">TELEGRAM ≤512 KB</button>
         <button type="button" class="gt-chip gt-ct" data-t="email" role="radio" aria-checked="false">EMAIL ≤2 MB</button>
         <button type="button" class="gt-chip gt-ct" data-t="custom" role="radio" aria-checked="false">CUSTOM</button>
@@ -235,13 +251,41 @@
   </ul>
 </section>
 
+<section class="card gt-story" id="discord-limits">
+  <h3 style="margin-top:0">Discord's size limits, all in one table</h3>
+  <p>Discord does not have one size limit — it has a different one for each kind of upload. These are the current numbers, checked against Discord's File Attachments FAQ and developer documentation in December 2026.</p>
+  <table>
+    <thead><tr><th>What you are uploading</th><th>Dimensions</th><th>Max file size</th><th>Formats</th></tr></thead>
+    <tbody>
+      <tr><td>Message attachment — free account</td><td>Any</td><td>20 MB per file</td><td>Any</td></tr>
+      <tr><td>Message attachment — Nitro Basic</td><td>Any</td><td>50 MB per file</td><td>Any</td></tr>
+      <tr><td>Message attachment — Nitro</td><td>Any</td><td>Up to 1 GB per file</td><td>Any</td></tr>
+      <tr><td>Message attachment — in a boosted server</td><td>Any</td><td>50 MB (Boost Level 2) · 100 MB (Level 3), for everyone in that server</td><td>Any</td></tr>
+      <tr><td>Custom emoji</td><td>128 × 128</td><td>256 KiB (262,144 bytes)</td><td>PNG, JPG, WebP, GIF (animated)</td></tr>
+      <tr><td>Custom sticker</td><td>Exactly 320 × 320</td><td>512 KiB</td><td>PNG, APNG, GIF · animated max 5 seconds</td></tr>
+      <tr><td>Profile avatar / profile banner</td><td>Square / wide</td><td>10 MB</td><td>PNG, JPG, GIF (animated needs Nitro)</td></tr>
+    </tbody>
+  </table>
+  <p>Two traps worth knowing: Discord writes the emoji cap as <strong>256 KiB</strong> — that is 262,144 bytes, not 256,000 — and the size is checked on the file you hand over, before any compression Discord does itself. Older guides still quote 8 MB or 10 MB for free accounts; both are out of date.</p>
+  <h4>Which settings hit which limit</h4>
+  <table>
+    <thead><tr><th>Goal</th><th>Steps in this tool</th></tr></thead>
+    <tbody>
+      <tr><td>Chat attachment under 20 MB</td><td>COMPRESS tab → target DISCORD ≤20 MB</td></tr>
+      <tr><td>Custom emoji, 128 × 128 and ≤256 KiB</td><td>RESIZE → width 128 · then COMPRESS → CUSTOM 0.25 MB</td></tr>
+      <tr><td>Custom sticker, 320 × 320 and ≤512 KiB</td><td>RESIZE → width 320 · then COMPRESS → CUSTOM 0.5 MB · keep it under 5 seconds</td></tr>
+    </tbody>
+  </table>
+  <p>Or skip the two-step: the <a href="/discord-emoji-maker/">Discord Emoji Maker</a> applies the emoji and sticker presets in one pass.</p>
+</section>
+
 <p class="gt-footnotes">
   Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
   Best on desktop — phones work, just slower.
 </p>
 </main>
 
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What is Discord's GIF size limit?</h4><p>10 MB for free accounts. Pick the DISCORD target in the COMPRESS tab and the tool aims under it.</p><h4>What does the compressor actually change?</h4><p>Colour count first, then dimensions, and frame count only at the strongest steps. It always starts from your original file, so run one pass per download rather than chaining passes.</p><h4>Will the quality drop?</h4><p>A little — a GIF frame holds at most 256 colours, so heavy compression can band gradients. The ladder stops at the first step that fits, so you lose as little as possible.</p><h4>Is my GIF uploaded anywhere?</h4><p>No. The re-encoding happens on your own device, in this page.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What is Discord's GIF size limit?</h4><p>For a file you attach to a message: 20 MB per file on a free account (Discord raised it from 10 MB in August 2026), 50 MB with Nitro Basic and up to 1 GB with Nitro. Custom emoji and stickers have their own, much smaller limits. Pick the DISCORD target in the COMPRESS tab and the tool aims under 20 MB.</p><h4>What size does a Discord custom emoji have to be?</h4><p>128 × 128 pixels and no more than 256 KiB (262,144 bytes), as a PNG, JPG, WebP or GIF file. Animated emoji are GIFs under the same 256 KiB cap. To hit it here: RESIZE to width 128, then COMPRESS with a CUSTOM target of 0.25 MB.</p><h4>What size does a Discord sticker have to be?</h4><p>Exactly 320 × 320 pixels and no more than 512 KiB, as a PNG, APNG or GIF file; animated stickers can be at most 5 seconds long. To hit it here: RESIZE to width 320, then COMPRESS with a CUSTOM target of 0.5 MB, and keep the clip under 5 seconds.</p><h4>What does the compressor actually change?</h4><p>Colour count first, then dimensions, and frame count only at the strongest steps. It always starts from your original file, so run one pass per download rather than chaining passes.</p><h4>Will the quality drop?</h4><p>A little — a GIF frame holds at most 256 colours, so heavy compression can band gradients. The ladder stops at the first step that fits, so you lose as little as possible.</p><h4>Is my GIF uploaded anywhere?</h4><p>No. The re-encoding happens on your own device, in this page.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

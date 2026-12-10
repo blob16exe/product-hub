@@ -493,7 +493,7 @@ function updateReverseResult() {
 
 /* COMPRESS */
 var TARGETS = {
-  discord: { bytes: 10 * 1048576, label: "≤ 10 MB" },
+  discord: { bytes: 20 * 1048576, label: "≤ 20 MB" },
   telegram: { bytes: 512 * 1024, label: "≤ 512 KB" },
   email: { bytes: 2 * 1048576, label: "≤ 2 MB" }
 };
