@@ -31,6 +31,54 @@
 <!-- Pi Network SDK -->
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are my files uploaded to a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. SnipGIF runs the AI models (u2net / ISNet, from the open-source rembg project) entirely in your browser, on your own device. After the first visit it even works offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it really free? Are there limits?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — free, no account, no watermark, no daily limits. The only limit is your device's memory on very large files. The first run downloads the model once (~176 MB) and caches it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can it remove backgrounds from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "GIFs and animated WebP frame by frame, still images (PNG, JPG, WebP), and short videos up to 60 seconds — exported as transparent GIF, PNG, PNG sequence or alpha WebM."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big can my GIF or video be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Animations are cut at up to 200 frames (about 15 seconds; a longer GIF's frames are merged down to the cap first). Videos up to 60 seconds are sampled at up to 300 frames. You can queue up to 5 files as a batch, and frames wider than 1280 px are downscaled."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the GIF edge less clean than the PNG?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "GIF transparency is 1-bit, so fine edges like hair look cleaner in PNG or WebM exports. That's a limit of the GIF format itself, not of the tool."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body class="f2-body">
 
@@ -301,10 +349,31 @@
         <p>GIFs and animated WebP frame by frame, still images (PNG, JPG, WebP), and short videos up to 60 seconds — exported as transparent GIF, PNG, PNG sequence or alpha WebM.</p>
       </div>
       <div class="fr-faq-item">
+        <h4>How big can my GIF or video be?</h4>
+        <p>Animations are cut at up to 200 frames (about 15 seconds; a longer GIF's frames are merged down to the cap first). Videos up to 60 seconds are sampled at up to 300 frames. You can queue up to 5 files as a batch, and frames wider than 1280 px are downscaled.</p>
+      </div>
+      <div class="fr-faq-item">
         <h4>Why is the GIF edge less clean than the PNG?</h4>
         <p>GIF transparency is 1-bit, so fine edges like hair look cleaner in PNG or WebM exports. That's a limit of the GIF format itself, not of the tool.</p>
       </div>
     </div>
+  </div>
+
+  <!-- LIMITS COMPARISON -->
+  <div class="fr-txt">
+    <h2>The limits, side by side</h2>
+    <table>
+      <thead><tr><th></th><th>SnipGIF</th><th>A typical hosted remover, free tier</th></tr></thead>
+      <tbody>
+        <tr><td>Where your file is processed</td><td>In your browser, on your device</td><td>Uploaded to their server</td></tr>
+        <tr><td>Frames per GIF</td><td>Up to 200 frames</td><td>One popular hosted remover caps a free GIF at 30 frames and 10 MB (its own published limits)</td></tr>
+        <tr><td>Video input</td><td>Up to 60 seconds, sampled at up to 300 frames</td><td>Often only a few seconds on the free tier</td></tr>
+        <tr><td>Batch</td><td>Up to 5 files in one queue</td><td>Usually one file at a time</td></tr>
+        <tr><td>Watermark</td><td>None</td><td>Common on free tiers</td></tr>
+        <tr><td>Account</td><td>Not required</td><td>Usually required</td></tr>
+        <tr><td>After the first visit</td><td>Works offline — the ~176 MB model stays cached</td><td>Needs their server every time</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- RELATED -->

@@ -27,6 +27,62 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
 <meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I convert a video to a GIF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Drop an MP4, WebM or MOV into the converter, drag the two handles to the moment you want (up to 30 seconds), pick a width and frame rate, and hit CONVERT TO GIF. The GIF is encoded on your own device and offered as a download — nothing is uploaded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which video formats can I convert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "MP4, WebM and MOV — anything your browser can play. An exotic codec inside a .mov wrapper may not load; re-export it as MP4 and try again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long can the GIF be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Selections are capped at 30 seconds and 600 frames. At 20 FPS a 30-second selection is exactly 600 frames; at 25 FPS anything longer than 24 seconds goes over the frame cap, and the converter asks you to shorten the range or lower the FPS."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the GIF have sound?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The GIF format has no audio track, so the sound is dropped — that is the format, not a bug."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it add a watermark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No watermark, no sign-up, and the file is never uploaded — the conversion runs 100% in your browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my GIF file so big?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "GIF size grows with width, frame rate, duration and how much of the frame moves. Halving the width cuts far more than half the bytes. 720 px wide at 15 FPS suits chat and social posts; 480 px at 10 FPS makes light GIFs for comments."
+   }
+  }
+ ]
+}
+</script>
 <!-- Pi Network SDK -->
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
@@ -159,6 +215,31 @@
     <li>Only formats your browser can play will load. MP4 and WebM work everywhere modern; an exotic codec in a .mov wrapper may not — re-export it as MP4 and try again.</li>
     <li>Everything runs on your device, so a long selection on a slow phone will take a while. A desktop browser is the intended home.</li>
   </ul>
+  <h4>The numbers, exactly as the tool enforces them</h4>
+  <table>
+    <thead><tr><th>Setting</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td>Input formats</td><td>MP4, WebM, MOV (anything your browser can play)</td></tr>
+      <tr><td>Longest selection</td><td>30 seconds</td></tr>
+      <tr><td>Most frames per GIF</td><td>600</td></tr>
+      <tr><td>Output widths</td><td>Original, 720, 480 or 320 px</td></tr>
+      <tr><td>Frame rates</td><td>10, 15, 20 or 25 FPS</td></tr>
+      <tr><td>Colours per frame</td><td>Up to 256 — that is the GIF format's own ceiling</td></tr>
+      <tr><td>Sound</td><td>None — GIF has no audio track</td></tr>
+      <tr><td>Watermark · upload · sign-up</td><td>None · never · not required</td></tr>
+    </tbody>
+  </table>
+  <h4>Three ways to make a GIF from a video</h4>
+  <table>
+    <thead><tr><th></th><th>This converter</th><th>Desktop software</th><th>Upload-a-file websites</th></tr></thead>
+    <tbody>
+      <tr><td>Where your video goes</td><td>Nowhere — it stays on your device</td><td>Stays on your machine</td><td>Uploaded to their server</td></tr>
+      <tr><td>Install</td><td>None</td><td>Download and install first</td><td>None</td></tr>
+      <tr><td>Cost</td><td>Free</td><td>Free to paid, varies</td><td>Usually free with limits</td></tr>
+      <tr><td>Watermark</td><td>None</td><td>Usually none</td><td>Common on free tiers</td></tr>
+      <tr><td>Waiting</td><td>Encodes at your device's speed</td><td>Fast on a strong machine</td><td>Upload, queue, then download</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <p class="vg-footnotes">
@@ -166,6 +247,8 @@
   Best on desktop — phones work, just slower.
 </p>
 </main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>How do I convert a video to a GIF?</h4><p>Drop an MP4, WebM or MOV into the converter, drag the two handles to the moment you want (up to 30 seconds), pick a width and frame rate, and hit CONVERT TO GIF. The GIF is encoded on your own device and offered as a download — nothing is uploaded.</p><h4>Which video formats can I convert?</h4><p>MP4, WebM and MOV — anything your browser can play. An exotic codec inside a .mov wrapper may not load; re-export it as MP4 and try again.</p><h4>How long can the GIF be?</h4><p>Selections are capped at 30 seconds and 600 frames. At 20 FPS a 30-second selection is exactly 600 frames; at 25 FPS anything longer than 24 seconds goes over the frame cap, and the converter asks you to shorten the range or lower the FPS.</p><h4>Will the GIF have sound?</h4><p>No. The GIF format has no audio track, so the sound is dropped — that is the format, not a bug.</p><h4>Does it add a watermark?</h4><p>No watermark, no sign-up, and the file is never uploaded — the conversion runs 100% in your browser.</p><h4>Why is my GIF file so big?</h4><p>GIF size grows with width, frame rate, duration and how much of the frame moves. Halving the width cuts far more than half the bytes. 720 px wide at 15 FPS suits chat and social posts; 480 px at 10 FPS makes light GIFs for comments.</p></section>
 
 <footer class="site">
   <div class="foot-grid">

@@ -31,6 +31,54 @@
 <!-- Pi Network SDK -->
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What sizes should a favicon be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Six sizes cover a modern site: 16 × 16, 32 × 32 and 48 × 48 for browser tabs and Windows, 180 × 180 for Apple touch icons, and 192 × 192 plus 512 × 512 for Android and installable web apps. This generator produces all six PNGs plus a favicon.ico holding the 16/32/48 sizes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What size is an Apple touch icon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "180 × 180 pixels, named apple-touch-icon.png. It is what an iPhone or iPad shows when someone saves your site to their home screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a favicon.ico if I have PNGs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — browsers still request /favicon.ico by default, and the ICO is the fallback everything understands. The PNGs cover the big, sharp sizes; the ICO covers the classic tab sizes in one file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What image should I start from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A square PNG or JPG, ideally at least 512 × 512 px. Non-square images are centre-cropped to a square, and a source smaller than 512 px makes the 512 px output an upscale, which looks soft."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my image uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The resizing and the ICO packing happen on your own device, in this page."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <nav class="nav">
@@ -111,6 +159,28 @@
     <li>Non-square images are centre-cropped to a square first, so a wide logo loses its edges. Feed the tool a square image if you can.</li>
     <li>Transparency is kept in the PNGs. The ICO keeps it too, but some very old browsers render semi-transparent pixels as solid — test the 16 px icon in a real tab before you call it done.</li>
   </ul>
+  <h4>Every favicon size, and where it is used</h4>
+  <table>
+    <thead><tr><th>Size</th><th>File in the download</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>16 × 16</td><td>favicon-16x16.png · also inside favicon.ico</td><td>Browser tab — the one people actually see</td></tr>
+      <tr><td>32 × 32</td><td>favicon-32x32.png · also inside favicon.ico</td><td>Browser tab on retina displays, taskbar</td></tr>
+      <tr><td>48 × 48</td><td>favicon-48x48.png · also inside favicon.ico</td><td>Windows taskbar and shortcuts</td></tr>
+      <tr><td>180 × 180</td><td>apple-touch-icon.png</td><td>iPhone / iPad home screen (Apple touch icon)</td></tr>
+      <tr><td>192 × 192</td><td>android-chrome-192x192.png</td><td>Android home screen, web app manifest</td></tr>
+      <tr><td>512 × 512</td><td>android-chrome-512x512.png</td><td>Android splash screen, PWA install</td></tr>
+    </tbody>
+  </table>
+  <p>The ZIP holds all 6 PNGs plus one favicon.ico that packs the 16, 32 and 48 px sizes into a single file — that is the full set a modern site needs.</p>
+  <h4>ICO vs PNG vs SVG favicons</h4>
+  <table>
+    <thead><tr><th>Format</th><th>What it is</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>ICO</td><td>One file holding several sizes (here: 16/32/48); the classic favicon.ico every browser looks for</td><td>No large sizes — big icons live in the PNGs</td></tr>
+      <tr><td>PNG</td><td>One size per file, full transparency; what Apple and Android icons use</td><td>You must link each size you want used</td></tr>
+      <tr><td>SVG</td><td>A vector icon that scales to any size and can follow dark mode</td><td>Not supported everywhere as a favicon, and this tool does not generate one — ship the PNG set alongside if you use one</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <p class="gt-footnotes">
@@ -133,6 +203,8 @@
   <p class="geo-fine">No list provider is wired up yet &#8212; your address is saved in this browser only, and we&#8217;ll announce the real list when it opens.</p>
 </section>
 </main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What sizes should a favicon be?</h4><p>Six sizes cover a modern site: 16 × 16, 32 × 32 and 48 × 48 for browser tabs and Windows, 180 × 180 for Apple touch icons, and 192 × 192 plus 512 × 512 for Android and installable web apps. This generator produces all six PNGs plus a favicon.ico holding the 16/32/48 sizes.</p><h4>What size is an Apple touch icon?</h4><p>180 × 180 pixels, named apple-touch-icon.png. It is what an iPhone or iPad shows when someone saves your site to their home screen.</p><h4>Do I need a favicon.ico if I have PNGs?</h4><p>Yes — browsers still request /favicon.ico by default, and the ICO is the fallback everything understands. The PNGs cover the big, sharp sizes; the ICO covers the classic tab sizes in one file.</p><h4>What image should I start from?</h4><p>A square PNG or JPG, ideally at least 512 × 512 px. Non-square images are centre-cropped to a square, and a source smaller than 512 px makes the 512 px output an upscale, which looks soft.</p><h4>Is my image uploaded?</h4><p>No. The resizing and the ICO packing happen on your own device, in this page.</p></section>
 
 <footer class="site">
   <div class="foot-grid">

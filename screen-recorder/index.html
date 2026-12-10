@@ -30,6 +30,54 @@
 <!-- Pi Network SDK -->
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is my recording uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The capture, the mixing and the file assembly all happen in this page, on your device. The download is the first time the recording exists as a file at all."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What format is the recording?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WebM — the format your browser records natively. 1080P records at 8 Mbps and 720P at 5 Mbps, so an hour at 1080P lands near 3.6 GB. Most players and editors accept WebM; if you need a GIF instead, the page sends the clip straight to Video to GIF."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it record system audio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the browser and on what you share. In Chrome or Edge, sharing a tab can carry the tab's sound, and sharing the whole screen on Windows or ChromeOS can carry full system audio. Firefox sends no audio with a screen capture, and Safari none either. The microphone toggle works in every case — it is a separate track, mixed in by the page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which browser works best?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Desktop Chrome or Edge — they offer screen, window and tab capture plus tab audio. Firefox records video only. Safari's support is the newest and the least predictable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a time limit or a watermark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No watermark and no built-in time cap — but the recording is held in the page's memory until you download it, so very long sessions can strain the browser. Download promptly, and use a desktop app for multi-hour captures."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <nav class="nav">
@@ -155,7 +203,19 @@
     <li><strong>The recording is a WebM</strong> — that is the format your browser records natively. Most players and editors accept it; the GIF route above sidesteps it entirely.</li>
     <li><strong>Desktop Chrome or Edge work best.</strong> Other browsers may record video only, or not offer screen capture at all.</li>
     <li><strong>System audio depends on what you share</strong> — sharing a tab can carry its sound; sharing a window usually cannot. The mic toggle always works.</li>
+    <li><strong>The recording lives in this page's memory until you download it.</strong> Very long sessions make a very large file in RAM — for a multi-hour capture, a desktop app is the right tool; for demos and bug reports, this page is enough.</li>
   </ul>
+  <h4>What each browser can actually capture</h4>
+  <table>
+    <thead><tr><th>Browser</th><th>Screen capture</th><th>Sound that comes with the capture</th><th>File you get</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome (desktop)</td><td>Whole screen, window or tab</td><td>Tab audio when you share a tab; full system audio on Windows and ChromeOS when you share the whole screen</td><td>WebM</td></tr>
+      <tr><td>Edge (desktop)</td><td>Whole screen, window or tab</td><td>Same as Chrome</td><td>WebM</td></tr>
+      <tr><td>Firefox (desktop)</td><td>Whole screen or window</td><td>No audio track comes with the capture — narrate with the mic toggle instead</td><td>WebM</td></tr>
+      <tr><td>Safari (macOS)</td><td>Screen sharing in recent versions</td><td>No tab or system audio</td><td>The browser's default format — Chrome or Edge give the predictable result</td></tr>
+    </tbody>
+  </table>
+  <p>The microphone is separate from all of this: the mic toggle records your voice on its own track and mixes it in, in every browser that supports screen capture at all. Quality is a real choice too — 1080P records at 8 Mbps and 720P at 5 Mbps, so an hour at 1080P lands near 3.6 GB before you download it. Check the file size line under the player before you plan to email the result anywhere.</p>
 </section>
 
 <p class="sr-footnotes">
@@ -163,6 +223,8 @@
   Best on desktop — phones work, just slower.
 </p>
 </main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Is my recording uploaded anywhere?</h4><p>No. The capture, the mixing and the file assembly all happen in this page, on your device. The download is the first time the recording exists as a file at all.</p><h4>What format is the recording?</h4><p>WebM — the format your browser records natively. 1080P records at 8 Mbps and 720P at 5 Mbps, so an hour at 1080P lands near 3.6 GB. Most players and editors accept WebM; if you need a GIF instead, the page sends the clip straight to Video to GIF.</p><h4>Can it record system audio?</h4><p>It depends on the browser and on what you share. In Chrome or Edge, sharing a tab can carry the tab's sound, and sharing the whole screen on Windows or ChromeOS can carry full system audio. Firefox sends no audio with a screen capture, and Safari none either. The microphone toggle works in every case — it is a separate track, mixed in by the page.</p><h4>Which browser works best?</h4><p>Desktop Chrome or Edge — they offer screen, window and tab capture plus tab audio. Firefox records video only. Safari's support is the newest and the least predictable.</p><h4>Is there a time limit or a watermark?</h4><p>No watermark and no built-in time cap — but the recording is held in the page's memory until you download it, so very long sessions can strain the browser. Download promptly, and use a desktop app for multi-hour captures.</p></section>
 
 <footer class="site">
   <div class="foot-grid">
