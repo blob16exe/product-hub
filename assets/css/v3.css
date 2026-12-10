@@ -373,14 +373,3 @@ footer.site{margin-top:56px;border:var(--card-border);background:var(--panel);bo
 .geo-related ul{margin:8px 0 0;padding-left:22px}
 .geo-related li{margin:7px 0;color:var(--ink-dim)}
 .geo-related li a{color:var(--amber);text-decoration:underline}
-.geo-email{margin:34px 0 18px}
-.geo-email h3{margin:0 0 6px}
-.geo-email p{color:var(--ink-dim);font-size:.98rem;margin:0 0 12px}
-.geo-email-form{display:flex;gap:10px;flex-wrap:wrap}
-.geo-email-form input[type=email]{flex:1;min-width:220px;background:var(--bg2);border:2px solid var(--line);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:1rem;padding:10px 14px;border-radius:6px}
-.geo-email-form input[type=email]:focus{outline:none;border-color:var(--amber)}
-.geo-email-form button{font-family:"Press Start 2P",monospace;font-size:.68rem;background:var(--amber);color:var(--amber-deep);border:2px solid var(--amber);border-radius:7px;box-shadow:3px 3px 0 #000;padding:11px 15px;text-transform:uppercase}
-.geo-email-form button:hover{filter:brightness(1.07)}
-.geo-email-note{font-family:"VT323",monospace;font-size:1.15rem;color:var(--green);margin:10px 0 0}
-.geo-email-note[hidden]{display:none}
-.geo-email .geo-fine{font-size:.82rem;color:var(--ink-faint);margin:10px 0 0}
