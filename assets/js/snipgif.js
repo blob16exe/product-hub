@@ -148,7 +148,10 @@ var state = {
   threads: 1,          // WASM threads actually in use (set in getSession)
   cancelRequested: false, // set by the CANCEL button; checked between frames
   videoRes: "orig",    // 'orig' | '720' | '480' — video extraction height cap
-  videoFps: "auto"     // 'auto' | '30' | '24' | '15' | '10' — video sampling rate
+  videoFps: "auto",    // 'auto' | '30' | '24' | '15' | '10' — video sampling rate
+  brushMode: "off",    // 'off' | 'erase' | 'restore' — manual mask brush
+  brushSize: 40,       // brush diameter in image pixels
+  shownIndex: 0        // frame index currently on the preview
 };
 
 function activeItem() {
@@ -665,6 +668,7 @@ function setActive(item, show) {
     else {
       stopPlayback();
       previewWrap.hidden = true; downloadRow.hidden = true; playbackRow.hidden = true;
+      syncBrushRow();
     }
   }
   renderQueue();
@@ -682,6 +686,7 @@ function removeItem(id) {
     state.frames = []; state.outputs = []; state.fxCache = null;
     stopPlayback();
     previewWrap.hidden = true; downloadRow.hidden = true; playbackRow.hidden = true;
+    syncBrushRow();
     var next = state.queue.filter(function (it) { return it.status === "done"; })[0] ||
                state.queue.filter(function (it) { return it.status === "queued"; })[0];
     if (next) setActive(next, true);
@@ -1247,6 +1252,7 @@ async function processAll() {
         break;
       }
       item.outputs = outputs;
+      item.brush = null; // fresh AI cut: old hand paint no longer applies
       computeCum(item);
       item.status = "done";
       item.progress = 100;
@@ -1295,6 +1301,7 @@ function showResults() {
   checkWebmSupport();
   updateDownloadAll();
   updateExportDims();
+  syncBrushRow();
   startPlayback();
 }
 
@@ -1361,7 +1368,13 @@ function drawTransformed(ctx, imageData, item, idx, dims, effect, intensity) {
  * returns the raw outputs untouched. */
 function getExportFrames(item) {
   if (!item || !item.outputs || !item.outputs.length) return null;
-  if (!fxActive()) return { frames: item.outputs, width: item.width, height: item.height };
+  var base = item.outputs;
+  if (item.brush && item.brush.count) {
+    base = item.outputs.map(function (o, i) {
+      return { imageData: editedFrameImage(item, i), delayMs: o.delayMs };
+    });
+  }
+  if (!fxActive()) return { frames: base, width: item.width, height: item.height };
   var cache = state.fxCache;
   if (cache && cache.item === item && cache.effect === state.effect && cache.intensity === state.intensity) {
     return cache.result;
@@ -1370,7 +1383,7 @@ function getExportFrames(item) {
   var c = document.createElement("canvas");
   c.width = dims.w; c.height = dims.h;
   var ctx = c.getContext("2d", { willReadFrequently: true });
-  var frames = item.outputs.map(function (o, i) {
+  var frames = base.map(function (o, i) {
     drawTransformed(ctx, o.imageData, item, i, dims);
     return { imageData: ctx.getImageData(0, 0, dims.w, dims.h), delayMs: o.delayMs };
   });
@@ -1422,16 +1435,17 @@ function drawAfterFrame(idx) {
   }
   var ctx = afterCanvas.getContext("2d");
   if (!fxActive()) {
-    ctx.putImageData(item.outputs[idx].imageData, 0, 0);
+    ctx.putImageData(editedFrameImage(item, idx), 0, 0);
     return;
   }
-  drawTransformed(ctx, item.outputs[idx].imageData, item, idx, dims);
+  drawTransformed(ctx, editedFrameImage(item, idx), item, idx, dims);
 }
 
 function drawFrame(idx) {
   var item = activeItem();
   if (!item || !item.frameCount) return;
   idx = Math.min(idx, item.frameCount - 1);
+  state.shownIndex = idx;
   var src = item.frames || (item.firstFrame ? [item.firstFrame] : []);
   if (src.length) {
     beforeCanvas.getContext("2d").putImageData(src[Math.min(idx, src.length - 1)].imageData, 0, 0);
@@ -1472,6 +1486,260 @@ playpauseBtn.addEventListener("click", function () {
     startPlayback();
   }
 });
+
+
+/* ---------------- Manual mask brush ----------------
+ * The AI cut is good, not perfect: leftover background blobs and eaten
+ * edges happen. The brush lets the user paint over the AFTER preview to
+ * ERASE (alpha -> 0) or RESTORE (alpha -> the source frame's own alpha,
+ * 255 when source frames were freed for memory). Paint lives in ONE
+ * Int8 layer per queue item (0 = untouched, 1 = erase, -1 = restore),
+ * composited over the AI alpha at preview and export time — the AI
+ * outputs themselves are never mutated, so RESET is exact and every
+ * export path (PNG / GIF / WebM / ZIP / sticker hand-off) picks the
+ * edits up through getExportFrames / editedFrameImage.
+ *
+ * Scope, stated in the UI copy: stills are exact. On GIF/video the same
+ * painted layer lands on every frame in the same spot — right for
+ * static leftovers (watermarks, corner junk), wrong for a moving
+ * subject. Painting requires the sticker effect to be NONE, because the
+ * effect rotates/scales the preview and paint coordinates would lie;
+ * the effect can be switched back on afterwards and exports still carry
+ * the fix. The toolbar is built here in JS so every page sharing this
+ * engine (SnipGIF + the Discord/Telegram/WhatsApp sticker pages) gets
+ * the brush wherever the cutout preview shows. */
+
+/* BRUSH-CORE-START — pure mask math, no DOM; unit-tested in node. */
+function brushStamp(layer, w, h, cx, cy, r, val, rec) {
+  var x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(w - 1, Math.ceil(cx + r));
+  var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(h - 1, Math.ceil(cy + r));
+  var r2 = r * r;
+  for (var y = y0; y <= y1; y++) {
+    var dy = y - cy;
+    for (var x = x0; x <= x1; x++) {
+      var dx = x - cx;
+      if (dx * dx + dy * dy > r2) continue;
+      var i = y * w + x;
+      if (layer[i] === val) continue;
+      if (rec && !rec.seen.has(i)) {
+        rec.seen.add(i);
+        rec.idx.push(i);
+        rec.prev.push(layer[i]);
+      }
+      layer[i] = val;
+    }
+  }
+}
+function brushStrokeTo(layer, w, h, x0, y0, x1, y1, r, val, rec) {
+  var dist = Math.hypot(x1 - x0, y1 - y0);
+  var step = Math.max(1, r / 2);
+  var n = Math.max(1, Math.ceil(dist / step));
+  for (var s = 0; s <= n; s++) {
+    brushStamp(layer, w, h, x0 + (x1 - x0) * s / n, y0 + (y1 - y0) * s / n, r, val, rec);
+  }
+}
+/* Composite the paint layer over the AI cutout. RGB always comes from the
+ * AI output (which already carries the source RGB); only alpha changes:
+ * erase -> 0, restore -> source alpha (or 255 without a source frame). */
+function applyBrushLayer(aiData, srcData, layer, outData) {
+  for (var p = 0, i = 0; i < layer.length; i++, p += 4) {
+    outData[p] = aiData[p];
+    outData[p + 1] = aiData[p + 1];
+    outData[p + 2] = aiData[p + 2];
+    var v = layer[i];
+    outData[p + 3] = v === 1 ? 0 : v === -1 ? (srcData ? srcData[p + 3] : 255) : aiData[p + 3];
+  }
+}
+function brushUndoStroke(layer, rec) {
+  for (var k = 0; k < rec.idx.length; k++) layer[rec.idx[k]] = rec.prev[k];
+}
+/* BRUSH-CORE-END */
+
+function ensureBrush(item) {
+  if (!item.brush) {
+    item.brush = {
+      layer: new Int8Array(item.width * item.height),
+      undoStack: [], count: 0, version: 0, cache: null
+    };
+  }
+  return item.brush;
+}
+function recountBrush(item) {
+  var layer = item.brush.layer, n = 0;
+  for (var i = 0; i < layer.length; i++) if (layer[i] !== 0) n++;
+  item.brush.count = n;
+}
+function brushChanged(item) {
+  item.brush.version++;
+  item.brush.cache = null;
+  state.fxCache = null; // exports must re-bake with the new paint
+  syncBrushRow();
+}
+/* The frame as the user should see/export it: AI cutout + paint layer. */
+function editedFrameImage(item, idx) {
+  var ai = item.outputs[idx].imageData;
+  if (!item.brush || !item.brush.count) return ai;
+  var c = item.brush.cache;
+  if (c && c.idx === idx && c.version === item.brush.version) return c.imageData;
+  var out = new ImageData(item.width, item.height);
+  var src = (item.frames && item.frames[idx]) ? item.frames[idx].imageData.data : null;
+  applyBrushLayer(ai.data, src, item.brush.layer, out.data);
+  item.brush.cache = { idx: idx, version: item.brush.version, imageData: out };
+  return out;
+}
+
+/* ----- Brush toolbar (built in JS, shared by every page on this engine) ----- */
+var brushRow = document.createElement("div");
+brushRow.className = "sg-fx sg-brush";
+brushRow.hidden = true;
+brushRow.innerHTML =
+  '<div class="sg-fx-row" role="radiogroup" aria-label="Fix the cut by hand">' +
+  '<span class="sg-field">FIX THE CUT:</span>' +
+  '<button type="button" class="sg-chip" id="brush-erase" role="radio" aria-checked="false">ERASE</button>' +
+  '<button type="button" class="sg-chip" id="brush-restore" role="radio" aria-checked="false">RESTORE</button>' +
+  '<span class="sg-field">BRUSH SIZE:' +
+  '<input type="range" id="brush-size" class="sg-slider" min="4" max="160" step="2" value="40" aria-label="Brush size">' +
+  '<span id="brush-size-val" class="sg-fx-val">40</span></span>' +
+  '<button type="button" class="sg-chip" id="brush-undo" disabled>UNDO</button>' +
+  '<button type="button" class="sg-chip" id="brush-reset" disabled>RESET TO AI CUT</button>' +
+  '</div>' +
+  '<p class="sg-fx-note" id="brush-note">AI missed a spot? Pick ERASE or RESTORE and paint right on the AFTER preview. ' +
+  'ERASE deletes leftover background, RESTORE brings back what the AI ate. On a GIF or video the same paint lands on ' +
+  'every frame in the same spot — great for static junk like watermarks, the wrong tool for a moving subject. ' +
+  'Painting needs the sticker effect set to NONE; switch the effect back on after and exports still carry your fix.</p>';
+playbackRow.parentNode.insertBefore(brushRow, playbackRow.nextSibling);
+var brushEraseBtn = brushRow.querySelector("#brush-erase"),
+    brushRestoreBtn = brushRow.querySelector("#brush-restore"),
+    brushSizeInput = brushRow.querySelector("#brush-size"),
+    brushSizeVal = brushRow.querySelector("#brush-size-val"),
+    brushUndoBtn = brushRow.querySelector("#brush-undo"),
+    brushResetBtn = brushRow.querySelector("#brush-reset"),
+    brushNote = brushRow.querySelector("#brush-note");
+var brushRing = document.createElement("div");
+brushRing.className = "sg-brush-ring";
+afterBox.appendChild(brushRing);
+
+function syncBrushRow() {
+  var item = activeItem();
+  var has = !!(item && item.outputs && item.outputs.length);
+  brushRow.hidden = !has;
+  if (!has) { brushRing.style.display = "none"; return; }
+  var b = item.brush;
+  brushUndoBtn.disabled = !(b && b.undoStack.length);
+  brushResetBtn.disabled = !(b && b.count);
+}
+function setBrushMode(mode) {
+  state.brushMode = state.brushMode === mode ? "off" : mode;
+  brushEraseBtn.classList.toggle("sg-chip-on", state.brushMode === "erase");
+  brushRestoreBtn.classList.toggle("sg-chip-on", state.brushMode === "restore");
+  brushEraseBtn.setAttribute("aria-checked", String(state.brushMode === "erase"));
+  brushRestoreBtn.setAttribute("aria-checked", String(state.brushMode === "restore"));
+  afterCanvas.classList.toggle("sg-brushing", state.brushMode !== "off");
+  if (state.brushMode === "off") brushRing.style.display = "none";
+}
+brushEraseBtn.addEventListener("click", function () { setBrushMode("erase"); });
+brushRestoreBtn.addEventListener("click", function () { setBrushMode("restore"); });
+brushSizeInput.addEventListener("input", function () {
+  state.brushSize = Number(brushSizeInput.value) || 40;
+  brushSizeVal.textContent = String(state.brushSize);
+});
+brushUndoBtn.addEventListener("click", function () {
+  var item = activeItem();
+  if (!item || !item.brush || !item.brush.undoStack.length) return;
+  brushUndoStroke(item.brush.layer, item.brush.undoStack.pop());
+  recountBrush(item);
+  brushChanged(item);
+  drawAfterFrame(state.shownIndex || 0);
+});
+brushResetBtn.addEventListener("click", function () {
+  var item = activeItem();
+  if (!item || !item.brush || !item.brush.count) return;
+  var layer = item.brush.layer, rec = { idx: [], prev: [] };
+  for (var i = 0; i < layer.length; i++) {
+    if (layer[i] !== 0) { rec.idx.push(i); rec.prev.push(layer[i]); layer[i] = 0; }
+  }
+  item.brush.undoStack.push({ idx: Int32Array.from(rec.idx), prev: Int8Array.from(rec.prev) });
+  recountBrush(item);
+  brushChanged(item);
+  drawAfterFrame(state.shownIndex || 0);
+});
+
+/* ----- Painting on the AFTER preview ----- */
+var brushStroke = null; // { item, rec, lastX, lastY } while pointer is down
+function brushPos(e) {
+  var item = activeItem();
+  if (!item) return null;
+  var r = afterCanvas.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  return {
+    x: (e.clientX - r.left) * item.width / r.width,
+    y: (e.clientY - r.top) * item.height / r.height,
+    dispScale: r.width / item.width,
+    rect: r
+  };
+}
+function moveBrushRing(e) {
+  if (state.brushMode === "off") { brushRing.style.display = "none"; return; }
+  var p = brushPos(e);
+  if (!p) { brushRing.style.display = "none"; return; }
+  var box = afterBox.getBoundingClientRect();
+  var d = state.brushSize * p.dispScale;
+  brushRing.style.display = "block";
+  brushRing.style.width = d + "px";
+  brushRing.style.height = d + "px";
+  brushRing.style.left = (e.clientX - box.left) + "px";
+  brushRing.style.top = (e.clientY - box.top) + "px";
+}
+afterCanvas.addEventListener("pointermove", function (e) {
+  moveBrushRing(e);
+  if (!brushStroke) return;
+  var p = brushPos(e);
+  if (!p) return;
+  var item = brushStroke.item;
+  brushStrokeTo(item.brush.layer, item.width, item.height,
+    brushStroke.lastX, brushStroke.lastY, p.x, p.y,
+    state.brushSize / 2, state.brushMode === "erase" ? 1 : -1, brushStroke.rec);
+  brushStroke.lastX = p.x; brushStroke.lastY = p.y;
+  item.brush.cache = null;
+  drawAfterFrame(state.shownIndex || 0);
+});
+afterCanvas.addEventListener("pointerdown", function (e) {
+  if (state.brushMode === "off" || state.busy) return;
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) return;
+  if (fxActive()) {
+    brushNote.textContent = "Set the sticker effect to NONE to paint — the effect moves the preview, so paint would land in the wrong spot. Your fix still exports with the effect switched back on.";
+    return;
+  }
+  e.preventDefault();
+  if (state.playing) {
+    stopPlayback();
+    playpauseBtn.innerHTML = "&#9654; PLAY PREVIEW";
+  }
+  ensureBrush(item);
+  var p = brushPos(e);
+  if (!p) return;
+  brushStroke = { item: item, rec: { idx: [], prev: [], seen: new Set() }, lastX: p.x, lastY: p.y };
+  brushStamp(item.brush.layer, item.width, item.height, p.x, p.y,
+    state.brushSize / 2, state.brushMode === "erase" ? 1 : -1, brushStroke.rec);
+  item.brush.cache = null;
+  drawAfterFrame(state.shownIndex || 0);
+  try { afterCanvas.setPointerCapture(e.pointerId); } catch (err) { /* older engines */ }
+});
+function endBrushStroke() {
+  if (!brushStroke) return;
+  var item = brushStroke.item, rec = brushStroke.rec;
+  brushStroke = null;
+  if (!rec.idx.length) return;
+  item.brush.undoStack.push({ idx: Int32Array.from(rec.idx), prev: Int8Array.from(rec.prev) });
+  if (item.brush.undoStack.length > 30) item.brush.undoStack.shift();
+  recountBrush(item);
+  brushChanged(item);
+  drawAfterFrame(state.shownIndex || 0);
+}
+afterCanvas.addEventListener("pointerup", endBrushStroke);
+afterCanvas.addEventListener("pointercancel", endBrushStroke);
+afterCanvas.addEventListener("pointerleave", function () { brushRing.style.display = "none"; });
 
 /* ---------------- Downloads ---------------- */
 function downloadBlob(blob, filename) {
@@ -1985,8 +2253,8 @@ stkUseLastBtn.addEventListener("click", function () {
   var it = lastResultItem();
   if (!it) return;
   showError("");
-  var frames = it.outputs.map(function (o) {
-    return { imageData: o.imageData, delayMs: o.delayMs };
+  var frames = it.outputs.map(function (o, i) {
+    return { imageData: editedFrameImage(it, i), delayMs: o.delayMs };
   });
   setStickerFrames(frames, it.baseName);
   fileInfo.hidden = false;

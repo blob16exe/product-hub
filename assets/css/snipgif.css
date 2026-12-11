@@ -311,3 +311,16 @@
 .fr-rcard p{margin:0;font-size:14.5px;color:#26221a}
 .fr-rcard .fr-tag{font-family:var(--font-vt);font-size:15px;letter-spacing:.06em;background:rgba(0,0,0,.16);padding:1px 7px;color:#171208}
 @media(max-width:920px){.fr-faq,.fr-related{grid-template-columns:1fr}}
+
+/* Manual mask brush */
+.sg-brush { margin: .8rem 0 .4rem; }
+.sg-after-box { position: relative; }
+#after-canvas.sg-brushing { cursor: crosshair; touch-action: none; }
+.sg-brush-ring {
+  position: absolute; display: none; pointer-events: none;
+  border: 2px solid #2ee06f; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.7);
+}
+.sg-chip:disabled { opacity: .4; cursor: default; }
+.sg-chip:disabled:hover { color: var(--muted); }
