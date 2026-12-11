@@ -290,7 +290,7 @@
       <button type="button" class="sg-chip" id="stk-pre-discord" role="radio" aria-checked="false">DISCORD — 320×320</button>
       <button type="button" class="sg-chip" id="stk-pre-original" role="radio" aria-checked="false">ORIGINAL SIZE</button>
     </div>
-    <p class="sg-fx-note">The Telegram preset exports at exactly 512×512 — a WebP quality-tuned toward Telegram's 512 KB limit for a still sticker (and it tells you if the file still lands over), a WebM video sticker if the cutout moves — the sizes Telegram's sticker bot accepts. The Discord preset fits inside 320×320. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
+    <p class="sg-fx-note">The Telegram preset exports at exactly 512×512 — a WebP auto-compressed toward Telegram's 512 KB limit for a still sticker, a WebM video sticker auto-compressed toward the 256 KB animated cap if the cutout moves — and it reports the final size with a pass/fail verdict either way. The Discord preset fits inside 320×320 and auto-compresses toward Discord's 512 KiB sticker cap. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
   </div>
 
   <div id="stk-preview-wrap" class="sg-preview" hidden>
@@ -312,7 +312,7 @@
     <button type="button" id="stk-dl-main" class="btn btn-ghost sg-dl-main">DOWNLOAD TELEGRAM STICKER (.WEBP)</button>
     <button type="button" id="stk-dl-gif" class="btn btn-ghost">DOWNLOAD GIF</button>
     <button type="button" id="stk-dl-png" class="btn btn-ghost">DOWNLOAD PNG</button>
-    <p id="stk-dl-sub" class="sg-note">512×512 · quality-tuned for the 512 KB limit · ready for the @Stickers bot.</p>
+    <p id="stk-dl-sub" class="sg-note">512×512 WebP · auto-compressed toward the 512 KB cap · ready for the @Stickers bot.</p>
     <p id="stk-status" class="sg-note"></p>
   </div>
 </div><!-- /pane-sticker -->
@@ -410,7 +410,7 @@
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
     <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
-    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP quality-tuned toward the 512 KB limit for a still, a WebM for an animated sticker — DISCORD fits inside 320×320, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
+    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP auto-compressed toward the 512 KB limit for a still, a WebM auto-compressed toward 256 KB for an animated sticker — DISCORD fits inside 320×320 and auto-compresses toward the 512 KiB sticker cap, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
     <li><strong>Post it.</strong> In Telegram, send the exported file to the @Stickers bot and follow its prompts — check the reported file size first — if it is under the cap, the bot accepts it as-is.</li>
   </ol>
 </section>

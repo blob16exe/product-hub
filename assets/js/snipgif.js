@@ -1547,7 +1547,7 @@ async function encodeGifBlob(item, statusPrefix) {
   return encodeGifFrames(exp.frames, exp.width, exp.height, statusPrefix);
 }
 
-async function encodeGifFrames(frames, w, h, statusPrefix, statusEl) {
+async function encodeGifFrames(frames, w, h, statusPrefix, statusEl, colors) {
   var mod = await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm");
   var gif = mod.GIFEncoder();
   for (var i = 0; i < frames.length; i++) {
@@ -1558,7 +1558,7 @@ async function encodeGifFrames(frames, w, h, statusPrefix, statusEl) {
         rgba[p] = d[p]; rgba[p + 1] = d[p + 1]; rgba[p + 2] = d[p + 2]; rgba[p + 3] = 255;
       }
     }
-    var palette = mod.quantize(rgba, 256, { format: "rgba4444" });
+    var palette = mod.quantize(rgba, colors || 256, { format: "rgba4444" });
     var index = mod.applyPalette(rgba, palette, "rgba4444");
     gif.writeFrame(index, w, h, {
       palette: palette,
@@ -1666,7 +1666,7 @@ async function encodeWebmBlob(item, statusPrefix) {
   return encodeWebmFrames(exp.frames, exp.width, exp.height, statusPrefix);
 }
 
-async function encodeWebmFrames(frames, w, h, statusPrefix, statusEl) {
+async function encodeWebmFrames(frames, w, h, statusPrefix, statusEl, bitrate) {
   var muxerMod = await import("https://cdn.jsdelivr.net/npm/webm-muxer@5.1.2/build/webm-muxer.mjs");
   var muxer = new muxerMod.Muxer({
     target: new muxerMod.ArrayBufferTarget(),
@@ -1680,7 +1680,7 @@ async function encodeWebmFrames(frames, w, h, statusPrefix, statusEl) {
   encoder.configure({
     codec: "vp09.00.10.08",
     width: w, height: h,
-    alpha: "keep", bitrate: 2_000_000, framerate: 30
+    alpha: "keep", bitrate: bitrate || 2_000_000, framerate: 30
   });
   var canvas = document.createElement("canvas");
   canvas.width = w; canvas.height = h;
@@ -2223,22 +2223,306 @@ Object.keys(stkPresetChips).forEach(function (k) {
   });
 });
 
+/* ----- Size-cap compression loops -----
+ * Sticker presets have hard byte caps (Discord 512 KiB, Telegram static
+ * 512 KB / animated 256 KB, WhatsApp static 100 KB / animated 500 KB).
+ * Like the Discord Emoji Maker, exports now step down a ladder —
+ * colours/quality first, then frame rate, then dimensions — until the
+ * file fits or the ladder runs out, and the status line reports the
+ * final size with a ✓/✗ verdict either way. */
+/* SIZE-LADDER-BEGIN (pure helpers, no DOM — unit-tested in node) */
+function sgKeepEvery(frames, n) {
+  if (n <= 1) return frames;
+  var out = [];
+  for (var i = 0; i < frames.length; i += n) {
+    var d = 0;
+    for (var j = i; j < Math.min(i + n, frames.length); j++) d += frames[j].delayMs;
+    out.push({ imageData: frames[i].imageData, delayMs: d });
+  }
+  return out;
+}
+/* GIF ladder: fewer colours, then fewer frames, then smaller canvas.
+ * Scale steps come last because Discord accepts stickers smaller than
+ * 320×320, but shrinking is the most visible loss. */
+function sgGifLadder() {
+  return [
+    { colors: 256, keep: 1, scale: 1 },
+    { colors: 128, keep: 1, scale: 1 },
+    { colors: 64, keep: 1, scale: 1 },
+    { colors: 128, keep: 2, scale: 1 },
+    { colors: 64, keep: 2, scale: 1 },
+    { colors: 32, keep: 2, scale: 1 },
+    { colors: 64, keep: 4, scale: 1 },
+    { colors: 32, keep: 4, scale: 1 },
+    { colors: 64, keep: 2, scale: 0.75 },
+    { colors: 32, keep: 4, scale: 0.75 },
+    { colors: 32, keep: 4, scale: 0.5 },
+    { colors: 16, keep: 6, scale: 0.5 }
+  ];
+}
+function sgWebpQualityLadder() {
+  return [0.95, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.18, 0.12, 0.08, 0.05];
+}
+/* Animated WebP ladder: quality first, frame-skipping as it gets desperate. */
+function sgAnimatedWebpLadder() {
+  return [
+    { quality: 0.9, keep: 1 },
+    { quality: 0.75, keep: 1 },
+    { quality: 0.6, keep: 1 },
+    { quality: 0.45, keep: 2 },
+    { quality: 0.3, keep: 2 },
+    { quality: 0.2, keep: 3 },
+    { quality: 0.12, keep: 4 }
+  ];
+}
+/* WebM bitrate ladder, as fractions of the bitrate that would exactly
+ * fill the cap over the clip's duration. */
+function sgWebmBitrateLadder(capBytes, durationMs) {
+  var exact = Math.floor(capBytes * 8 * 1000 / Math.max(1, durationMs));
+  var start = Math.min(2000000, Math.floor(exact * 0.92));
+  var steps = [1, 0.7, 0.5, 0.35, 0.22];
+  var out = [];
+  for (var i = 0; i < steps.length; i++) {
+    var b = Math.max(20000, Math.floor(start * steps[i]));
+    if (!out.length || b < out[out.length - 1].bitrate) {
+      out.push({ bitrate: b, keep: i >= 3 ? 2 : 1 });
+    }
+  }
+  return out;
+}
+/* --- Animated WebP muxing ---
+ * Browsers encode still WebP via canvas but not animated WebP. The
+ * container is simple enough to assemble by hand: encode each frame as
+ * a still WebP, lift its ALPH/VP8 (or VP8L) sub-chunks out, and wrap
+ * them in ANMF frame chunks under a VP8X+ANIM header. */
+function sgParseWebpChunks(buf) {
+  var u8 = new Uint8Array(buf);
+  if (u8.length < 20) return null;
+  var riff = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+  var webp = String.fromCharCode(u8[8], u8[9], u8[10], u8[11]);
+  if (riff !== "RIFF" || webp !== "WEBP") return null;
+  var chunks = [];
+  var off = 12;
+  while (off + 8 <= u8.length) {
+    var fourcc = String.fromCharCode(u8[off], u8[off + 1], u8[off + 2], u8[off + 3]);
+    var size = u8[off + 4] | (u8[off + 5] << 8) | (u8[off + 6] << 16) | (u8[off + 7] << 24);
+    if (off + 8 + size > u8.length) return null;
+    chunks.push({ fourcc: fourcc, data: u8.subarray(off + 8, off + 8 + size) });
+    off += 8 + size + (size % 2);
+  }
+  return chunks;
+}
+/* The frame bitstream sub-chunks of a still WebP, re-serialised with
+ * headers and padding, ready to drop into an ANMF chunk. */
+function sgExtractWebpFrameData(buf) {
+  var chunks = sgParseWebpChunks(buf);
+  if (!chunks) return null;
+  var parts = [];
+  var total = 0;
+  for (var i = 0; i < chunks.length; i++) {
+    var c = chunks[i];
+    if (c.fourcc !== "ALPH" && c.fourcc !== "VP8 " && c.fourcc !== "VP8L") continue;
+    var head = new Uint8Array(8);
+    for (var k = 0; k < 4; k++) head[k] = c.fourcc.charCodeAt(k);
+    head[4] = c.data.length & 255;
+    head[5] = (c.data.length >> 8) & 255;
+    head[6] = (c.data.length >> 16) & 255;
+    head[7] = (c.data.length >> 24) & 255;
+    parts.push(head, c.data);
+    total += 8 + c.data.length;
+    if (c.data.length % 2) { parts.push(new Uint8Array(1)); total += 1; }
+  }
+  if (!parts.length) return null;
+  var out = new Uint8Array(total);
+  var off = 0;
+  parts.forEach(function (p) { out.set(p, off); off += p.length; });
+  return out;
+}
+function sgBuildAnimatedWebp(frameDatas, w, h, delaysMs) {
+  function chunk(fourcc, data) {
+    var out = new Uint8Array(8 + data.length + (data.length % 2));
+    for (var k = 0; k < 4; k++) out[k] = fourcc.charCodeAt(k);
+    out[4] = data.length & 255;
+    out[5] = (data.length >> 8) & 255;
+    out[6] = (data.length >> 16) & 255;
+    out[7] = (data.length >> 24) & 255;
+    out.set(data, 8);
+    return out;
+  }
+  function u24(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255]; }
+  var vp8x = new Uint8Array(10);
+  vp8x[0] = 0x12; /* alpha + animation flags */
+  vp8x.set(u24(w - 1), 4);
+  vp8x.set(u24(h - 1), 7);
+  var anim = new Uint8Array(6); /* transparent background, loop forever */
+  var parts = [chunk("VP8X", vp8x), chunk("ANIM", anim)];
+  var total = 12;
+  parts.forEach(function (p) { total += p.length; });
+  for (var i = 0; i < frameDatas.length; i++) {
+    var head = new Uint8Array(16);
+    head.set(u24(0), 0);            /* frame X / 2 */
+    head.set(u24(0), 3);            /* frame Y / 2 */
+    head.set(u24(w - 1), 6);
+    head.set(u24(h - 1), 9);
+    head.set(u24(Math.max(1, Math.round(delaysMs[i] || 100))), 12);
+    head[15] = 0;                   /* blend, keep canvas */
+    var body = new Uint8Array(16 + frameDatas[i].length);
+    body.set(head, 0);
+    body.set(frameDatas[i], 16);
+    var anmf = chunk("ANMF", body);
+    parts.push(anmf);
+    total += anmf.length;
+  }
+  var out = new Uint8Array(total);
+  out.set([0x52, 0x49, 0x46, 0x46], 0); /* RIFF */
+  var riffSize = total - 8;
+  out[4] = riffSize & 255;
+  out[5] = (riffSize >> 8) & 255;
+  out[6] = (riffSize >> 16) & 255;
+  out[7] = (riffSize >> 24) & 255;
+  out.set([0x57, 0x45, 0x42, 0x50], 8); /* WEBP */
+  var off = 12;
+  parts.forEach(function (p) { out.set(p, off); off += p.length; });
+  return out;
+}
+/* SIZE-LADDER-END */
+
+function sgFmtKB(bytes) {
+  return Math.round(bytes / 1024) + " KB";
+}
+function sgVerdict(blob, capBytes, capLabel, platform) {
+  return blob.size <= capBytes
+    ? "✓ " + sgFmtKB(blob.size) + " — under " + platform + "'s " + capLabel + " limit."
+    : "✗ " + sgFmtKB(blob.size) + " — still over " + platform + "'s " + capLabel +
+      " limit even at the strongest compression step; " + platform +
+      " will refuse it. A shorter, calmer or simpler cutout is the fix.";
+}
+
+function scaleStickerFrames(frames, w, h, scale) {
+  if (scale >= 1) return { frames: frames, width: w, height: h };
+  var nw = Math.max(1, Math.round(w * scale)), nh = Math.max(1, Math.round(h * scale));
+  var src = document.createElement("canvas");
+  src.width = w; src.height = h;
+  var sctx = src.getContext("2d");
+  var dst = document.createElement("canvas");
+  dst.width = nw; dst.height = nh;
+  var dctx = dst.getContext("2d", { willReadFrequently: true });
+  var out = frames.map(function (f) {
+    sctx.putImageData(f.imageData, 0, 0);
+    dctx.clearRect(0, 0, nw, nh);
+    dctx.drawImage(src, 0, 0, nw, nh);
+    return { imageData: dctx.getImageData(0, 0, nw, nh), delayMs: f.delayMs };
+  });
+  return { frames: out, width: nw, height: nh };
+}
+
+/* GIF under a byte cap: walk the ladder, keep the first fit (or the
+ * smallest attempt when nothing fits). */
+async function encodeGifCapped(exp, capBytes, statusEl) {
+  var ladder = sgGifLadder();
+  var best = null, bestStep = null, bestDims = null, attempts = 0;
+  for (var s = 0; s < ladder.length; s++) {
+    var step = ladder[s];
+    var scaled = scaleStickerFrames(exp.frames, exp.width, exp.height, step.scale);
+    var frames = sgKeepEvery(scaled.frames, step.keep);
+    attempts++;
+    var blob = await encodeGifFrames(frames, scaled.width, scaled.height,
+      "Compressing to fit — step " + (s + 1) + " (" + step.colors + " colours" +
+      (step.keep > 1 ? ", every " + step.keep + "th frame" : "") +
+      (step.scale < 1 ? ", " + scaled.width + "×" + scaled.height : "") + ")",
+      statusEl, step.colors);
+    if (!best || blob.size < best.size) { best = blob; bestStep = step; bestDims = scaled; }
+    if (blob.size <= capBytes) break;
+  }
+  return { blob: best, step: bestStep, width: bestDims.width, height: bestDims.height,
+    fits: best.size <= capBytes, attempts: attempts };
+}
+
+/* Still WebP under a byte cap: quality ladder on the canvas encoder. */
+async function encodeWebpStillCapped(canvas, capBytes) {
+  var ladder = sgWebpQualityLadder();
+  var best = null, attempts = 0;
+  for (var i = 0; i < ladder.length; i++) {
+    attempts++;
+    var blob = await canvasWebpBlob(canvas, ladder[i]);
+    if (!blob) return { blob: null, fits: false, attempts: attempts };
+    if (blob.type !== "image/webp") return { blob: blob, fits: false, attempts: attempts };
+    if (!best || blob.size < best.size) best = blob;
+    if (blob.size <= capBytes) break;
+  }
+  return { blob: best, fits: best.size <= capBytes, attempts: attempts };
+}
+
+/* Animated WebM under a byte cap: bitrate ladder, frame-skip at the end. */
+async function encodeWebmCapped(exp, capBytes, statusEl) {
+  var durationMs = exp.frames.reduce(function (t, f) { return t + f.delayMs; }, 0);
+  var ladder = sgWebmBitrateLadder(capBytes, durationMs);
+  var best = null, attempts = 0;
+  for (var i = 0; i < ladder.length; i++) {
+    attempts++;
+    var frames = sgKeepEvery(exp.frames, ladder[i].keep);
+    var blob = await encodeWebmFrames(frames, exp.width, exp.height,
+      "Compressing to fit — step " + (i + 1) + " (" + Math.round(ladder[i].bitrate / 1000) + " kbps" +
+      (ladder[i].keep > 1 ? ", every other frame" : "") + ")",
+      statusEl, ladder[i].bitrate);
+    if (!best || blob.size < best.size) best = blob;
+    if (blob.size <= capBytes) break;
+  }
+  return { blob: best, fits: best.size <= capBytes, attempts: attempts };
+}
+
+/* Animated WebP under a byte cap, muxed by hand from still encodes.
+ * Returns null when the browser cannot encode WebP at all. */
+async function encodeAnimatedWebpCapped(exp, capBytes, statusEl) {
+  var ladder = sgAnimatedWebpLadder();
+  var canvas = document.createElement("canvas");
+  canvas.width = exp.width; canvas.height = exp.height;
+  var ctx = canvas.getContext("2d");
+  var best = null, attempts = 0;
+  for (var s = 0; s < ladder.length; s++) {
+    var step = ladder[s];
+    var frames = sgKeepEvery(exp.frames, step.keep);
+    var frameDatas = [], delays = [];
+    attempts++;
+    for (var i = 0; i < frames.length; i++) {
+      ctx.clearRect(0, 0, exp.width, exp.height);
+      ctx.putImageData(frames[i].imageData, 0, 0);
+      var still = await canvasWebpBlob(canvas, step.quality);
+      if (!still || still.type !== "image/webp") return null;
+      var data = sgExtractWebpFrameData(await still.arrayBuffer());
+      if (!data) return null;
+      frameDatas.push(data);
+      delays.push(frames[i].delayMs);
+      if (i % 6 === 5) {
+        statusEl.textContent = "Compressing to fit — step " + (s + 1) + ", frame " +
+          (i + 1) + " / " + frames.length;
+        await yieldToUI();
+      }
+    }
+    var bytes = sgBuildAnimatedWebp(frameDatas, exp.width, exp.height, delays);
+    var blob = new Blob([bytes], { type: "image/webp" });
+    if (!best || blob.size < best.size) best = blob;
+    if (blob.size <= capBytes) break;
+  }
+  return { blob: best, fits: best.size <= capBytes, attempts: attempts };
+}
+
 /* ----- Sticker exports ----- */
 function updateStkMainBtn() {
   var animated = stk.frameCount > 1;
   if (stk.preset === "telegram") {
     stkDlMain.textContent = animated ? "DOWNLOAD TELEGRAM STICKER (.WEBM)" : "DOWNLOAD TELEGRAM STICKER (.WEBP)";
     stkDlSub.textContent = animated
-      ? "512×512 WebM video sticker · Telegram caps animated stickers at 256 KB — the final size is shown after encoding."
-      : "512×512 · quality-tuned for the 512 KB limit · ready for the @Stickers bot.";
+      ? "512×512 WebM video sticker · auto-compressed toward Telegram's 256 KB cap, final size reported."
+      : "512×512 WebP · auto-compressed toward the 512 KB cap · ready for the @Stickers bot.";
   } else if (stk.preset === "whatsapp") {
-    stkDlMain.textContent = animated ? "DOWNLOAD ANIMATED (.GIF)" : "DOWNLOAD WHATSAPP STICKER (.WEBP)";
+    stkDlMain.textContent = animated ? "DOWNLOAD WHATSAPP STICKER (.WEBP)" : "DOWNLOAD WHATSAPP STICKER (.WEBP)";
     stkDlSub.textContent = animated
-      ? "WhatsApp animated stickers are animated WebP under 500 KB, which browsers cannot encode — the GIF keeps the motion; see the note below the tool."
-      : "512×512 WebP · quality-tuned toward the 100 KB cap · final size shown after encoding.";
+      ? "512×512 animated WebP · auto-compressed toward WhatsApp's 500 KB animated cap, final size reported."
+      : "512×512 WebP · auto-compressed toward the 100 KB cap · final size reported.";
   } else if (stk.preset === "discord") {
     stkDlMain.textContent = "DOWNLOAD DISCORD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
-    stkDlSub.textContent = "Fits inside 320×320, outline and shadow baked in.";
+    stkDlSub.textContent = "Inside 320×320, auto-compressed toward Discord's 512 KiB sticker cap, final size reported.";
   } else {
     stkDlMain.textContent = "DOWNLOAD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
     stkDlSub.textContent = "Original size, outline and shadow baked in.";
@@ -2264,46 +2548,36 @@ stkDlMain.addEventListener("click", async function () {
       var c = document.createElement("canvas");
       c.width = exp.width; c.height = exp.height;
       c.getContext("2d").putImageData(exp.frames[0].imageData, 0, 0);
-      var q = 0.95;
-      var blob = await canvasWebpBlob(c, q);
-      while (blob && blob.size > 512 * 1024 && q > 0.15) {
-        q = Math.max(0.1, q - 0.15);
-        blob = await canvasWebpBlob(c, q);
-      }
+      var tres = await encodeWebpStillCapped(c, 512 * 1024);
+      var blob = tres.blob;
       if (!blob) throw new Error("the browser returned no image");
       if (blob.type !== "image/webp") {
         downloadBlob(blob, stk.baseName + "-sticker.png");
         stkStatus.textContent = "This browser cannot encode WebP, so a PNG came out instead — " +
-          exp.width + "×" + exp.height + ", " + Math.round(blob.size / 1024) + " KB. Telegram's sticker bot needs WebP; a recent Chrome encodes it natively.";
+          exp.width + "×" + exp.height + ", " + sgFmtKB(blob.size) + ". Telegram's sticker bot needs WebP; a recent Chrome encodes it natively.";
       } else {
         downloadBlob(blob, stk.baseName + "-sticker.webp");
-        stkStatus.textContent = "Telegram sticker downloaded — 512×512 WebP, " + Math.round(blob.size / 1024) + " KB" +
-          (blob.size > 512 * 1024
-            ? " — still over Telegram's 512 KB limit even at the lowest quality; a simpler cutout compresses better."
-            : " — under Telegram's 512 KB limit, ready for the @Stickers bot.");
+        stkStatus.textContent = "Telegram sticker downloaded — 512×512 WebP. " +
+          sgVerdict(blob, 512 * 1024, "512 KB", "Telegram") +
+          (tres.fits ? " Ready for the @Stickers bot." : "");
       }
     } else if (stk.preset === "whatsapp" && !animated) {
       stkStatus.textContent = "Encoding the WebP...";
       var wc = document.createElement("canvas");
       wc.width = exp.width; wc.height = exp.height;
       wc.getContext("2d").putImageData(exp.frames[0].imageData, 0, 0);
-      var wq = 0.95;
-      var wblob2 = await canvasWebpBlob(wc, wq);
-      while (wblob2 && wblob2.size > 100 * 1024 && wq > 0.15) {
-        wq = Math.max(0.1, wq - 0.15);
-        wblob2 = await canvasWebpBlob(wc, wq);
-      }
+      var wres = await encodeWebpStillCapped(wc, 100 * 1024);
+      var wblob2 = wres.blob;
       if (!wblob2) throw new Error("the browser returned no image");
       if (wblob2.type !== "image/webp") {
         downloadBlob(wblob2, stk.baseName + "-sticker.png");
         stkStatus.textContent = "This browser cannot encode WebP, so a PNG came out instead — " +
-          exp.width + "×" + exp.height + ", " + Math.round(wblob2.size / 1024) + " KB. WhatsApp stickers must be WebP; a recent Chrome encodes it natively.";
+          exp.width + "×" + exp.height + ", " + sgFmtKB(wblob2.size) + ". WhatsApp stickers must be WebP; a recent Chrome encodes it natively.";
       } else {
         downloadBlob(wblob2, stk.baseName + "-sticker.webp");
-        stkStatus.textContent = "WhatsApp sticker downloaded — 512×512 WebP, " + Math.round(wblob2.size / 1024) + " KB" +
-          (wblob2.size > 100 * 1024
-            ? " — still over WhatsApp's 100 KB static-sticker limit even at the lowest quality; a simpler cutout compresses better."
-            : " — under WhatsApp's 100 KB limit, ready to add to a sticker pack.");
+        stkStatus.textContent = "WhatsApp sticker downloaded — 512×512 WebP. " +
+          sgVerdict(wblob2, 100 * 1024, "100 KB", "WhatsApp") +
+          (wres.fits ? " Ready to add to a sticker pack." : "");
       }
     } else if (stk.preset === "telegram" && animated) {
       if (!(await webmConfigOk(512, 512))) {
@@ -2312,12 +2586,46 @@ stkDlMain.addEventListener("click", async function () {
         return;
       }
       stkStatus.textContent = "Encoding the WebM...";
-      var wblob = await encodeWebmFrames(exp.frames, 512, 512, "Encoding the WebM...", stkStatus);
-      downloadBlob(wblob, stk.baseName + "-sticker.webm");
-      stkStatus.textContent = "Telegram video sticker downloaded — 512×512 WebM, " + Math.round(wblob.size / 1024) + " KB" +
-        (wblob.size > 256 * 1024
-          ? " — over Telegram's 256 KB animated-sticker limit. Fewer frames or a smaller subject usually gets it under."
-          : " — under Telegram's 256 KB animated-sticker limit, ready for the @Stickers bot.");
+      var wmres = await encodeWebmCapped(exp, 256 * 1024, stkStatus);
+      downloadBlob(wmres.blob, stk.baseName + "-sticker.webm");
+      stkStatus.textContent = "Telegram video sticker downloaded — 512×512 WebM. " +
+        sgVerdict(wmres.blob, 256 * 1024, "256 KB", "Telegram") +
+        (wmres.fits ? " Ready for the @Stickers bot." : "");
+    } else if (stk.preset === "whatsapp" && animated) {
+      stkStatus.textContent = "Encoding the animated WebP...";
+      var awres = await encodeAnimatedWebpCapped(exp, 500 * 1024, stkStatus);
+      if (!awres) {
+        stkStatus.textContent = "This browser cannot encode WebP, so the animated WhatsApp sticker cannot be built here — encoding a GIF instead, which keeps the motion.";
+        var fgblob = await encodeGifFrames(exp.frames, exp.width, exp.height, "Encoding the GIF...", stkStatus);
+        downloadBlob(fgblob, stk.baseName + "-sticker.gif");
+        stkStatus.textContent = "GIF downloaded — " + exp.width + "×" + exp.height + ", " +
+          sgFmtKB(fgblob.size) + ". WhatsApp animated stickers must be WebP; a recent Chrome encodes it natively.";
+      } else {
+        downloadBlob(awres.blob, stk.baseName + "-sticker.webp");
+        stkStatus.textContent = "WhatsApp animated sticker downloaded — 512×512 animated WebP. " +
+          sgVerdict(awres.blob, 500 * 1024, "500 KB", "WhatsApp") +
+          (awres.fits ? " Ready to add to a sticker pack." : "");
+      }
+    } else if (stk.preset === "discord" && animated) {
+      stkStatus.textContent = "Encoding the GIF...";
+      var dres = await encodeGifCapped(exp, 512 * 1024, stkStatus);
+      downloadBlob(dres.blob, stk.baseName + "-sticker.gif");
+      stkStatus.textContent = "Discord sticker downloaded — " + dres.width + "×" + dres.height + " GIF. " +
+        sgVerdict(dres.blob, 512 * 1024, "512 KiB", "Discord");
+    } else if (stk.preset === "discord" && !animated) {
+      stkStatus.textContent = "Building the PNG...";
+      var pscales = [1, 0.875, 0.75, 0.625, 0.5];
+      var pbest = null, pdims = null;
+      for (var pi = 0; pi < pscales.length; pi++) {
+        var pscaled = scaleStickerFrames(exp.frames, exp.width, exp.height, pscales[pi]);
+        var ppblob = await frameToPngBlob(pscaled.frames[0].imageData);
+        if (!ppblob) throw new Error("the browser returned no image");
+        if (!pbest || ppblob.size < pbest.size) { pbest = ppblob; pdims = pscaled; }
+        if (ppblob.size <= 512 * 1024) break;
+      }
+      downloadBlob(pbest, stk.baseName + "-sticker.png");
+      stkStatus.textContent = "Discord sticker downloaded — " + pdims.width + "×" + pdims.height + " PNG. " +
+        sgVerdict(pbest, 512 * 1024, "512 KiB", "Discord");
     } else if (animated) {
       stkStatus.textContent = "Encoding the GIF...";
       var gblob = await encodeGifFrames(exp.frames, exp.width, exp.height, "Encoding the GIF...", stkStatus);
@@ -2342,6 +2650,14 @@ stkDlGif.addEventListener("click", async function () {
   stkSetBusy(true);
   stkStatus.textContent = "Encoding the GIF...";
   try {
+    if (stk.preset === "discord") {
+      var dres2 = await encodeGifCapped(exp, 512 * 1024, stkStatus);
+      downloadBlob(dres2.blob, stk.baseName + "-sticker.gif");
+      stkStatus.textContent = "GIF downloaded — " + dres2.width + "×" + dres2.height + ". " +
+        sgVerdict(dres2.blob, 512 * 1024, "512 KiB", "Discord");
+      stkSetBusy(false);
+      return;
+    }
     var blob = await encodeGifFrames(exp.frames, exp.width, exp.height, "Encoding the GIF...", stkStatus);
     downloadBlob(blob, stk.baseName + "-sticker.gif");
     stkStatus.textContent = "GIF downloaded — " + exp.width + "×" + exp.height + ", " +

@@ -38,7 +38,7 @@
    "name": "What size must a Telegram sticker be?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "512 \u00d7 512 pixels. A static sticker is a WebP under 512 KB; an animated sticker is a WebM (VP9). The TELEGRAM preset in the sticker tab exports exactly that size and lowers quality toward the 512 KB cap; if a busy cutout still lands over, the tool says so."
+    "text": "512 \u00d7 512 pixels. A static sticker is a WebP under 512 KB; an animated sticker is a WebM (VP9). The TELEGRAM preset in the sticker tab exports exactly that size and auto-compresses \u2014 quality for stills, bitrate and frame rate for animated \u2014 toward the 512 KB / 256 KB caps, reporting the final size with a pass/fail verdict."
    }
   },
   {
@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Telegram wants static stickers as 512 × 512 WebP under 512 KB, and animated stickers as WebM. SnipGIF's Telegram preset exports exactly that size and tunes quality toward the byte cap, reporting the final size — check it before you send.</p></div>
+    <div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">Telegram wants static stickers as 512 × 512 WebP under 512 KB, and animated stickers as WebM. SnipGIF's Telegram preset exports exactly that size and auto-compresses toward the byte caps (512 KB still, 256 KB animated), reporting the final size with a pass/fail verdict.</p></div>
 <div class="sg-shell">
 
 <div class="sg-tabs" role="tablist" aria-label="SnipGIF tools">
@@ -283,7 +283,7 @@
       <button type="button" class="sg-chip" id="stk-pre-discord" role="radio" aria-checked="false">DISCORD — 320×320</button>
       <button type="button" class="sg-chip" id="stk-pre-original" role="radio" aria-checked="false">ORIGINAL SIZE</button>
     </div>
-    <p class="sg-fx-note">The Telegram preset exports at exactly 512×512 — a WebP quality-tuned toward Telegram's 512 KB limit for a still sticker (and it tells you if the file still lands over), a WebM video sticker if the cutout moves — the sizes Telegram's sticker bot accepts. The Discord preset fits inside 320×320. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
+    <p class="sg-fx-note">The Telegram preset exports at exactly 512×512 — a WebP auto-compressed toward Telegram's 512 KB limit for a still sticker, a WebM video sticker auto-compressed toward the 256 KB animated cap if the cutout moves — and it reports the final size with a pass/fail verdict either way. The Discord preset fits inside 320×320 and auto-compresses toward Discord's 512 KiB sticker cap. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
   </div>
 
   <div id="stk-preview-wrap" class="sg-preview" hidden>
@@ -305,7 +305,7 @@
     <button type="button" id="stk-dl-main" class="btn btn-ghost sg-dl-main">DOWNLOAD TELEGRAM STICKER (.WEBP)</button>
     <button type="button" id="stk-dl-gif" class="btn btn-ghost">DOWNLOAD GIF</button>
     <button type="button" id="stk-dl-png" class="btn btn-ghost">DOWNLOAD PNG</button>
-    <p id="stk-dl-sub" class="sg-note">512×512 · quality-tuned for the 512 KB limit · ready for the @Stickers bot.</p>
+    <p id="stk-dl-sub" class="sg-note">512×512 WebP · auto-compressed toward the 512 KB cap · ready for the @Stickers bot.</p>
     <p id="stk-status" class="sg-note"></p>
   </div>
 </div><!-- /pane-sticker -->
@@ -382,7 +382,7 @@
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
     <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
-    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP quality-tuned toward the 512 KB limit for a still, a WebM for an animated sticker — DISCORD fits inside 320×320, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
+    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP auto-compressed toward the 512 KB limit for a still, a WebM auto-compressed toward 256 KB for an animated sticker — DISCORD fits inside 320×320 and auto-compresses toward the 512 KiB sticker cap, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
     <li><strong>Post it.</strong> In Telegram, send the exported file to the @Stickers bot and follow its prompts — check the reported file size first — if it is under the cap, the bot accepts it as-is.</li>
   </ol>
 </section>
@@ -453,7 +453,7 @@
     </table>
   </div>
 
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size must a Telegram sticker be?</h4><p>512 × 512 pixels. A static sticker is a WebP under 512 KB; an animated sticker is a WebM (VP9). The TELEGRAM preset in the sticker tab exports exactly that size and lowers quality toward the 512 KB cap; if a busy cutout still lands over, the tool says so.</p><h4>How do I publish the sticker?</h4><p>Send the exported file to the @Stickers bot on Telegram and follow its prompts — check the reported file size first — if it is under the cap, the bot accepts it as-is.</p><h4>Can I start from a video?</h4><p>Yes. Drop an MP4 or WebM up to 60 seconds: cut the background in the first tab, then style it as a sticker in the second — no download and re-upload in between.</p><h4>Is anything uploaded to a server?</h4><p>No. The cutout models and the sticker exporter all run in your browser, on your own device.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size must a Telegram sticker be?</h4><p>512 × 512 pixels. A static sticker is a WebP under 512 KB; an animated sticker is a WebM (VP9). The TELEGRAM preset in the sticker tab exports exactly that size and auto-compresses — quality for stills, bitrate and frame rate for animated — toward the 512 KB / 256 KB caps, reporting the final size with a pass/fail verdict.</p><h4>How do I publish the sticker?</h4><p>Send the exported file to the @Stickers bot on Telegram and follow its prompts — check the reported file size first — if it is under the cap, the bot accepts it as-is.</p><h4>Can I start from a video?</h4><p>Yes. Drop an MP4 or WebM up to 60 seconds: cut the background in the first tab, then style it as a sticker in the second — no download and re-upload in between.</p><h4>Is anything uploaded to a server?</h4><p>No. The cutout models and the sticker exporter all run in your browser, on your own device.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhatsApp Sticker Maker — 512×512 WebP for the 100 KB Limit, Free | Blob</title>
-<meta name="description" content="Make WhatsApp stickers from GIFs, images and short videos: cut the background, add an outline, export at exactly 512×512 WebP, quality-tuned toward the 100 KB limit, plus the 96×96 tray icon a pack needs. Free, in your browser, no uploads.">
+<meta name="description" content="Make WhatsApp stickers from GIFs, images and short videos: cut the background, add an outline, export at exactly 512×512 WebP, auto-compressed toward the 100 KB limit (500 KB animated), plus the 96×96 tray icon a pack needs. Free, in your browser, no uploads.">
 <link rel="canonical" href="https://blob.blob16exe.workers.dev/whatsapp-sticker-maker/">
 <meta property="og:title" content="WhatsApp Sticker Maker — 512×512 WebP for the 100 KB Limit, Free | Blob">
-<meta property="og:description" content="Make WhatsApp stickers from GIFs, images and short videos: cut the background, add an outline, export at exactly 512×512 WebP, quality-tuned toward the 100 KB limit, plus the 96×96 tray icon. Free, in your browser, no uploads.">
+<meta property="og:description" content="Make WhatsApp stickers from GIFs, images and short videos: cut the background, add an outline, export at exactly 512×512 WebP, auto-compressed toward the 100 KB limit (500 KB animated), plus the 96×96 tray icon. Free, in your browser, no uploads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blob.blob16exe.workers.dev/whatsapp-sticker-maker/">
 <link rel="stylesheet" href="/assets/css/snipgif.css">
@@ -38,7 +38,7 @@
    "name": "What size must a WhatsApp sticker be?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Exactly 512 \u00d7 512 pixels, in WebP format, with a transparent background. A static sticker must be 100 KB or less. The WHATSAPP preset in the sticker tab exports exactly that size and lowers quality step by step toward the cap, reporting the final size honestly."
+    "text": "Exactly 512 \u00d7 512 pixels, in WebP format, with a transparent background. A static sticker must be 100 KB or less. The WHATSAPP preset in the sticker tab exports exactly that size \u2014 still or animated WebP \u2014 and auto-compresses step by step toward the cap (100 KB static, 500 KB animated), reporting the final size with a pass/fail verdict."
    }
   },
   {
@@ -46,7 +46,7 @@
    "name": "What about animated WhatsApp stickers?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Animated stickers are animated WebP files of 500 KB or less, at most 10 seconds long, with frames of at least 8 ms. Browsers cannot encode animated WebP, so for an animated source this tool exports a GIF with the same styling and says so on the button \u2014 the static path is full-spec."
+    "text": "Animated stickers are animated WebP files of 500 KB or less, at most 10 seconds long, with frames of at least 8 ms. This tool assembles animated WebP in the browser frame by frame and auto-compresses toward the 500 KB cap, reporting the final size with a pass/fail verdict."
    }
   },
   {
@@ -110,7 +110,7 @@
       <p class="crumb"><a href="/">home</a> / <a href="/#tools">tools</a> / snipgif</p>
       <span class="tag">SNIPGIF · MAIN TOOL · FREE · RUNS IN YOUR BROWSER</span>
       <h1>Make a WhatsApp sticker that fits the 100 KB rule.</h1>
-      <p class="sub">Drop a GIF, image or short video: cut the background, add the outline and shadow, and export at exactly 512 × 512 WebP — quality-tuned toward the 100 KB cap WhatsApp sets for static stickers. The MAKE STICKER tab below is already open, with the WhatsApp preset picked.</p>
+      <p class="sub">Drop a GIF, image or short video: cut the background, add the outline and shadow, and export at exactly 512 × 512 WebP — auto-compressed toward the 100 KB cap WhatsApp sets for static stickers (500 KB for animated ones). The MAKE STICKER tab below is already open, with the WhatsApp preset picked.</p>
       <div class="stats">
         <div class="stat"><div class="num">3</div><div class="lbl">input kinds — GIF, still image, short video</div></div>
         <div class="stat"><div class="num y">200</div><div class="lbl">frames per GIF, cut one by one (video: up to 300 sampled frames, 60 s)</div></div>
@@ -125,7 +125,7 @@
       </div>
     </div>
 
-    <div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">WhatsApp wants every sticker at exactly 512 × 512 in WebP with a transparent background: static stickers at 100 KB or less, animated ones at 500 KB or less, in packs of 3 to 30 with a 96 × 96 tray icon. SnipGIF's WhatsApp preset exports at that size and lowers quality toward the static cap, reporting the final size.</p></div>
+    <div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBER THAT MATTERS</span><p style="margin:12px 0 2px;font-size:1.05rem">WhatsApp wants every sticker at exactly 512 × 512 in WebP with a transparent background: static stickers at 100 KB or less, animated ones at 500 KB or less, in packs of 3 to 30 with a 96 × 96 tray icon. SnipGIF's WhatsApp preset exports at that size — still or animated WebP — and auto-compresses toward the cap, reporting the final size with a pass/fail verdict.</p></div>
 <div class="sg-shell">
 
 <div class="sg-tabs" role="tablist" aria-label="SnipGIF tools">
@@ -292,7 +292,7 @@
       <button type="button" class="sg-chip" id="stk-pre-discord" role="radio" aria-checked="false">DISCORD — 320×320</button>
       <button type="button" class="sg-chip" id="stk-pre-original" role="radio" aria-checked="false">ORIGINAL SIZE</button>
     </div>
-    <p class="sg-fx-note">The WhatsApp preset exports at exactly 512×512 as a WebP, lowering quality step by step until the file is under WhatsApp's 100 KB static-sticker limit, and reports the final size honestly. The Telegram preset exports 512×512 for Telegram's sticker bot; the Discord preset fits inside 320×320. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
+    <p class="sg-fx-note">The WhatsApp preset exports at exactly 512×512 as a WebP — animated WebP when the cutout moves — lowering quality, then frame rate, step by step toward WhatsApp's caps (100 KB static, 500 KB animated), and reports the final size with a pass/fail verdict. The Telegram preset exports 512×512 for Telegram's sticker bot; the Discord preset fits inside 320×320. The outline follows the subject's silhouette, not the frame, and the outline, shadow and effect are baked into every export. No AI model is loaded in this tab.</p>
   </div>
 
   <div id="stk-preview-wrap" class="sg-preview" hidden>
@@ -314,7 +314,7 @@
     <button type="button" id="stk-dl-main" class="btn btn-ghost sg-dl-main">DOWNLOAD WHATSAPP STICKER (.WEBP)</button>
     <button type="button" id="stk-dl-gif" class="btn btn-ghost">DOWNLOAD GIF</button>
     <button type="button" id="stk-dl-png" class="btn btn-ghost">DOWNLOAD PNG</button>
-    <p id="stk-dl-sub" class="sg-note">512×512 WebP · quality-tuned for the 100 KB cap · ready to add to a sticker pack.</p>
+    <p id="stk-dl-sub" class="sg-note">512×512 WebP · auto-compressed toward the 100 KB cap · ready to add to a sticker pack.</p>
     <p id="stk-status" class="sg-note"></p>
   </div>
 </div><!-- /pane-sticker -->
@@ -391,7 +391,7 @@
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
     <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
-    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker — WhatsApp itself recommends an 8 px white stroke), a drop shadow and a motion effect, then choose where it is going: WHATSAPP exports at exactly 512×512 as a WebP under the 100 KB limit, TELEGRAM exports at exactly 512×512 for its sticker bot, DISCORD fits inside 320×320, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
+    <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker — WhatsApp itself recommends an 8 px white stroke), a drop shadow and a motion effect, then choose where it is going: WHATSAPP exports at exactly 512×512 as a WebP auto-compressed toward the 100 KB limit (500 KB animated), TELEGRAM exports at exactly 512×512 for its sticker bot, DISCORD fits inside 320×320, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
     <li><strong>Add it to WhatsApp.</strong> WhatsApp has no sticker bot — packs enter through an app. Make at least 3 stickers, build the tray icon with the tool further down this page, then use any free sticker maker app to bundle them into a pack and tap Add to WhatsApp.</li>
   </ol>
 </section>
@@ -420,7 +420,7 @@
   <p><strong>GIFs and animated WebPs.</strong> As a GIF background remover, SnipGIF cuts every frame and hands back a transparent GIF, a PNG sequence or an alpha WebM — the cutout characters in this site's videos were made exactly this way.</p>
   <p><strong>Still images.</strong> To remove background from an image — a PNG, JPG or WebP photo, product shot or screenshot — drop it in and download a single transparent PNG, ready for designs, thumbnails and video edits.</p>
   <p><strong>Short videos.</strong> As a video background remover, it takes MP4 and WebM clips up to 60 seconds, cuts them frame by frame and exports them with transparency for overlays — no green screen needed.</p>
-  <p><strong>WhatsApp stickers.</strong> SnipGIF doubles as a WhatsApp sticker maker: the MAKE STICKER tab wraps any cutout — one you already have, or one you just cut here — in a clean outline with an optional drop shadow and motion effect, then exports it at exactly 512×512 WebP under WhatsApp's 100 KB static limit, with a tray icon maker on the same page. That is the edge the big sticker apps do not have: they start from a photo and cannot cut its background. No model download for the sticker tab, no uploads.</p>
+  <p><strong>WhatsApp stickers.</strong> SnipGIF doubles as a WhatsApp sticker maker: the MAKE STICKER tab wraps any cutout — one you already have, or one you just cut here — in a clean outline with an optional drop shadow and motion effect, then exports it at exactly 512×512 WebP auto-compressed toward WhatsApp's caps (100 KB static, 500 KB animated), with a tray icon maker on the same page. That is the edge the big sticker apps do not have: they start from a photo and cannot cut its background. No model download for the sticker tab, no uploads.</p>
   <p>Whichever you feed it, the work happens on your own machine: no uploads, no watermark, no sign-up, and batches of up to 5 files share a single model download.</p>
 </section>
 
@@ -498,7 +498,7 @@
     </table>
   </div>
 
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size must a WhatsApp sticker be?</h4><p>Exactly 512 × 512 pixels, in WebP format, with a transparent background. A static sticker must be 100 KB or less. The WHATSAPP preset in the sticker tab exports exactly that size and lowers quality step by step toward the cap, reporting the final size honestly.</p><h4>What about animated WhatsApp stickers?</h4><p>Animated stickers are animated WebP files of 500 KB or less, at most 10 seconds long, with frames of at least 8 ms. Browsers cannot encode animated WebP, so for an animated source this tool exports a GIF with the same styling and says so on the button — the static path is full-spec.</p><h4>How many stickers does a WhatsApp pack need?</h4><p>Between 3 and 30 stickers, plus a tray icon: a static 96 × 96 image of 50 KB or less that represents the pack in the sticker picker. The tray icon maker on this page builds that file too.</p><h4>How do I add the stickers to WhatsApp?</h4><p>WhatsApp has no sticker bot: packs enter through an app. Install any free sticker maker app, create a pack, add at least 3 of the exported .webp files plus the tray icon, and tap Add to WhatsApp.</p><h4>Is anything uploaded to a server?</h4><p>No. The cutout models and the sticker exporter all run in your browser, on your own device.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size must a WhatsApp sticker be?</h4><p>Exactly 512 × 512 pixels, in WebP format, with a transparent background. A static sticker must be 100 KB or less. The WHATSAPP preset in the sticker tab exports exactly that size \u2014 still or animated WebP \u2014 and auto-compresses step by step toward the cap (100 KB static, 500 KB animated), reporting the final size with a pass/fail verdict.</p><h4>What about animated WhatsApp stickers?</h4><p>Animated stickers are animated WebP files of 500 KB or less, at most 10 seconds long, with frames of at least 8 ms. This tool assembles animated WebP in the browser frame by frame and auto-compresses toward the 500 KB cap, reporting the final size with a pass/fail verdict.</p><h4>How many stickers does a WhatsApp pack need?</h4><p>Between 3 and 30 stickers, plus a tray icon: a static 96 × 96 image of 50 KB or less that represents the pack in the sticker picker. The tray icon maker on this page builds that file too.</p><h4>How do I add the stickers to WhatsApp?</h4><p>WhatsApp has no sticker bot: packs enter through an app. Install any free sticker maker app, create a pack, add at least 3 of the exported .webp files plus the tray icon, and tap Add to WhatsApp.</p><h4>Is anything uploaded to a server?</h4><p>No. The cutout models and the sticker exporter all run in your browser, on your own device.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">
