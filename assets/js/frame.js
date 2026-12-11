@@ -1,5 +1,5 @@
 /* Blob hub — Phase 1 shared frame behavior (approved mockup 2026-12-04).
- * Loaded on the framed pages (homepage, SnipGIF, Blog & Agents). Provides:
+ * Loaded on the framed pages (homepage, SnipGIF, Blog). Provides:
  *  - sidebar search (Ctrl K focus, static index of tools + posts)
  *  - favorites (localStorage "blob-favorites") via [data-fav-toggle] stars
  *    and [data-fav-list] containers

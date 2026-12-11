@@ -51,7 +51,7 @@
    "name": "Does it fetch my website?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. You type the title and description and upload the image yourself — nothing is fetched from your site and nothing is uploaded anywhere. That also means it works for pages that are not live yet."
+    "text": "It tries. Paste a URL and the tool fetches the page from your browser and reads its Open Graph tags — but most sites block cross-origin reads (CORS), so the fetch usually fails and you fill in the title, description and image by hand instead. Nothing you type or upload is sent anywhere, and manual entry also works for pages that are not live yet."
    }
   },
   {
@@ -94,7 +94,7 @@
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="/#tools">Tools</a>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
     </div>
     <div class="nav-right">
@@ -242,8 +242,8 @@
 
 </main>
 
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">What it simulates</h3><p>Four link-card layouts, rendered locally from the text and image you give it.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Previews</td><td>X, Facebook, LinkedIn, Slack/Discord</td></tr><tr><td class="ttl" style="width:30%">Title guide</td><td>Warns past ~60 characters</td></tr><tr><td class="ttl" style="width:30%">Description guide</td><td>Warns past ~160 characters</td></tr><tr><td class="ttl" style="width:30%">Output</td><td>Ready-to-paste Open Graph + Twitter Card meta tags</td></tr><tr><td class="ttl" style="width:30%">Fetching</td><td>None — manual entry and image upload only</td></tr></table></section>
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Which networks does it preview?</h4><p>X, Facebook, LinkedIn and Slack/Discord — each card is simulated at the size and layout that network uses, so you see the crop and the truncation before you share the link.</p><h4>How long should the title and description be?</h4><p>The checker counts as you type and flags a title over about 60 characters and a description over about 160 — past those, most networks start cutting the text off in the card.</p><h4>Does it fetch my website?</h4><p>No. You type the title and description and upload the image yourself — nothing is fetched from your site and nothing is uploaded anywhere. That also means it works for pages that are not live yet.</p><h4>Can I copy the meta tags?</h4><p>Yes. The checker writes the Open Graph and Twitter Card meta tags for the text you entered, ready to paste into your page's head.</p><h4>What image should I use?</h4><p>One image that still reads when cropped differently by each network — the previews show you exactly those crops, so a face or a line of text at the edge is easy to catch before it is cut.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">What it simulates</h3><p>Four link-card layouts, rendered locally from the text and image you give it.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Previews</td><td>X, Facebook, LinkedIn, Slack/Discord</td></tr><tr><td class="ttl" style="width:30%">Title guide</td><td>Warns past ~60 characters</td></tr><tr><td class="ttl" style="width:30%">Description guide</td><td>Warns past ~160 characters</td></tr><tr><td class="ttl" style="width:30%">Output</td><td>Ready-to-paste Open Graph + Twitter Card meta tags</td></tr><tr><td class="ttl" style="width:30%">Fetching</td><td>Tries the live URL from your browser; most sites block it (CORS), so manual entry is the reliable path</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Which networks does it preview?</h4><p>X, Facebook, LinkedIn and Slack/Discord — each card is simulated at the size and layout that network uses, so you see the crop and the truncation before you share the link.</p><h4>How long should the title and description be?</h4><p>The checker counts as you type and flags a title over about 60 characters and a description over about 160 — past those, most networks start cutting the text off in the card.</p><h4>Does it fetch my website?</h4><p>It tries. Paste a URL and the tool fetches the page from your browser and reads its Open Graph tags — but most sites block cross-origin reads (CORS), so the fetch usually fails and you fill in the title, description and image by hand instead. Nothing you type or upload is sent anywhere, and manual entry also works for pages that are not live yet.</p><h4>Can I copy the meta tags?</h4><p>Yes. The checker writes the Open Graph and Twitter Card meta tags for the text you entered, ready to paste into your page's head.</p><h4>What image should I use?</h4><p>One image that still reads when cropped differently by each network — the previews show you exactly those crops, so a face or a line of text at the edge is easy to catch before it is cut.</p><h4>Is anything uploaded to a server?</h4><p>No. Everything runs in your browser, on your own device — the file never leaves your machine.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">
@@ -264,7 +264,7 @@
     </div>
     <div class="foot-col">
       <h4>EXPLORE</h4>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
       <a href="https://www.youtube.com/@blob16exe">YouTube</a>
       <a href="https://github.com/blob16exe">GitHub</a>

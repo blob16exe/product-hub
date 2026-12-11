@@ -85,7 +85,7 @@
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="/#tools">Tools</a>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
     </div>
     <div class="nav-right">
@@ -129,6 +129,14 @@
       <button type="button" class="sr-chip sr-preset" data-w="1080" data-h="1920" role="radio" aria-checked="false">INSTAGRAM STORY · 1080×1920</button>
       <button type="button" class="sr-chip sr-preset" data-w="1280" data-h="720" role="radio" aria-checked="false">YOUTUBE THUMBNAIL · 1280×720</button>
       <button type="button" class="sr-chip sr-preset" data-w="1200" data-h="627" role="radio" aria-checked="false">LINKEDIN · 1200×627</button>
+      <button type="button" class="sr-chip sr-preset sr-custom-chip" role="radio" aria-checked="false">CUSTOM SIZE</button>
+    </div>
+    <div class="sr-row" id="sr-custom-row" hidden>
+      <span class="sr-field">CUSTOM:</span>
+      <label class="sr-field">WIDTH <input type="number" id="sr-custom-w" min="16" max="8000" step="1" value="1200" style="width:6.5em" aria-label="Custom width in pixels"></label>
+      <span class="sr-field">×</span>
+      <label class="sr-field">HEIGHT <input type="number" id="sr-custom-h" min="16" max="8000" step="1" value="630" style="width:6.5em" aria-label="Custom height in pixels"></label>
+      <span class="sr-note">16 to 8000 px per side. COVER and FIT work the same as the presets.</span>
     </div>
     <div class="sr-row" role="radiogroup" aria-label="Fit mode">
       <span class="sr-field">MODE:</span>
@@ -186,7 +194,7 @@
   <h3 style="margin-top:0">How to use</h3>
   <ol class="sr-howto">
     <li><strong>Drop one image.</strong> PNG, JPG, WebP or a still GIF. Nothing is uploaded: it is resized right here, on your machine.</li>
-    <li><strong>Pick a platform size.</strong> OG/Facebook, X post, Instagram square, portrait or story, YouTube thumbnail, LinkedIn — each one is the exact pixel size the platform expects.</li>
+    <li><strong>Pick a platform size.</strong> OG/Facebook, X post, Instagram square, portrait or story, YouTube thumbnail, LinkedIn — each one is the exact pixel size the platform expects. Need a size the list does not have? CUSTOM SIZE takes any width and height from 16 to 8000 px.</li>
     <li><strong>Choose COVER or FIT.</strong> COVER fills the frame and crops the edges; drag the preview (or the sliders) to keep the important part in frame. FIT keeps the whole photo and pads the rest with a colour you pick.</li>
     <li><strong>Pick an export format.</strong> PNG keeps every pixel and any transparency. JPG is smaller but has no transparency. WebP is the smallest of the three where the platform accepts it.</li>
     <li><strong>Download.</strong> The preview is the real output at its true pixel size, scaled to fit your screen — what you see is the file you get.</li>
@@ -237,7 +245,7 @@
     </div>
     <div class="foot-col">
       <h4>EXPLORE</h4>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
       <a href="https://www.youtube.com/@blob16exe">YouTube</a>
       <a href="https://github.com/blob16exe">GitHub</a>

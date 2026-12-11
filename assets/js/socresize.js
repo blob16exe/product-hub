@@ -188,11 +188,36 @@ function wireChips(selector, fn) {
 }
 
 wireChips(".sr-preset", function (chip) {
+  if (chip.classList.contains("sr-custom-chip")) {
+    customRow.hidden = false;
+    applyCustomSize();
+    return;
+  }
+  customRow.hidden = true;
   state.tw = parseInt(chip.getAttribute("data-w"), 10);
   state.th = parseInt(chip.getAttribute("data-h"), 10);
   state.presetLabel = (chip.textContent || "").split("·")[0].trim();
   render();
 });
+
+var customRow = document.getElementById("sr-custom-row");
+var customW = document.getElementById("sr-custom-w");
+var customH = document.getElementById("sr-custom-h");
+function clampSide(v, fallback) {
+  v = parseInt(v, 10);
+  if (!v || v < 16) return fallback;
+  return Math.min(8000, v);
+}
+function applyCustomSize() {
+  state.tw = clampSide(customW.value, state.tw);
+  state.th = clampSide(customH.value, state.th);
+  customW.value = String(state.tw);
+  customH.value = String(state.th);
+  state.presetLabel = "CUSTOM";
+  render();
+}
+customW.addEventListener("change", applyCustomSize);
+customH.addEventListener("change", applyCustomSize);
 
 wireChips(".sr-mode", function (chip) {
   state.mode = chip.getAttribute("data-mode");

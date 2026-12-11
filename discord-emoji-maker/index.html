@@ -48,7 +48,7 @@
    "name": "What size does a Discord sticker have to be?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker enforces all three numbers, trimming a longer GIF to its first 5 seconds."
+    "text": "Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker targets all three numbers, trimming a longer GIF to its first 5 seconds and reporting the measured result."
    }
   },
   {
@@ -91,7 +91,7 @@
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
       <a href="/#tools">Tools</a>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
     </div>
     <div class="nav-right">
@@ -115,7 +115,7 @@
   <p class="sub">Drop a GIF or image, pick EMOJI or STICKER, and get back a file that matches Discord's spec exactly — dimensions, bytes and duration checked and fixed in one pass, in your browser. Nothing is uploaded.</p>
 </div>
 
-<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBERS THAT MATTER</span><p style="margin:12px 0 2px;font-size:1.05rem">Custom emoji: <strong>128 × 128 px, at most 256 KiB</strong> (262,144 bytes — KiB, not KB). Custom stickers: <strong>exactly 320 × 320 px, at most 512 KiB</strong>, and animated ones run <strong>at most 5 seconds</strong>. Most "emoji makers" only resize and leave you to discover the byte cap at upload time; this one compresses until the file fits and shows you the verdict.</p></div>
+<div class="card" style="margin:0 0 20px"><span class="tag">THE NUMBERS THAT MATTER</span><p style="margin:12px 0 2px;font-size:1.05rem">Custom emoji: <strong>128 × 128 px, at most 256 KiB</strong> (262,144 bytes — KiB, not KB). Custom stickers: <strong>exactly 320 × 320 px, at most 512 KiB</strong>, and animated ones run <strong>at most 5 seconds</strong>. Most "emoji makers" only resize and leave you to discover the byte cap at upload time; this one compresses toward the cap, measures every step, and shows you the verdict — including when it cannot fit.</p></div>
 
 <div id="em-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a GIF or image file here, or press Enter to browse">
   <p class="gt-drop-big">DROP A GIF OR IMAGE HERE</p>
@@ -207,7 +207,7 @@
 </p>
 </main>
 
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size does a Discord emoji have to be?</h4><p>128 × 128 pixels and at most 256 KiB (262,144 bytes), in PNG, JPG, WebP or GIF format. Animated emoji are GIFs under the same cap. This maker cover-fits your file to exactly 128 × 128 and compresses until it fits, or tells you honestly if it cannot.</p><h4>What size does a Discord sticker have to be?</h4><p>Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker enforces all three numbers, trimming a longer GIF to its first 5 seconds.</p><h4>Why did Discord reject my emoji upload?</h4><p>Almost always the file size: the cap is 256 KiB, which is 262,144 bytes — not 256,000 — and Discord checks the file you hand over. Other causes: an animated emoji with no free animated slot (those are tied to Nitro), and a name under 2 characters or with spaces.</p><h4>Is my GIF uploaded to a server?</h4><p>No. Decoding, resizing and re-encoding all happen on your own device, in this page.</p><h4>Can I make an emoji from a still image?</h4><p>Yes. Drop a PNG, JPG or WebP and it becomes a single-frame GIF at the preset's exact dimensions — Discord accepts GIF for both emoji and sticker slots.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size does a Discord emoji have to be?</h4><p>128 × 128 pixels and at most 256 KiB (262,144 bytes), in PNG, JPG, WebP or GIF format. Animated emoji are GIFs under the same cap. This maker cover-fits your file to exactly 128 × 128 and compresses until it fits, or tells you honestly if it cannot.</p><h4>What size does a Discord sticker have to be?</h4><p>Exactly 320 × 320 pixels and at most 512 KiB, in PNG, APNG or GIF format; animated stickers run at most 5 seconds. Pick the STICKER preset and the maker targets all three numbers, trimming a longer GIF to its first 5 seconds and reporting the measured result.</p><h4>Why did Discord reject my emoji upload?</h4><p>Almost always the file size: the cap is 256 KiB, which is 262,144 bytes — not 256,000 — and Discord checks the file you hand over. Other causes: an animated emoji with no free animated slot (those are tied to Nitro), and a name under 2 characters or with spaces.</p><h4>Is my GIF uploaded to a server?</h4><p>No. Decoding, resizing and re-encoding all happen on your own device, in this page.</p><h4>Can I make an emoji from a still image?</h4><p>Yes. Drop a PNG, JPG or WebP and it becomes a single-frame GIF at the preset's exact dimensions — Discord accepts GIF for both emoji and sticker slots.</p></section>
 <footer class="site">
   <div class="foot-grid">
     <div class="foot-col">
@@ -228,7 +228,7 @@
     </div>
     <div class="foot-col">
       <h4>EXPLORE</h4>
-      <a href="/blog/">Blog &amp; Agents</a>
+      <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
       <a href="https://www.youtube.com/@blob16exe">YouTube</a>
       <a href="https://github.com/blob16exe">GitHub</a>

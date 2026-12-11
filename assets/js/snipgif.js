@@ -2230,12 +2230,12 @@ function updateStkMainBtn() {
     stkDlMain.textContent = animated ? "DOWNLOAD TELEGRAM STICKER (.WEBM)" : "DOWNLOAD TELEGRAM STICKER (.WEBP)";
     stkDlSub.textContent = animated
       ? "512×512 WebM video sticker · Telegram caps animated stickers at 256 KB — the final size is shown after encoding."
-      : "512×512 · under 512 KB · ready for the @Stickers bot.";
+      : "512×512 · quality-tuned for the 512 KB limit · ready for the @Stickers bot.";
   } else if (stk.preset === "whatsapp") {
     stkDlMain.textContent = animated ? "DOWNLOAD ANIMATED (.GIF)" : "DOWNLOAD WHATSAPP STICKER (.WEBP)";
     stkDlSub.textContent = animated
       ? "WhatsApp animated stickers are animated WebP under 500 KB, which browsers cannot encode — the GIF keeps the motion; see the note below the tool."
-      : "512×512 WebP · under 100 KB · the size WhatsApp's sticker rules demand.";
+      : "512×512 WebP · quality-tuned toward the 100 KB cap · final size shown after encoding.";
   } else if (stk.preset === "discord") {
     stkDlMain.textContent = "DOWNLOAD DISCORD STICKER (" + (animated ? ".GIF" : ".PNG") + ")";
     stkDlSub.textContent = "Fits inside 320×320, outline and shadow baked in.";

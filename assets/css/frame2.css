@@ -2,7 +2,7 @@
    Slim sticky top navbar (no sidebar), black background, ALL pixel fonts:
    Jersey 25 for headings, VT323 for everything else. Self-hosted fonts —
    no Google Fonts dependency. Used by the homepage, SnipGIF and the
-   Blog & Agents listing. The Phase 1 frame.css stays in place untouched;
+   Blog listing. The Phase 1 frame.css stays in place untouched;
    nothing else references it after this conversion.
    Class scheme: new shell components are .f2-*; content components whose
    markup was carried over from Phase 1 keep their .fr-* names and are
@@ -367,7 +367,7 @@ body.f2-body a { text-decoration: none; }
 .fr-rcard p { font-size: 19px; line-height: 1.35; margin: 0; }
 .fr-tag { font-size: 17px; letter-spacing: .14em; text-transform: uppercase; }
 
-/* ============ BLOG & AGENTS LISTING ============ */
+/* ============ BLOG LISTING ============ */
 .fr-page-h { font-size: clamp(46px, 6vw, 72px); text-transform: uppercase; line-height: 1; margin: 10px 0 0; }
 .fr-hl {
   display: inline-block; background: var(--f2-amber); color: #000;
