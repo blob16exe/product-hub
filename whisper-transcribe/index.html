@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper Transcribe — speech to text in your browser, no upload | Blob</title>
+<meta name="description" content="Free speech-to-text with OpenAI Whisper running 100% in your browser: drop an audio or video file, get a timestamped transcript, download TXT, SRT or VTT. Vietnamese and English. No uploads, no account, no per-minute bill.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/whisper-transcribe/">
+<meta property="og:title" content="Whisper Transcribe — speech to text in your browser, no upload">
+<meta property="og:description" content="Whisper runs on your device: drop audio or video, get a timestamped transcript (TXT/SRT/VTT). The file never leaves your machine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/whisper-transcribe/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/whisper.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Whisper Transcribe",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free speech-to-text with OpenAI Whisper running 100% in your browser: drop an audio or video file, get a timestamped transcript, download TXT, SRT or VTT. No uploads, no account.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is my audio uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The file is decoded in this page and transcribed by a Whisper model running on your own device. The only downloads are the Transformers.js library from a CDN and the model weights from Hugging Face, once, after you approve the size — then your browser caches them. Your audio and transcript are never sent anywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The models are multilingual Whisper (tiny, base, small) covering 99 languages, Vietnamese and English included. Auto-detect works for clear speech; picking the language manually is more reliable for short or noisy clips. Small is noticeably better than base for Vietnamese and accented speech, at a much bigger download."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big is the model download?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Measured from the ONNX files: tiny about 41 MB on CPU or 120 MB with WebGPU, base about 77 MB or 207 MB, small about 250 MB or 587 MB. It downloads once, with your approval, and is cached by the browser afterwards — repeat visits work offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What files can I transcribe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anything your browser can decode: MP3, WAV, M4A, OGG, FLAC, and the audio track of MP4/WebM video. Up to 30 minutes per file, so the page does not run out of memory. You can also record straight from your microphone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate and how fast is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is real Whisper, so accuracy follows model size: tiny is a rough draft, base handles clear speech, small is the one to trust for interviews and Vietnamese. Speed depends entirely on your device — WebGPU machines transcribe much faster than CPU-only ones, and a weak laptop on the small model will take a while. There is no server queue and no per-minute charge; the cost is your own hardware's time."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / whisper-transcribe</p>
+  <span class="tag">WHISPER TRANSCRIBE · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Speech to text. No upload, no per-minute bill.</h1>
+  <p class="sub">OpenAI's Whisper model, running on your device. Drop a recording, get a timestamped transcript — Vietnamese and English included.</p>
+</div>
+
+<div class="wt-drop" id="wt-drop" role="button" tabindex="0" aria-label="Drop an audio or video file, or click to choose">
+  <div class="wt-drop-big">DROP AUDIO OR VIDEO HERE — OR CLICK TO CHOOSE</div>
+  <div class="wt-drop-small">MP3 · WAV · M4A · OGG · FLAC · MP4 · WebM — up to 30 minutes. Decoded locally; the file never leaves this device.</div>
+</div>
+<input type="file" id="wt-file" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.webm" hidden>
+<p class="wt-file-info" id="wt-file-info"></p>
+
+<div class="wt-actions">
+  <button type="button" id="wt-rec" class="btn ghost"><span id="wt-rec-label">RECORD FROM MICROPHONE</span></button>
+</div>
+
+<div class="wt-controls">
+  <div class="wt-field">
+    <label for="wt-model">Model</label>
+    <select id="wt-model">
+      <option value="tiny">TINY — fastest, roughest</option>
+      <option value="base" selected>BASE — balanced (default)</option>
+      <option value="small">SMALL — best accuracy, heavy</option>
+    </select>
+  </div>
+  <div class="wt-field">
+    <label for="wt-language">Language</label>
+    <select id="wt-language">
+      <option value="auto" selected>Auto-detect</option>
+      <option value="vietnamese">Vietnamese</option>
+      <option value="english">English</option>
+      <option value="french">French</option>
+      <option value="german">German</option>
+      <option value="spanish">Spanish</option>
+      <option value="japanese">Japanese</option>
+      <option value="korean">Korean</option>
+      <option value="chinese">Chinese</option>
+    </select>
+  </div>
+</div>
+<p class="wt-model-note" id="wt-model-note"></p>
+
+<div class="wt-actions">
+  <button type="button" id="wt-run" class="btn" disabled>TRANSCRIBE</button>
+  <button type="button" id="wt-cancel" class="btn ghost" hidden>CANCEL</button>
+</div>
+<p class="wt-status" id="wt-status">Drop a file or record from your microphone to start.</p>
+<p class="wt-error" id="wt-error" role="alert" hidden></p>
+
+<section class="wt-consent" id="wt-consent" hidden>
+  <h3>Download the model first?</h3>
+  <p id="wt-consent-text"></p>
+  <div class="wt-consent-btns">
+    <button type="button" id="wt-consent-yes" class="btn">DOWNLOAD MODEL</button>
+    <button type="button" id="wt-consent-no" class="btn ghost">NOT NOW</button>
+  </div>
+</section>
+
+<div class="wt-progress-wrap" id="wt-progress-wrap" hidden>
+  <div class="wt-progress"><div class="wt-progress-bar" id="wt-progress-bar"></div></div>
+  <div class="wt-progress-label" id="wt-progress-label"></div>
+</div>
+
+<section id="wt-result" hidden>
+  <h3>Transcript</h3>
+  <p class="wt-result-meta" id="wt-result-meta"></p>
+  <div class="wt-output" id="wt-output"></div>
+  <div class="wt-export">
+    <button type="button" id="wt-copy" class="btn">COPY</button>
+    <button type="button" id="wt-dl-txt" class="btn ghost">DOWNLOAD TXT</button>
+    <button type="button" id="wt-dl-srt" class="btn ghost">DOWNLOAD SRT</button>
+    <button type="button" id="wt-dl-vtt" class="btn ghost">DOWNLOAD VTT</button>
+    <label class="wt-check"><input type="checkbox" id="wt-copy-ts" checked> timestamps in TXT/copy</label>
+  </div>
+</section>
+
+<div class="wt-crosslink">RECORD THE SCREEN FIRST? <a href="/screen-recorder/">SCREEN RECORDER &#10148;</a> · TURN A CLIP INTO A GIF? <a href="/video-to-gif/">VIDEO TO GIF &#10148;</a> · CUT A BACKGROUND OUT? <a href="/snipgif/">SNIPGIF &#10148;</a></div>
+
+<section class="card" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol>
+    <li><strong>Drop the file</strong> — a voice memo, an interview, a video whose audio track you need as text. Or record from your microphone right here.</li>
+    <li><strong>Pick a model.</strong> Base for everyday clear speech; small when the audio is noisy, accented, or Vietnamese and accuracy matters; tiny for a fast rough draft.</li>
+    <li><strong>Approve the one-time model download.</strong> The panel states the size before anything is fetched. After that the model lives in your browser cache and the tool works offline.</li>
+    <li><strong>Transcribe.</strong> Progress shows block by block and the transcript appears as it goes. Cancel stops the worker immediately.</li>
+    <li><strong>Copy or download</strong> — plain text, or SRT/VTT subtitles that load straight into editors and players.</li>
+  </ol>
+</section>
+
+<section class="card" id="honest-limits">
+  <h3 style="margin-top:0">Honest limits</h3>
+  <ul>
+    <li><strong>The first run downloads a model.</strong> Measured ONNX sizes: tiny ≈41 MB on CPU / ≈120 MB with WebGPU, base ≈77 / ≈207 MB, small ≈250 / ≈587 MB, plus the Transformers.js library from a CDN. That download is the entire network story — your audio is never uploaded, and after caching the tool works offline.</li>
+    <li><strong>Speed is your hardware's speed.</strong> WebGPU machines run Whisper far faster than CPU-only ones; the small model on a weak laptop takes real minutes. There is no queue and no per-minute charge — the bill is your own device's time and battery.</li>
+    <li><strong>Accuracy follows model size.</strong> Tiny mishears names and mangles Vietnamese tones; base is solid on clear speech; small is the interview-grade one. No model here identifies speakers — one transcript, no "who said it" labels.</li>
+    <li><strong>30 minutes per file, held in page memory.</strong> Longer recordings should be split first. Very quiet or overlapping speech will produce gaps or confident nonsense — Whisper's known failure mode, on any platform.</li>
+    <li><strong>Desktop Chrome or Edge work best</strong> (WebGPU + the widest audio decoding). Firefox and Safari fall back to CPU and may refuse some video containers.</li>
+  </ul>
+  <h4>Which model for which job</h4>
+  <table>
+    <thead><tr><th>Model</th><th>Download (CPU / WebGPU)</th><th>Good for</th><th>Watch out</th></tr></thead>
+    <tbody>
+      <tr><td>Tiny (39M)</td><td>≈41 MB / ≈120 MB</td><td>Quick drafts, short clear clips, weak devices</td><td>Rough accuracy, weak Vietnamese</td></tr>
+      <tr><td>Base (74M)</td><td>≈77 MB / ≈207 MB</td><td>Everyday transcription, lectures, clear interviews</td><td>Names and accents still slip</td></tr>
+      <tr><td>Small (244M)</td><td>≈250 MB / ≈587 MB</td><td>Noisy rooms, accented speech, Vietnamese</td><td>Heavy download, slow without WebGPU</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<p>
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Is my audio uploaded anywhere?</h4><p>No. The file is decoded in this page and transcribed by a Whisper model running on your own device. The only downloads are the Transformers.js library from a CDN and the model weights from Hugging Face, once, after you approve the size — then your browser caches them. Your audio and transcript are never sent anywhere.</p><h4>Which languages work?</h4><p>The models are multilingual Whisper (tiny, base, small) covering 99 languages, Vietnamese and English included. Auto-detect works for clear speech; picking the language manually is more reliable for short or noisy clips. Small is noticeably better than base for Vietnamese and accented speech, at a much bigger download.</p><h4>How big is the model download?</h4><p>Measured from the ONNX files: tiny about 41 MB on CPU or 120 MB with WebGPU, base about 77 MB or 207 MB, small about 250 MB or 587 MB. It downloads once, with your approval, and is cached by the browser afterwards — repeat visits work offline.</p><h4>What files can I transcribe?</h4><p>Anything your browser can decode: MP3, WAV, M4A, OGG, FLAC, and the audio track of MP4/WebM video. Up to 30 minutes per file, so the page does not run out of memory. You can also record straight from your microphone.</p><h4>How accurate and how fast is it?</h4><p>It is real Whisper, so accuracy follows model size: tiny is a rough draft, base handles clear speech, small is the one to trust for interviews and Vietnamese. Speed depends entirely on your device — WebGPU machines transcribe much faster than CPU-only ones, and a weak laptop on the small model will take a while. There is no server queue and no per-minute charge; the cost is your own hardware's time.</p></section>
+
+<section class="related-tools-sec"><div class="sec-head"><h2>Related tools</h2></div><p class="sec-sub"><a href="/screen-recorder/">Screen Recorder</a> · <a href="/video-to-gif/">Video to GIF</a> · <a href="/snipgif/">SnipGIF</a></p><p class="sec-sub">From the blog: <a href="/blog/local-ai-tools-weak-laptop/">Local AI Tools That Actually Run on a Weak Laptop</a> · <a href="/blog/snipgif-benchmark-measured/">We Measured Our Own Background Remover</a></p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/whisper-transcribe/">Whisper Transcribe</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/whisper.js"></script>
+</body>
+</html>

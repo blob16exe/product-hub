@@ -1,0 +1,38 @@
+/* Whisper Transcribe — V3 idiom: panel surfaces, VT323 labels, amber CTA. */
+.wt-drop{
+  border:2px dashed var(--line);background:var(--panel);padding:34px 20px;text-align:center;
+  cursor:pointer;margin:6px 0 14px;
+}
+.wt-drop:hover,.wt-drop-on{border-color:var(--amber)}
+.wt-drop .wt-drop-big{font-family:"VT323",monospace;font-size:1.5rem;color:var(--ink)}
+.wt-drop .wt-drop-small{color:var(--ink-dim);font-size:.95rem;margin-top:4px}
+.wt-file-info{font-family:"VT323",monospace;font-size:1.1rem;color:var(--green);min-height:1.4em}
+.wt-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0}
+.wt-field{display:flex;flex-direction:column;gap:6px}
+.wt-field label{font-family:"VT323",monospace;font-size:1.05rem;letter-spacing:.05em;color:var(--ink-dim);text-transform:uppercase}
+.wt-field select{
+  background:var(--panel2);color:var(--ink);border:2px solid var(--line);
+  padding:9px 10px;font-family:inherit;font-size:.98rem;border-radius:6px;
+}
+.wt-model-note{color:var(--ink-dim);font-size:.93rem;max-width:70ch}
+.wt-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.wt-status{color:var(--ink-dim);min-height:1.5em}
+.wt-error{color:var(--red);border:2px solid var(--red);padding:10px 14px;background:var(--bg2)}
+.wt-consent{border:var(--card-border);background:var(--panel);box-shadow:var(--shadow);padding:20px;margin:16px 0}
+.wt-consent h3{margin:0 0 8px}
+.wt-consent-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.wt-progress-wrap{margin:14px 0}
+.wt-progress{height:18px;border:2px solid var(--ink);background:var(--bg2)}
+.wt-progress-bar{height:100%;width:0;background:var(--amber);transition:width .25s}
+.wt-progress-label{font-family:"VT323",monospace;font-size:1.1rem;color:var(--amber);margin-top:5px}
+.wt-result-meta{font-family:"VT323",monospace;font-size:1.1rem;color:var(--ink-dim)}
+.wt-output{border:2px solid var(--line);background:var(--panel);padding:8px 18px;max-height:520px;overflow:auto;margin:12px 0}
+.wt-seg{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wt-seg:last-child{border-bottom:none}
+.wt-seg-time{font-family:"VT323",monospace;font-size:1.1rem;color:var(--green);flex:0 0 64px;padding-top:2px}
+.wt-seg p{margin:0}
+.wt-export{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wt-check{display:flex;gap:8px;align-items:center;color:var(--ink-dim);font-size:.95rem}
+.wt-crosslink{font-family:"VT323",monospace;font-size:1.15rem;color:var(--ink-dim);margin:22px 0}
+.wt-crosslink a{color:var(--amber)}
+[hidden]{display:none !important}
