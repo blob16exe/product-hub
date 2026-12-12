@@ -836,7 +836,7 @@ function drawSceneDecor(ctx, W, H, t, p) {
  * Picking a pack replaces the layer list with the pack's classic layout:
  * zone + small ox/oy offsets reproduce the V1 slot positions, colours
  * and relative sizes come from the V1 slots. Speed Motion's preset is
- * the approved mockup's set verbatim. */
+ * the design set verbatim. */
 
 var PRESETS = {
   "comic-explosion": [
@@ -1261,7 +1261,7 @@ async function loadFile(file) {
     if (state.resultUrl) { URL.revokeObjectURL(state.resultUrl); state.resultUrl = ""; }
     resultWrap.hidden = true;
     sendStatus.textContent = "";
-    /* file bar (mockup): thumbnail + name + meta, dropzone steps aside */
+    /* file bar: thumbnail + name + meta, dropzone steps aside */
     if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
     state.thumbUrl = URL.createObjectURL(file);
     filebarThumb.src = state.thumbUrl;

@@ -4,7 +4,7 @@
  * The 4 events (sample_play, download_click, waitlist_submit,
  * outbound_github_click) are ready to send to GA4 (free). To activate,
  * Minh creates a GA4 property and sends the Measurement ID (G-XXXXXXXXXX)
- * to Rio, who sets window.CLEANTAKE_GA4_ID below. Until then every event
+ * Analytics is disabled until a measurement ID is configured below. Until then every event
  * is logged to the console so funnels can be verified manually.
  * Main conversion = waitlist_submit.
  *
@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  // Set by Rio once Minh provides the GA4 Measurement ID. Empty = disabled.
+  // Set the GA4 Measurement ID here when analytics is enabled. Empty = disabled.
   window.CLEANTAKE_GA4_ID = "G-RJRLH29XWS";
 
   // Load gtag.js only when a real ID is configured.

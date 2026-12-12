@@ -1,4 +1,4 @@
-/* Blob hub — Phase 1 shared frame behavior (approved mockup 2026-12-04).
+/* Blob hub — shared frame behavior (search, recents, navigation).
  * Loaded on the framed pages (homepage, SnipGIF, Blog). Provides:
  *  - sidebar search (Ctrl K focus, static index of tools + posts)
  *  - favorites (localStorage "blob-favorites") via [data-fav-toggle] stars
@@ -56,6 +56,10 @@
     { title: "The $50 Hack: when a hacker rented a tireless AI agent for $50 a company", url: "/blog/the-50-dollar-hack-sandbox-checklist/" },
     { title: "CleanTake vs Krisp: file cleanup is not real-time call noise cancellation", url: "/blog/cleantake-vs-krisp/" },
     { title: "CleanTake vs Descript Studio Sound: local workflow or cloud convenience?", url: "/blog/cleantake-vs-descript-studio-sound/" },
+    { title: "Your Agent Broke It. You Pay. For Five Years.", url: "/blog/claim-act-ai-agent-liability/" },
+    { title: "Free Tools That Run in Your Browser and Never Upload Your Files", url: "/blog/free-browser-tools-no-upload/" },
+    { title: "The Company Paid to Break AI Before AI Breaks You", url: "/blog/gray-swan-ai-red-team/" },
+    { title: "Local AI Tools That Actually Run on a Weak Laptop", url: "/blog/local-ai-tools-weak-laptop/" },
     { title: "Free local audio denoiser: clean voice recordings without uploading", url: "/blog/free-local-audio-denoiser/" }
   ];
   var TOOL_BY_SLUG = {};

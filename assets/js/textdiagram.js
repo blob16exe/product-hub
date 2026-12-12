@@ -43,11 +43,13 @@
     return { dark: dark, bg: bg, ink: dark ? "#f2f0e9" : "#171724",
              nodeFill: dark ? "#171724" : "#ffffff", faint: dark ? "#8b8b9c" : "#5c5c70" };
   }
-  function nodeSize(node, depth) {
-    var f = FONTS[state.custom.font], fs = depth === 0 ? 20 : 15;
-    var lines = C.wrapText(node.text, depth === 0 ? 30 : 26, 3);
+  function nodeSize(node, depth, opts) {
+    var f = FONTS[state.custom.font], fs = depth === 0 ? 20 : (opts && opts.fs ? opts.fs : 15);
+    var maxChars = (opts && opts.maxChars) || (depth === 0 ? 30 : 26);
+    var maxW = (opts && opts.maxW) || 300;
+    var lines = C.wrapText(node.text, maxChars, 3);
     var w = Math.max.apply(null, lines.map(function (l) { return l.length; })) * fs * f.charW + 30;
-    return { w: Math.max(90, Math.min(w, 300)), h: lines.length * (fs + 5) + 20, lines: lines, fs: fs };
+    return { w: Math.max(90, Math.min(w, maxW)), h: lines.length * (fs + 5) + 20, lines: lines, fs: fs };
   }
   function visibleChildren(n) { return n.collapsed ? [] : n.children; }
   function leafWeight(n) { var k = visibleChildren(n); return k.length ? k.reduce(function (a, c) { return a + leafWeight(c); }, 0) : 1; }
@@ -55,11 +57,13 @@
   function layoutMindmap(root) {
     var pos = {}, edges = [], palette = PALETTES[state.custom.palette];
     function place(n, x, y, depth, color) {
-      var s = nodeSize(n, depth);
+      var s = nodeSize(n, depth, depth === 0 ? null : { maxChars: 22, maxW: 240, fs: 14 });
       pos[n.id] = { x: x + (n.dx || 0), y: y + (n.dy || 0), w: s.w, h: s.h, lines: s.lines, fs: s.fs, color: color, depth: depth, node: n };
     }
     place(root, 0, 0, 0, palette[0]);
     var branches = visibleChildren(root), total = branches.reduce(function (a, b) { return a + leafWeight(b); }, 0) || 1;
+    var r1 = Math.max(255, branches.length * 70,
+      Math.ceil(total * 210 / (Math.PI * 2))); // arc gap between adjacent leaves >= node width
     var angle = -Math.PI / 2;
     branches.forEach(function (b, bi) {
       var span = (leafWeight(b) / total) * Math.PI * 2;
@@ -67,7 +71,7 @@
       angle += span;
     });
     function walk(n, a0, a1, depth, color) {
-      var mid = (a0 + a1) / 2, r = depth * 255;
+      var mid = (a0 + a1) / 2, r = depth === 1 ? r1 : r1 + (depth - 1) * 260;
       place(n, Math.cos(mid) * r, Math.sin(mid) * r, depth, n.color || color);
       edges.push([n.id]);
       var kids = visibleChildren(n), tot = kids.reduce(function (a, c) { return a + leafWeight(c); }, 0) || 1, a = a0;
@@ -83,12 +87,12 @@
     var pos = {}, edges = [], palette = PALETTES[state.custom.palette], leafX = 0;
     if (isNarrow()) {
       // Vertical outline: readable on a phone, fits width, pan down for depth.
-      var row = 0;
+      var rowY = 0;
       (function walkO(n, depth, color) {
         var sz = nodeSize(n, depth), w = Math.min(sz.w, 280);
-        pos[n.id] = { x: depth * 54 + w / 2 + (n.dx || 0), y: row * 68 + (n.dy || 0), w: w, h: sz.h,
+        pos[n.id] = { x: depth * 54 + w / 2 + (n.dx || 0), y: rowY + sz.h / 2 + (n.dy || 0), w: w, h: sz.h,
                       lines: sz.lines, fs: sz.fs, color: color, depth: depth, node: n };
-        row++;
+        rowY += sz.h + 14; // rows stack by full node height + gap (y is the centre)
         visibleChildren(n).forEach(function (k, i) {
           edges.push([n.id, k.id]);
           walkO(k, depth + 1, depth === 0 ? (k.color || palette[i % palette.length]) : (k.color || color));
@@ -102,7 +106,7 @@
       });
       var s = nodeSize(n, depth);
       var x = kids.length ? (xs[0] + xs[xs.length - 1]) / 2 : leafX;
-      if (!kids.length) leafX += 278;
+      if (!kids.length) leafX += 312; // max node width 300 + gap
       pos[n.id] = { x: x + (n.dx || 0), y: depth * 150 + (n.dy || 0), w: s.w, h: s.h, lines: s.lines, fs: s.fs, color: color, depth: depth, node: n };
       kids.forEach(function (k) { edges.push([n.id, k.id]); });
       return x;
@@ -113,7 +117,7 @@
 
   function layoutProcess(root) {
     var pos = {}, edges = [], palette = PALETTES[state.custom.palette];
-    var steps = visibleChildren(root), colW = 280;
+    var steps = visibleChildren(root), colW = 320; // max node width 300 + gap
     var s0 = nodeSize(root, 0);
     pos[root.id] = { x: (steps.length - 1) * colW / 2, y: -170, w: s0.w, h: s0.h, lines: s0.lines, fs: s0.fs, color: palette[0], depth: 0, node: root };
     steps.forEach(function (step, i) {
@@ -260,6 +264,12 @@
     if (vb.h / vb.w > 1 / a) { w = vb.w; h = w / a; x = vb.x; y = vb.y; } // tall: fit width, top-aligned, pan down
     else if (w / h < a) { var nw = h * a; x -= (nw - w) / 2; w = nw; }
     else { var nh = w / a; y -= (nh - h) / 2; h = nh; }
+    if (isNarrow() && state.style === "mindmap") {
+      // readable floor: 15-unit node text must render at >= ~11px on screen
+      var stageW = $("td-stage").getBoundingClientRect().width || 390;
+      var maxW = stageW * 15 / 11;
+      if (w > maxW) { w = maxW; h = w / a; x = -w / 2; y = -h * 0.35; } // centred on the root
+    }
     state.view = { x: x, y: y, w: w, h: h };
     state.fitW = Math.max(w, vb.w);
     state.atFit = true;
@@ -558,7 +568,8 @@
     state.root = C.parseText(text);
     state.headers = []; state.docId = null; state.selectedId = state.root.id; state.view = null;
     render();
-    setStatus(statusOverride || ("✓ Diagram made from your text — “" + state.root.text + "” · " +
+    var qt = state.root.text.length > 40 ? state.root.text.slice(0, 40) + "…" : state.root.text;
+    setStatus(statusOverride || ("✓ Diagram made from your text — “" + qt + "” · " +
       C.countNodes(state.root) + " ideas. Switch styles above; your edits carry over."));
     var wrap = $("td-stage-wrap");
     if (wrap && wrap.scrollIntoView) {
