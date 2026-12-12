@@ -22,7 +22,7 @@
   var DEFAULT_CUSTOM = { font: "sans", theme: "dark", palette: "blob", shape: "rounded", connector: "curved", bg: "default" };
   var state = {
     root: null, style: "mindmap", custom: Object.assign({}, DEFAULT_CUSTOM),
-    headers: [], selectedId: null, docId: null, view: null
+    headers: [], selectedId: null, docId: null, view: null, atFit: true, fitW: 0
   };
 
   /* ---------- storage ---------- */
@@ -31,8 +31,10 @@
   function docs() { return loadJSON("td-docs", []); }
   function persistSettings() { saveJSON("td-settings", state.custom); }
   function autosave() {
+    if (!state.root) return;
     saveJSON("td-autosave", { root: state.root, style: state.style, headers: state.headers, text: $("td-input").value });
   }
+  function isNarrow() { return window.innerWidth < 640; }
 
   /* ---------- layout ---------- */
   function themeColors() {
@@ -65,7 +67,7 @@
       angle += span;
     });
     function walk(n, a0, a1, depth, color) {
-      var mid = (a0 + a1) / 2, r = depth * 215;
+      var mid = (a0 + a1) / 2, r = depth * 255;
       place(n, Math.cos(mid) * r, Math.sin(mid) * r, depth, n.color || color);
       edges.push([n.id]);
       var kids = visibleChildren(n), tot = kids.reduce(function (a, c) { return a + leafWeight(c); }, 0) || 1, a = a0;
@@ -79,13 +81,28 @@
 
   function layoutTree(root) {
     var pos = {}, edges = [], palette = PALETTES[state.custom.palette], leafX = 0;
+    if (isNarrow()) {
+      // Vertical outline: readable on a phone, fits width, pan down for depth.
+      var row = 0;
+      (function walkO(n, depth, color) {
+        var sz = nodeSize(n, depth), w = Math.min(sz.w, 280);
+        pos[n.id] = { x: depth * 54 + w / 2 + (n.dx || 0), y: row * 68 + (n.dy || 0), w: w, h: sz.h,
+                      lines: sz.lines, fs: sz.fs, color: color, depth: depth, node: n };
+        row++;
+        visibleChildren(n).forEach(function (k, i) {
+          edges.push([n.id, k.id]);
+          walkO(k, depth + 1, depth === 0 ? (k.color || palette[i % palette.length]) : (k.color || color));
+        });
+      })(root, 0, palette[0]);
+      return { pos: pos, edges: edges };
+    }
     function walk(n, depth, color) {
       var kids = visibleChildren(n), xs = kids.map(function (k, i) {
         return walk(k, depth + 1, depth === 0 ? (k.color || palette[i % palette.length]) : (k.color || color));
       });
       var s = nodeSize(n, depth);
       var x = kids.length ? (xs[0] + xs[xs.length - 1]) / 2 : leafX;
-      if (!kids.length) leafX += 250;
+      if (!kids.length) leafX += 278;
       pos[n.id] = { x: x + (n.dx || 0), y: depth * 150 + (n.dy || 0), w: s.w, h: s.h, lines: s.lines, fs: s.fs, color: color, depth: depth, node: n };
       kids.forEach(function (k) { edges.push([n.id, k.id]); });
       return x;
@@ -228,16 +245,45 @@
     var stage = $("td-stage");
     stage.innerHTML = current.svg;
     stage.style.background = themeColors().bg;
-    applyView();
-    bindNodes();
+    if (state.view) applyView(); else fitView();
     updateToolbar();
     $("td-count").textContent = C.countNodes(state.root) + " ideas · " + state.root.children.length + " branches";
     autosave();
   }
+  function stageAspect() {
+    var r = $("td-stage").getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r.width / r.height : 1.6;
+  }
+  function fitView() {
+    if (!current) return;
+    var vb = current.vb, a = stageAspect(), x = vb.x, y = vb.y, w = vb.w, h = vb.h;
+    if (vb.h / vb.w > 1 / a) { w = vb.w; h = w / a; x = vb.x; y = vb.y; } // tall: fit width, top-aligned, pan down
+    else if (w / h < a) { var nw = h * a; x -= (nw - w) / 2; w = nw; }
+    else { var nh = w / a; y -= (nh - h) / 2; h = nh; }
+    state.view = { x: x, y: y, w: w, h: h };
+    state.fitW = Math.max(w, vb.w);
+    state.atFit = true;
+    applyView();
+  }
   function applyView() {
     var svg = $("td-svg"); if (!svg || !current) return;
-    var v = state.view || current.vb;
+    if (!state.view) { fitView(); return; }
+    var v = state.view;
     svg.setAttribute("viewBox", v.x + " " + v.y + " " + v.w + " " + v.h);
+  }
+  function clampZoomW(w) {
+    var base = state.fitW || (current ? current.vb.w : w);
+    return Math.max(base * 0.16, Math.min(base * 3.5, w));
+  }
+  function zoom(factor, center) {
+    if (!current) return;
+    if (!state.view) fitView();
+    var v = Object.assign({}, state.view);
+    var c = center || { x: v.x + v.w / 2, y: v.y + v.h / 2 };
+    var nw = clampZoomW(v.w * factor), k = nw / v.w;
+    v.x = c.x - (c.x - v.x) * k; v.y = c.y - (c.y - v.y) * k;
+    v.w = nw; v.h = v.h * k;
+    state.view = v; state.atFit = false; applyView();
   }
 
   /* ---------- interaction ---------- */
@@ -245,88 +291,155 @@
     var svg = $("td-svg"), r = svg.getBoundingClientRect(), v = state.view || current.vb;
     return { x: v.x + ((evt.clientX - r.left) / r.width) * v.w, y: v.y + ((evt.clientY - r.top) / r.height) * v.h };
   }
-  function bindNodes() {
+  /* One pointer manager on the stage (bound once; SVG is re-rendered inside).
+   * 1 pointer: tap = select, drag node = move/reparent (mindmap/tree),
+   * drag background = pan. 2 pointers: pinch zoom + pan. Pan/pinch only
+   * change viewBox — no re-render, so no ghosting. */
+  var pointers = new Map(), gesture = null, lastTap = { id: null, t: 0 }, dragRaf = 0;
+  function closestOf(el, sel) { return el && el.closest ? el.closest(sel) : null; }
+  function selectNode(id) {
+    state.selectedId = id; updateToolbar();
     var svg = $("td-svg"); if (!svg) return;
-    svg.querySelectorAll(".td-collapse").forEach(function (el) {
-      el.addEventListener("pointerdown", function (e) {
-        e.stopPropagation();
-        var f = C.findNode(state.root, el.getAttribute("data-id"));
-        if (f) { f.node.collapsed = !f.node.collapsed; render(); }
-      });
+    svg.querySelectorAll(".td-node").forEach(function (g) {
+      var r = g.querySelector("rect");
+      if (r) r.setAttribute("stroke-width", g.getAttribute("data-id") === id ? "4" : "2.5");
     });
-    svg.querySelectorAll(".td-head").forEach(function (el) {
-      el.addEventListener("dblclick", function () {
-        var ci = +el.getAttribute("data-head");
-        editInline(el, tableModel(state.root).headers[ci], function (val) {
-          state.headers = tableModel(state.root).headers; state.headers[ci] = val; render();
-        });
-      });
-    });
-    svg.querySelectorAll(".td-node").forEach(function (el) {
-      var id = el.getAttribute("data-id"), emptyFor = el.getAttribute("data-empty-for");
-      el.addEventListener("dblclick", function () {
-        if (emptyFor) { var n = C.addChild(state.root, emptyFor, "New detail"); state.selectedId = n.id; render(); renameSelected(); return; }
-        state.selectedId = id; render(); renameSelected();
-      });
-      el.addEventListener("pointerdown", function (e) {
-        if (emptyFor) return;
-        state.selectedId = id; updateToolbar();
-        svg.querySelectorAll(".td-node rect").forEach(function (r) { r.setAttribute("stroke-width", "2.5"); });
-        var rect = el.querySelector("rect"); if (rect) rect.setAttribute("stroke-width", "4");
-        if (state.style === "table" || state.style === "process") return;
-        var start = svgPoint(e), f = C.findNode(state.root, id);
-        if (!f || !f.parent) return;
-        var origDx = f.node.dx || 0, origDy = f.node.dy || 0, moved = false;
-        function move(ev) {
-          var p = svgPoint(ev);
-          if (Math.abs(p.x - start.x) + Math.abs(p.y - start.y) > 6) moved = true;
-          if (!moved) return;
-          f.node.dx = origDx + (p.x - start.x); f.node.dy = origDy + (p.y - start.y);
-          var keep = state.view; render(); state.view = keep; applyView();
-        }
-        function up(ev) {
-          window.removeEventListener("pointermove", move);
-          window.removeEventListener("pointerup", up);
-          if (!moved) return;
-          var p = svgPoint(ev), target = null, best = 1e18;
-          Object.keys(current.layout.pos).forEach(function (oid) {
-            if (oid === id) return;
-            var q = current.layout.pos[oid]; if (!q.node) return;
-            var d = Math.hypot(q.x - p.x, q.y - p.y);
-            if (d < best) { best = d; target = oid; }
-          });
-          if (target && best < 90 && C.reparent(state.root, id, target)) {
-            setStatus("Moved under “" + C.findNode(state.root, target).node.text + "”.");
-          }
-          render();
-        }
-        window.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", up);
-      });
-    });
-    // pan on background drag
-    svg.addEventListener("pointerdown", function (e) {
-      if (e.target !== svg && e.target.tagName !== "rect") return;
-      var v0 = Object.assign({}, state.view || current.vb), sx = e.clientX, sy = e.clientY;
-      var r = svg.getBoundingClientRect();
-      function move(ev) {
-        state.view = { x: v0.x - ((ev.clientX - sx) / r.width) * v0.w, y: v0.y - ((ev.clientY - sy) / r.height) * v0.h, w: v0.w, h: v0.h };
-        applyView();
-      }
-      function up() { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); }
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
-    });
-    svg.addEventListener("wheel", function (e) {
-      e.preventDefault();
-      zoom(e.deltaY < 0 ? 0.88 : 1.14);
-    }, { passive: false });
   }
-  function zoom(factor) {
-    var v = Object.assign({}, state.view || current.vb);
-    var cx = v.x + v.w / 2, cy = v.y + v.h / 2;
-    v.w *= factor; v.h *= factor; v.x = cx - v.w / 2; v.y = cy - v.h / 2;
-    state.view = v; applyView();
+  function bindStage() {
+    var stage = $("td-stage");
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button > 0) return;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        var pts = Array.from(pointers.values());
+        gesture = { type: "pinch", d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+                    mid0: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 },
+                    view0: Object.assign({}, state.view) };
+        return;
+      }
+      if (pointers.size > 2) return;
+      var collapse = closestOf(e.target, ".td-collapse");
+      if (collapse) {
+        var cf = C.findNode(state.root, collapse.getAttribute("data-id"));
+        if (cf) { cf.node.collapsed = !cf.node.collapsed; render(); }
+        gesture = { type: "none" };
+        return;
+      }
+      var head = closestOf(e.target, ".td-head");
+      var nodeEl = closestOf(e.target, ".td-node");
+      var id = nodeEl ? nodeEl.getAttribute("data-id") : null;
+      var emptyFor = nodeEl ? nodeEl.getAttribute("data-empty-for") : null;
+      if (id && !emptyFor) selectNode(id);
+      var f = id && !emptyFor ? C.findNode(state.root, id) : null;
+      gesture = { type: "maybe", id: id, emptyFor: emptyFor,
+                  head: head ? +head.getAttribute("data-head") : null,
+                  sx: e.clientX, sy: e.clientY, t: Date.now(), moved: false,
+                  view0: Object.assign({}, state.view),
+                  startSvg: svgPoint(e),
+                  origDx: f ? (f.node.dx || 0) : 0, origDy: f ? (f.node.dy || 0) : 0,
+                  canDragNode: !!(f && f.parent && (state.style === "mindmap" || state.style === "tree")) };
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!gesture) return;
+      var rect = stage.getBoundingClientRect();
+      if (gesture.type === "pinch" && pointers.size >= 2) {
+        var pts = Array.from(pointers.values()).slice(0, 2);
+        var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        if (!gesture.d0 || !d) return;
+        var v0 = gesture.view0, nw = clampZoomW(v0.w * (gesture.d0 / d)), k = nw / v0.w;
+        var anchor = { x: v0.x + ((gesture.mid0.x - rect.left) / rect.width) * v0.w,
+                       y: v0.y + ((gesture.mid0.y - rect.top) / rect.height) * v0.h };
+        state.view = { x: anchor.x - (anchor.x - v0.x) * k - ((mid.x - gesture.mid0.x) / rect.width) * nw,
+                       y: anchor.y - (anchor.y - v0.y) * k - ((mid.y - gesture.mid0.y) / rect.height) * (v0.h * k),
+                       w: nw, h: v0.h * k };
+        state.atFit = false; applyView();
+        return;
+      }
+      if (gesture.type === "none") return;
+      var dxPx = e.clientX - gesture.sx, dyPx = e.clientY - gesture.sy;
+      if (!gesture.moved && Math.hypot(dxPx, dyPx) > 8) {
+        gesture.moved = true;
+        gesture.type = gesture.canDragNode ? "node" : "pan";
+      }
+      if (!gesture.moved) return;
+      if (gesture.type === "pan") {
+        var v = gesture.view0, scale = v.w / rect.width;
+        state.view = { x: v.x - dxPx * scale, y: v.y - dyPx * scale, w: v.w, h: v.h };
+        state.atFit = false; applyView();
+      } else if (gesture.type === "node") {
+        var f = C.findNode(state.root, gesture.id); if (!f) return;
+        var p = svgPoint(e);
+        f.node.dx = gesture.origDx + (p.x - gesture.startSvg.x);
+        f.node.dy = gesture.origDy + (p.y - gesture.startSvg.y);
+        if (!dragRaf) dragRaf = requestAnimationFrame(function () { dragRaf = 0; render(); });
+      }
+    });
+    function endPointer(e) {
+      var wasPinch = gesture && gesture.type === "pinch";
+      pointers.delete(e.pointerId);
+      if (wasPinch) {
+        if (pointers.size === 1) {
+          var pt = Array.from(pointers.values())[0];
+          gesture = { type: "pan", sx: pt.x, sy: pt.y, moved: true, canDragNode: false,
+                      view0: Object.assign({}, state.view) };
+        } else gesture = null;
+        return;
+      }
+      if (!gesture) return;
+      var g = gesture; gesture = null;
+      if (g.type === "node" && g.moved) {
+        var p = svgPoint(e), target = null, best = 1e18;
+        Object.keys(current.layout.pos).forEach(function (oid) {
+          if (oid === g.id) return;
+          var q = current.layout.pos[oid]; if (!q.node) return;
+          var dd = Math.hypot(q.x - p.x, q.y - p.y);
+          if (dd < best) { best = dd; target = oid; }
+        });
+        if (target && best < 90 && C.reparent(state.root, g.id, target)) {
+          setStatus("Moved under “" + C.findNode(state.root, target).node.text + "”.");
+        }
+        render();
+        return;
+      }
+      if (!g.moved && Date.now() - g.t < 600) {
+        var now = Date.now();
+        if (g.head !== null && g.head !== undefined) {
+          if (lastTap.id === "head" + g.head && now - lastTap.t < 450) {
+            var ci = g.head, el = document.querySelector('.td-head[data-head="' + ci + '"]');
+            if (el) editInline(el, tableModel(state.root).headers[ci], function (val) {
+              state.headers = tableModel(state.root).headers; state.headers[ci] = val; render();
+            });
+            lastTap = { id: null, t: 0 };
+          } else lastTap = { id: "head" + g.head, t: now };
+          return;
+        }
+        if (g.emptyFor) {
+          if (lastTap.id === g.id && now - lastTap.t < 450) {
+            var n = C.addChild(state.root, g.emptyFor, "New detail");
+            state.selectedId = n.id; render(); renameSelected();
+            lastTap = { id: null, t: 0 };
+          } else lastTap = { id: g.id, t: now };
+          return;
+        }
+        if (g.id) {
+          if (lastTap.id === g.id && now - lastTap.t < 450) {
+            lastTap = { id: null, t: 0 };
+            if ($("td-rename").hidden) renameSelected();
+          } else lastTap = { id: g.id, t: now };
+        }
+      }
+    }
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoom(e.deltaY < 0 ? 0.88 : 1.14, svgPoint(e));
+    }, { passive: false });
+    stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
   function editInline(el, value, done) {
     var r = el.getBoundingClientRect(), stage = $("td-stage-wrap").getBoundingClientRect();
@@ -439,13 +552,14 @@
     $("td-connector").value = state.custom.connector;
     $("td-bg").value = state.custom.bg;
   }
-  function makeDiagram() {
+  function makeDiagram(statusOverride) {
     var text = $("td-input").value;
     if (!text.trim()) { setStatus("Paste some text first — or load the sample."); return; }
     state.root = C.parseText(text);
     state.headers = []; state.docId = null; state.selectedId = state.root.id; state.view = null;
     render();
-    setStatus("✓ Diagram made — " + C.countNodes(state.root) + " ideas. Switch styles above; your edits carry over.");
+    setStatus(statusOverride || ("✓ Diagram made from your text — “" + state.root.text + "” · " +
+      C.countNodes(state.root) + " ideas. Switch styles above; your edits carry over."));
     var wrap = $("td-stage-wrap");
     if (wrap && wrap.scrollIntoView) {
       var r = wrap.getBoundingClientRect();
@@ -462,12 +576,33 @@
     } else {
       $("td-input").value = SAMPLE;
       state.root = C.parseText(SAMPLE);
+      if (isNarrow()) state.style = "tree"; // radial mind map is unreadable on a phone; one tap away
     }
     state.selectedId = state.root.id;
 
-    $("td-make").onclick = makeDiagram;
-    $("td-sample").onclick = function () { $("td-input").value = SAMPLE; makeDiagram(); };
-    $("td-clear").onclick = function () { $("td-input").value = ""; $("td-input").focus(); };
+    $("td-make").onclick = function () { makeDiagram(); };
+    $("td-sample").onclick = function () {
+      var cur = $("td-input").value;
+      if (cur.trim() && cur !== SAMPLE &&
+          !window.confirm("Replace your current text with the sample? Your text will be lost.")) return;
+      $("td-input").value = SAMPLE;
+      makeDiagram("Sample loaded — 13 ideas. Paste your own text and tap MAKE DIAGRAM.");
+    };
+    $("td-clear").onclick = function () {
+      var cur = $("td-input").value;
+      if (cur.trim() && cur !== SAMPLE &&
+          !window.confirm("Clear your text? This cannot be undone.")) return;
+      $("td-input").value = ""; autosave(); $("td-input").focus();
+      setStatus("Cleared. Paste your text, then tap MAKE DIAGRAM.");
+    };
+    var saveTimer = 0;
+    $("td-input").addEventListener("input", function () {
+      clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 300);
+    });
+    window.addEventListener("pagehide", autosave);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) autosave(); });
+    window.addEventListener("resize", function () { if (state.atFit) { state.view = null; render(); } });
+    bindStage();
     document.querySelectorAll(".td-tab").forEach(function (b) {
       b.onclick = function () { state.style = b.getAttribute("data-style"); state.view = null; syncControls(); render(); };
     });
@@ -492,7 +627,7 @@
     });
     $("td-zoom-in").onclick = function () { zoom(0.8); };
     $("td-zoom-out").onclick = function () { zoom(1.25); };
-    $("td-zoom-fit").onclick = function () { state.view = null; applyView(); };
+    $("td-zoom-fit").onclick = function () { fitView(); };
     $("td-save").onclick = saveDoc;
     $("td-export-png").onclick = exportPNG;
     $("td-export-pdf").onclick = exportPDF;
