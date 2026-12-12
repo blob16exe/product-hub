@@ -27,6 +27,13 @@
     { slug: "social-image-resizer", name: "Social Image Resizer", url: "/social-image-resizer/", color: "#ffd166", pill: "OG", keys: "social image resizer resize image og twitter instagram linkedin facebook crop" },
     { slug: "favicon-generator", name: "Favicon Generator", url: "/favicon-generator/", color: "#5eead4", pill: "ICO", keys: "favicon generator icon ico apple touch png website" },
     { slug: "og-preview-checker", name: "OG Preview Checker", url: "/og-preview-checker/", color: "#fda4af", pill: "OG", keys: "og preview checker open graph twitter card facebook linkedin social preview meta tags" },
+    { slug: "discord-emoji-maker", name: "Discord Emoji Maker", url: "/discord-emoji-maker/", color: "#5865f2", pill: "DE", keys: "discord emoji maker sticker 128 256 kib animated" },
+    { slug: "telegram-sticker-maker", name: "Telegram Sticker Maker", url: "/telegram-sticker-maker/", color: "#2aabee", pill: "TG", keys: "telegram sticker maker 512 webp webm animated pack" },
+    { slug: "whatsapp-sticker-maker", name: "WhatsApp Sticker Maker", url: "/whatsapp-sticker-maker/", color: "#25d366", pill: "WA", keys: "whatsapp sticker maker 512 webp 100 kb animated pack" },
+    { slug: "gif-background-remover-for-discord", name: "GIF Background Remover for Discord", url: "/gif-background-remover-for-discord/", color: "#2ee06f", pill: "GD", keys: "gif background remover discord sticker transparent" },
+    { slug: "compress-gif-for-discord", name: "Compress GIF for Discord", url: "/compress-gif-for-discord/", color: "#f0b35e", pill: "20", keys: "compress gif discord smaller 20 mb upload limit" },
+    { slug: "video-to-gif-for-discord", name: "Video to GIF for Discord", url: "/video-to-gif-for-discord/", color: "#5865f2", pill: "VD", keys: "video to gif discord trim convert clip" },
+    { slug: "remove-bg-alternative", name: "remove.bg Alternative", url: "/remove-bg-alternative/", color: "#2ee06f", pill: "ALT", keys: "remove.bg alternative free background remover no upload" },
   ];
   var POSTS = [
     { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },
@@ -489,7 +496,7 @@
         var link = document.createElement("a");
         link.className = "mini-btn";
         link.href = "#tools";
-        link.textContent = "SEE ALL 9 TOOLS →";
+        link.textContent = "SEE ALL 19 TOOLS →";
         card.appendChild(link);
       }
       panel.appendChild(card);
