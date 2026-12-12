@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text-to-Diagram — paste long text, get an editable diagram | Blob</title>
+<meta name="description" content="Free text-to-diagram maker that runs 100% in your browser: paste a long document, get a mind map, tree, process chain or comparison table you can drag, edit and export as PNG, PDF, OPML or Markdown. No upload, no account, no AI summarizer guessing at your words.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/text-to-diagram/">
+<meta property="og:title" content="Text-to-Diagram — paste long text, get an editable diagram">
+<meta property="og:description" content="Long text in, editable diagram out — mind map, tree, process, table. Runs on your device; your text never leaves it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/text-to-diagram/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/textdiagram.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Text-to-Diagram",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Paste long text and turn its structure into an editable mind map, tree, process chain or comparison table. Runs 100% in your browser; export PNG, PDF, OPML or Markdown. No uploads, no account.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is my text uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The diagram is built by JavaScript in this page, from the text you paste. Nothing is sent to a server, there is no account, and saved diagrams live only in your browser's local storage on this device."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does an AI summarize my text?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No — deliberately. The tool reads your text's structure (headings, numbered lists, bullets, indentation) and draws exactly that. It never rewrites or invents ideas, so what you see is what you wrote. The trade-off: messy text makes a messy diagram until you edit it, which the drag-and-drop editor is for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What text works best?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anything with some structure: markdown headings (#, ##), numbered steps (1. 2. 3.), bullet lists (- or •), bold section titles, or plain paragraphs. Vietnamese and English both work, diacritics included. A long AI answer, meeting notes, a study outline or a plan all parse well."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I change how the diagram looks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes: four styles (mind map, tree, process chain, comparison table) over the same ideas, plus font choice, dark or light theme, branch color palettes, node shapes, connector styles and background colors. Your settings are remembered on this device, and exports use the look you chose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can I export?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PNG image, PDF via your browser's print dialog, OPML for mind-map apps, and Markdown outline you can paste anywhere — including back into this tool, where it rebuilds the same diagram."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / text-to-diagram</p>
+  <span class="tag">TEXT-TO-DIAGRAM · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Long text in. Diagram you can actually read out.</h1>
+  <p class="sub">Paste a long answer, plan or set of notes. Get a mind map, tree, process chain or comparison table — drag it, edit it, export it. Your text never leaves this device.</p>
+</div>
+
+<div class="td-layout">
+  <div>
+    <section class="td-panel">
+      <h3>1 · PASTE YOUR TEXT</h3>
+      <textarea id="td-input" aria-label="Paste your text" placeholder="Paste a long text here — headings, numbered steps and bullets become branches."></textarea>
+      <div class="td-row">
+        <button type="button" id="td-make" class="btn">MAKE DIAGRAM</button>
+        <button type="button" id="td-sample" class="btn ghost">LOAD SAMPLE</button>
+        <button type="button" id="td-clear" class="btn ghost">CLEAR</button>
+      </div>
+      <p class="td-dim">Structure becomes branches: <b># headings</b>, <b>1. numbered steps</b>, <b>- bullets</b>, indentation for sub-ideas. Vietnamese and English both work.</p>
+    </section>
+    <section class="td-panel" style="margin-top:18px">
+      <h3>SAVED ON THIS DEVICE</h3>
+      <div id="td-docs"></div>
+      <div class="td-row"><button type="button" id="td-save" class="btn ghost">SAVE THIS DIAGRAM</button></div>
+      <p class="td-dim">Saved diagrams live only in this browser. Clearing site data deletes them — export anything you need to keep.</p>
+    </section>
+  </div>
+
+  <div>
+    <div class="td-tabs" role="tablist" aria-label="Diagram style">
+      <button type="button" class="td-tab on" data-style="mindmap">MIND MAP</button>
+      <button type="button" class="td-tab" data-style="tree">TREE</button>
+      <button type="button" class="td-tab" data-style="process">PROCESS</button>
+      <button type="button" class="td-tab" data-style="table">TABLE</button>
+      <span class="td-count" id="td-count" style="margin-left:auto;align-self:center"></span>
+    </div>
+    <div id="td-stage-wrap">
+      <div id="td-stage"></div>
+      <input id="td-rename" hidden aria-label="Rename idea">
+    </div>
+    <p id="td-selected"></p>
+    <div class="td-toolbar">
+      <button type="button" id="td-add-child" class="btn ghost">+ ADD IDEA</button>
+      <button type="button" id="td-add-sibling" class="btn ghost">+ ADD BESIDE</button>
+      <button type="button" id="td-rename-btn" class="btn ghost">RENAME</button>
+      <button type="button" id="td-del" class="btn ghost">DELETE</button>
+      <span class="td-swatches" aria-label="Branch color">
+        <button type="button" class="td-swatch" data-color="#2ee06f" style="background:#2ee06f" title="Green"></button>
+        <button type="button" class="td-swatch" data-color="#57c7ff" style="background:#57c7ff" title="Blue"></button>
+        <button type="button" class="td-swatch" data-color="#f0b35e" style="background:#f0b35e" title="Amber"></button>
+        <button type="button" class="td-swatch" data-color="#ff9ec7" style="background:#ff9ec7" title="Pink"></button>
+        <button type="button" class="td-swatch" data-color="#b78cff" style="background:#b78cff" title="Purple"></button>
+        <button type="button" class="td-swatch" data-color="" style="background:transparent" title="Auto color"></button>
+      </span>
+      <span style="margin-left:auto"></span>
+      <button type="button" id="td-zoom-out" class="btn ghost" aria-label="Zoom out">−</button>
+      <button type="button" id="td-zoom-fit" class="btn ghost">FIT</button>
+      <button type="button" id="td-zoom-in" class="btn ghost" aria-label="Zoom in">+</button>
+    </div>
+    <div class="td-custom" aria-label="Customize the diagram">
+      <div><label for="td-font">FONT</label>
+        <select id="td-font">
+          <option value="sans">Clean sans (Vietnamese-ready)</option>
+          <option value="mono">Monospace</option>
+          <option value="serif">Serif</option>
+          <option value="pixel">Pixel (English)</option>
+        </select></div>
+      <div><label for="td-theme">THEME</label>
+        <select id="td-theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+      <div><label for="td-palette">BRANCH COLORS</label>
+        <select id="td-palette">
+          <option value="blob">Blob</option><option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option><option value="mono">Mono</option>
+        </select></div>
+      <div><label for="td-shape">NODE SHAPE</label>
+        <select id="td-shape">
+          <option value="rounded">Rounded</option><option value="square">Square</option><option value="pill">Pill</option>
+        </select></div>
+      <div><label for="td-connector">CONNECTORS</label>
+        <select id="td-connector"><option value="curved">Curved</option><option value="straight">Straight</option></select></div>
+      <div><label for="td-bg">BACKGROUND</label>
+        <select id="td-bg">
+          <option value="default">Theme default</option>
+          <option value="#0a0a10">Near black</option>
+          <option value="#101828">Deep navy</option>
+          <option value="#14201a">Deep green</option>
+          <option value="#f7f5ef">Paper</option>
+          <option value="#ffffff">White</option>
+          <option value="transparent">Transparent (PNG)</option>
+        </select></div>
+    </div>
+    <div class="td-toolbar">
+      <button type="button" id="td-export-png" class="btn">EXPORT PNG</button>
+      <button type="button" id="td-export-pdf" class="btn ghost">EXPORT PDF</button>
+      <button type="button" id="td-export-opml" class="btn ghost">OPML</button>
+      <button type="button" id="td-export-md" class="btn ghost">MARKDOWN</button>
+    </div>
+    <p id="td-status" role="status"></p>
+  </div>
+</div>
+
+<section class="card" id="how-to" style="margin-top:26px">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol>
+    <li><strong>Paste the long text</strong> — an AI answer you can't hold in your head, meeting notes, a study outline, a plan. Headings, numbered steps and bullets become branches; plain paragraphs become branches too.</li>
+    <li><strong>Pick a style.</strong> Mind map for the overview, tree for hierarchy, process for step-by-step plans, table for comparing branches side by side. Same ideas, four ways to see them — edits carry across styles.</li>
+    <li><strong>Edit on the diagram.</strong> Double-click to rename, drag an idea onto another to move it, use +/− on a branch to collapse it, recolor branches, add or delete ideas.</li>
+    <li><strong>Make it yours.</strong> Font, theme, colors, node shape, connectors and background are all adjustable and remembered on this device.</li>
+    <li><strong>Export or save.</strong> PNG for sharing, PDF for print, OPML for mind-map apps, Markdown to paste anywhere. Saved diagrams stay in this browser only.</li>
+  </ol>
+</section>
+
+<section class="card" id="honest-limits">
+  <h3 style="margin-top:0">Honest limits</h3>
+  <ul>
+    <li><strong>No AI summarization — by design.</strong> The tool draws your text's structure exactly as written; it does not understand, shorten or invent. Structured text diagrams beautifully; a wall of unstructured prose becomes a wall of branches until you edit it.</li>
+    <li><strong>Long ideas get trimmed on screen</strong> (three lines per node) so the diagram stays readable. The full text is preserved in Markdown/OPML exports and when you rename a node.</li>
+    <li><strong>Drag-to-move works in Mind map and Tree styles.</strong> In Process and Table, edit by double-clicking; empty table cells add a detail when double-clicked, and table headers rename the same way.</li>
+    <li><strong>PDF goes through your browser's print dialog</strong> (“Save as PDF”) — that's what keeps this tool free of heavy libraries and servers. PNG is a direct download.</li>
+    <li><strong>Saved diagrams are browser-local.</strong> Another browser or device won't see them, and clearing site data deletes them. Export OPML/Markdown for anything precious.</li>
+    <li><strong>Your text never leaves this device.</strong> No upload, no account, no tracking of what you paste. The only storage is your browser's local storage, under your control.</li>
+  </ul>
+</section>
+
+<p>
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, editing is easier with a mouse.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Is my text uploaded anywhere?</h4><p>No. The diagram is built by JavaScript in this page, from the text you paste. Nothing is sent to a server, there is no account, and saved diagrams live only in your browser's local storage on this device.</p><h4>Does an AI summarize my text?</h4><p>No — deliberately. The tool reads your text's structure (headings, numbered lists, bullets, indentation) and draws exactly that. It never rewrites or invents ideas, so what you see is what you wrote. The trade-off: messy text makes a messy diagram until you edit it, which the drag-and-drop editor is for.</p><h4>What text works best?</h4><p>Anything with some structure: markdown headings (#, ##), numbered steps (1. 2. 3.), bullet lists (- or •), bold section titles, or plain paragraphs. Vietnamese and English both work, diacritics included. A long AI answer, meeting notes, a study outline or a plan all parse well.</p><h4>Can I change how the diagram looks?</h4><p>Yes: four styles (mind map, tree, process chain, comparison table) over the same ideas, plus font choice, dark or light theme, branch color palettes, node shapes, connector styles and background colors. Your settings are remembered on this device, and exports use the look you chose.</p><h4>What can I export?</h4><p>PNG image, PDF via your browser's print dialog, OPML for mind-map apps, and Markdown outline you can paste anywhere — including back into this tool, where it rebuilds the same diagram.</p></section>
+
+<section class="related-tools-sec"><div class="sec-head"><h2>Related tools</h2></div><p class="sec-sub"><a href="/whisper-transcribe/">Whisper Transcribe</a> · <a href="/meme-maker/">Meme Maker</a> · <a href="/thumbnail-checker/">Thumbnail Checker</a></p><p class="sec-sub">From the blog: <a href="/blog/local-ai-tools-weak-laptop/">Local AI Tools That Actually Run on a Weak Laptop</a> · <a href="/blog/free-browser-tools-no-upload/">Free Browser Tools With No Upload</a></p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/whisper-transcribe/">Whisper Transcribe</a>
+      <a href="/text-to-diagram/">Text-to-Diagram</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/textdiagram-core.js"></script>
+<script src="/assets/js/textdiagram.js"></script>
+</body>
+</html>

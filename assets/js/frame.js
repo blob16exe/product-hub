@@ -16,6 +16,7 @@
   var TOOLS = [
     { slug: "snipgif", name: "SnipGIF", url: "/snipgif/", color: "#2ee06f", pill: "GIF", keys: "background remover gif image video cutout transparent sticker" },
     { slug: "whisper-transcribe", name: "Whisper Transcribe", url: "/whisper-transcribe/", color: "#57c7ff", pill: "STT", keys: "whisper transcribe speech to text subtitles srt vtt audio vietnamese english dictation" },
+    { slug: "text-to-diagram", name: "Text-to-Diagram", url: "/text-to-diagram/", color: "#4fe3a5", pill: "MAP", keys: "text to diagram mind map outline paste long text flowchart process table notes study vietnamese" },
     { slug: "video-to-gif", name: "Video to GIF", url: "/video-to-gif/", color: "#f0b35e", pill: "MP4", keys: "convert video mp4 webm to gif trim clip" },
     { slug: "gif-tools", name: "GIF Tools", url: "/gif-tools/", color: "#4fe3a5", pill: "4-in-1", keys: "resize speed reverse boomerang compress gif smaller discord telegram" },
     { slug: "gif-frame-extractor", name: "GIF Frame Extractor", url: "/gif-frame-extractor/", color: "#57c7e3", pill: "PNG", keys: "gif frame extractor extract frames from gif split gif into frames png jpg zip storyboard" },
