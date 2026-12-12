@@ -164,6 +164,7 @@
   <section id="tools">
     <div class="sec-head"><span class="sec-num">01</span><h2>The Workshop — all the tools</h2></div>
     <p class="sec-sub">Nineteen tools, one job each. Open one and it works — no setup, no sign-up screen standing in the way.</p>
+    <div id="recent-tools" class="chips" style="margin-bottom:16px" hidden></div>
     <div class="grid3" id="tool-grid">
 
       <div class="card tool" data-cat="gif video images" data-keys="snipgif background remover gif image video cutout transparent sticker">
@@ -172,6 +173,7 @@
         <p class="desc">Remove the background from GIFs, images and short videos, frame by frame — plus a sticker maker for Telegram and Discord.</p>
         <div class="meta">IN: GIF · WEBP · PNG · MP4<br>OUT: TRANSPARENT GIF · PNG · WEBM</div>
         <a class="open" href="/snipgif/">OPEN TOOL →</a>
+        <div class="meta" style="margin-top:8px">Coming from remove.bg? <a href="/remove-bg-alternative/">See the free alternative →</a></div>
       </div>
 
       <div class="card tool" data-cat="video gif" data-keys="video to gif convert mp4 webm trim clip">
@@ -479,6 +481,34 @@
       apply();
     });
   });
+})();
+</script>
+
+<script>
+/* Recently used tools — stored on this device only (localStorage). */
+(function () {
+  var KEY = "blob-recent-tools";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  var cards = {};
+  document.querySelectorAll("#tool-grid .tool").forEach(function (c) {
+    var a = c.querySelector("a.open");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    cards[href] = c.querySelector("h3").textContent.replace("MAIN TOOL", "").trim();
+    a.addEventListener("click", function () {
+      var list = load().filter(function (h) { return h !== href; });
+      list.unshift(href);
+      try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
+    });
+  });
+  var recent = load().filter(function (h) { return cards[h]; });
+  if (recent.length) {
+    var row = document.getElementById("recent-tools");
+    row.innerHTML = '<span class="chip" style="cursor:default">RECENTLY USED:</span>' + recent.map(function (h) {
+      return '<a class="chip" href="' + h + '">' + cards[h].toUpperCase() + "</a>";
+    }).join("");
+    row.hidden = false;
+  }
 })();
 </script>
 </body>

@@ -324,3 +324,12 @@
 }
 .sg-chip:disabled { opacity: .4; cursor: default; }
 .sg-chip:disabled:hover { color: var(--muted); }
+
+/* Model consent / progress / cancel + post-download panel */
+.sg-model-consent{border:1px solid var(--line,#333);border-radius:10px;padding:14px 16px;margin:12px 0;line-height:1.5}
+.sg-model-consent-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sg-model-progress{height:10px;border:1px solid var(--line,#333);border-radius:6px;overflow:hidden;margin:10px 0;display:none}
+.sg-model-progress-fill{height:100%;width:0;background:#2ee06f;transition:width .2s}
+#model-cancel{margin:8px 0}
+.sg-next-steps{border:1px solid var(--line,#333);border-radius:10px;padding:14px 16px;margin:14px 0;line-height:1.5}
+.sg-next-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}

@@ -745,13 +745,86 @@ async function addFiles(fileList) {
  * ~20 MB chunks (chunkBase + "00", "01", ...). Fetch the parts in order,
  * stream them into one buffer, and assert the reassembled length matches
  * the known model size before the buffer is trusted. */
-async function fetchModelChunks(key) {
+
+/* ---------------- Model download UX: consent, progress, cancel, cache ----
+ * First use asks before pulling ~176 MB; the assembled model is stored in
+ * the Cache API so repeat visits (and offline use) skip the download. */
+var MODEL_CACHE = "blob-models-v1";
+var modelDlAbort = null;
+function modelUiEl(id, cls, html) {
+  var el = document.getElementById(id);
+  if (el) return el;
+  el = document.createElement("div");
+  el.id = id; el.className = cls;
+  if (html) el.innerHTML = html;
+  if (modelStatus && modelStatus.parentNode) modelStatus.parentNode.insertBefore(el, modelStatus.nextSibling);
+  return el;
+}
+function modelProgress(frac) {
+  var bar = modelUiEl("model-progress", "sg-model-progress", '<div class="sg-model-progress-fill"></div>');
+  bar.style.display = frac === null ? "none" : "block";
+  if (frac !== null) bar.firstChild.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + "%";
+}
+async function modelCacheGet(key) {
+  try {
+    if (!window.caches) return null;
+    var cache = await caches.open(MODEL_CACHE);
+    var resp = await cache.match("/__model__/" + key);
+    if (!resp) return null;
+    var buf = await resp.arrayBuffer();
+    return buf.byteLength === MODELS[key].bytes ? buf : null;
+  } catch (e) { return null; }
+}
+async function modelCachePut(key, buf) {
+  try {
+    if (!window.caches) return;
+    var cache = await caches.open(MODEL_CACHE);
+    await cache.put("/__model__/" + key, new Response(buf.slice(0), {
+      headers: { "Content-Type": "application/octet-stream" }
+    }));
+  } catch (e) { /* storage full/blocked: tool still works, just re-downloads */ }
+}
+function askModelConsent(key) {
+  return new Promise(function (resolve, reject) {
+    var mb = Math.round(MODELS[key].bytes / 1048576);
+    var panel = modelUiEl("model-consent", "sg-model-consent");
+    panel.innerHTML =
+      "<strong>One-time download:</strong> the AI model is ~" + mb + " MB. " +
+      "It downloads once, stays cached in your browser, and your files are never uploaded. " +
+      "On a metered connection you may want Wi-Fi first." +
+      '<div class="sg-model-consent-btns">' +
+      '<button type="button" class="btn" id="model-consent-yes">DOWNLOAD MODEL (~' + mb + ' MB)</button>' +
+      '<button type="button" class="btn btn-ghost" id="model-consent-no">NOT NOW</button></div>';
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("model-consent-yes").addEventListener("click", function () {
+      panel.style.display = "none"; resolve();
+    });
+    document.getElementById("model-consent-no").addEventListener("click", function () {
+      panel.style.display = "none";
+      reject(new Error("Model download skipped — hit REMOVE BACKGROUND again whenever you are ready to download it (~" + mb + " MB, one time)."));
+    });
+  });
+}
+function modelCancelBtn(show) {
+  var btn = document.getElementById("model-cancel");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button"; btn.id = "model-cancel"; btn.className = "btn btn-ghost";
+    btn.textContent = "CANCEL DOWNLOAD";
+    btn.addEventListener("click", function () { if (modelDlAbort) modelDlAbort.abort(); });
+    if (modelStatus && modelStatus.parentNode) modelStatus.parentNode.insertBefore(btn, modelStatus.nextSibling);
+  }
+  btn.style.display = show ? "inline-block" : "none";
+}
+
+async function fetchModelChunks(key, signal) {
   var model = MODELS[key];
   var total = model.bytes;
   var buf = new Uint8Array(total);
   var received = 0;
   for (var p = 0; p < model.parts; p++) {
-    var resp = await fetch(model.chunkBase + (p < 10 ? "0" : "") + p);
+    var resp = await fetch(model.chunkBase + (p < 10 ? "0" : "") + p, { signal: signal });
     if (!resp.ok) throw new Error("HTTP " + resp.status + " on model part " + (p + 1) + " of " + model.parts);
     var reader = resp.body.getReader();
     while (true) {
@@ -763,6 +836,7 @@ async function fetchModelChunks(key) {
       modelStatus.textContent = "Downloading the " + key.toUpperCase() + " model (one-time, ~" +
         Math.round(total / 1048576) + " MB) — " + Math.round(received / total * 100) + "%" +
         " (part " + (p + 1) + " of " + model.parts + ")...";
+      modelProgress(received / total);
       await yieldToUI();
     }
   }
@@ -772,12 +846,12 @@ async function fetchModelChunks(key) {
 
 /* Last-resort fallback: the Hugging Face mirrors (a third-party host, kept
  * only for the case where the same-origin chunks cannot be fetched). */
-async function fetchModelFromUrls(key) {
+async function fetchModelFromUrls(key, signal) {
   var urls = MODELS[key].urls;
   var lastErr = null;
   for (var u = 0; u < urls.length; u++) {
     try {
-      var resp = await fetch(urls[u]);
+      var resp = await fetch(urls[u], { signal: signal });
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       var total = Number(resp.headers.get("Content-Length")) || 0;
       var reader = resp.body.getReader();
@@ -790,6 +864,7 @@ async function fetchModelFromUrls(key) {
         modelStatus.textContent = "Downloading the " + key.toUpperCase() + " model (one-time, ~" +
           Math.round((total || received) / 1048576) + " MB) — " +
           (total ? Math.round(received / total * 100) + "%" : (received / 1048576).toFixed(0) + " MB") + "...";
+        if (total) modelProgress(received / total);
         await yieldToUI();
       }
       if (total && received !== total) throw new Error("mirror download incomplete (" + received + " of " + total + " bytes)");
@@ -804,12 +879,35 @@ async function fetchModelFromUrls(key) {
 
 async function fetchModel(key) {
   if (state.modelBuffers[key]) return state.modelBuffers[key];
-  var buf = null, lastErr = null;
-  try { buf = await fetchModelChunks(key); } catch (e) { lastErr = e; }
-  if (!buf) {
-    try { buf = await fetchModelFromUrls(key); } catch (e) { lastErr = e; }
+  var cached = await modelCacheGet(key);
+  if (cached) {
+    modelStatus.textContent = "AI model loaded from your browser cache — no download needed.";
+    state.modelBuffers[key] = cached;
+    return cached;
   }
-  if (!buf) throw new Error("Could not download the AI model (" + (lastErr && lastErr.message) + "). Check your connection and try again.");
+  await askModelConsent(key);
+  modelDlAbort = ("AbortController" in window) ? new AbortController() : null;
+  var signal = modelDlAbort ? modelDlAbort.signal : undefined;
+  modelCancelBtn(true);
+  modelProgress(0);
+  var buf = null, lastErr = null;
+  try {
+    try { buf = await fetchModelChunks(key, signal); } catch (e) { lastErr = e; }
+    if (!buf && !(signal && signal.aborted)) {
+      try { buf = await fetchModelFromUrls(key, signal); } catch (e) { lastErr = e; }
+    }
+  } finally {
+    modelCancelBtn(false);
+    modelProgress(null);
+    modelDlAbort = null;
+  }
+  if (!buf) {
+    if (lastErr && lastErr.name === "AbortError") {
+      throw new Error("Model download cancelled — nothing was kept. Hit REMOVE BACKGROUND to try again when ready.");
+    }
+    throw new Error("Could not download the AI model (" + (lastErr && lastErr.message) + "). Check your connection and hit REMOVE BACKGROUND to retry.");
+  }
+  modelCachePut(key, buf);
   state.modelBuffers[key] = buf;
   return buf;
 }
@@ -1749,6 +1847,7 @@ function downloadBlob(blob, filename) {
   document.body.appendChild(a);
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  showNextSteps(filename);
 }
 function frameToPngBlob(imageData) {
   return new Promise(function (resolve) {
@@ -2990,3 +3089,97 @@ refreshStickerUseLast();
     };
   } catch (e) { /* handoff is best-effort */ }
 })();
+
+/* ---------------- Saved settings (localStorage, this device only) ------- */
+var SETTINGS_KEY = "blob-snipgif-settings-v1";
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      mode: modeSelect ? modeSelect.value : undefined,
+      outputFormat: state.outputFormat,
+      effect: state.effect,
+      intensity: state.intensity,
+      brushSize: state.brushSize,
+      videoRes: state.videoRes,
+      videoFps: state.videoFps
+    }));
+  } catch (e) {}
+}
+function restoreSettings() {
+  var raw = null;
+  try { raw = localStorage.getItem(SETTINGS_KEY); } catch (e) {}
+  if (!raw) return;
+  var cfg = null;
+  try { cfg = JSON.parse(raw); } catch (e) { return; }
+  if (!cfg) return;
+  if (cfg.mode && modeSelect) modeSelect.value = cfg.mode;
+  if (cfg.outputFormat && typeof setOutputChoice === "function") setOutputChoice(cfg.outputFormat);
+  if (cfg.effect && typeof setEffect === "function") setEffect(cfg.effect);
+  if (cfg.intensity && fxIntensity) {
+    fxIntensity.value = cfg.intensity;
+    state.intensity = Number(cfg.intensity) || state.intensity;
+    if (fxIntensityVal) fxIntensityVal.textContent = String(state.intensity);
+  }
+  if (cfg.brushSize) {
+    state.brushSize = Number(cfg.brushSize) || state.brushSize;
+    var bs = document.getElementById("brush-size"), bsv = document.getElementById("brush-size-val");
+    if (bs) bs.value = state.brushSize;
+    if (bsv) bsv.textContent = String(state.brushSize);
+  }
+  if (cfg.videoRes && vresSelect) { vresSelect.value = cfg.videoRes; state.videoRes = cfg.videoRes; }
+  if (cfg.videoFps && vfpsSelect) { vfpsSelect.value = cfg.videoFps; state.videoFps = cfg.videoFps; }
+}
+[modeSelect, vresSelect, vfpsSelect].forEach(function (el) {
+  if (el) el.addEventListener("change", saveSettings);
+});
+[chipPng, chipWebm, chipGif].forEach(function (el) {
+  if (el) el.addEventListener("click", function () { setTimeout(saveSettings, 0); });
+});
+Object.keys(fxChips).forEach(function (k) {
+  if (fxChips[k]) fxChips[k].addEventListener("click", function () { setTimeout(saveSettings, 0); });
+});
+if (fxIntensity) fxIntensity.addEventListener("input", saveSettings);
+document.addEventListener("input", function (e) {
+  if (e.target && e.target.id === "brush-size") saveSettings();
+});
+restoreSettings();
+(function () {
+  var note = document.createElement("p");
+  note.className = "sg-note";
+  note.textContent = "Your settings (mode, effect, output format, brush size) are saved on this device only — nothing is sent anywhere.";
+  if (modelStatus && modelStatus.parentNode) modelStatus.parentNode.insertBefore(note, modelStatus.nextSibling);
+})();
+
+/* ---------------- Post-download next steps ------------------------------ */
+function showNextSteps(filename) {
+  var panel = document.getElementById("next-steps");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "next-steps";
+    panel.className = "sg-next-steps";
+    var anchorEl = downloadRow || modelStatus;
+    if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(panel, anchorEl.nextSibling);
+    else document.body.appendChild(panel);
+  }
+  panel.innerHTML =
+    "<strong>Saved.</strong> What\u2019s next with that cutout?" +
+    '<div class="sg-next-btns">' +
+    '<a class="btn btn-ghost" href="/meme-maker/">ADD MEME TEXT</a>' +
+    '<a class="btn btn-ghost" href="/gif-tools/">RESIZE / COMPRESS GIF</a>' +
+    '<a class="btn btn-ghost" href="/telegram-sticker-maker/">TELEGRAM STICKER</a>' +
+    '<a class="btn btn-ghost" href="/whatsapp-sticker-maker/">WHATSAPP STICKER</a>' +
+    '<a class="btn btn-ghost" href="/discord-emoji-maker/">DISCORD EMOJI</a>' +
+    '<button type="button" class="btn btn-ghost" id="next-save-preset">SAVE THESE SETTINGS</button>' +
+    '<button type="button" class="btn btn-ghost" id="next-dismiss">DISMISS</button>' +
+    "</div>" +
+    '<p class="sg-note" id="next-preset-note"></p>';
+  panel.style.display = "block";
+  document.getElementById("next-dismiss").addEventListener("click", function () {
+    panel.style.display = "none";
+  });
+  document.getElementById("next-save-preset").addEventListener("click", function () {
+    saveSettings();
+    document.getElementById("next-preset-note").textContent =
+      "Settings saved on this device — they will be restored next visit.";
+  });
+}
