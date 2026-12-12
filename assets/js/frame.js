@@ -36,6 +36,7 @@
     { slug: "remove-bg-alternative", name: "remove.bg Alternative", url: "/remove-bg-alternative/", color: "#2ee06f", pill: "ALT", keys: "remove.bg alternative free background remover no upload" },
   ];
   var POSTS = [
+    { title: "We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch", url: "/blog/snipgif-benchmark-measured/" },
     { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },
     { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
     { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/" },

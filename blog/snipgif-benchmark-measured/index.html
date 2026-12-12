@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch | Blob</title>
+<meta name="description" content="SnipGIF removes backgrounds entirely in your browser. We measured what that actually costs: a 176 MB one-time model download, a 5.1 MB GIF compressed under Discord's 512 KiB sticker cap, and the limits nobody puts on the landing page.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/">
+<meta property="og:title" content="We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch">
+<meta property="og:description" content="SnipGIF removes backgrounds entirely in your browser. We measured what that actually costs: a 176 MB one-time model download, a 5.1 MB GIF compressed under Discord's 512 KiB sticker cap, and the limits nobody puts on the landing page.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch",
+  "description": "SnipGIF removes backgrounds entirely in your browser. We measured what that actually costs: a 176 MB one-time model download, a 5.1 MB GIF compressed under Discord's 512 KiB sticker cap, and the limits nobody puts on the landing page.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/"},
+  "inLanguage": "en"
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>snipgif-benchmark-measured</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 12, 2026 · LOCAL AI</span>
+    <span class="tag yellow">MEASURED, NOT MARKETED</span>
+    <h1>We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch</h1>
+    <p class="byline">By <b>Blob</b> · December 12, 2026 · 5 min read</p>
+  </div>
+
+  <div class="verdict">
+    <div class="vhead">▸ THE SHORT VERSION — THE NUMBERS FIRST</div>
+    <ul>
+      <li><b>The AI model is a 176 MB one-time download</b> (u2net: 175,997,641 bytes), cached in your browser after you approve it. The dark-scene model is 178.6 MB; using both modes means 354.6 MB cached, worst case.</li>
+      <li><b>A 5.1 MB, 119-frame GIF came out at 462.8 KiB</b> — under Discord's 512 KiB animated-sticker cap — after the automatic compression ladder, at the cost of dropping to 30 frames.</li>
+      <li><b>Still-image stickers passed even WhatsApp's 100 KB cap on the first compression step</b> (52.6 / 34.0 / 42.8 KiB for three test stills).</li>
+      <li><b>Speed reference, honestly labelled:</b> median 1.47 seconds per frame on a shared server CPU — not your device. Frame count is the bill; file size barely matters.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>176.0 MB</b> &#8212; u2net model download, once, then cached/offline. ISNet: 178.6 MB. <span class="gk-src">(byte counts of the shipped model files)</span></li>
+      <li><b>462.8 KiB</b> &#8212; 119-frame, 5,143,952-byte GIF after Discord sticker compression; cap is 512 KiB. <span class="gk-src">(production ladder code, gifenc 1.0.3)</span></li>
+      <li><b>325.0 KiB</b> &#8212; same GIF as a WhatsApp animated sticker; cap is 500 KB. <span class="gk-src">(WebP ladder, libwebp at production quality values)</span></li>
+      <li><b>200 frames / 60 s video / 5-file batch</b> &#8212; the shipped limits, read from source constants. <span class="gk-src">(production JavaScript, Dec 12, 2026)</span></li>
+      <li><b>1.47 s/frame</b> &#8212; median u2net inference on a shared server VM CPU. A reference point, not a promise. <span class="gk-src">(ONNX Runtime 1.32, 4 threads)</span></li>
+    </ul>
+  </div>
+
+  <div class="prose">
+<p class="lede">Every background remover says &quot;fast, free, high quality.&quot; Those words are free to type. So here are numbers instead — measured on our own tool, <a href="https://blob.blob16exe.workers.dev/snipgif/">SnipGIF</a>, including the ones that make it look bad.</p>
+<p>Short version: the AI model is a <strong>176 MB one-time download</strong>, a <strong>5.1 MB animated GIF came out at 462.8 KiB</strong> under Discord&#x27;s sticker cap after automatic compression, and still-image stickers passed even WhatsApp&#x27;s tight 100 KB cap <strong>on the first compression step</strong>. The catch is real, and it&#x27;s at the top of this post instead of the bottom.</p>
+<h2><span class="h2-ico ico-amber">1</span> The model: 176 MB, once, and only the one you use</h2>
+<p>SnipGIF runs two open-source segmentation models from the <a href="https://github.com/danielgatis/rembg">rembg</a> project, in your browser, via <a href="https://onnxruntime.ai/">ONNX Runtime Web</a> (WASM). The exact files, measured byte for byte:</p>
+<table>
+<tr><th>Model</th><th>Mode in the UI</th><th>Input size</th><th>File size</th><th>Download</th></tr>
+<tr><td>u2net</td><td>PERSON + PROPS</td><td>320×320</td><td>175,997,641 bytes (176.0 MB)</td><td>9 chunks</td></tr>
+<tr><td>isnet-general-use</td><td>DARK SCENE</td><td>1024×1024</td><td>178,648,008 bytes (178.6 MB)</td><td>9 chunks</td></tr>
+</table>
+<p>Three things worth knowing before you click:</p>
+<ol><li><strong>Only one model downloads.</strong> AUTO mode looks at the middle frame&#x27;s brightness; dark scene (mean luminance under 80/255) picks ISNet, everything else picks u2net. If you use both modes over time, both models eventually live in your browser cache — 354.6 MB total. That is the honest worst case.</li><li><strong>You approve the download first.</strong> A consent panel states the size before anything is fetched, with progress and a cancel button. After that, the model sits in the browser&#x27;s Cache API, so repeat visits skip the download and the tool works offline.</li><li><strong>ISNet is slower for a boring reason:</strong> it looks at 1024×1024 pixels per frame — 10.24× the pixels of u2net&#x27;s 320×320. Better edges on dark footage, paid for in time.</li></ol>
+<p>Why accept a 176 MB download at all? Because the alternative architecture is uploading every file to someone else&#x27;s server, forever. One download, cached, versus an upload per file. Pick your poison; we picked ours and put the number on the label.</p>
+<h2><span class="h2-ico ico-teal">2</span> Sticker caps: measured compression, pass/fail included</h2>
+<p>Chat apps reject stickers over hard byte caps. SnipGIF&#x27;s sticker presets walk a compression ladder — fewer colours or lower quality first, then fewer frames, then smaller dimensions — until the file fits or the ladder runs out, and report a ✓/✗ verdict either way. We ran the actual ladder code on real files.</p>
+<h3>Discord animated sticker (cap: 512 KiB, fits inside 320×320)</h3>
+<p>Test file: a 119-frame GIF, 498×408, <strong>5,143,952 bytes</strong>. Fitted to 320×262, then encoded with the same <a href="https://github.com/mattdesl/gifenc">gifenc</a> encoder the browser uses:</p>
+<table>
+<tr><th>Ladder step</th><th>Colours</th><th>Frames kept</th><th>Size</th><th>Verdict</th></tr>
+<tr><td>1</td><td>256</td><td>119 (all)</td><td>2,498.0 KiB</td><td>over</td></tr>
+<tr><td>2</td><td>128</td><td>119</td><td>2,242.5 KiB</td><td>over</td></tr>
+<tr><td>3</td><td>64</td><td>119</td><td>1,848.0 KiB</td><td>over</td></tr>
+<tr><td>4</td><td>128</td><td>60 (every 2nd)</td><td>1,122.5 KiB</td><td>over</td></tr>
+<tr><td>5</td><td>64</td><td>60</td><td>925.9 KiB</td><td>over</td></tr>
+<tr><td>6</td><td>32</td><td>60</td><td>659.6 KiB</td><td>over</td></tr>
+<tr><td>7</td><td>64</td><td>30 (every 4th)</td><td><strong>462.8 KiB</strong></td><td><strong>✓ under cap</strong></td></tr>
+</table>
+<p>The file that passed is 81.5% smaller than the first attempt — and the cost is visible in the table: motion drops from 119 frames to 30. Compression is not magic; it is a trade, and the ladder spends frame rate before it spends dimensions because a smaller sticker looks worse than a choppier one. If your clip is calmer or shorter than this deliberately nasty test file, it will pass earlier on the ladder.</p>
+<h3>WhatsApp animated sticker (cap: 500 KB, 512×512)</h3>
+<p>Same 119-frame source, fitted to 512×419, animated WebP ladder:</p>
+<table>
+<tr><th>Ladder step</th><th>Quality</th><th>Frames kept</th><th>Size</th><th>Verdict</th></tr>
+<tr><td>1</td><td>0.90</td><td>119</td><td>1,487.6 KiB</td><td>over</td></tr>
+<tr><td>2</td><td>0.75</td><td>119</td><td>816.8 KiB</td><td>over</td></tr>
+<tr><td>3</td><td>0.60</td><td>119</td><td>673.2 KiB</td><td>over</td></tr>
+<tr><td>4</td><td>0.45</td><td>60 (every 2nd)</td><td><strong>325.0 KiB</strong></td><td><strong>✓ under cap</strong></td></tr>
+</table>
+<h3>Still stickers (Telegram cap 512 KB, WhatsApp cap 100 KB)</h3>
+<p>Three different 512×512 stills — a cutout character, a photo, and a frame from the test GIF — all passed <strong>both</strong> caps on the first ladder step (quality 0.95), at 52.6 KiB, 34.0 KiB and 42.8 KiB respectively. Still stickers are easy; animation is where caps bite.</p>
+<p><strong>Not measured:</strong> Telegram animated stickers export as WebM through the browser&#x27;s own video encoder, which we cannot reproduce outside a browser. The bitrate ladder exists in code; we are not printing a number we didn&#x27;t measure.</p>
+<h2><span class="h2-ico ico-peri">3</span> The limits, from the source code</h2>
+<p>Not marketing copy — the constants in the shipped JavaScript:</p>
+<table>
+<tr><th>Limit</th><th>Value</th></tr>
+<tr><td>Animation input (GIF / animated WebP)</td><td>~15 seconds, 200 frames max (extra frames merged, duration kept)</td></tr>
+<tr><td>Video input (MP4 / WebM)</td><td>60 seconds, 300 sampled frames max</td></tr>
+<tr><td>Batch queue</td><td>5 files, one shared model download, one ZIP back</td></tr>
+<tr><td>Frame width</td><td>downscaled above 1280 px</td></tr>
+<tr><td>Sticker presets</td><td>Telegram 512×512 · WhatsApp 512×512 · Discord inside 320×320</td></tr>
+<tr><td>Inputs</td><td>GIF, animated WebP, PNG, JPG, WebP, MP4, WebM</td></tr>
+<tr><td>Outputs</td><td>transparent PNG, transparent GIF, PNG sequence ZIP, alpha WebM, sticker WebP/WebM/GIF</td></tr>
+</table>
+<h2><span class="h2-ico ico-pink">4</span> Speed: the number we refuse to fake</h2>
+<p>How fast is a frame? It depends on your device, and anyone quoting you one number is quoting their device. What we can give you is a reference point and the variables.</p>
+<p>On a shared server VM (AMD EPYC, 4 CPU threads, ONNX Runtime 1.32, no GPU), u2net took a <strong>median 1.47 seconds per frame</strong> at 320×320, after a 1.24-second model load. That is a server CPU number, <strong>not</strong> your laptop or phone: in the browser the same model runs as WASM (up to 4 threads when the page is cross-origin isolated), and a modern laptop GPU path is a different world again. Treat 1.47 s/frame as &quot;a weak shared CPU&quot; and do the arithmetic for your clip length before you queue 200 frames — at that rate, arithmetic says a 119-frame clip is roughly three minutes of cutting. Your machine will differ; the multiplication won&#x27;t.</p>
+<p>Variables that actually move the number: model choice (ISNet&#x27;s 10.24× pixels), thread count, device GPU vs CPU, and frame count. File size of your GIF barely matters. Frame count is the bill.</p>
+<h2><span class="h2-ico ico-teal">5</span> Versus hosted background removers</h2>
+<p>Only axes anyone can verify, no invented competitor benchmarks:</p>
+<table>
+<tr><th>Axis</th><th>SnipGIF (this site)</th><th>Typical hosted remover</th></tr>
+<tr><td>Where your file goes</td><td>Nowhere — processed on your device</td><td>Uploaded to their server</td></tr>
+<tr><td>Account</td><td>None</td><td>Usually required for full quality</td></tr>
+<tr><td>Watermark / daily cap</td><td>None</td><td>Common on free tiers</td></tr>
+<tr><td>GIF &amp; video</td><td>Yes — frame by frame, up to 60 s video</td><td>Mostly stills; video often a paid add-on</td></tr>
+<tr><td>Batch</td><td>5 files, one ZIP</td><td>Usually a paid feature</td></tr>
+<tr><td>First-run cost</td><td>176 MB model download, then cached/offline</td><td>Nothing to download; upload every time</td></tr>
+<tr><td>Price</td><td>Free</td><td>Free tier capped; plans for the rest</td></tr>
+</table>
+<p>Context: as of 12 December 2026, remove.bg — the best-known hosted remover — points visitors to Canva, its parent company, instead of offering the standalone tool. If that sent you looking for an alternative, we wrote a <a href="https://blob.blob16exe.workers.dev/remove-bg-alternative/">plain comparison page</a> and the tool itself is <a href="https://blob.blob16exe.workers.dev/snipgif/">here</a>. Sticker makers for <a href="https://blob.blob16exe.workers.dev/telegram-sticker-maker/">Telegram</a>, <a href="https://blob.blob16exe.workers.dev/whatsapp-sticker-maker/">WhatsApp</a> and <a href="https://blob.blob16exe.workers.dev/discord-emoji-maker/">Discord</a> run the same compression ladders measured above.</p>
+<h2><span class="h2-ico ico-amber">6</span> Methodology, so you can check us</h2>
+<ul><li>Model sizes: byte counts of the self-hosted model chunks in the site repository, summed; they match the constants in the shipped JavaScript and the official rembg release sizes.</li><li>Compression: the ladder definitions were taken from the production <code>snipgif.js</code>; GIF steps were re-encoded with gifenc 1.0.3 (the same encoder the browser loads) on frames extracted from a real 119-frame GIF; WebP steps used libwebp at the same quality values (browser canvas encoding may differ by small margins). Scale steps below 1.0 were not reached in these tests.</li><li>Inference timing: ONNX Runtime 1.32 CPU, 4 intra-op threads, u2net at 320×320 with rembg preprocessing, median of 5 warm runs on a shared VM. ISNet timing was not measured.</li><li>Limits: read from constants in the production source, 12 December 2026.</li></ul>
+<h2><span class="h2-ico ico-peri">7</span> Sources</h2>
+<ul><li>rembg (models and preprocessing): https://github.com/danielgatis/rembg</li><li>ONNX Runtime: https://onnxruntime.ai/</li><li>gifenc: https://github.com/mattdesl/gifenc</li><li>SnipGIF: https://blob.blob16exe.workers.dev/snipgif/</li><li>remove.bg alternative comparison: https://blob.blob16exe.workers.dev/remove-bg-alternative/</li></ul>
+<p><em>Measured 12 December 2026. If a number here is wrong, it is wrong in public, with the method attached — which is the point.</em></p>
+  </div>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;One 176 MB download, cached, versus uploading every file to someone else's server forever &#8212; pick your poison; we put the number on the label.&#8221;</p></blockquote>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try the tool itself: <a href="/snipgif/">SnipGIF — free background remover, no upload</a></p>
+  <ul>
+    <li><a href="/remove-bg-alternative/">Free remove.bg alternative — no upload, runs in your browser</a></li>
+    <li><a href="/blog/free-browser-tools-no-upload/">Free tools that run in your browser and never upload your files</a></li>
+    <li><a href="/blog/local-ai-tools-weak-laptop/">Local AI Tools That Actually Run on a Weak Laptop</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-teal" href="/blog/local-ai-tools-weak-laptop/">
+        <span class="main"><span class="meta">Dec 9, 2026 · Local AI</span><span class="ttl">Local AI Tools That Actually Run on a Weak Laptop</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/free-browser-tools-no-upload/">
+        <span class="main"><span class="meta">Dec 7, 2026 · Tools</span><span class="ttl">Free tools that run in your browser and never upload your files</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-peri" href="/blog/gray-swan-ai-red-team/">
+        <span class="main"><span class="meta">Dec 9, 2026 · AI Agents</span><span class="ttl">The Company Paid to Break AI Before AI Breaks You</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/snipgif/">SnipGIF — the background remover measured above. Free, no upload, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+</body>
+</html>
