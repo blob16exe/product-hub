@@ -356,7 +356,7 @@
     $("td-add-sibling").disabled = !f;
     $("td-rename-btn").disabled = !f;
   }
-  function setStatus(msg) { $("td-status").textContent = msg; }
+  function setStatus(msg) { $("td-status").textContent = msg; var m = $("td-status-main"); if (m) m.textContent = msg; }
 
   /* ---------- export ---------- */
   function download(name, blob) {
@@ -445,7 +445,12 @@
     state.root = C.parseText(text);
     state.headers = []; state.docId = null; state.selectedId = state.root.id; state.view = null;
     render();
-    setStatus("Diagram made from your text's structure. Switch styles above — your edits carry over.");
+    setStatus("✓ Diagram made — " + C.countNodes(state.root) + " ideas. Switch styles above; your edits carry over.");
+    var wrap = $("td-stage-wrap");
+    if (wrap && wrap.scrollIntoView) {
+      var r = wrap.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function init() {
@@ -459,7 +464,6 @@
       state.root = C.parseText(SAMPLE);
     }
     state.selectedId = state.root.id;
-    syncControls(); render(); refreshDocList();
 
     $("td-make").onclick = makeDiagram;
     $("td-sample").onclick = function () { $("td-input").value = SAMPLE; makeDiagram(); };
@@ -494,6 +498,9 @@
     $("td-export-pdf").onclick = exportPDF;
     $("td-export-opml").onclick = function () { download(fileBase() + ".opml", new Blob([C.toOPML(state.root)], { type: "text/x-opml" })); };
     $("td-export-md").onclick = function () { download(fileBase() + ".md", new Blob([C.toMarkdown(state.root)], { type: "text/markdown" })); };
+
+    try { syncControls(); render(); refreshDocList(); }
+    catch (e) { setStatus("Something failed while drawing — your text is safe above. Try MAKE DIAGRAM again."); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
