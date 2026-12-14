@@ -39,6 +39,7 @@
   ];
   var POSTS = [
     { title: "We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch", url: "/blog/snipgif-benchmark-measured/" },
+    { title: "I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You", url: "/blog/snipgif-five-things-tools-hide/" },
     { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },
     { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
     { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/" },

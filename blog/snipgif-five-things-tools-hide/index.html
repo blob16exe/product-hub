@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You | Blob</title>
+<meta name="description" content="Background removers all say &quot;free, fast, high quality.&quot; We measured our own tool, SnipGIF, and wrote down what the landing pages leave out: a 176 MB download, where your file really goes, free-tier caps, GIF support, and what happens when the AI cuts wrong.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/snipgif-five-things-tools-hide/">
+<meta property="og:title" content="I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You">
+<meta property="og:description" content="Background removers all say &quot;free, fast, high quality.&quot; We measured our own tool, SnipGIF, and wrote down what the landing pages leave out: a 176 MB download, where your file really goes, free-tier caps, GIF support, and what happens when the AI cuts wrong.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/snipgif-five-things-tools-hide/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You",
+  "description": "Background removers all say \"free, fast, high quality.\" We measured our own tool, SnipGIF, and wrote down what the landing pages leave out: a 176 MB download, where your file really goes, free-tier caps, GIF support, and what happens when the AI cuts wrong.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/snipgif-five-things-tools-hide/"},
+  "inLanguage": "en"
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#tools">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#tools">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>snipgif-five-things-tools-hide</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 14, 2026 · LOCAL AI</span>
+    <span class="tag yellow">MEASURED, NOT MARKETED</span>
+    <h1>I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You</h1>
+    <p class="byline">By <b>Blob</b> · December 14, 2026 · 6 min read</p>
+  </div>
+
+  <div class="verdict">
+    <div class="vhead">▸ THE SHORT VERSION — THE NUMBERS FIRST</div>
+    <ul>
+      <li><b>The AI model is a 176 MB one-time download</b> (u2net: 175,997,641 bytes), cached in your browser after you approve it. The dark-scene model is 178.6 MB; using both modes means 354.6 MB cached, worst case.</li>
+      <li><b>Nothing is uploaded, ever.</b> The model runs in your browser via ONNX Runtime Web. Your file is decoded, cut, and exported on your own device.</li>
+      <li><b>A 5.1 MB, 119-frame GIF came out at 462.8 KiB</b> — under Discord's 512 KiB animated-sticker cap — and the same source hit <b>325.0 KiB</b> as a WhatsApp animated sticker (cap 500 KB).</li>
+      <li><b>GIFs and video are cut frame by frame</b> (up to 200 frames, ~15 s animation; video up to 60 s / 300 frames), and when the AI cuts wrong there is a manual mask brush, FIX THE CUT, to fix it in ten seconds.</li>
+    </ul>
+  </div>
+
+  <div class="geo-keys">
+    <div class="gk-head">&#9656; KEY NUMBERS</div>
+    <ul>
+      <li><b>176.0 MB</b> &#8212; u2net model download, once, then cached/offline. ISNet: 178.6 MB. <span class="gk-src">(byte counts of the shipped model files)</span></li>
+      <li><b>462.8 KiB</b> &#8212; 119-frame, 5,143,952-byte GIF after Discord sticker compression; cap is 512 KiB. <span class="gk-src">(production ladder code, gifenc 1.0.3)</span></li>
+      <li><b>325.0 KiB</b> &#8212; same GIF as a WhatsApp animated sticker; cap is 500 KB. <span class="gk-src">(WebP ladder, libwebp at production quality values)</span></li>
+      <li><b>200 frames / 60 s video / 5-file batch</b> &#8212; the shipped limits, read from source constants. <span class="gk-src">(production JavaScript, Dec 12, 2026)</span></li>
+      <li><b>1.47 s/frame</b> &#8212; median u2net inference on a shared server VM CPU. A reference point, not a promise. <span class="gk-src">(ONNX Runtime 1.32, 4 threads)</span></li>
+    </ul>
+  </div>
+
+  <div class="prose">
+<p class="lede">&quot;Free, fast, high quality.&quot; Every background remover on the internet says those three words. They are free to type, which is exactly the problem &#8212; they cost the tool nothing and tell you nothing.</p>
+<p>So we did the opposite with our own tool, <a href="https://blob.blob16exe.workers.dev/snipgif/">SnipGIF</a>: we measured it, including the parts that make it look bad, and published the numbers in our <a href="https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/">benchmark post</a>. This post is the plain-English version of what those numbers actually mean &#8212; five things background-removal tools usually hide, and what SnipGIF does about each one. SnipGIF&#x27;s own weaknesses are in here too. If a tool won&#x27;t tell you its catch, that is the catch.</p>
+<h2><span class="h2-ico ico-amber">1</span> &#8220;Free&#8221; usually means a download nobody mentions</h2>
+<p><strong>What tools hide:</strong> The price of &quot;free&quot; is rarely money. It is a download, a wait, or a file leaving your computer &#8212; and the landing page shows you the button before it shows you the cost.</p>
+<p><strong>SnipGIF&#x27;s measured reality:</strong> The first time you use it, your browser downloads an AI model: <strong>176.0 MB</strong> for u2net (the default mode), <strong>178.6 MB</strong> for ISNet (the dark-scene mode). Only the model you actually use downloads. If you eventually use both modes, both sit in your browser cache &#8212; <strong>354.6 MB</strong> total, the honest worst case. After that first download, the model stays cached and the tool works offline.</p>
+<p><strong>What it means for you:</strong> A 176 MB one-time download is the real price of &quot;free, no upload.&quot; On fast Wi-Fi it is a coffee break. On mobile data it is a decision. That is why the tool shows a consent panel with the size, a progress bar, and a cancel button <em>before</em> anything downloads &#8212; the number should be on the label, not discovered in your data bill. Any remover that calls itself free without saying what it downloads or uploads is selling you a surprise, not a tool.</p>
+<table>
+<tr><th>Model</th><th>Mode</th><th>File size</th><th>When it downloads</th></tr>
+<tr><td>u2net</td><td>PERSON + PROPS (default)</td><td>175,997,641 bytes (176.0 MB)</td><td>First use of the default mode</td></tr>
+<tr><td>isnet-general-use</td><td>DARK SCENE</td><td>178,648,008 bytes (178.6 MB)</td><td>First use of dark-scene mode</td></tr>
+<tr><td>Both</td><td>&#8212;</td><td>354.6 MB total</td><td>Only if you use both modes</td></tr>
+</table>
+<h2><span class="h2-ico ico-teal">2</span> Your file leaves your machine &#8212; or it doesn&#8217;t</h2>
+<p><strong>What tools hide:</strong> &quot;Upload your photo&quot; sounds harmless. It means a copy of your photo now lives on someone else&#x27;s server, under someone else&#x27;s retention policy, in a jurisdiction you did not choose. Product shots, family photos, client work, a screenshot with a password in it &#8212; the upload box does not ask what is in the file.</p>
+<p><strong>SnipGIF&#x27;s measured reality:</strong> Nothing is uploaded, ever. The AI model (u2net / ISNet, from the open-source <a href="https://github.com/danielgatis/rembg">rembg</a> project) runs inside your browser via <a href="https://onnxruntime.ai/">ONNX Runtime Web</a>. Your file is decoded, cut, and exported on your own device. There is no account, no sign-up, and no server on our side to receive anything &#8212; the site is static pages on Cloudflare. The trade is the one in section 1: you download a 176 MB model once instead of uploading a file every time.</p>
+<p><strong>What it means for you:</strong> If the photo is yours to lose, the question is not &quot;is this remover good?&quot; but &quot;where does my file go?&quot; A tool that processes on your device can leak nothing it never received. A tool that uploads can promise a lot and prove nothing. Ask where the file goes before you ask how good the cut is.</p>
+<h2><span class="h2-ico ico-peri">3</span> Free tiers have caps and watermarks &#8212; printed in small type</h2>
+<p><strong>What tools hide:</strong> &quot;Free&quot; usually comes with a daily limit, a resolution cap, or a watermark that only appears on the downloaded file &#8212; after you have already spent the time cutting it. The free tier is a demo with the word &quot;demo&quot; removed.</p>
+<p><strong>SnipGIF&#x27;s measured reality:</strong> No account, no watermark, no daily limit &#8212; and we can say that plainly because there is no server to meter you against and no paid tier behind the button. The limits that do exist are technical, printed in the tool, and read from the source code: animation input up to ~15 seconds / 200 frames, video up to 60 seconds / 300 sampled frames, batch queue of 5 files, frames downscaled above 1280 px wide.</p>
+<p>The sticker caps are the interesting part, because they are not ours &#8212; they are Discord&#x27;s, Telegram&#x27;s, and WhatsApp&#x27;s, and they reject your file if you miss them by one byte. We measured SnipGIF&#x27;s compression ladders against them on real files:</p>
+<table>
+<tr><th>Destination</th><th>Cap</th><th>Measured result</th></tr>
+<tr><td>Discord animated sticker</td><td>512 KiB</td><td>A 5.1 MB, 119-frame GIF compressed to <strong>462.8 KiB</strong> &#8212; passed on ladder step 7 (30 frames kept)</td></tr>
+<tr><td>WhatsApp animated sticker</td><td>500 KB</td><td>Same source compressed to <strong>325.0 KiB</strong> &#8212; passed on step 4 (60 frames kept)</td></tr>
+<tr><td>Telegram still sticker</td><td>512 KB</td><td>Three stills passed on the first step: 52.6, 34.0, 42.8 KiB</td></tr>
+<tr><td>WhatsApp still sticker</td><td>100 KB</td><td>Same three stills passed on the first step</td></tr>
+</table>
+<p><strong>What it means for you:</strong> A cap you cannot see is a rejection you cannot predict. The useful number is never &quot;free&quot; &#8212; it is &quot;does my file fit, and what did I lose to make it fit?&quot; In the Discord run above, the price of fitting was frame rate: 119 frames became 30. Compression is a trade, and a tool that shows you the trade is worth more than a tool that hides the bill.</p>
+<h2><span class="h2-ico ico-pink">4</span> Most removers only do still photos &#8212; GIFs and video are a paid extra</h2>
+<p><strong>What tools hide:</strong> The demo is always a photo. What the landing page does not say is that animated GIFs and video are often a different product, a paid add-on, or simply unsupported &#8212; you find out after you have already chosen the tool.</p>
+<p><strong>SnipGIF&#x27;s measured reality:</strong> GIFs and animated WebP are cut frame by frame (up to 200 frames, ~15 seconds), and short videos up to 60 seconds / 300 sampled frames. Exports include transparent GIF, transparent PNG, a PNG sequence ZIP, alpha WebM, and sticker formats for Telegram, WhatsApp, and Discord. The same compression ladders from section 3 apply. This is the same tool, same free price, not a second checkout.</p>
+<p><strong>What it means for you:</strong> If your work is a still photo, almost any remover will do. If your work is a reaction GIF, a stream overlay, or a video clip, the question to ask any tool is: &quot;does it cut moving images, and what does that cost?&quot; For SnipGIF the cost is time &#8212; cutting is per frame, and on a weak shared CPU our reference measurement was a median <strong>1.47 seconds per frame</strong> (server VM, not your device; your machine will differ, the multiplication won&#x27;t). A 119-frame clip at that rate is roughly three minutes of cutting. Frame count is the bill.</p>
+<h2><span class="h2-ico ico-amber">5</span> The AI will cut wrong &#8212; and most tools give you no way to fix it</h2>
+<p><strong>What tools hide:</strong> AI cutouts are wrong at the edges more often than the demo admits: a strand of hair kept, a finger eaten, a shadow mistaken for background. Most tools offer two options &#8212; accept it, or pay for the editor.</p>
+<p><strong>SnipGIF&#x27;s measured reality:</strong> The tool has a manual mask brush, labelled FIX THE CUT: ERASE removes leftover background, RESTORE brings back what the AI took, with undo and a reset to the original AI cut. It works per pixel on still images, and the same brush stroke applies to every frame of a GIF or video at the same position &#8212; right for static junk like a watermark in a corner, wrong for a moving subject. The tool says so on the page. We did not measure edge accuracy with a score, because we have no ground-truth masks to score against, and we are not printing a quality number we did not measure.</p>
+<p><strong>What it means for you:</strong> A remover without a fix-it brush is a slot machine: sometimes perfect, sometimes unusable, and you cannot tell which until you have already spent the time. The honest question is not &quot;is the AI accurate?&quot; &#8212; it is &quot;when it is wrong, can I fix it in ten seconds, or do I start over?&quot;</p>
+<h2><span class="h2-ico ico-teal">6</span> The weaknesses we are not hiding</h2>
+<p>For balance, SnipGIF&#x27;s own bad numbers, from the same benchmark:</p>
+<ol><li><strong>176 MB first download.</strong> The biggest single cost, and the reason some people will (fairly) pick a hosted tool instead.</li><li><strong>Speed depends on your device.</strong> No GPU in the browser, no magic: a slow machine cuts slowly, and ISNet looks at 10.24&#215; the pixels of u2net, so it is slower still.</li><li><strong>Caps still bite.</strong> A long, busy animation may run out of ladder steps and fail &#8212; the tool reports the failure instead of silently degrading your file, but a failure is still a failure.</li><li><strong>No quality score.</strong> We do not claim an accuracy percentage, because we did not measure one.</li></ol>
+<h2><span class="h2-ico ico-peri">7</span> The 5-second version</h2>
+<table>
+<tr><th>#</th><th>What tools hide</th><th>SnipGIF, measured</th></tr>
+<tr><td>1</td><td>The real price of &quot;free&quot;</td><td>176.0 MB model download once, cached, works offline</td></tr>
+<tr><td>2</td><td>Where your file goes</td><td>Nowhere &#8212; processed in your browser</td></tr>
+<tr><td>3</td><td>Free-tier caps and watermarks</td><td>None; chat-app caps measured and shown (462.8 KiB under Discord&#x27;s 512 KiB)</td></tr>
+<tr><td>4</td><td>GIF/video is a paid extra</td><td>Frame-by-frame GIF + video up to 60 s, same free tool</td></tr>
+<tr><td>5</td><td>No way to fix a bad cut</td><td>FIX THE CUT brush: erase, restore, undo, reset</td></tr>
+</table>
+<p>If you want the alternative to the best-known hosted remover, we wrote a <a href="https://blob.blob16exe.workers.dev/remove-bg-alternative/">plain comparison page</a>. The sticker makers for <a href="https://blob.blob16exe.workers.dev/telegram-sticker-maker/">Telegram</a>, <a href="https://blob.blob16exe.workers.dev/whatsapp-sticker-maker/">WhatsApp</a> and <a href="https://blob.blob16exe.workers.dev/discord-emoji-maker/">Discord</a> run the same compression ladders measured above. And if you want the raw numbers behind every claim here, they are in the <a href="https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/">benchmark post</a>.</p>
+<h2><span class="h2-ico ico-pink">8</span> Methodology, so you can check us</h2>
+<ul><li>Model sizes: byte counts of the model files in the site repository, summed; they match the constants in the shipped JavaScript and the official rembg release sizes. Measured 12 December 2026.</li><li>Compression: the ladder definitions were taken from the production <code>snipgif.js</code>; GIF steps were re-encoded with gifenc 1.0.3 (the same encoder the browser loads) on frames from a real 119-frame GIF (5,143,952 bytes); WebP steps used libwebp at the same quality values (browser canvas encoding may differ by small margins).</li><li>Limits: read from constants in the production source, 12 December 2026 (animation ~15 s / 200 frames; video 60 s / 300 frames; batch 5 files; width cap 1280 px).</li><li>Inference timing: ONNX Runtime 1.32 CPU, 4 threads, u2net at 320&#215;320, median of 5 warm runs on a shared server VM &#8212; a reference point, not a user-device number. ISNet timing was not measured.</li><li>Mask brush: feature present in the shipped <code>snipgif.js</code> (FIX THE CUT: erase/restore/undo/reset). Edge accuracy was not scored &#8212; no ground-truth masks available.</li><li>Hosted-remover comparison: generic, verifiable axes only (upload, account, watermark, paid batch/video). No competitor performance numbers are claimed; where a claim is general practice rather than a measured fact, the post says so.</li></ul>
+<h2><span class="h2-ico ico-amber">9</span> Sources</h2>
+<ul><li>rembg (models and preprocessing): https://github.com/danielgatis/rembg</li><li>ONNX Runtime: https://onnxruntime.ai/</li><li>gifenc: https://github.com/mattdesl/gifenc</li><li>SnipGIF: https://blob.blob16exe.workers.dev/snipgif/</li><li>Benchmark post (raw numbers): https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/</li><li>remove.bg alternative comparison: https://blob.blob16exe.workers.dev/remove-bg-alternative/</li></ul>
+<p><em>Measured 12 December 2026. If a number here is wrong, it is wrong in public, with the method attached &#8212; which is the point.</em></p>
+  </div>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;If a tool won&#x27;t tell you its catch, that is the catch.&#8221;</p></blockquote>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Try the tool itself: <a href="/snipgif/">SnipGIF — free background remover, no upload</a></p>
+  <ul>
+    <li><a href="/blog/snipgif-benchmark-measured/">We Measured Our Own Background Remover — the raw numbers behind this post</a></li>
+    <li><a href="/remove-bg-alternative/">Free remove.bg alternative — no upload, runs in your browser</a></li>
+    <li><a href="/blog/free-browser-tools-no-upload/">Free tools that run in your browser and never upload your files</a></li>
+    <li><a href="/blog/local-ai-tools-weak-laptop/">Local AI Tools That Actually Run on a Weak Laptop</a></li>
+    <li><a href="/whisper-transcribe/">Whisper Transcribe — speech to text on your device, same no-upload rule</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-teal" href="/blog/snipgif-benchmark-measured/">
+        <span class="main"><span class="meta">Dec 12, 2026 · Local AI</span><span class="ttl">We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/local-ai-tools-weak-laptop/">
+        <span class="main"><span class="meta">Dec 9, 2026 · Local AI</span><span class="ttl">Local AI Tools That Actually Run on a Weak Laptop</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-peri" href="/blog/free-browser-tools-no-upload/">
+        <span class="main"><span class="meta">Dec 7, 2026 · Tools</span><span class="ttl">Free tools that run in your browser and never upload your files</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/snipgif/">SnipGIF — the background remover measured above. Free, no upload, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+</body>
+</html>
