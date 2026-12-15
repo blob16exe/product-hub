@@ -123,3 +123,14 @@
   });
   window.__cleantakeTrack = track; // exposed for manual QA in devtools
 })();
+
+/* Blob PWA (2026-12-15): register the service worker so the hub installs
+ * as an app and the shell works offline after the first visit. The worker
+ * never caches model files or user data — see sw.js. Registration failure
+ * (private mode, old browser) is silent: the site works exactly as before. */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () { /* offline shell is optional */ });
+  });
+})();

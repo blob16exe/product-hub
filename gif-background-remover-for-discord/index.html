@@ -46,7 +46,7 @@
    "name": "Is anything uploaded to a server?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. SnipGIF runs the AI models (u2net and ISNet, from the open-source rembg project) entirely in your browser, on your own device. After the first visit it even works offline."
+    "text": "No. SnipGIF runs the AI model (BiRefNet_lite, open-source, MIT) entirely in your browser, on your own device. After the first visit it even works offline."
    }
   },
   {
@@ -154,8 +154,10 @@
   <label class="sg-field">MODE:
     <select id="mode-select" class="sg-select">
       <option value="auto" selected>AUTO</option>
-      <option value="u2net">PERSON + PROPS</option>
-      <option value="isnet">DARK SCENE</option>
+      <option value="birefnet512">FAST (BiRefNet_lite)</option>
+      <option value="birefnet768">QUALITY — WEBGPU (BiRefNet_lite)</option>
+      <option value="u2net">PERSON + PROPS (legacy u2net)</option>
+      <option value="isnet">DARK SCENE (legacy ISNet)</option>
     </select>
   </label>
   <div class="sg-field" role="radiogroup" aria-label="Preferred output format">OUTPUT:
@@ -207,7 +209,7 @@
 </div>
 
 <button type="button" id="process-btn" class="btn btn-primary sg-process" disabled>REMOVE BACKGROUND</button>
-<p class="sg-process-note">First run downloads a ~176 MB AI model — one time only, then it stays cached in your browser. DARK SCENE mode (ISNet) runs much slower than the others. Queued files share a single model load, so a batch does not pay the download per file. Still images are cut as a single frame and download as one transparent PNG. Videos up to 60 seconds are sampled at up to 300 frames — a long clip takes a while, and the CANCEL button stops between frames while keeping the files already finished.</p>
+<p class="sg-process-note">First run downloads a ~101 MB AI model — one time only, then it stays cached in your browser (on a computer with a GPU, AUTO uses the ~104 MB WebGPU build instead, which cuts faster). The legacy DARK SCENE mode (ISNet, ~179 MB) runs much slower than the others. Queued files share a single model load, so a batch does not pay the download per file. Still images are cut as a single frame and download as one transparent PNG. Videos up to 60 seconds are sampled at up to 300 frames — a long clip takes a while, and the CANCEL button stops between frames while keeping the files already finished.</p>
 
 <div id="progress-wrap" class="sg-progress-wrap" hidden>
   <p id="progress-text" class="sg-progress-text">Processing... frame 0 / 0</p>
@@ -331,11 +333,11 @@
     <div class="fr-faq">
       <div class="fr-faq-item">
         <h4>Are my files uploaded to a server?</h4>
-        <p>No. SnipGIF runs the AI models (u2net / ISNet, from the open-source rembg project) entirely in your browser, on your own device. After the first visit it even works offline.</p>
+        <p>No. SnipGIF runs the AI model (BiRefNet_lite, open-source, MIT) entirely in your browser, on your own device. After the first visit it even works offline.</p>
       </div>
       <div class="fr-faq-item">
         <h4>Is it really free? Are there limits?</h4>
-        <p>Yes — free, no account, no watermark, no daily limits. The only limit is your device's memory on very large files. The first run downloads the model once (~176 MB) and caches it.</p>
+        <p>Yes — free, no account, no watermark, no daily limits. The only limit is your device's memory on very large files. The first run downloads the model once (~101 MB, or ~104 MB with WebGPU) and caches it.</p>
       </div>
       <div class="fr-faq-item">
         <h4>What can it remove backgrounds from?</h4>
@@ -378,7 +380,7 @@
     <li><strong>Cutting a photo?</strong> A still image is processed as a single frame — no settings to change. It downloads as one transparent PNG, ready to drop into any design or video edit.</li>
     <li><strong>Cutting a video?</strong> VIDEO SIZE and VIDEO FPS control how much work your machine does: the original size at AUTO fps is the full-quality default, 24 or 30 FPS keeps more motion on short clips (at a longer processing time), while MAX 480P at 10 FPS cuts a long clip far faster. Videos are sampled at up to 300 frames spread over the whole clip; the export keeps the clip's real duration.</li>
     <li><strong>Optional: add a sticker effect.</strong> WOBBLE, SHAKE or BOUNCE, with an intensity slider. The preview plays with the effect on, and the effect is baked into every export — what you see is exactly what you download.</li>
-    <li><strong>Hit REMOVE BACKGROUND.</strong> The first run downloads the AI model once (~176 MB) and keeps it cached in your browser; a whole batch shares that single download. Then each file is cut frame by frame on your own machine, with a live percentage per file. Changed your mind mid-run? CANCEL stops between frames — finished files keep their cutouts, the file being cut goes back to the queue.</li>
+    <li><strong>Hit REMOVE BACKGROUND.</strong> The first run downloads the AI model once (~101 MB, or ~104 MB with WebGPU) and keeps it cached in your browser; a whole batch shares that single download. Then each file is cut frame by frame on your own machine, with a live percentage per file. Changed your mind mid-run? CANCEL stops between frames — finished files keep their cutouts, the file being cut goes back to the queue.</li>
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
     <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
@@ -389,16 +391,17 @@
 
 <section class="card sg-story" id="story">
   <h3 style="margin-top:0">About SnipGIF</h3>
-  <p>SnipGIF exists because this channel's videos needed characters with their backgrounds cut clean — every cutout character in our Shorts comes from this page. The big hosted removers cap free clips at a few seconds, stamp a watermark, and only let you do one clip at a time. SnipGIF runs the same open-source AI models they use — u2net and ISNet, the models behind the open-source rembg project — entirely in your browser instead: no upload, no watermark, no account, and the mode picker lets you force the model that keeps props in hands or handles dark scenes.</p>
+  <p>SnipGIF exists because this channel's videos needed characters with their backgrounds cut clean — every cutout character in our Shorts comes from this page. The big hosted removers cap free clips at a few seconds, stamp a watermark, and only let you do one clip at a time. SnipGIF runs BiRefNet_lite, an open-source model (MIT), entirely in your browser instead: no upload, no watermark, no account. The mode picker still offers the older u2net / ISNet models for footage that needs them.</p>
   <h4>What you get back</h4>
   <p>Drop in a GIF, an animated WebP, a still image (PNG, JPG or WebP), or a video (MP4 or WebM, up to 60 seconds) and get the subject back with the background cut clean, frame by frame — like a rotoscope. A still image is cut as a single frame and comes back as one transparent PNG. Animations and videos export as a transparent GIF (the default — drops straight into chats, pages and most editors), a PNG sequence in a ZIP (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). Queue up to 5 files as a batch and they share one model download, one queue, one ZIP back. Optionally bake in a sticker effect before you export — WOBBLE, SHAKE or BOUNCE, with an intensity slider. The preview plays with the effect on, so what you see is exactly what you download.</p>
-  <h4>Two models, picked automatically</h4>
-  <p>One segmentation model is not good at every scene, so SnipGIF carries two and chooses between them. PERSON + PROPS (u2net) is for characters — the mode that keeps held objects intact: in the Short that produced the demo on this page, the character's APPROVED sign survives all 37 frames, where a human-only model would delete the sign. DARK SCENE (ISNet) is for dark footage and robots, where the first model smears the edges. AUTO, the default, inspects the middle frame's brightness and picks a side. Manual override is there for editors who already know their footage.</p>
-  <h4>Verified against the desktop pipeline</h4>
-  <p>SnipGIF is the browser port of the same pipeline this channel's videos are made with — same open-source models, same preprocessing. The output was compared frame by frame against the desktop pipeline on a real production GIF: the transparency masks agree on 99.9% of pixels. The browser version is not a toy approximation of the tool. It is the tool.</p>
+  <h4>One model, two sizes, picked automatically</h4>
+  <p>SnipGIF's default model is BiRefNet_lite, in two sizes: a 512-pixel build (~101 MB) that runs on any machine, and a 768-pixel build (~104 MB) that runs on your graphics chip through WebGPU when one is available — AUTO picks the faster one your browser can actually use, and falls back to the smaller build if WebGPU is not there. On a 96-photo benchmark measured by clevr.tools (the team that made the browser-ready export), the 512 build scored a mean IoU of 0.954 and the 768 build 0.966, against 0.874 for the older ISNet. The legacy PERSON + PROPS (u2net) and DARK SCENE (ISNet) modes stay in the picker for editors who already know their footage needs them.</p>
+  <h4>Measured on our own machine, not just quoted</h4>
+  <p>We ran the 512 build ourselves on this site's own server CPU (one thread): the model loads in about 7 seconds, then cuts a ~1024-pixel image in about 4–5 seconds; the 768 build loads in about 7 seconds and takes about 10–12 seconds per image on the same CPU. Masks were checked by eye on five real photos (a portrait, a cat, a robot, an invoice, an empty office) — clean edges, no silent wrong masks. The WebGPU speed claim (1.7–2.3 s per 12 MP photo vs 5.5 s on CPU) is clevr.tools' measurement on an Apple M4 Mac, not ours — we have not measured WebGPU on a Windows laptop yet. Glass and see-through objects are the known weak spot (about 0.77 IoU on that benchmark).</p>
   <h4>The honest limits</h4>
   <ul>
-    <li>The first run downloads a ~176 MB AI model — one time only, then it stays cached in your browser. On a slow connection that takes a while; afterwards it is a one-time cost.</li>
+    <li>The first run downloads a ~101 MB AI model — one time only, then it stays cached in your browser. On a computer with a GPU, AUTO downloads the ~104 MB WebGPU build instead, and falls back to the smaller build if WebGPU is unavailable. On a slow connection that takes a while; afterwards it is a one-time cost.</li>
+    <li>Glass and see-through objects are the hardest case for this model — it can treat glass as solid or leave a haze at the rim. If a cut is wrong, the FIX THE CUT brush is there for a reason.</li>
     <li>Phones work, but a mid-range phone will chew through a 37-frame GIF slowly. A desktop browser is the intended home.</li>
     <li>Animations (GIF, animated WebP) are capped at about 15 seconds (max 200 frames — a longer file's frames are merged down to the cap before cutting, and the page says so up front when that happens). Videos (MP4, WebM) are capped at 60 seconds and sampled at up to 300 frames, with size and fps options to trade quality for speed. Still images have no duration to cap. Frames wider than 1280 px are downscaled. This is a subject-cutting tool, not a video editor.</li>
     <li>GIF transparency is 1-bit, so cut edges look slightly harder in a GIF than in PNG or WebM. For video overlays, the WebM or PNG sequence stays cleaner. The alpha WebM export needs a browser with WebCodecs VP9-alpha encoding (recent Chrome works).</li>
@@ -463,10 +466,10 @@
         <tr><td>Batch</td><td>Up to 5 files in one queue</td><td>Usually one file at a time</td></tr>
         <tr><td>Watermark</td><td>None</td><td>Common on free tiers</td></tr>
         <tr><td>Account</td><td>Not required</td><td>Usually required</td></tr>
-        <tr><td>After the first visit</td><td>Works offline — the ~176 MB model stays cached</td><td>Needs their server every time</td></tr>
+        <tr><td>After the first visit</td><td>Works offline — the ~101 MB model stays cached</td><td>Needs their server every time</td></tr>
       </tbody>
     </table></section>
-<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Does Discord accept transparent GIFs?</h4><p>Yes. A transparent GIF dropped into a Discord channel plays with its background gone. For a custom server sticker, export with the Discord preset (fits inside 320 × 320) and upload the file under Server Settings → Stickers. Discord caps stickers at 512 KiB, so the Discord preset auto-compresses step by step — fewer colours, then fewer frames, then a smaller canvas — until the file fits, and reports the final size with a pass/fail verdict.</p><h4>Is anything uploaded to a server?</h4><p>No. SnipGIF runs the AI models (u2net and ISNet, from the open-source rembg project) entirely in your browser, on your own device. After the first visit it even works offline.</p><h4>My GIF is longer than 15 seconds — now what?</h4><p>Animations are capped at about 15 seconds (200 frames). Trim the moment first with the free Video to GIF converter on this site, then cut the shorter GIF here.</p><h4>Why do the edges look cleaner in the PNG than in the GIF?</h4><p>GIF transparency is 1-bit, so fine edges like hair look cleaner in PNG or WebM exports. That is a limit of the GIF format itself, not of the tool.</p></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Does Discord accept transparent GIFs?</h4><p>Yes. A transparent GIF dropped into a Discord channel plays with its background gone. For a custom server sticker, export with the Discord preset (fits inside 320 × 320) and upload the file under Server Settings → Stickers. Discord caps stickers at 512 KiB, so the Discord preset auto-compresses step by step — fewer colours, then fewer frames, then a smaller canvas — until the file fits, and reports the final size with a pass/fail verdict.</p><h4>Is anything uploaded to a server?</h4><p>No. SnipGIF runs the AI model (BiRefNet_lite, open-source, MIT) entirely in your browser, on your own device. After the first visit it even works offline.</p><h4>My GIF is longer than 15 seconds — now what?</h4><p>Animations are capped at about 15 seconds (200 frames). Trim the moment first with the free Video to GIF converter on this site, then cut the shorter GIF here.</p><h4>Why do the edges look cleaner in the PNG than in the GIF?</h4><p>GIF transparency is 1-bit, so fine edges like hair look cleaner in PNG or WebM exports. That is a limit of the GIF format itself, not of the tool.</p></section>
 <section class="related-tools-sec"><div class="sec-head"><h2>Related tools</h2></div><p class="sec-sub"><a href="/discord-emoji-maker/">Discord Emoji Maker</a> · <a href="/snipgif/">SnipGIF — background remover</a> · <a href="/compress-gif-for-discord/">Compress GIF for Discord</a></p><p class="sec-sub">In the same suite (Background removal): <a href="/snipgif/">SnipGIF</a></p><p class="sec-sub">From the blog: <a href="/blog/free-browser-tools-no-upload/">Free browser tools that never upload your files</a></p></section>
 <footer class="site">
   <div class="foot-grid">
@@ -507,7 +510,7 @@
   </main>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module" src="/assets/js/snipgif.js"></script>
 

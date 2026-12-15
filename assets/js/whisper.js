@@ -287,9 +287,46 @@ function baseName() {
 }
 
 /* ---------- wire up ---------- */
+/* Remembered on this device only (localStorage): the model + language
+ * picked last time, so a repeat visit continues where it left off.
+ * No audio, transcript or file is ever stored. */
+var WT_SETTINGS_KEY = "blob-whisper-settings-v1";
+function saveWtSettings() {
+  try {
+    localStorage.setItem(WT_SETTINGS_KEY, JSON.stringify({
+      model: $("wt-model") ? $("wt-model").value : undefined,
+      language: $("wt-language") ? $("wt-language").value : undefined
+    }));
+  } catch (e) {}
+}
+function restoreWtSettings() {
+  var raw = null;
+  try { raw = localStorage.getItem(WT_SETTINGS_KEY); } catch (e) {}
+  if (!raw) return;
+  var cfg = null;
+  try { cfg = JSON.parse(raw); } catch (e) { return; }
+  if (!cfg) return;
+  if (cfg.model && $("wt-model")) {
+    var hasModel = false;
+    for (var i = 0; i < $("wt-model").options.length; i++) {
+      if ($("wt-model").options[i].value === cfg.model) { hasModel = true; break; }
+    }
+    if (hasModel) $("wt-model").value = cfg.model;
+  }
+  if (cfg.language && $("wt-language")) {
+    var hasLang = false;
+    for (var j = 0; j < $("wt-language").options.length; j++) {
+      if ($("wt-language").options[j].value === cfg.language) { hasLang = true; break; }
+    }
+    if (hasLang) $("wt-language").value = cfg.language;
+  }
+}
 function init() {
+  restoreWtSettings();
   updateModelNote();
   $("wt-model").addEventListener("change", updateModelNote);
+  $("wt-model").addEventListener("change", saveWtSettings);
+  $("wt-language").addEventListener("change", saveWtSettings);
   $("wt-file").addEventListener("change", function (e) { handleFile(e.target.files[0]); });
   var drop = $("wt-drop");
   drop.addEventListener("click", function () { $("wt-file").click(); });
