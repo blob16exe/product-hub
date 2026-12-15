@@ -44,10 +44,10 @@
     },
     {
       "@type": "Question",
-      "name": "Why does SnipGIF download about 176 MB on the first visit?",
+      "name": "Why does SnipGIF download about 101 MB on the first visit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SnipGIF's AI background-removal models (u2net, plus ISNet for dark scenes, both from the open-source rembg project) download once — about 176 MB — stay cached in your browser, and run on your device after that. The tool even works offline after the first visit."
+        "text": "SnipGIF's AI background-removal model (BiRefNet_lite, open-source, MIT) downloads once — about 101 MB, or about 104 MB with WebGPU — stays cached in your browser, and runs on your device after that. The tool even works offline after the first visit."
       }
     },
     {
@@ -106,7 +106,7 @@
     <div class="vhead">▸ THE SHORT VERSION — THE FACTS, UP FRONT</div>
     <ul>
       <li>All <b>9 tools</b> in this list run <b>entirely in your browser</b>: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point.</li>
-      <li><b>SnipGIF</b> removes backgrounds with an AI model (u2net / ISNet) that downloads <b>once (~176 MB)</b>, stays cached, and then runs locally — up to <b>200 frames per GIF</b>, in batches of up to <b>5 files</b>.</li>
+      <li><b>SnipGIF</b> removes backgrounds with an AI model (BiRefNet_lite) that downloads <b>once (~101 MB)</b>, stays cached, and then runs locally — up to <b>200 frames per GIF</b>, in batches of up to <b>5 files</b>.</li>
       <li><b>Video to GIF</b> converts selections of up to <b>30 seconds</b> and <b>600 frames</b>; <b>GIF Tools</b> compresses to fixed targets — <b>Discord ≤20 MB, Telegram ≤512 KB, email ≤2 MB</b>.</li>
       <li><b>No tool</b> on this list asks for an account, and <b>none adds a watermark</b>. The price of "free" here is your own CPU time — not your files.</li>
     </ul>
@@ -116,7 +116,7 @@
     <div class="gk-head">&#9656; KEY NUMBERS</div>
     <ul>
       <li><b>9 tools, 0 uploads</b> &#8212; Every tool in this list runs entirely in the browser tab; the file never travels to a server. <span class="gk-src">(this article)</span></li>
-      <li><b>~176 MB, once</b> &#8212; SnipGIF's AI models download a single time, stay cached, and run locally after that. <span class="gk-src">(SnipGIF tool page)</span></li>
+      <li><b>~101 MB, once</b> &#8212; SnipGIF's AI model downloads a single time, stays cached, and runs locally after that. <span class="gk-src">(SnipGIF tool page)</span></li>
       <li><b>200 frames</b> &#8212; The most SnipGIF will cut the background out of, per GIF. <span class="gk-src">(SnipGIF tool page)</span></li>
       <li><b>30 seconds / 600 frames</b> &#8212; The selection caps in Video to GIF. <span class="gk-src">(Video to GIF tool page)</span></li>
       <li><b>20 MB / 512 KB / 2 MB</b> &#8212; GIF Tools compress targets for Discord, Telegram and email. <span class="gk-src">(GIF Tools tool page)</span></li>
@@ -131,7 +131,7 @@
 <table>
   <thead><tr><th>Tool</th><th>The job</th><th>The number that matters</th></tr></thead>
   <tbody>
-    <tr><td><a href="/snipgif/">SnipGIF</a></td><td>Remove a background</td><td>Up to 200 frames per GIF; model downloads once (~176 MB)</td></tr>
+    <tr><td><a href="/snipgif/">SnipGIF</a></td><td>Remove a background</td><td>Up to 200 frames per GIF; model downloads once (~101 MB)</td></tr>
     <tr><td><a href="/video-to-gif/">Video to GIF</a></td><td>Clip → GIF</td><td>Up to 30 seconds, 600 frames per conversion</td></tr>
     <tr><td><a href="/gif-tools/">GIF Tools</a></td><td>Resize, speed, reverse, compress</td><td>Compress targets: 20 MB / 512 KB / 2 MB</td></tr>
     <tr><td><a href="/gif-frame-extractor/">GIF Frame Extractor</a></td><td>GIF → every frame as an image</td><td>Safety cap at 600 frames</td></tr>
@@ -145,7 +145,7 @@
 
 <h2><span class="h2-ico ico-amber">1</span> SnipGIF — the background remover</h2>
 <p>Drop in a GIF, a still image or a short video, and <a href="/snipgif/">SnipGIF</a> cuts the background out, frame by frame. It handles <strong>3 input kinds</strong>: GIFs and animated WebP (up to <strong>200 frames per GIF</strong>), still images (PNG / JPG / WebP, exported as a single transparent PNG), and MP4 / WebM video up to <strong>60 seconds</strong>, sampled at up to <strong>300 frames</strong>. Files can be queued in batches of up to <strong>5</strong>.</p>
-<p>The part that makes upload-free possible: the AI models (u2net, plus the slower ISNet for dark scenes — both from the open-source rembg project) download <strong>once, about 176 MB</strong>, stay cached in your browser, and run on your device after that. The tool even works offline after the first visit. A second tab turns a cutout into a sticker: the Telegram preset exports at exactly <strong>512 × 512</strong> — a WebP quality-tuned toward <strong>512 KB</strong> for a still, a WebM if it moves — and the Discord preset fits inside <strong>320 × 320</strong>.</p>
+<p>The part that makes upload-free possible: the AI model (BiRefNet_lite, open-source, MIT — the older u2net / ISNet models are still there as manual modes) downloads <strong>once, about 101 MB</strong>, stay cached in your browser, and run on your device after that. The tool even works offline after the first visit. A second tab turns a cutout into a sticker: the Telegram preset exports at exactly <strong>512 × 512</strong> — a WebP quality-tuned toward <strong>512 KB</strong> for a still, a WebM if it moves — and the Discord preset fits inside <strong>320 × 320</strong>.</p>
 
 <h2><span class="h2-ico ico-teal">2</span> Video to GIF — the converter</h2>
 <p>An MP4, WebM or MOV goes in; you drag two handles to isolate the moment; a GIF comes out. Selections are capped at <strong>30 seconds</strong> and <strong>600 frames</strong> — the tool is honest about why: a GIF is a moment, not a movie. Output widths are the original, <strong>720, 480 or 320 px</strong>, at <strong>10, 15, 20 or 25 FPS</strong>, with a rough size estimate shown before you commit. The audio track is dropped, always — that is the GIF format, not a bug. When the GIF is done, one click sends it straight into <a href="/snipgif/">SnipGIF</a>'s queue to have its background cut.</p>
@@ -172,7 +172,7 @@
 <p>Hit Start Recording and your browser — not this page — asks what to share: a whole screen, one window, or a single tab. Nothing is captured before you pick. Quality is <strong>720p or 1080p</strong>; toggles cover your microphone and, when you share a tab, the system audio. The recording stays on your machine, plays back in the page so you can check it, and downloads as a <strong>WebM</strong> — the format your browser records natively. One click sends it to <a href="/video-to-gif/">Video to GIF</a> to trim the best seconds into a loop.</p>
 
 <h2><span class="h2-ico ico-pink">!</span> The honest limits</h2>
-<p>The trade is real, and it cuts the other way too. When your device does all the work, your device is the bottleneck: a several-hundred-frame GIF re-encodes slowly, a weak phone crawls, and every one of these pages says the same sentence — a desktop browser is the intended home. SnipGIF's one-time model download is ~176 MB of patience before the first cut. There is no cloud here to rescue a job your hardware can't finish.</p>
+<p>The trade is real, and it cuts the other way too. When your device does all the work, your device is the bottleneck: a several-hundred-frame GIF re-encodes slowly, a weak phone crawls, and every one of these pages says the same sentence — a desktop browser is the intended home. SnipGIF's one-time model download is ~101 MB of patience before the first cut. There is no cloud here to rescue a job your hardware can't finish.</p>
 <p>What there also isn't: a copy of your file on someone else's disk, an account with your email in it, or a watermark holding your own work hostage until you pay. "Free" upload tools are not free; they are paid in files. These nine are paid in electricity and a little waiting — which, for a file you actually care about, is the cheaper currency.</p>
 
 <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
@@ -184,8 +184,8 @@
   <h2>Questions, answered</h2>
   <h3>Do these tools upload my files to a server?</h3>
   <p>No. All 9 tools in this list run entirely in your browser tab: the file is opened, processed and downloaded on your own device. Nothing is uploaded to a server at any point.</p>
-  <h3>Why does SnipGIF download about 176 MB on the first visit?</h3>
-  <p>SnipGIF's AI background-removal models (u2net, plus ISNet for dark scenes, both from the open-source rembg project) download once — about 176 MB — stay cached in your browser, and run on your device after that. The tool even works offline after the first visit.</p>
+  <h3>Why does SnipGIF download about 101 MB on the first visit?</h3>
+  <p>SnipGIF's AI background-removal model (BiRefNet_lite, open-source, MIT) downloads once — about 101 MB, or about 104 MB with WebGPU — stays cached in your browser, and runs on your device after that. The tool even works offline after the first visit.</p>
   <h3>Do any of the tools need an account or add a watermark?</h3>
   <p>No. None of the 9 tools asks for an account, and none adds a watermark. The price of free here is your own CPU time — not your files.</p>
   <h3>What are the catches of browser-only tools?</h3>

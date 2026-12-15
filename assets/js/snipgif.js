@@ -10,8 +10,18 @@
  * baked into every export, and when the page is cross-origin isolated the
  * WASM runtime uses up to 4 threads instead of 1.
  *
- * Models: u2net and isnet-general-use — the same open-source models the rembg
- * project uses, with rembg's exact preprocessing (see preprocess()):
+ * Models (see MODELS below). DEFAULT: BiRefNet_lite (MIT, clevr-tools web
+ * export of ZhengPeng7's weights) — 512x512 on WASM (~101 MB), 768x768 on
+ * WebGPU (~104 MB). Plain /255 pixels + ImageNet mean/std; output is
+ * logits, so the mask is a plain sigmoid — NO per-frame max rescaling and
+ * NO min-max stretch (both would be wrong for it). Verified 2026-12-15 on
+ * this VM (onnxruntime CPU, 1 thread): 512 loads ~7 s, ~4-5 s per
+ * ~1024 px image; 768 loads ~7 s, ~10-12 s per image; masks eye-checked
+ * good on 5/5 test images. Published quality (clevr.tools, 96 photos):
+ * mean IoU 0.954 (512) / 0.966 (768) vs 0.874 for ISNet.
+ * LEGACY (manual modes only): u2net and isnet-general-use — the same
+ * open-source models the rembg project uses, with rembg's exact
+ * preprocessing (see preprocess()):
  *   - u2net: 320x320 input, mean [.485,.456,.406], std [.229,.224,.225]
  *   - isnet: 1024x1024 input, mean [.5,.5,.5], std [1,1,1]
  *   both: pixels scaled by the frame's own max, mask min-max normalized.
@@ -25,10 +35,24 @@
  * before deploy). Hugging Face mirrors are kept only as a last-resort
  * fallback if the same-origin chunks cannot be fetched.
  *
- * MODE / AUTO heuristic (kept deliberately simple): unless the user forces a
- * model, look at the middle frame — if its mean luminance is low (< 80/255)
- * the scene counts as "dark" and ISNet is used; otherwise u2net (best at
- * people holding props). The chosen model is always reported in the UI.
+ * BiRefNet_lite chunk reassembly verified 2026-12-15 by MD5 against the
+ * downloaded files (512: fa0f253bdfeb4bddfa09581314249993,
+ * 768: e91f7bbb839236457f99f6ca4a08c63b); both files match clevr-tools'
+ * published sizes byte-for-byte (101,066,931 / 104,329,641).
+ *
+ * MODE / AUTO heuristic: unless the user forces a model, use BiRefNet_lite
+ * — the 768 build when the browser offers WebGPU, otherwise the 512 build
+ * on WASM. The chosen model is always reported in the UI. The old rembg
+ * models stay as manual options (PERSON + PROPS / DARK SCENE).
+ *
+ * WEBGPU: tried first for the 768 build only; any failure falls back to
+ * the 512 build on WASM (the 768 build is too slow on a CPU to be worth
+ * running there). The 768 model is fp32 arithmetic (fp16 weight storage,
+ * cast back to fp32 on load), NOT int8 — the reported int8+WebGPU
+ * silent-wrong-mask failure mode does not apply. WebGPU itself could not
+ * be exercised on this VM (no GPU, no headless browser): provider
+ * selection + fallback is code-reviewed, the WASM path is measured above,
+ * and a real-browser check on a GPU machine is still owed.
  *
  * Limits (stated in the UI): animations (GIF / animated WebP) are capped
  * at ~15 seconds and 200 frames; still images (PNG / JPG / WebP) are cut
@@ -52,8 +76,37 @@ var ORT_VERSION = "1.20.1";
 var ORT_DIST = "https://cdn.jsdelivr.net/npm/onnxruntime-web@" + ORT_VERSION + "/dist/";
 
 var MODELS = {
+  birefnet512: {
+    label: "FAST (BiRefNet_lite 512)",
+    kind: "birefnet",
+    size: 512,
+    mean: [0.485, 0.456, 0.406],
+    std: [0.229, 0.224, 0.225],
+    clip: false,
+    bytes: 101066931,
+    parts: 5,
+    chunkBase: "/assets/models/birefnet512.part",
+    urls: [
+      "https://huggingface.co/clevr-tools/birefnet-lite-web/resolve/main/birefnet_lite_512_fp16w.onnx"
+    ]
+  },
+  birefnet768: {
+    label: "QUALITY (BiRefNet_lite 768)",
+    kind: "birefnet",
+    size: 768,
+    mean: [0.485, 0.456, 0.406],
+    std: [0.229, 0.224, 0.225],
+    clip: false,
+    bytes: 104329641,
+    parts: 5,
+    chunkBase: "/assets/models/birefnet768.part",
+    urls: [
+      "https://huggingface.co/clevr-tools/birefnet-lite-web/resolve/main/birefnet_lite_768_fp16w.onnx"
+    ]
+  },
   u2net: {
     label: "PERSON + PROPS (u2net)",
+    kind: "rembg",
     size: 320,
     mean: [0.485, 0.456, 0.406],
     std: [0.229, 0.224, 0.225],
@@ -68,6 +121,7 @@ var MODELS = {
   },
   isnet: {
     label: "DARK SCENE (ISNet)",
+    kind: "rembg",
     size: 1024,
     mean: [0.5, 0.5, 0.5],
     std: [1.0, 1.0, 1.0],
@@ -146,6 +200,8 @@ var state = {
   intensity: 5,        // 1..10
   fxCache: null,       // { item, effect, intensity, result } for export frames
   threads: 1,          // WASM threads actually in use (set in getSession)
+  provider: "wasm",    // "webgpu" when the 768 session actually runs on the GPU (set in getSession)
+  sessionKey: "",      // model key of the session actually created (getSession may fall back 768 -> 512)
   cancelRequested: false, // set by the CANCEL button; checked between frames
   videoRes: "orig",    // 'orig' | '720' | '480' — video extraction height cap
   videoFps: "auto",    // 'auto' | '30' | '24' | '15' | '10' — video sampling rate
@@ -747,8 +803,9 @@ async function addFiles(fileList) {
  * the known model size before the buffer is trusted. */
 
 /* ---------------- Model download UX: consent, progress, cancel, cache ----
- * First use asks before pulling ~176 MB; the assembled model is stored in
- * the Cache API so repeat visits (and offline use) skip the download. */
+ * First use asks before pulling ~101 MB (512) or ~104 MB (768); the
+ * assembled model is stored in the Cache API so repeat visits (and
+ * offline use) skip the download. */
 var MODEL_CACHE = "blob-models-v1";
 var modelDlAbort = null;
 function modelUiEl(id, cls, html) {
@@ -913,7 +970,7 @@ async function fetchModel(key) {
 }
 
 async function getSession(key) {
-  if (state.sessions[key]) return state.sessions[key];
+  if (state.sessions[key]) { state.sessionKey = key; return state.sessions[key]; }
   if (!window.ort) throw new Error("The ONNX runtime failed to load. Check your connection and reload the page.");
   ort.env.wasm.wasmPaths = ORT_DIST;
   // Multi-threaded WASM needs cross-origin isolation (SharedArrayBuffer).
@@ -928,9 +985,59 @@ async function getSession(key) {
   state.threads = threads;
   var buf = await fetchModel(key);
   modelStatus.textContent = "Loading the " + key.toUpperCase() + " model into the browser...";
-  var session = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] });
+  // WebGPU first, for the 768 build only, when the browser offers a GPU:
+  // on clevr.tools' measurement it runs the big model in 1.7-2.3 s per
+  // 12 MP photo vs 5.5 s on WASM (M4 Mac). Anything that goes wrong there
+  // (no adapter, driver limits, an older Chrome) falls back to the 512
+  // build on WASM — the tool never dies on a WebGPU error, and the user
+  // is told about the switch. The 768 build is too slow on a CPU to be
+  // worth running there (~11 s/frame on a desktop CPU in our measurement).
+  var provider = "wasm";
+  var session = null;
+  if (key === "birefnet768" && typeof navigator !== "undefined" && navigator.gpu) {
+    try {
+      session = await ort.InferenceSession.create(buf, { executionProviders: ["webgpu"] });
+      provider = "webgpu";
+    } catch (e) {
+      session = null; // fall through to the WASM fallback below
+    }
+  }
+  if (!session) {
+    if (key === "birefnet768") {
+      modelStatus.textContent = "WebGPU is not available here — falling back to the smaller BiRefNet_lite model on CPU...";
+      return getSession("birefnet512");
+    }
+    session = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] });
+  }
+  state.provider = provider;
+  state.sessionKey = key;
   state.sessions[key] = session;
   return session;
+}
+
+/* Raw model output -> 0..1 grayscale mask at model size.
+ * rembg models (u2net/isnet): min-max stretch of the raw output within
+ * the given range (their input is scaled by the frame's own max, so the
+ * output has no absolute scale). BiRefNet_lite: the output is logits, so
+ * a plain sigmoid gives absolute foreground probabilities — min-max
+ * stretching them would be wrong (it would force every frame to contain
+ * both pure foreground and pure background). Values are clamped to
+ * [0,1] for the rembg path (the old code relied on the Uint8ClampedArray
+ * doing the same clamp on assignment). */
+function sigmoid(x) { return 1 / (1 + Math.exp(-x)); }
+function rawToGray(data, model, range) {
+  var g = new Float32Array(data.length);
+  if (model.kind === "birefnet") {
+    for (var i = 0; i < data.length; i++) g[i] = sigmoid(data[i]);
+    return g;
+  }
+  var lo = range ? range.lo : 0, hi = range ? range.hi : 1;
+  var span = (hi - lo) || 1;
+  for (var j = 0; j < data.length; j++) {
+    var v = (data[j] - lo) / span;
+    g[j] = v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+  return g;
 }
 
 /* ---------------- Inference (rembg-exact preprocessing) ---------------- */
@@ -947,8 +1054,12 @@ function preprocess(imageData, model) {
   var px = sctx.getImageData(0, 0, S, S).data;
 
   var max = 0;
-  for (var i = 0; i < px.length; i++) if (px[i] > max) max = px[i];
-  if (max === 0) max = 1;
+  if (model.kind === "birefnet") {
+    max = 255; // BiRefNet takes plain /255 pixels — no per-frame rescaling
+  } else {
+    for (var i = 0; i < px.length; i++) if (px[i] > max) max = px[i];
+    if (max === 0) max = 1;
+  }
 
   var input = new Float32Array(3 * S * S);
   for (var p = 0; p < S * S; p++) {
@@ -966,43 +1077,21 @@ async function predictMask(session, imageData, model) {
   feeds[inputName] = new ort.Tensor("float32", preprocess(imageData, model), [1, 3, S, S]);
   var out = await session.run(feeds);
   var data = out[session.outputNames[0]].data;
-
-  var min = Infinity, max = -Infinity;
-  for (var i = 0; i < data.length; i++) {
-    if (data[i] < min) min = data[i];
-    if (data[i] > max) max = data[i];
+  // rembg models need a per-frame min-max range; BiRefNet_lite's sigmoid
+  // output is already absolute, so no range is passed for it.
+  var range = null;
+  if (model.kind !== "birefnet") {
+    var min = Infinity, max = -Infinity;
+    for (var i = 0; i < data.length; i++) {
+      if (data[i] < min) min = data[i];
+      if (data[i] > max) max = data[i];
+    }
+    range = { lo: min, hi: max };
   }
-  var range = (max - min) || 1;
-  // Mask at model size, as a grayscale canvas…
-  var maskCanvas = document.createElement("canvas");
-  maskCanvas.width = S; maskCanvas.height = S;
-  var mctx = maskCanvas.getContext("2d", { willReadFrequently: true });
-  var mid = mctx.createImageData(S, S);
-  for (var j = 0; j < data.length; j++) {
-    var v = (data[j] - min) / range;
-    if (model.clip) v = Math.min(1, Math.max(0, v));
-    var g = Math.round(v * 255);
-    mid.data[j * 4] = g; mid.data[j * 4 + 1] = g; mid.data[j * 4 + 2] = g; mid.data[j * 4 + 3] = 255;
-  }
-  mctx.putImageData(mid, 0, 0);
-  // …then resized back to frame size (rembg uses LANCZOS; browser smoothing is the close equivalent).
-  var w = imageData.width, h = imageData.height;
-  var full = document.createElement("canvas");
-  full.width = w; full.height = h;
-  var fctx = full.getContext("2d", { willReadFrequently: true });
-  fctx.imageSmoothingEnabled = true; fctx.imageSmoothingQuality = "high";
-  fctx.drawImage(maskCanvas, 0, 0, w, h);
-  var maskPx = fctx.getImageData(0, 0, w, h).data;
-
-  var result = new ImageData(w, h);
-  var srcPx = imageData.data;
-  for (var k = 0; k < srcPx.length; k += 4) {
-    result.data[k] = srcPx[k];
-    result.data[k + 1] = srcPx[k + 1];
-    result.data[k + 2] = srcPx[k + 2];
-    result.data[k + 3] = maskPx[k]; // mask's red channel == gray value
-  }
-  return result;
+  // applyGrayMask is a hoisted function declaration (defined below in the
+  // clip section): it resizes the model-size gray mask back to frame size
+  // and composites it as the alpha channel.
+  return applyGrayMask(imageData, rawToGray(data, model, range), model);
 }
 
 /* ---------------- Clip processing (multi-frame items) ----------------
@@ -1105,6 +1194,9 @@ function clipMaskRange(rawList) {
   return { lo: lo, hi: hi };
 }
 
+/* grayFromRaw is kept for reference: the rembg clip path used to convert
+ * raw outputs with a clip-global range; rawToGray now does that job for
+ * both model kinds (see above). */
 function grayFromRaw(raw, range) {
   var g = new Float32Array(raw.length);
   var span = (range.hi - range.lo) || 1;
@@ -1224,11 +1316,11 @@ async function processClip(session, item, model, hooks) {
       if (sampleIdx.indexOf(idx) < 0) sampleIdx.push(idx);
     }
   }
-  var rawCache = {}, pixCache = {}, inMax = 1, rawList = [];
+  var rawCache = {}, pixCache = {}, inMax = model.kind === "birefnet" ? 255 : 1, rawList = [];
   for (var a = 0; a < sampleIdx.length; a++) {
     var mp = modelSizePixels(frames[sampleIdx[a]].imageData, model);
     pixCache[sampleIdx[a]] = mp;
-    if (mp.max > inMax) inMax = mp.max;
+    if (model.kind !== "birefnet" && mp.max > inMax) inMax = mp.max;
   }
   for (var b = 0; b < sampleIdx.length; b++) {
     var raw = await runRawMask(session, pixCache[sampleIdx[b]].data, model, inMax);
@@ -1237,7 +1329,10 @@ async function processClip(session, item, model, hooks) {
     rawList.push(raw);
     if (hooks.shouldStop()) return null;
   }
-  var range = clipMaskRange(rawList);
+  // Clip-global mask range for rembg models only. BiRefNet_lite's output
+  // is already absolute (sigmoid probabilities), so it needs no range —
+  // rawToGray handles both cases.
+  var range = model.kind === "birefnet" ? null : clipMaskRange(rawList);
   rawList = null;
 
   var outputs = [];
@@ -1251,7 +1346,7 @@ async function processClip(session, item, model, hooks) {
       var mpF = modelSizePixels(frames[i].imageData, model);
       rawF = await runRawMask(session, mpF.data, model, inMax);
     }
-    var gray = smoothGrayMask(grayFromRaw(rawF, range), prevGray, model.size);
+    var gray = smoothGrayMask(rawToGray(rawF, model, range), prevGray, model.size);
     prevGray = gray;
     outputs.push({ imageData: applyGrayMask(frames[i].imageData, gray, model), delayMs: frames[i].delayMs });
     if (hooks.shouldStop()) return null;
@@ -1259,18 +1354,11 @@ async function processClip(session, item, model, hooks) {
   return outputs;
 }
 
-/* AUTO heuristic: dark middle frame -> ISNet, otherwise u2net. */
+/* AUTO: BiRefNet_lite — the 768 build when the browser offers WebGPU
+ * (it is faster there), otherwise the 512 build on WASM. The old rembg
+ * models stay as manual options only. */
 function pickAutoModel(item) {
-  var frames = (item && item.frames) || state.frames;
-  var f = frames[Math.floor(frames.length / 2)];
-  var px = f.imageData.data;
-  var sum = 0, n = 0;
-  for (var i = 0; i < px.length; i += 16) { // sample every 4th pixel
-    sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
-    n++;
-  }
-  var meanLum = n ? sum / n : 255;
-  return meanLum < 80 ? "isnet" : "u2net";
+  return (typeof navigator !== "undefined" && navigator.gpu) ? "birefnet768" : "birefnet512";
 }
 
 /* ---------------- Processing ---------------- */
@@ -1324,11 +1412,14 @@ async function processAll() {
       setActive(item, false);
       renderQueue();
       var key = mode === "auto" ? pickAutoModel(item) : mode;
-      var model = MODELS[key];
-      lastModelLabel = model.label;
       var session = await getSession(key);
+      // getSession may fall back (768 WebGPU -> 512 WASM); the model that
+      // actually runs is the one it recorded.
+      var usedKey = state.sessionKey || key;
+      var model = MODELS[usedKey];
+      lastModelLabel = model.label;
       modelStatus.textContent = "Mode: " + (mode === "auto" ? "AUTO → " : "") + model.label +
-        ". Running on your device" + (state.threads > 1 ? " with " + state.threads + " threads" : "") + "...";
+        ". Running on your device" + (state.provider === "webgpu" ? " (WebGPU)" : state.threads > 1 ? " with " + state.threads + " threads" : "") + "...";
 
       var outputs = await processClip(session, item, model, {
         onFrame: function (fi, total) {
