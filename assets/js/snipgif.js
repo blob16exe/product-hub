@@ -227,6 +227,28 @@ function setProgress(frac, text) {
 }
 function yieldToUI() { return new Promise(function (r) { setTimeout(r, 0); }); }
 
+/* Paint first, then run a long step: two animation frames give the
+ * browser a chance to actually show the status text before the main
+ * thread goes busy (ORT session creation can block it for seconds). */
+function yieldToPaint() {
+  return new Promise(function (resolve) {
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { resolve(); }); });
+    } else { setTimeout(resolve, 30); }
+  });
+}
+
+/* Race a promise against a timeout. The loser keeps running in the
+ * background — ORT has no cancel for session creation — so a late
+ * rejection is swallowed here and never surfaces as an unhandled error. */
+function withTimeout(promise, ms, label) {
+  var timer = null;
+  var timeout = new Promise(function (_, reject) {
+    timer = setTimeout(function () { reject(new Error(label + " timed out after " + Math.round(ms / 1000) + " s")); }, ms);
+  });
+  return Promise.race([promise, timeout]).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); promise.catch(function () {}); throw e; });
+}
+
 /* ---------------- File type sniffing ---------------- */
 function sniffType(buf, name) {
   var b = new Uint8Array(buf.slice(0, 12));
@@ -802,10 +824,12 @@ async function addFiles(fileList) {
  * stream them into one buffer, and assert the reassembled length matches
  * the known model size before the buffer is trusted. */
 
-/* ---------------- Model download UX: consent, progress, cancel, cache ----
- * First use asks before pulling ~101 MB (512) or ~104 MB (768); the
- * assembled model is stored in the Cache API so repeat visits (and
- * offline use) skip the download. */
+/* ---------------- Model download UX: progress, cancel, cache ------------
+ * No consent gate: hitting REMOVE BACKGROUND starts the one-time
+ * ~101 MB (512) / ~104 MB (768) download straight away, with a progress
+ * bar and a CANCEL button; a static one-line size note is shown instead
+ * of a blocking dialog. The assembled model is stored in the Cache API
+ * so repeat visits (and offline use) skip the download. */
 var MODEL_CACHE = "blob-models-v1";
 var modelDlAbort = null;
 function modelUiEl(id, cls, html) {
@@ -841,27 +865,20 @@ async function modelCachePut(key, buf) {
     }));
   } catch (e) { /* storage full/blocked: tool still works, just re-downloads */ }
 }
-function askModelConsent(key) {
-  return new Promise(function (resolve, reject) {
-    var mb = Math.round(MODELS[key].bytes / 1048576);
-    var panel = modelUiEl("model-consent", "sg-model-consent");
-    panel.innerHTML =
-      "<strong>One-time download:</strong> the AI model is ~" + mb + " MB. " +
-      "It downloads once, stays cached in your browser, and your files are never uploaded. " +
-      "On a metered connection you may want Wi-Fi first." +
-      '<div class="sg-model-consent-btns">' +
-      '<button type="button" class="btn" id="model-consent-yes">DOWNLOAD MODEL (~' + mb + ' MB)</button>' +
-      '<button type="button" class="btn btn-ghost" id="model-consent-no">NOT NOW</button></div>';
-    panel.style.display = "block";
-    panel.scrollIntoView({ behavior: "smooth", block: "center" });
-    document.getElementById("model-consent-yes").addEventListener("click", function () {
-      panel.style.display = "none"; resolve();
-    });
-    document.getElementById("model-consent-no").addEventListener("click", function () {
-      panel.style.display = "none";
-      reject(new Error("Model download skipped — hit REMOVE BACKGROUND again whenever you are ready to download it (~" + mb + " MB, one time)."));
-    });
-  });
+/* Static one-line size note shown where the consent dialog used to be.
+ * It never blocks: the download starts as soon as the user hits REMOVE
+ * BACKGROUND. Created once per page load. Reuses the old consent
+ * panel's bordered-box style (class sg-model-consent) so no CSS change
+ * is needed; there are no buttons in it any more. */
+function showModelSizeNote(key) {
+  var note = modelUiEl("model-size-note", "sg-model-consent");
+  if (note.dataset.done) return;
+  note.dataset.done = "1";
+  var mb = Math.round(MODELS[key].bytes / 1048576);
+  note.innerHTML = "<strong>One-time download:</strong> the AI model is ~" + mb + " MB. " +
+    "It downloads once, stays cached in your browser, and your files are never uploaded. " +
+    "On a metered connection you may want Wi-Fi first.";
+  note.style.display = "block";
 }
 function modelCancelBtn(show) {
   var btn = document.getElementById("model-cancel");
@@ -942,7 +959,7 @@ async function fetchModel(key) {
     state.modelBuffers[key] = cached;
     return cached;
   }
-  await askModelConsent(key);
+  showModelSizeNote(key);
   modelDlAbort = ("AbortController" in window) ? new AbortController() : null;
   var signal = modelDlAbort ? modelDlAbort.signal : undefined;
   modelCancelBtn(true);
@@ -992,22 +1009,39 @@ async function getSession(key) {
   // build on WASM — the tool never dies on a WebGPU error, and the user
   // is told about the switch. The 768 build is too slow on a CPU to be
   // worth running there (~11 s/frame on a desktop CPU in our measurement).
+  // NOTE (Dec 2026): a WebGPU session create that never settles used to
+  // hang the whole tab — Chrome's "page unresponsive" dialog — because
+  // the old code waited on the promise forever. The create is now raced
+  // against a 25 s timeout, so a slow/hung GPU setup falls back to the
+  // 512 CPU build instead of freezing the page. A WebGPU session that
+  // finishes late is harmless: withTimeout swallows its late rejection.
   var provider = "wasm";
   var session = null;
+  var webgpuNote = "";
   if (key === "birefnet768" && typeof navigator !== "undefined" && navigator.gpu) {
+    modelStatus.textContent = "Starting the " + key.toUpperCase() + " model on your GPU — first run can take up to ~30 s; if it drags, the smaller CPU model takes over on its own...";
+    await yieldToPaint();
     try {
-      session = await ort.InferenceSession.create(buf, { executionProviders: ["webgpu"] });
+      session = await withTimeout(
+        ort.InferenceSession.create(buf, { executionProviders: ["webgpu"] }),
+        25000, "WebGPU session setup");
       provider = "webgpu";
     } catch (e) {
+      webgpuNote = "WebGPU setup was too slow or failed (" + (e && e.message ? e.message : "unknown error") + ")";
       session = null; // fall through to the WASM fallback below
     }
   }
   if (!session) {
     if (key === "birefnet768") {
-      modelStatus.textContent = "WebGPU is not available here — falling back to the smaller BiRefNet_lite model on CPU...";
+      modelStatus.textContent = (webgpuNote || "WebGPU is not available here") + " — falling back to the smaller BiRefNet_lite model on CPU...";
+      await yieldToPaint();
       return getSession("birefnet512");
     }
-    session = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] });
+    modelStatus.textContent = "Loading the " + key.toUpperCase() + " model into the browser...";
+    await yieldToPaint();
+    session = await withTimeout(
+      ort.InferenceSession.create(buf, { executionProviders: ["wasm"] }),
+      60000, "CPU session setup");
   }
   state.provider = provider;
   state.sessionKey = key;

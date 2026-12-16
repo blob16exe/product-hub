@@ -1225,13 +1225,22 @@ async function loadFile(file) {
       state.kind = "gif";
       state.frames = frames;
       state.stillImg = null;
-      state.width = frames[0].imageData.width;
-      state.height = frames[0].imageData.height;
+      /* Cap GIF dimensions at load, mirroring the still-image path
+       * (1280 px): a big GIF used to export at full size, so every
+       * frame's render + quantize ran for seconds on the main thread
+       * and Chrome showed "page unresponsive". 800 px on the long side
+       * keeps chat-sized GIFs untouched and bounds the per-frame cost.
+       * Frames stay full-size in memory; they are downscaled at draw
+       * time because renderScene draws at state.width/height. */
+      var gifScale = Math.min(1, 800 / Math.max(frames[0].imageData.width, frames[0].imageData.height));
+      state.width = Math.max(1, Math.round(frames[0].imageData.width * gifScale));
+      state.height = Math.max(1, Math.round(frames[0].imageData.height * gifScale));
       state.hasTransparency = detectTransparency(frames);
       state.loopMs = frames.reduce(function (a, f) { return a + f.delayMs; }, 0);
       metaLine = state.width + " × " + state.height + " · " +
         frames.length + (frames.length === 1 ? " frame" : " frames") + " · " +
-        frames[0].delayMs + " ms per frame · " + fmtDur(state.loopMs) + " total";
+        frames[0].delayMs + " ms per frame · " + fmtDur(state.loopMs) + " total" +
+        (gifScale < 1 ? " (scaled down from " + frames[0].imageData.width + "×" + frames[0].imageData.height + ")" : "");
       fileInfo.textContent = file.name + " — " + metaLine + " · " + fmtSize(state.fileSize);
     } else if (/^image\//.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name)) {
       var url = URL.createObjectURL(file);
@@ -1913,7 +1922,11 @@ async function exportGif() {
     tAcc += state.frames[i].delayMs;
     progressText.textContent = "Rendering... frame " + (i + 1) + " / " + n;
     progressBar.style.width = Math.round(((i + 1) / n) * 100) + "%";
-    if (i % 2 === 1) await yieldToUI();
+    /* Yield after EVERY frame (used to be every 2nd): each frame's
+     * render + quantize is one long synchronous block on the main
+     * thread, and two of them back-to-back were enough for Chrome's
+     * "page unresponsive" dialog on long/big GIFs. */
+    await yieldToUI();
   }
   gif.finish();
   var blob = new Blob([gif.bytes()], { type: "image/gif" });
