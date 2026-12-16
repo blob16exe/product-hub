@@ -1,0 +1,37 @@
+/* BLOG COMPACT PATTERN (2026-12-16) — "Đọc 30 giây" box + accordion sections.
+   Usage: include AFTER v3.css + blog.css on a blog post:
+     <link rel="stylesheet" href="/assets/css/blog-compact.css">
+     <script src="/assets/js/blog-compact.js" defer></script>
+   Then use:
+     <div class="tldr"><span class="tldr-lbl">ĐỌC 30 GIÂY</span><p>...</p></div>
+     <details class="acc" id="slug"><summary>One bold verdict line.</summary>
+       <div class="acc-body"><p>Details, numbers, sources…</p></div>
+     </details>
+   Not yet applied to existing posts — pattern only. */
+
+/* --- TL;DR box: the whole post in 30 seconds, at the top --- */
+.tldr{border:2px solid var(--amber,#f0b35e);background:rgba(240,179,94,.06);
+  padding:16px 18px;margin:0 0 26px}
+.tldr .tldr-lbl{font-family:"VT323",monospace;font-size:1.15rem;color:var(--amber,#f0b35e);
+  letter-spacing:.06em;display:block;margin-bottom:6px}
+.tldr p{margin:0;font-size:1.05rem;line-height:1.6}
+
+/* --- Accordion section: title only until clicked --- */
+.acc{border:2px solid var(--line,#34344a);background:var(--panel,#12121c);margin:0 0 12px}
+.acc summary{cursor:pointer;list-style:none;padding:14px 18px;
+  font-weight:700;font-size:1.05rem;line-height:1.45}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+ ";color:var(--amber,#f0b35e);
+  font-family:"VT323",monospace;font-size:1.2rem}
+.acc[open ] summary::before{content:"– "}
+.acc summary:hover{color:var(--amber,#f0b35e)}
+.acc .acc-body{padding:0 18px 16px;color:var(--ink-dim,#b3b0c0);line-height:1.6}
+.acc .acc-body p{margin:0 0 10px}
+.acc .acc-body p:last-child{margin-bottom:0}
+
+/* --- Optional expand/collapse-all buttons --- */
+.acc-tools{display:flex;gap:10px;margin:0 0 16px}
+.acc-tools button{font-family:"VT323",monospace;font-size:1.05rem;letter-spacing:.04em;
+  border:2px solid var(--ink,#f2f0e9);background:var(--panel2,#171724);color:var(--ink,#f2f0e9);
+  padding:4px 14px;border-radius:6px;cursor:pointer}
+.acc-tools button:hover{border-color:var(--amber,#f0b35e);color:var(--amber,#f0b35e)}
