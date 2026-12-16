@@ -40,7 +40,7 @@ main{max-width:1080px;margin:0 auto;padding:26px 18px 70px}
 .tag.solid{background:var(--amber);color:var(--amber-deep)}
 
 /* ---------- NAVBAR ---------- */
-.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,16,.96);border-bottom:2px solid #23233a}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid #23233a}
 .nav-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:30px}
 .logo{font-family:"Press Start 2P",monospace;font-size:19px;color:var(--ink)}
 .logo .dot{color:var(--green)}
@@ -77,6 +77,12 @@ main{max-width:1080px;margin:0 auto;padding:26px 18px 70px}
 
 /* homepage autocomplete (replaces the old grid filter) */
 .home-search-wrap{position:relative}
+/* Anchor target for nav TOOLS / FREE TOOLS (/#home-search): the sticky
+ * header is ~70px tall, so without this the jump lands the search box at
+ * viewport top, hidden underneath the header — looking like the link does
+ * nothing. 120px clears the header and keeps the "OR FIND A TOOL" label
+ * visible too. */
+#home-search{scroll-margin-top:120px}
 .home-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--panel2);
   border:2px solid var(--ink);box-shadow:5px 5px 0 #000;overflow:hidden;z-index:80}
 .home-results[hidden]{display:none}
