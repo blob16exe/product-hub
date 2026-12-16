@@ -503,8 +503,8 @@
         card.appendChild(p);
         var link = document.createElement("a");
         link.className = "mini-btn";
-        link.href = "#home-search";
-        link.textContent = "FIND A TOOL ABOVE →";
+        link.href = "/tools/";
+        link.textContent = "BROWSE ALL TOOLS →";
         card.appendChild(link);
       }
       panel.appendChild(card);
