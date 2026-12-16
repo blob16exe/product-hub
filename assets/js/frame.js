@@ -499,12 +499,12 @@
         var p = document.createElement("p");
         p.style.color = "var(--ink-dim)";
         p.style.margin = "4px 0 10px";
-        p.textContent = "The tools here speak GIF, image and video — that file is none of those. Everything on this page is in the workshop below:";
+        p.textContent = "The tools here speak GIF, image and video — that file is none of those. Try the search above, or open SnipGIF and drop it there instead.";
         card.appendChild(p);
         var link = document.createElement("a");
         link.className = "mini-btn";
-        link.href = "#tools";
-        link.textContent = "SEE ALL 19 TOOLS →";
+        link.href = "#home-search";
+        link.textContent = "FIND A TOOL ABOVE →";
         card.appendChild(link);
       }
       panel.appendChild(card);

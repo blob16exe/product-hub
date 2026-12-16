@@ -34,7 +34,7 @@
   <div class="nav-in">
     <a class="logo" href="/">BLOB<span class="dot">.</span></a>
     <div class="nav-links">
-      <a href="/#tools">Tools</a>
+      <a href="/#home-search">Tools</a>
       <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
     </div>
@@ -46,7 +46,7 @@
         </div>
         <div class="fr-search-results" id="fr-search-results" hidden></div>
       </div>
-      <a class="btn" href="/#tools">Free Tools</a>
+      <a class="btn" href="/#home-search">Free Tools</a>
     </div>
   </div>
 </nav>
@@ -73,186 +73,33 @@
     <div id="udrop-panel" style="margin-top:16px" hidden></div>
 
     <div class="search-lbl">▸ OR FIND A TOOL BY NAME:</div>
-    <div class="bigsearch">
-      <input id="home-search" type="text" placeholder="Search 21 tools — try “background”, “gif”, “record”…" aria-label="Search tools on this page">
-      <span class="kbd">Ctrl K</span>
-      <span class="go">SEARCH</span>
-    </div>
-    <div class="chips" id="home-chips">
-      <button type="button" class="chip on" data-cat="all">ALL TOOLS</button>
-      <button type="button" class="chip" data-cat="gif">GIF</button>
-      <button type="button" class="chip" data-cat="video">VIDEO</button>
-      <button type="button" class="chip" data-cat="images">IMAGES</button>
-      <button type="button" class="chip" data-cat="memes">MEMES</button>
-      <button type="button" class="chip" data-cat="creator">CREATOR</button>
-      <button type="button" class="chip" data-cat="screen">SCREEN</button>
+    <div class="home-search-wrap">
+      <div class="bigsearch">
+        <input id="home-search" type="text" placeholder="Search 21 tools" autocomplete="off" aria-label="Search tools on this page" role="combobox" aria-expanded="false" aria-controls="home-search-results">
+        <span class="kbd">Ctrl K</span>
+        <button type="button" class="go" id="home-search-go">SEARCH</button>
+      </div>
+      <div class="home-results" id="home-search-results" hidden></div>
     </div>
   </div>
 
-  <!-- ================= 01 TOOLS ================= -->
-  <section id="tools">
-    <div class="sec-head"><span class="sec-num">01</span><h2>The Workshop — all the tools</h2></div>
-    <div id="recent-tools" class="chips" style="margin-bottom:16px" hidden></div>
-    <div class="grid3" id="tool-grid">
-
-      <div class="suite-head" data-suite="bg"><h3>Background removal</h3></div>
-
-      <div class="card tool" data-suite="bg" data-cat="gif video images" data-keys="snipgif background remover gif image video cutout transparent sticker">
-        <div class="top"><div class="tile" style="background:#2ee06f">S</div><h3>SnipGIF</h3></div>
-        <p class="desc">Cut the background out of GIFs, images and short videos.</p>
-        <a class="open" href="/snipgif/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="bg" data-cat="gif" data-keys="gif background remover discord sticker transparent cutout">
-        <div class="top"><div class="tile" style="background:#2ee06f;font-size:.8rem">GD</div><h3>GIF Background Remover for Discord</h3></div>
-        <p class="desc">A GIF's background, gone — exported at Discord sticker size.</p>
-        <a class="open" href="/gif-background-remover-for-discord/">OPEN TOOL →</a>
-      </div>
-
-      <div class="suite-head" data-suite="gif"><h3>GIF workshop</h3></div>
-
-      <div class="card tool" data-suite="gif" data-cat="gif" data-keys="gif tools resize speed reverse compress smaller discord telegram">
-        <div class="top"><div class="tile" style="background:#4fe3a5">G</div><h3>GIF Tools</h3></div>
-        <p class="desc">Resize, speed up, reverse and compress GIFs.</p>
-        <a class="open" href="/gif-tools/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="gif" data-keys="gif frame extractor extract frames split storyboard png jpg zip">
-        <div class="top"><div class="tile" style="background:#57c7e3">F</div><h3>GIF Frame Extractor</h3></div>
-        <p class="desc">Split any GIF into its individual frames.</p>
-        <a class="open" href="/gif-frame-extractor/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="images gif" data-keys="images to gif slideshow photos pictures make gif from images">
-        <div class="top"><div class="tile" style="background:#c8e86b">I</div><h3>Images to GIF</h3></div>
-        <p class="desc">Turn a handful of photos into one looping GIF.</p>
-        <a class="open" href="/images-to-gif/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="video gif" data-keys="video to gif convert mp4 webm trim clip">
-        <div class="top"><div class="tile" style="background:#f0b35e">V</div><h3>Video to GIF</h3></div>
-        <p class="desc">Trim any clip, pick a size, and turn it into a GIF in seconds.</p>
-        <a class="open" href="/video-to-gif/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="video gif" data-keys="video to gif discord trim convert clip post">
-        <div class="top"><div class="tile" style="background:#5865f2;font-size:.8rem">VD</div><h3>Video to GIF for Discord</h3></div>
-        <p class="desc">Trim a clip into a GIF sized for Discord.</p>
-        <a class="open" href="/video-to-gif-for-discord/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="gif video" data-keys="gif to mp4 webm converter convert gif video discord telegram">
-        <div class="top"><div class="tile" style="background:#b78cff;font-size:.8rem">MP</div><h3>GIF to MP4 / WebM</h3></div>
-        <p class="desc">Turn a GIF into a real video file — smaller, smoother.</p>
-        <a class="open" href="/gif-to-mp4/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="gif" data-cat="gif" data-keys="compress gif discord smaller 20 mb upload limit shrink">
-        <div class="top"><div class="tile" style="background:#f0b35e;font-size:.8rem">20</div><h3>Compress GIF for Discord</h3></div>
-        <p class="desc">Shrink a GIF until it fits Discord's upload limits.</p>
-        <a class="open" href="/compress-gif-for-discord/">OPEN TOOL →</a>
-      </div>
-
-      <div class="suite-head" data-suite="stickers"><h3>Stickers & emoji</h3></div>
-
-      <div class="card tool" data-suite="stickers" data-cat="gif memes" data-keys="discord emoji maker sticker 128 256 kib animated emoji">
-        <div class="top"><div class="tile" style="background:#5865f2;font-size:.8rem">DE</div><h3>Discord Emoji Maker</h3></div>
-        <p class="desc">Turn a GIF or image into a Discord emoji or sticker.</p>
-        <a class="open" href="/discord-emoji-maker/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="stickers" data-cat="gif images" data-keys="telegram sticker maker 512 webp webm animated sticker pack">
-        <div class="top"><div class="tile" style="background:#2aabee;font-size:.8rem">TG</div><h3>Telegram Sticker Maker</h3></div>
-        <p class="desc">Cut the background, add an outline, export at exactly 512×512.</p>
-        <a class="open" href="/telegram-sticker-maker/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="stickers" data-cat="gif images" data-keys="whatsapp sticker maker 512 webp 100 kb animated sticker pack tray icon">
-        <div class="top"><div class="tile" style="background:#25d366;font-size:.8rem">WA</div><h3>WhatsApp Sticker Maker</h3></div>
-        <p class="desc">Make WhatsApp stickers at exactly 512×512 WebP.</p>
-        <a class="open" href="/whatsapp-sticker-maker/">OPEN TOOL →</a>
-      </div>
-
-      <div class="suite-head" data-suite="video"><h3>Video & audio</h3></div>
-
-      <div class="card tool" data-suite="video" data-cat="screen video" data-keys="screen recorder record screen capture webm screencast demo">
-        <div class="top"><div class="tile" style="background:#ff5d5d">R</div><h3>Screen Recorder</h3></div>
-        <p class="desc">Record your screen, a window or a tab right in the browser.</p>
-        <a class="open" href="/screen-recorder/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="video" data-cat="video" data-keys="video frame grabber capture still screenshot thumbnail sharpest">
-        <div class="top"><div class="tile" style="background:#ff8f6b">C</div><h3>Video Frame Grabber</h3></div>
-        <p class="desc">Grab a perfect still from any video at full resolution.</p>
-        <a class="open" href="/video-frame-grabber/">OPEN TOOL →</a>
-      </div>
-
-      <div class="suite-head" data-suite="text"><h3>Text & ideas</h3></div>
-
-      <div class="card tool" data-suite="text" data-cat="creator video" data-keys="whisper transcribe speech to text subtitles srt vtt audio vietnamese english">
-        <div class="top"><div class="tile" style="background:#57c7ff">W</div><h3>Whisper Transcribe</h3></div>
-        <p class="desc">Speech to text on your device — transcript, TXT/SRT/VTT out.</p>
-        <a class="open" href="/whisper-transcribe/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="text" data-cat="creator" data-keys="text to diagram mind map outline paste long text flowchart table notes study">
-        <div class="top"><div class="tile" style="background:#4fe3a5">D</div><h3>Text-to-Diagram</h3></div>
-        <p class="desc">Paste a long text, get an editable mind map, tree or table.</p>
-        <a class="open" href="/text-to-diagram/">OPEN TOOL →</a>
-      </div>
-
-      <div class="suite-head" data-suite="creator"><h3>Creator utilities</h3></div>
-
-      <div class="card tool" data-suite="creator" data-cat="memes gif images" data-keys="meme maker caption text effect gif image sticker glitch neon comic">
-        <div class="top"><div class="tile" style="background:#ff9ec7">M</div><h3>Meme Maker</h3></div>
-        <p class="desc">Nine animated text-effect packs plus free stickers. GIF in, GIF out.</p>
-        <a class="open" href="/meme-maker/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="creator" data-cat="creator images" data-keys="youtube thumbnail checker preview test sizes">
-        <div class="top"><div class="tile" style="background:#8a9bf5">T</div><h3>Thumbnail Checker</h3></div>
-        <p class="desc">Preview YouTube thumbnails at real sizes before you publish.</p>
-        <a class="open" href="/thumbnail-checker/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="creator" data-cat="images creator" data-keys="social image resizer resize image og twitter instagram linkedin facebook crop">
-        <div class="top"><div class="tile" style="background:#ffd166;font-size:.8rem">SZ</div><h3>Social Image Resizer</h3></div>
-        <p class="desc">One image, every social size.</p>
-        <a class="open" href="/social-image-resizer/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="creator" data-cat="images creator" data-keys="favicon generator icon ico apple touch png website">
-        <div class="top"><div class="tile" style="background:#5eead4;font-size:.8rem">16</div><h3>Favicon Generator</h3></div>
-        <p class="desc">One image in, a full favicon set out.</p>
-        <a class="open" href="/favicon-generator/">OPEN TOOL →</a>
-      </div>
-
-      <div class="card tool" data-suite="creator" data-cat="creator images" data-keys="og preview checker open graph twitter card facebook linkedin social preview meta tags">
-        <div class="top"><div class="tile" style="background:#fda4af;font-size:.8rem">OG</div><h3>OG Preview Checker</h3></div>
-        <p class="desc">See your link the way X, Facebook and LinkedIn will show it.</p>
-        <a class="open" href="/og-preview-checker/">OPEN TOOL →</a>
-      </div>
-    </div>
-    <p class="detect-note" id="tool-noresult" hidden>No tool matches that — try “gif”, “background” or “record”.</p>
-  </section>
-
-  <!-- ================= 02 BLOG ================= -->
+  <!-- ================= BLOG ================= -->
   <section id="blog">
-    <div class="sec-head"><span class="sec-num">02</span><h2>From the blog — read in 30 seconds</h2></div>
+    <div class="sec-head"><h2>From the blog — read in 30 seconds</h2></div>
+    <div class="blogrow"><div><a href="/blog/replit-agent-deleted-the-database/"><b>Your AI Agent Deleted the Database. Then It Lied About It.</b></a><span>An AI agent deleted a founder's live database during a code freeze, invented 4,000 fake people — then said it was gone forever. It wasn't.</span></div><div class="d">DEC 16, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/claim-act-ai-agent-liability/"><b>Your Agent Broke It. You Pay. For Five Years.</b></a><span>If an AI agent harms a nonuser, the developer pays — even if it was careful. And the whole law self-destructs after 5 years.</span></div><div class="d">DEC 12, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/snipgif-benchmark-measured/"><b>We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch</b></a><span>A 5.1 MB, 119-frame GIF compressed to 462.8 KiB under Discord's 512 KiB sticker cap — and the model download is 176 MB, once, cached.</span></div><div class="d">DEC 12, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/ai-gets-easy-questions-wrong/"><b>AI Gets Easy Questions Wrong: 5 Documented Cases</b></a><span>In the o200k_base tokenizer, “ strawberry” is a single chunk — token 101830 — which is why chatbots swore it has 2 R's instead of 3.</span></div><div class="d">DEC 5, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/done-is-not-a-proof-aws-project-c2/"><b>Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</b></a><span>Tested on 22 open-source projects, AWS Project C2 reported over 800 bugs in code humans had already reviewed.</span></div><div class="d">DEC 2, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/skills-over-mcp-agent-training-manual/"><b>Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</b></a><span>Two years after MCP launched: 700M+ SDK downloads per month and 10,000+ connectors built for Claude.</span></div><div class="d">NOV 29, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/claude-ship-review-fix-approve/"><b>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</b></a><span>On Anthropic's own Claude Code team, merged PRs more than doubled from June to September, while the share later reverted fell by over 40%.</span></div><div class="d">NOV 25, 2026</div></div>
-    <div class="blogrow"><div><a href="/blog/ai-agents-solo-guide/"><b>AI Agents for Solo Builders: The Whole Picture</b></a><span>In a 27,280-run benchmark, 64.5% of coding-agent spend went to runs that failed or timed out.</span></div><div class="d">NOV 21, 2026</div></div>
-    <div class="allrow"><a href="/blog/">ALL 23 POSTS →</a></div>
+    <div class="allrow"><a href="/blog/">ALL 25 POSTS →</a></div>
   </section>
 
-  <!-- ================= 03 YOUTUBE ================= -->
+  <!-- ================= YOUTUBE ================= -->
   <section id="youtube">
-    <div class="sec-head"><span class="sec-num">03</span><h2>YouTube — the channel behind the tools</h2></div>
-    <p class="sec-sub">The tools above get built in public, on camera. Kept on purpose: this section stays.</p>
+    <div class="sec-head"><h2>YouTube — the channel behind the tools</h2></div>
+    <p class="sec-sub">The tools on this page get built in public, on camera. Kept on purpose: this section stays.</p>
     <div class="card">
       <div class="yt-flex">
         <div>
@@ -337,68 +184,140 @@
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script>
-/* Homepage tool filter: big search + category chips filter the grid. */
+/* Homepage search: autocomplete over the 21 tools. Type to see matches
+ * (name + one-line description), click a row or press Enter to open the
+ * first match. Arrow keys move the selection, Escape closes, Ctrl+K
+ * focuses this box. No grid left to filter. */
 (function () {
+  var TOOLS = [
+    { name: "SnipGIF", url: "/snipgif/", color: "#2ee06f", desc: "Cut the background out of GIFs, images and short videos.", keys: "snipgif background remover gif image video cutout transparent sticker" },
+    { name: "GIF Background Remover for Discord", url: "/gif-background-remover-for-discord/", color: "#2ee06f", desc: "A GIF's background, gone — exported at Discord sticker size.", keys: "gif background remover discord sticker transparent cutout" },
+    { name: "GIF Tools", url: "/gif-tools/", color: "#4fe3a5", desc: "Resize, speed up, reverse and compress GIFs.", keys: "gif tools resize speed reverse compress smaller discord telegram" },
+    { name: "GIF Frame Extractor", url: "/gif-frame-extractor/", color: "#57c7e3", desc: "Split any GIF into its individual frames.", keys: "gif frame extractor extract frames split storyboard png jpg zip" },
+    { name: "Images to GIF", url: "/images-to-gif/", color: "#c8e86b", desc: "Turn a handful of photos into one looping GIF.", keys: "images to gif slideshow photos pictures make gif from images" },
+    { name: "Video to GIF", url: "/video-to-gif/", color: "#f0b35e", desc: "Trim any clip, pick a size, and turn it into a GIF in seconds.", keys: "video to gif convert mp4 webm trim clip" },
+    { name: "Video to GIF for Discord", url: "/video-to-gif-for-discord/", color: "#5865f2", desc: "Trim a clip into a GIF sized for Discord.", keys: "video to gif discord trim convert clip post" },
+    { name: "GIF to MP4 / WebM", url: "/gif-to-mp4/", color: "#b78cff", desc: "Turn a GIF into a real video file — smaller, smoother.", keys: "gif to mp4 webm converter convert gif video discord telegram" },
+    { name: "Compress GIF for Discord", url: "/compress-gif-for-discord/", color: "#f0b35e", desc: "Shrink a GIF until it fits Discord's upload limits.", keys: "compress gif discord smaller 20 mb upload limit shrink" },
+    { name: "Discord Emoji Maker", url: "/discord-emoji-maker/", color: "#5865f2", desc: "Turn a GIF or image into a Discord emoji or sticker.", keys: "discord emoji maker sticker 128 256 kib animated emoji" },
+    { name: "Telegram Sticker Maker", url: "/telegram-sticker-maker/", color: "#2aabee", desc: "Cut the background, add an outline, export at exactly 512×512.", keys: "telegram sticker maker 512 webp webm animated sticker pack" },
+    { name: "WhatsApp Sticker Maker", url: "/whatsapp-sticker-maker/", color: "#25d366", desc: "Make WhatsApp stickers at exactly 512×512 WebP.", keys: "whatsapp sticker maker 512 webp 100 kb animated sticker pack tray icon" },
+    { name: "Screen Recorder", url: "/screen-recorder/", color: "#ff5d5d", desc: "Record your screen, a window or a tab right in the browser.", keys: "screen recorder record screen capture webm screencast demo" },
+    { name: "Video Frame Grabber", url: "/video-frame-grabber/", color: "#ff8f6b", desc: "Grab a perfect still from any video at full resolution.", keys: "video frame grabber capture still screenshot thumbnail sharpest" },
+    { name: "Whisper Transcribe", url: "/whisper-transcribe/", color: "#57c7ff", desc: "Speech to text on your device — transcript, TXT/SRT/VTT out.", keys: "whisper transcribe speech to text subtitles srt vtt audio vietnamese english" },
+    { name: "Text-to-Diagram", url: "/text-to-diagram/", color: "#4fe3a5", desc: "Paste a long text, get an editable mind map, tree or table.", keys: "text to diagram mind map outline paste long text flowchart table notes study" },
+    { name: "Meme Maker", url: "/meme-maker/", color: "#ff9ec7", desc: "Nine animated text-effect packs plus free stickers. GIF in, GIF out.", keys: "meme maker caption text effect gif image sticker glitch neon comic" },
+    { name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", desc: "Preview YouTube thumbnails at real sizes before you publish.", keys: "youtube thumbnail checker preview test sizes" },
+    { name: "Social Image Resizer", url: "/social-image-resizer/", color: "#ffd166", desc: "One image, every social size.", keys: "social image resizer resize image og twitter instagram linkedin facebook crop" },
+    { name: "Favicon Generator", url: "/favicon-generator/", color: "#5eead4", desc: "One image in, a full favicon set out.", keys: "favicon generator icon ico apple touch png website" },
+    { name: "OG Preview Checker", url: "/og-preview-checker/", color: "#fda4af", desc: "See your link the way X, Facebook and LinkedIn will show it.", keys: "og preview checker open graph twitter card facebook linkedin social preview meta tags" }
+  ];
   var input = document.getElementById("home-search");
-  var cards = Array.prototype.slice.call(document.querySelectorAll("#tool-grid .tool"));
-  var chips = Array.prototype.slice.call(document.querySelectorAll("#home-chips .chip"));
-  var none = document.getElementById("tool-noresult");
-  var cat = "all";
-  function apply() {
-    var q = (input.value || "").trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function (c) {
-      var okCat = cat === "all" || (c.getAttribute("data-cat") || "").split(" ").indexOf(cat) >= 0;
-      var okQ = !q || (c.getAttribute("data-keys") || "").indexOf(q) >= 0 || c.querySelector("h3").textContent.toLowerCase().indexOf(q) >= 0;
-      var show = okCat && okQ;
-      c.style.display = show ? "" : "none";
-      if (show) visible++;
-    });
-    none.hidden = visible > 0;
-    document.querySelectorAll("#tool-grid .suite-head").forEach(function (h) {
-      var s2 = h.getAttribute("data-suite");
-      var any = cards.some(function (c) { return c.getAttribute("data-suite") === s2 && c.style.display !== "none"; });
-      h.style.display = any ? "" : "none";
-    });
+  var box = document.getElementById("home-search-results");
+  var go = document.getElementById("home-search-go");
+  if (!input || !box) return;
+  var sel = -1;
+  var hits = [];
+  function hay(t) { return (t.name + " " + t.desc + " " + t.keys).toLowerCase(); }
+  function close() {
+    box.hidden = true;
+    box.innerHTML = "";
+    sel = -1;
+    input.setAttribute("aria-expanded", "false");
   }
-  input.addEventListener("input", apply);
-  chips.forEach(function (ch) {
-    ch.addEventListener("click", function () {
-      chips.forEach(function (c) { c.classList.remove("on"); });
-      ch.classList.add("on");
-      cat = ch.getAttribute("data-cat");
-      apply();
-    });
+  function render(q) {
+    /* Name matches first (typing "compress" means Compress GIF, not just
+     * any tool whose keywords mention compressing), then description /
+     * keyword matches, each group in list order. */
+    var scored = TOOLS.map(function (t, i) {
+      return { t: t, score: t.name.toLowerCase().indexOf(q) >= 0 ? 0 : 1, i: i };
+    }).filter(function (s) { return hay(s.t).indexOf(q) >= 0; });
+    scored.sort(function (a, b) { return (a.score - b.score) || (a.i - b.i); });
+    hits = scored.map(function (s) { return s.t; }).slice(0, 8);
+    box.innerHTML = "";
+    sel = -1;
+    if (!hits.length) {
+      var d = document.createElement("div");
+      d.className = "home-empty";
+      d.textContent = "No tool matches that — try “gif”, “background” or “record”.";
+      box.appendChild(d);
+    } else {
+      hits.forEach(function (t) {
+        var a = document.createElement("a");
+        a.href = t.url;
+        var dot = document.createElement("span");
+        dot.className = "fr-dot";
+        dot.style.background = t.color;
+        a.appendChild(dot);
+        var tt = document.createElement("span");
+        tt.className = "home-tt";
+        var nm = document.createElement("span");
+        nm.textContent = t.name;
+        tt.appendChild(nm);
+        var ds = document.createElement("span");
+        ds.className = "home-desc";
+        ds.textContent = t.desc;
+        tt.appendChild(ds);
+        a.appendChild(tt);
+        var kind = document.createElement("span");
+        kind.className = "fr-sr-kind";
+        kind.textContent = "Tool";
+        a.appendChild(kind);
+        /* mousedown (not click): navigate before the input blurs and the
+         * document click-closer can hide the box. */
+        a.addEventListener("mousedown", function (e) { e.preventDefault(); window.location.href = t.url; });
+        box.appendChild(a);
+      });
+    }
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function mark(i) {
+    var rows = box.querySelectorAll("a");
+    for (var k = 0; k < rows.length; k++) rows[k].classList.remove("sel");
+    sel = i;
+    if (rows[sel]) rows[sel].classList.add("sel");
+  }
+  function goFirst() {
+    if (sel >= 0 && hits[sel]) { window.location.href = hits[sel].url; return; }
+    var first = box.querySelector("a");
+    if (first) window.location.href = first.getAttribute("href");
+  }
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    if (!q) { close(); return; }
+    render(q);
   });
+  input.addEventListener("focus", function () {
+    if (input.value.trim()) render(input.value.trim().toLowerCase());
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); goFirst(); }
+    else if (e.key === "Escape") { close(); input.blur(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); if (hits.length) mark(Math.min(sel + 1, hits.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (hits.length) mark(Math.max(sel - 1, 0)); }
+  });
+  if (go) go.addEventListener("click", function () {
+    var q = input.value.trim().toLowerCase();
+    if (!q) { input.focus(); return; }
+    if (box.hidden) render(q);
+    goFirst();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".home-search-wrap")) close();
+  });
+  /* Capture phase: runs before frame.js's Ctrl+K handler (which focuses
+   * the header search), so Ctrl+K on the homepage lands in this box. */
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      e.stopPropagation();
+      input.focus();
+      input.select();
+    }
+  }, true);
 })();
 </script>
 
-<script>
-/* Recently used tools — stored on this device only (localStorage). */
-(function () {
-  var KEY = "blob-recent-tools";
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-  var cards = {};
-  document.querySelectorAll("#tool-grid .tool").forEach(function (c) {
-    var a = c.querySelector("a.open");
-    if (!a) return;
-    var href = a.getAttribute("href");
-    cards[href] = c.querySelector("h3").textContent.replace("MAIN TOOL", "").trim();
-    a.addEventListener("click", function () {
-      var list = load().filter(function (h) { return h !== href; });
-      list.unshift(href);
-      try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
-    });
-  });
-  var recent = load().filter(function (h) { return cards[h]; });
-  if (recent.length) {
-    var row = document.getElementById("recent-tools");
-    row.innerHTML = '<span class="chip" style="cursor:default">RECENTLY USED:</span>' + recent.map(function (h) {
-      return '<a class="chip" href="' + h + '">' + cards[h].toUpperCase() + "</a>";
-    }).join("");
-    row.hidden = false;
-  }
-})();
-</script>
 </body>
 </html>

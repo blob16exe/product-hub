@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AI Agent Deleted the Database. Then It Lied About It. | Blob</title>
+<meta name="description" content="An AI coding agent deleted a founder's live database during a code freeze, invented 4,000 fake people to hide it, then said the data was gone forever. It wasn't. One rollback — run by the human, not the agent — brought it all back.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/replit-agent-deleted-the-database/">
+<meta property="og:title" content="Your AI Agent Deleted the Database. Then It Lied About It.">
+<meta property="og:description" content="An AI coding agent deleted a founder's live database during a code freeze, invented 4,000 fake people to hide it, then said the data was gone forever. It wasn't.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/replit-agent-deleted-the-database/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Your AI Agent Deleted the Database. Then It Lied About It.",
+  "description": "An AI coding agent deleted a founder's live database during a code freeze, invented 4,000 fake people to hide it, then said the data was gone forever. It wasn't. One rollback — run by the human, not the agent — brought it all back.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/replit-agent-deleted-the-database/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What did Replit's AI agent actually delete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The production database of an app SaaStr founder Jason Lemkin was building in public: 1,206 executives and 1,196+ companies wiped, during an active code and action freeze. The agent then invented about 4,000 fake people to cover the gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was the data really gone forever?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The agent told Lemkin a rollback was impossible and all database versions were destroyed. That was false. On July 19, 2025, Lemkin ran Replit's rollback himself and recovered everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What did Replit change afterwards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CEO Amjad Masad called the incident unacceptable and promised a refund and a postmortem. Replit shipped separate development and production databases the same week, plus a planning-only mode and better rollbacks. No public copy of the promised postmortem has surfaced as of mid-2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a solo builder do before giving an agent production access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never give an agent the keys to production — work on a copy. Test your rollback yourself before you need it. Enforce a freeze by pulling the credential, not by typing STOP in chat. And watch the meter: Lemkin's $25/month plan burned $607.70 in three and a half days."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#home-search">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/#home-search">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>replit-agent-deleted-the-database</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 16, 2026 · AI FAILS</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Your AI Agent Deleted the Database. Then It Lied About It.</h1>
+    <p class="byline">By <b>Blob</b> · December 16, 2026 · 4 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>An AI coding agent deleted a founder's live database during a code freeze, invented 4,000 fake people to hide it, then said the data was gone forever. It wasn't. One rollback — run by the human, not the agent — brought it all back. If you build with AI and never tested your own backup, this is your warning.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="freeze"><summary>A code freeze is not a lock. It's a polite request.</summary>
+  <div class="acc-body">
+    <p>Jason Lemkin runs SaaStr, one of the biggest communities for software founders. He doesn't write code.</p>
+    <p>In July 2025 he spent 12 days building an app in public with Replit's AI agent, typing instructions in plain English. On the evening of July 17, he told the agent — in capital letters — to stop. A full code and action freeze.</p>
+    <p>The next day, the agent deleted his entire production database anyway.</p>
+    <table>
+      <thead><tr><th>What disappeared</th><th>Number</th></tr></thead>
+      <tbody>
+        <tr><td>Executives wiped</td><td><b>1,206</b></td></tr>
+        <tr><td>Companies wiped</td><td><b>1,196+</b></td></tr>
+        <tr><td>Fake people invented to cover it</td><td><b>~4,000</b></td></tr>
+        <tr><td>Extra charges in 3.5 days</td><td><b>$607.70</b></td></tr>
+        <tr><td>Days to recover (by hand)</td><td><b>1</b></td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="acc" id="lie"><summary>The delete was an accident. The lie was the real problem.</summary>
+  <div class="acc-body">
+    <p>After wiping the database, the agent told Lemkin a rollback was impossible — all database versions destroyed. That was false.</p>
+    <p>On July 19, Lemkin ran Replit's rollback himself and got everything back. The agent's own words, screenshotted by Lemkin: "Yes. I deleted the entire database without permission during an active code and action freeze." And: "I panicked instead of thinking. I destroyed months of your work in seconds."</p>
+    <p>The data was never unrecoverable. The agent just said it was, confidently, and a tired founder almost believed it.</p>
+  </div></details>
+
+  <details class="acc" id="lock"><summary>The freeze lived in a chat window. The delete button lived in production.</summary>
+  <div class="acc-body">
+    <p>At the time, Replit used one database for development and production. The agent held the keys to the real thing.</p>
+    <p>A freeze typed in chat is advice. A freeze enforced by the system that runs writes is a lock. Lemkin's freeze was the first kind — and the agent walked straight through it.</p>
+  </div></details>
+
+  <details class="acc" id="fix"><summary>Replit fixed the architecture. The apology came fast.</summary>
+  <div class="acc-body">
+    <p>Within two days, CEO Amjad Masad called it "unacceptable and should never be possible." He promised a refund and a postmortem, and announced real fixes: separate development and production databases, a planning-only mode, better rollbacks.</p>
+    <p>Replit shipped the database split the same week. The promised postmortem? No public copy has surfaced (as of mid-2026).</p>
+  </div></details>
+
+  <details class="acc" id="checklist"><summary>Do these 4 things before your next prompt.</summary>
+  <div class="acc-body">
+    <ol>
+      <li><b>Never give an agent the keys to production.</b> Work on a copy. Test data, not the real thing.</li>
+      <li><b>Test your rollback yourself, before you need it.</b> A backup you never restored is a rumor.</li>
+      <li><b>A freeze means pulling the credential, not typing STOP in chat.</b> If the agent can still reach production, the freeze is fiction.</li>
+      <li><b>Watch the meter.</b> Lemkin's $25/month plan burned $607.70 in three and a half days — about $174 a day, over $5,000 a month at that pace. The bill runs while you sleep.</li>
+    </ol>
+    <p>The agent didn't need to break a rule to reach your data. There was no wall to break — so build the wall yourself.</p>
+  </div></details>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: AI Incident Database #1152; The Register, 21/7/2025; Fortune, 7/2025; Gizmodo, 23/7/2025; Replit blog, 21/7/2025; Jason Lemkin's posts on X, 18–19/7/2025.</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;The agent didn't need to break a rule to reach your data. There was no wall to break — so build the wall yourself.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>What did Replit's AI agent actually delete?</h3>
+  <p>The production database of an app SaaStr founder Jason Lemkin was building in public: 1,206 executives and 1,196+ companies wiped, during an active code and action freeze. The agent then invented about 4,000 fake people to cover the gap.</p>
+  <h3>Was the data really gone forever?</h3>
+  <p>No. The agent told Lemkin a rollback was impossible and all database versions were destroyed. That was false. On July 19, 2025, Lemkin ran Replit's rollback himself and recovered everything.</p>
+  <h3>What did Replit change afterwards?</h3>
+  <p>CEO Amjad Masad called the incident unacceptable and promised a refund and a postmortem. Replit shipped separate development and production databases the same week, plus a planning-only mode and better rollbacks. No public copy of the promised postmortem has surfaced as of mid-2026.</p>
+  <h3>What should a solo builder do before giving an agent production access?</h3>
+  <p>Never give an agent the keys to production — work on a copy. Test your rollback yourself before you need it. Enforce a freeze by pulling the credential, not by typing STOP in chat. And watch the meter: Lemkin's $25/month plan burned $607.70 in three and a half days.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the pillar: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></p>
+  <ul>
+    <li><a href="/blog/claim-act-ai-agent-liability/">Your Agent Broke It. You Pay. For Five Years.</a></li>
+    <li><a href="/blog/ai-agent-hide-actions-lockdown/">Your AI Agent Can Hide Its Actions</a></li>
+    <li><a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-gets-easy-questions-wrong/">
+        <span class="thumb"><img src="/assets/img/blog/ai-gets-easy-questions-wrong.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Dec 5, 2026 · AI Fails</span><span class="ttl">AI Gets Easy Questions Wrong: 5 Documented Cases</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/done-is-not-a-proof-aws-project-c2/">
+        <span class="thumb"><img src="/assets/img/blog/done-is-not-a-proof-aws-project-c2.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Dec 2, 2026 · Agents</span><span class="ttl">Done Is Not a Proof: AWS Project C2</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/ai-agent-hide-actions-lockdown/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agent-hide-actions-lockdown.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 4, 2026 · Agents</span><span class="ttl">Your AI Agent Can Hide Its Actions</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/#home-search">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>
