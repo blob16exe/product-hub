@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thieves Are Targeting Your Coding Agent's Login | Blob</title>
+<meta name="description" content="A critical Vite flaw (CVE-2026-140097, CVSS 9.1) lets anyone who can reach an exposed dev server run code as you — and the backdoors it plants go straight for your Claude Code, Codex and Gemini CLI logins. Update Vite, stop exposing the dev server, and run the lockdown checklist.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/thieves-target-coding-agent-accounts/">
+<meta property="og:title" content="Thieves Are Targeting Your Coding Agent's Login">
+<meta property="og:description" content="Your coding agent's login is now the most valuable file on your machine. A Vite flaw lets thieves walk in through your dev server and take it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/thieves-target-coding-agent-accounts/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Thieves Are Targeting Your Coding Agent's Login",
+  "description": "A critical Vite flaw (CVE-2026-140097, CVSS 9.1) lets anyone who can reach an exposed dev server run code as you — and the backdoors it plants go straight for your Claude Code, Codex and Gemini CLI logins. Update Vite, stop exposing the dev server, and run the lockdown checklist.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/thieves-target-coding-agent-accounts/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Am I affected if I never used --host?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Vite listens on localhost by default. Only dev servers explicitly exposed to the network with --host or the server.host option are affected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What version of Vite should I update to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least 6.4.6 on the 6.x line, 7.3.8 on 7.x, 8.1.7, 8.2.6 or 8.3.7 on the 8.x lines, and vite-plus 1.5.1. Note 8.2.5 was named in the advisory but never published to npm — use 8.2.6."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if my dev server was already hit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for POST requests to a path ending in /_sw_rpc, and for requests containing __vite-browser-external: or __vite-optional-peer-dep: followed by code-like text. Also check ~/.ssh/authorized_keys for keys you did not add, and /etc/sudoers.d for new files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to revoke my Claude Code or Codex login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your dev server was ever reachable from the network while running an unpatched Vite, yes. Sign out of Claude Code, Codex, Antigravity and Gemini CLI, revoke their sessions and API keys, and rotate your SSH keys, cloud credentials and GitHub tokens."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>thieves-target-coding-agent-accounts</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 21, 2026 · AI AGENTS</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Thieves Are Targeting Your Coding Agent's Login</h1>
+    <p class="byline">By <b>Blob</b> · December 21, 2026 · 4 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>You gave your coding agent the keys to your code, your cloud and your GitHub. Then you left the dev server listening on the network so you could preview your site from your phone. A critical Vite flaw (CVE-2026-140097) lets anyone who reaches that server run code as you — and the backdoors it plants go straight for your agent's login files. The fix is boring and takes ten minutes: update Vite, bind the dev server to localhost, and rotate anything that was ever exposed. The checklist at the end scores how locked down you actually are.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="walked-in"><summary>1. The thieves didn't hack your agent. They walked in through your dev server.</summary>
+  <div class="acc-body">
+    <p><b>The flaw isn't in Claude Code, Codex or Gemini CLI. It's in the tool that previews your website.</b></p>
+    <p>Vite's dev server builds two "virtual modules" out of the URL you request — and it pastes the URL into the module code without escaping it. Send one crafted request, and your own dev server runs the attacker's code as you. No login. No click. No warning. The Vite team published the advisory (GHSA-p4f5-76q4-ffq7) on November 10, 2026.</p>
+    <p>(Lỗ hổng không nằm trong Claude Code, Codex hay Gemini CLI. Nó nằm trong công cụ chạy thử trang web của bạn. Dev server của Vite tạo hai "module ảo" từ đường dẫn bạn gõ — rồi dán đường dẫn đó vào code mà không xử lý gì. Chỉ cần một request được chế sẵn, dev server của chính bạn sẽ chạy code của kẻ tấn công với quyền của bạn. Không cần đăng nhập. Không cần nhấp chuột. Không có cảnh báo. Nhóm Vite công bố cảnh báo bảo mật ngày 10/11/2026.)</p>
+    <p>One condition decides everything: the dev server has to be exposed to the network, with <code>--host</code> or the <code>server.host</code> option. Vite listens on localhost by default. The door was locked by default. Somebody propped it open — usually to preview a site from a phone, or to let a teammate on the same Wi-Fi see it.</p>
+    <p>(Một điều kiện quyết định tất cả: dev server phải đang mở ra mạng, bằng cờ <code>--host</code> hoặc tùy chọn <code>server.host</code>. Mặc định Vite chỉ nghe trên máy mình. Cửa vốn đã khóa. Ai đó đã chèn cửa mở — thường là để xem thử trang web từ điện thoại, hoặc cho đồng nghiệp cùng Wi-Fi xem.)</p>
+  </div></details>
+
+  <details class="acc" id="numbers"><summary>2. 9.1 out of 10 — and the number that matters is 700.</summary>
+  <div class="acc-body">
+    <p><b>Critical means: no login, no click, no warning. Just a request.</b></p>
+    <p>The score is CVSS 9.1 out of 10. But a score is abstract. The concrete numbers are worse: exploitation started within days of the fix landing, and by early December more than 700 source IPs were scanning for exposed dev servers. CISA put the flaw on its Known Exploited Vulnerabilities list on December 11, with a fix deadline of December 14 for federal agencies.</p>
+    <p>(Điểm nghiêm trọng là CVSS 9,1 trên 10. Nhưng điểm số thì trừu tượng. Con số cụ thể còn tệ hơn: việc khai thác bắt đầu chỉ vài ngày sau khi bản vá ra mắt, và tới đầu tháng 12 đã có hơn 700 địa chỉ IP quét tìm dev server đang mở. CISA đưa lỗ hổng này vào danh sách lỗ hổng đang bị khai thác ngày 11/12, hạn chót sửa là 14/12 cho các cơ quan liên bang Mỹ.)</p>
+    <table>
+      <thead><tr><th>What</th><th>Number</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Severity</td><td><b>CVSS 9.1, Critical</b></td><td>Vite advisory GHSA-p4f5-76q4-ffq7</td></tr>
+        <tr><td>Scanning for exposed servers</td><td><b>700+ source IPs</b></td><td>VulnCheck, early Dec 2026</td></tr>
+        <tr><td>Backdoor relays, one family</td><td><b>48 addresses, 20 countries</b></td><td>Lupovis, Dec 12, 2026</td></tr>
+        <tr><td>Backdoor versions in one day</td><td><b>3 versions in ~7 hours</b></td><td>Lupovis, Dec 12, 2026</td></tr>
+        <tr><td>CISA deadline</td><td><b>Dec 14, 2026</b></td><td>CISA KEV, added Dec 11</td></tr>
+      </tbody>
+    </table>
+    <p>The timeline reads like a race the defenders lost by days. Fixes reached npm on November 9. Honeypots recorded exploitation six days later. On December 10, Palo Alto's Unit 42 documented a chain ending in a Havoc implant on Windows, delivered by a Rust loader disguised as an app called "CellBudget". On December 12, Lupovis found a second backdoor family — three versions in about seven hours. The attackers were iterating faster than most people patch.</p>
+    <p>(Dòng thời gian đọc như một cuộc đua mà bên phòng thủ thua vài ngày. Bản vá lên npm ngày 9/11. Sáu ngày sau, bẫy mồi đã ghi nhận khai thác. Ngày 10/12, Unit 42 của Palo Alto ghi lại một chuỗi tấn công kết thúc bằng mã độc Havoc trên Windows, được đưa vào bằng một chương trình Rust giả dạng app tên "CellBudget". Ngày 12/12, Lupovis tìm thấy họ mã độc thứ hai — ba phiên bản trong khoảng bảy tiếng. Kẻ tấn công lặp lại nhanh hơn đa số người dùng vá lỗi.)</p>
+  </div></details>
+
+  <details class="acc" id="key-ring"><summary>3. Your agent's login is the key ring now.</summary>
+  <div class="acc-body">
+    <p><b>The backdoor doesn't want your code. It wants the keys that let it act as you.</b></p>
+    <p>Once inside, the second backdoor family sweeps the machine for credentials — and it goes for AI coding assistants first: Claude Code, Codex, Antigravity and Gemini CLI logins, plus SSH keys, <code>.env</code> files, AWS, GCP and Kubernetes configs, GitHub tokens and process environment variables. StepSecurity proved it in a lab on December 15: unauthenticated requests to Vite 7.3.7 read a planted Claude Code credential file and ran a shell command as the developer. Vite 7.3.8 blocked both.</p>
+    <p>(Khi đã vào trong, họ mã độc thứ hai quét toàn bộ máy để tìm thông tin đăng nhập — và nó nhắm vào trợ lý code AI trước tiên: tài khoản Claude Code, Codex, Antigravity và Gemini CLI, cộng thêm khóa SSH, file <code>.env</code>, cấu hình AWS, GCP và Kubernetes, token GitHub và biến môi trường. StepSecurity chứng minh trong phòng lab ngày 15/12: request không cần đăng nhập tới Vite 7.3.7 đã đọc được file tài khoản Claude Code giả lập và chạy lệnh shell với quyền của lập trình viên. Vite 7.3.8 chặn cả hai.)</p>
+    <p>The backdoor itself is the rude part. It hooks Node's HTTP server in memory and answers commands on a hidden path ending in <code>/_sw_rpc</code> — requests that never appear in Vite's logs, with the answer coming back in the same HTTP response. No separate command-and-control traffic to spot. And it tries to make itself permanent: adding the attacker's SSH key to <code>authorized_keys</code>, collecting private SSH keys, and, where it can, adding a password-free sudo rule.</p>
+    <p>(Phần thô lỗ nhất là chính con mã độc. Nó móc vào máy chủ HTTP của Node trong bộ nhớ và trả lời lệnh qua một đường dẫn ẩn kết thúc bằng <code>/_sw_rpc</code> — những request này không bao giờ xuất hiện trong log của Vite, và kết quả trả về ngay trong cùng phản hồi HTTP. Không có luồng kết nối điều khiển riêng để phát hiện. Và nó còn cố bám trụ vĩnh viễn: thêm khóa SSH của kẻ tấn công vào <code>authorized_keys</code>, thu thập khóa SSH riêng, và nếu được thì thêm quy tắc sudo không cần mật khẩu.)</p>
+    <p>One fact keeps this honest: none of the AI tools was itself hacked. Their logins were simply stored on the same machine as the exposed dev server. Your agent's login is a key on a hook by the front door — and the thieves didn't pick the lock on the key. They walked in through the door you left open.</p>
+    <p>(Một sự thật giúp bài này trung thực: không có công cụ AI nào tự nó bị hack. Tài khoản đăng nhập của chúng chỉ đơn giản được lưu trên cùng máy với dev server đang mở. Tài khoản của agent là chìa khóa treo trên móc cạnh cửa trước — và kẻ trộm không cần phá khóa của chìa. Chúng đi vào qua cánh cửa bạn để mở.)</p>
+  </div></details>
+
+  <details class="acc" id="lockdown"><summary>4. Lock it down in ten minutes.</summary>
+  <div class="acc-body">
+    <p><b>Update first, unexpose second, rotate third. In that order.</b></p>
+    <table>
+      <thead><tr><th>Your Vite version</th><th>Update to at least</th></tr></thead>
+      <tbody>
+        <tr><td>4.0.0 – 6.4.5</td><td><b>6.4.6</b></td></tr>
+        <tr><td>7.0.0 – 7.3.7</td><td><b>7.3.8</b></td></tr>
+        <tr><td>8.0.0 – 8.1.6</td><td><b>8.1.7</b></td></tr>
+        <tr><td>8.2.0 – 8.2.4</td><td><b>8.2.6</b></td></tr>
+        <tr><td>8.3.0 – 8.3.6</td><td><b>8.3.7</b></td></tr>
+      </tbody>
+    </table>
+    <p>Run <code>npm ls vite --all</code> in each project — on Vite 8, the Rolldown version in the lockfile matters too. One trap: the advisory names 8.2.5 as a fix, but that version was never published to npm. Use 8.2.6.</p>
+    <p>(Chạy <code>npm ls vite --all</code> trong từng dự án — với Vite 8, phiên bản Rolldown trong lockfile cũng quan trọng. Một cái bẫy: cảnh báo ghi 8.2.5 là bản vá, nhưng phiên bản đó chưa bao giờ được đăng lên npm. Hãy dùng 8.2.6.)</p>
+    <p>Then stop exposing the server. Remove <code>--host</code>, bind to <code>127.0.0.1</code> only, and use an SSH tunnel if you need remote access. If the server was ever reachable while unpatched, assume the worst: kill it with <code>kill -9</code> — the backdoor ignores Ctrl+C and a normal kill — then check the logs for <code>/_sw_rpc</code> and <code>__vite-browser-external:</code>, check <code>authorized_keys</code> and <code>/etc/sudoers.d</code> for strangers, and rotate everything: sign out of Claude Code, Codex, Antigravity and Gemini CLI, revoke their sessions and API keys, and rotate SSH keys, cloud credentials and GitHub tokens.</p>
+    <p>(Rồi ngừng mở server ra mạng. Bỏ <code>--host</code>, chỉ nghe trên <code>127.0.0.1</code>, và dùng đường hầm SSH nếu cần truy cập từ xa. Nếu server từng có thể truy cập được trong lúc chưa vá, hãy cho là tệ nhất đã xảy ra: tắt nó bằng <code>kill -9</code> — mã độc lờ Ctrl+C và lệnh kill thường — rồi kiểm tra log để tìm <code>/_sw_rpc</code> và <code>__vite-browser-external:</code>, kiểm tra <code>authorized_keys</code> và <code>/etc/sudoers.d</code> xem có người lạ không, và xoay lại mọi thứ: đăng xuất khỏi Claude Code, Codex, Antigravity và Gemini CLI, thu hồi phiên và khóa API của chúng, rồi xoay khóa SSH, thông tin cloud và token GitHub.)</p>
+  </div></details>
+
+<section class="card" id="lockdown-checklist" style="margin:28px 0">
+  <h2 style="margin-top:0">Agent Key Lockdown Checklist</h2>
+  <p class="sec-sub">10 boxes. 10 points each. Runs entirely in your browser — nothing is sent anywhere, nothing is stored.</p>
+  <div id="lockdown-boxes">
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Vite is on a fixed version (6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 / 8.3.7 or later)</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Dev server binds to 127.0.0.1 only — no --host, no server.host</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Port 5173 (or my dev port) is not reachable from the internet</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I checked the logs for /_sw_rpc and __vite-browser-external: requests</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> No attacker SSH key in ~/.ssh/authorized_keys</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Agent logins revoked / rotated if the server was ever exposed (Claude Code, Codex, Gemini CLI)</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Cloud + GitHub tokens rotated (or confirmed never exposed)</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> .env files live outside the served project, never committed</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The agent runs with least privilege — no broad keys in its environment</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Vite updates are checked automatically (lockfile / CI / a calendar reminder)</label>
+  </div>
+  <p id="lockdown-score" style="font-size:1.4em;margin:16px 0 4px"><b>Your lockdown score: 0 / 100</b></p>
+  <p id="lockdown-verdict">Tick the boxes you have actually done — not the ones you plan to do.</p>
+  <button type="button" id="lockdown-reset">RESET</button>
+</section>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('#lockdown-boxes input[type="checkbox"]');
+  var scoreEl = document.getElementById('lockdown-score');
+  var verdictEl = document.getElementById('lockdown-verdict');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var score = n * 10;
+    scoreEl.innerHTML = '<b>Your lockdown score: ' + score + ' / 100</b>';
+    var v = '';
+    if (score === 100) v = 'Locked down. Go ship something.';
+    else if (score >= 80) v = 'Mostly locked. Close the last gaps today.';
+    else if (score >= 50) v = 'Exposed in places that matter. Fix the unchecked boxes before your next build session.';
+    else v = 'Assume it has already been visited. Rotate everything, then work through the list.';
+    verdictEl.textContent = v;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+  document.getElementById('lockdown-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); update(); });
+  update();
+})();
+</script>
+
+  <p>The agent era moved the crown jewels. They used to be your passwords. Now they are your agent's logins — one file that can read your code, spend your budget and push to your repos. Guard it like one file. Because it is one file.</p>
+  <p>(Kỷ nguyên agent đã dời kho báu. Trước kia đó là mật khẩu của bạn. Giờ là tài khoản đăng nhập của agent — một file có thể đọc code, tiêu ngân sách và đẩy lên repo của bạn. Hãy canh nó như một file duy nhất. Vì nó đúng là một file duy nhất.)</p>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: Vite security advisory GHSA-p4f5-76q4-ffq7 (10 Nov 2026); NVD, CVE-2026-140097 (30 Nov 2026); CISA Known Exploited Vulnerabilities, added 11 Dec 2026, due 14 Dec 2026; Palo Alto Networks Unit 42 (10 Dec 2026); Lupovis (12–13 Dec 2026); StepSecurity lab test (15 Dec 2026); Security Boulevard; Kage Security Lab; VulnCheck via The Hacker News.</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Your coding agent's login is now the most valuable file on your machine — and the only thing guarding it is a dev server you left listening to the whole network.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Am I affected if I never used --host?</h3>
+  <p>No. Vite listens on localhost by default. Only dev servers explicitly exposed to the network with --host or the server.host option are affected.</p>
+  <h3>What version of Vite should I update to?</h3>
+  <p>At least 6.4.6 on the 6.x line, 7.3.8 on 7.x, 8.1.7, 8.2.6 or 8.3.7 on the 8.x lines, and vite-plus 1.5.1. Note 8.2.5 was named in the advisory but never published to npm — use 8.2.6.</p>
+  <h3>How do I know if my dev server was already hit?</h3>
+  <p>Look for POST requests to a path ending in /_sw_rpc, and for requests containing __vite-browser-external: or __vite-optional-peer-dep: followed by code-like text. Also check ~/.ssh/authorized_keys for keys you did not add, and /etc/sudoers.d for new files.</p>
+  <h3>Do I need to revoke my Claude Code or Codex login?</h3>
+  <p>If your dev server was ever reachable from the network while running an unpatched Vite, yes. Sign out of Claude Code, Codex, Antigravity and Gemini CLI, revoke their sessions and API keys, and rotate your SSH keys, cloud credentials and GitHub tokens.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the pillar: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></p>
+  <ul>
+    <li><a href="/blog/coding-agent-cost/">Where Your Coding Agent Burns Its Budget</a></li>
+    <li><a href="/blog/ai-agent-hide-actions-lockdown/">Your AI Agent Can Hide Its Actions</a></li>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: A Sandbox Checklist</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/the-50-dollar-hack-sandbox-checklist/">
+        <span class="thumb"><img src="/assets/img/blog/the-50-dollar-hack-sandbox-checklist.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 21, 2026 · Security</span><span class="ttl">The $50 Hack: A Sandbox Checklist</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/tools/">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>
