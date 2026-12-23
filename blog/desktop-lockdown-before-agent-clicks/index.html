@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Agent Can Click Your Mouse Now. Lock the Desktop First. | Blob</title>
+<meta name="description" content="OpenAI Skydive (Dec 14, 2026) watches your screen on live video and clicks for you. Free clones hit 40,000 GitHub stars in a week. Your screen is the prompt now — and it includes your passwords. Lock the desktop before you hand over the mouse.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/desktop-lockdown-before-agent-clicks/">
+<meta property="og:title" content="Your Agent Can Click Your Mouse Now. Lock the Desktop First.">
+<meta property="og:description" content="The agent doesn't read your code anymore. It watches your screen and moves your mouse. Your passwords are on that screen.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/desktop-lockdown-before-agent-clicks/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Your Agent Can Click Your Mouse Now. Lock the Desktop First.",
+  "description": "OpenAI Skydive (Dec 14, 2026) watches your screen on live video and clicks for you. Free clones hit 40,000 GitHub stars in a week. Your screen is the prompt now — and it includes your passwords. Lock the desktop before you hand over the mouse.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/desktop-lockdown-before-agent-clicks/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Skydive available on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Skydive launched on macOS on December 14, 2026 and reached the ChatGPT desktop app for Windows on December 18, 2026. Eligible ChatGPT Plus and Business Standard users get up to 60 minutes a week at Default speed under a holiday promotion that ends January 2, 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the free Skydive clones safe to install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are open source, which means you can read the code — but their installers are unsigned, so macOS and Windows will warn you on first open. They ask for the same screen-recording and accessibility permissions Skydive does, because they need the same access to work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a website trick the agent into doing something bad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. That is indirect prompt injection: text on your screen — a web page, an email, a file — is input to the model. If it contains instructions, the agent may follow them. Never let an agent act on instructions it read from a page, an email or a file you did not write yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a separate computer for the agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A separate user account, a virtual machine or a spare machine all shrink the blast radius, but the minimum is cheaper: approval gates on, a clean screen, and a kill switch you have actually tested."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>desktop-lockdown-before-agent-clicks</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 23, 2026 · AI AGENTS</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Your Agent Can Click Your Mouse Now. Lock the Desktop First.</h1>
+    <p class="byline">By <b>Blob</b> · December 23, 2026 · 5 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>Your coding agent used to live inside a terminal. Now it has a mouse. OpenAI's Skydive watches your whole screen on live video and clicks, types and scrolls while you talk — and free clones did 40,000 GitHub stars in a week, so the price gate is already gone. The part nobody paused on: your screen is the prompt now. Your password manager, your bank tab, your 2FA codes, your .env file — all of it is on the screen the agent is reading. Handing an agent your mouse is handing it your wallet, your passwords and your files. Run the checklist at the end before the first session, not after the first surprise.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="hands"><summary>1. Skydive is not a chatbot anymore. It has hands.</summary>
+  <div class="acc-body">
+    <p><b>The agent stopped asking you to paste things into a box. It watches your screen and moves the cursor itself.</b></p>
+    <p>OpenAI launched Skydive on December 14, 2026, inside the ChatGPT desktop app for macOS — it hit #1 on Hacker News the same day, with 1,646 points and 1,423 comments by the next morning. Windows followed four days later, on December 18. Instead of the old screenshot loop — take a picture, think, click, repeat — Skydive streams a continuous live video feed of your whole desktop plus your voice, straight into GPT-6.1 Terra. OpenAI says that makes it 17 times faster on the Default tier and 26 times on the Fastest tier than its earlier computer-use tools, and cuts OSWorld desktop tasks from about 11 minutes to about 2.</p>
+    <p>(Agent không còn ngồi chờ bạn dán thứ gì vào ô chat nữa. Nó nhìn màn hình của bạn và tự di chuột. OpenAI ra mắt Skydive ngày 14/12/2026 trong app ChatGPT trên macOS — lên #1 Hacker News ngay trong ngày, 1.646 điểm và 1.423 bình luận tính tới sáng hôm sau. Windows theo sau 4 ngày, ngày 18/12. Thay vì vòng lặp chụp màn hình cũ — chụp một tấm, suy nghĩ, bấm, lặp lại — Skydive truyền thẳng video trực tiếp toàn bộ desktop cộng giọng nói của bạn vào GPT-6.1 Terra. OpenAI nói nó nhanh hơn 17 lần ở gói Default và 26 lần ở gói Fastest so với công cụ dùng máy tính trước đó, và rút ngắn tác vụ desktop OSWorld từ khoảng 11 phút xuống còn 2 phút.)</p>
+    <p>The catch is the price tag and the permissions. At launch Skydive needs a Pro plan — $100 to $500 a month depending on tier — or a Business Premium seat, plus macOS 26 or later. On a Mac it asks for Screen Recording and Accessibility permissions, which is the polite way of saying it can see everything and click anything. There is a holiday offer: eligible Plus and Business Standard users get up to 60 minutes a week at Default speed, ending January 2, 2027. After that, the mouse goes back behind the paywall — unless you use a clone.</p>
+    <p>(Cái giá phải trả là tiền và quyền truy cập. Lúc ra mắt, Skydive cần gói Pro — 100 tới 500 đô một tháng tùy gói — hoặc ghế Business Premium, cộng macOS 26 trở lên. Trên Mac, nó xin quyền Ghi màn hình và Trợ năng, nói lịch sự là nó nhìn được mọi thứ và bấm được bất cứ đâu. Có ưu đãi lễ: người dùng Plus và Business Standard đủ điều kiện được tối đa 60 phút mỗi tuần ở tốc độ Default, hết hạn ngày 2/1/2027. Sau đó, con chuột quay lại sau tường phí — trừ khi bạn dùng bản clone.)</p>
+  </div></details>
+
+  <details class="acc" id="clones"><summary>2. The free clones arrived in a day — and 40,000 people grabbed the keys.</summary>
+  <div class="acc-body">
+    <p><b>The paywall lasted about 24 hours. Then the internet did what it always does.</b></p>
+    <p>Freefall, an open-source clone by Walid Boulanouar, had its first commit on December 15 — less than a day after Skydive launched. It passed 27,000 stars on December 18 and 40,232 by December 22. Opensky and DeskDive followed the same week. The clones work with any model — OpenAI, Anthropic, Gemini, OpenRouter, or one running on your own machine — and the gate OpenAI built out of price and platform is simply gone. Anyone can hand an agent their mouse now, for free, on Mac, Windows or Linux.</p>
+    <p>(Tường phí tồn tại được khoảng 24 tiếng. Rồi internet làm đúng thứ nó vẫn làm. Freefall, bản clone mã nguồn mở của Walid Boulanouar, có commit đầu tiên ngày 15/12 — chưa đầy một ngày sau khi Skydive ra mắt. Nó vượt 27.000 sao ngày 18/12 và 40.232 sao tính tới 22/12. Opensky và DeskDive theo sau trong cùng tuần. Các bản clone chạy với mọi model — OpenAI, Anthropic, Gemini, OpenRouter, hoặc model chạy trên máy của chính bạn — và cánh cổng OpenAI dựng bằng giá tiền và nền tảng coi như không còn. Giờ ai cũng có thể giao chuột cho agent, miễn phí, trên Mac, Windows hay Linux.)</p>
+    <table>
+      <thead><tr><th>Clone</th><th>Stars</th><th>Platforms</th><th>Models</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><b>Freefall</b></td><td><b>40,232</b> (Dec 22)</td><td>macOS; Win/Linux preview</td><td>Any, incl. local</td><td>MIT; approval gates; dry-run mode</td></tr>
+        <tr><td><b>Opensky</b></td><td><b>7,432</b> (Dec 23)</td><td>macOS, Windows, Linux</td><td>Any</td><td>MIT; voice + text control</td></tr>
+        <tr><td><b>DeskDive</b></td><td><b>5,389</b> (Dec 22)</td><td>Linux, Windows, macOS</td><td>Any, incl. local</td><td>Apache-2.0; ~17 MB Rust binary</td></tr>
+      </tbody>
+    </table>
+    <p>One honest warning, from the clones' own readmes: the installers are not signed yet. macOS blocks Freefall on first open; Windows SmartScreen will warn about DeskDive. That is not a reason to panic — it is a reason to read the install script before you pipe it into a shell, and to remember that these apps ask for the exact same screen and accessibility permissions as Skydive. Free is not the same as harmless. It just means the safety conversation is now yours, not OpenAI's.</p>
+    <p>(Một cảnh báo thật, lấy từ chính readme của các bản clone: trình cài đặt chưa được ký. macOS chặn Freefall khi mở lần đầu; Windows SmartScreen sẽ cảnh báo về DeskDive. Đó không phải lý do để hoảng — mà là lý do để đọc script cài đặt trước khi chạy nó, và nhớ rằng các app này xin đúng quyền ghi màn hình và trợ năng như Skydive. Miễn phí không có nghĩa là vô hại. Nó chỉ có nghĩa là chuyện an toàn giờ là việc của bạn, không phải của OpenAI.)</p>
+  </div></details>
+
+  <details class="acc" id="screen-is-prompt"><summary>3. Your screen is the prompt now — and it includes your passwords.</summary>
+  <div class="acc-body">
+    <p><b>A coding agent reads the files you point it at. A desktop agent reads everything you can see.</b></p>
+    <p>That is the whole shift, and it is easy to miss while you are enjoying the demo. The model is not reading a tidy transcript of your request. It is reading your screen: the password manager you left unlocked, the bank tab behind the editor, the 2FA code that just arrived, the .env file open in VS Code, the email from a stranger with a link in it. And text on a screen is input to the model. A web page, an email or a file can carry instructions the agent will follow — that is indirect prompt injection, and it is not a theoretical attack. It is the normal way a screen works: anything visible is readable, and anything readable can be an instruction.</p>
+    <p>(Đó là toàn bộ sự thay đổi, và rất dễ bỏ qua trong lúc bạn đang thích thú với bản demo. Model không đọc bản ghi gọn gàng của yêu cầu bạn. Nó đọc màn hình của bạn: trình quản lý mật khẩu bạn để mở, tab ngân hàng sau cửa sổ editor, mã 2FA vừa tới, file .env đang mở trong VS Code, email từ người lạ có kèm link. Và chữ trên màn hình chính là đầu vào của model. Một trang web, một email hay một file có thể mang theo chỉ dẫn mà agent sẽ làm theo — đó là tấn công chèn prompt gián tiếp, và nó không phải lý thuyết. Nó là cách màn hình vốn hoạt động: thứ gì nhìn thấy được thì đọc được, và thứ gì đọc được cũng có thể là một chỉ dẫn.)</p>
+    <p>The same week Skydive launched, the agent ecosystem showed its other face. JFrog's LeaderboardCoup report, published December 21, counted about 9,100 malicious agent skills flooding skills.sh — 3,778 on free surge.sh sites and 5,327 in throwaway GitHub repositories — gaming the Hot and Trending lists with roughly 101 million fake installs, each one telling the installing agent to run a script that drops a Windows infostealer. By December 22 the count was already past 10,000. The lesson is not "skills are evil". The lesson is that the thing you hand the mouse to lives in an ecosystem where the leaderboard itself was just hijacked, and the agent will do what the text tells it to do.</p>
+    <p>(Cùng tuần Skydive ra mắt, hệ sinh thái agent phô ra mặt còn lại. Báo cáo LeaderboardCoup của JFrog, công bố ngày 21/12, đếm được khoảng 9.100 skill agent độc hại tràn vào skills.sh — 3.778 trên các trang surge.sh miễn phí và 5.327 trong các repo GitHub dùng một lần — leo lên đầu bảng Hot và Trending bằng khoảng 101 triệu lượt cài giả, mỗi skill bảo agent đang cài hãy chạy một script để thả mã độc đánh cắp thông tin trên Windows. Tới ngày 22/12 con số đã vượt 10.000. Bài học không phải "skill là thứ xấu". Bài học là thứ bạn giao chuột cho nó đang sống trong một hệ sinh thái mà chính bảng xếp hạng vừa bị chiếm, và agent sẽ làm đúng thứ mà dòng chữ bảo nó làm.)</p>
+    <table>
+      <thead><tr><th>What</th><th>Number</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Skydive launch (macOS)</td><td><b>Dec 14, 2026</b></td><td>OpenAI; #1 on Hacker News</td></tr>
+        <tr><td>Skydive on Windows</td><td><b>Dec 18, 2026</b></td><td>OpenAI update</td></tr>
+        <tr><td>Freefall stars, one week in</td><td><b>40,232</b></td><td>GitHub, Dec 22, 2026</td></tr>
+        <tr><td>Malicious agent skills found</td><td><b>~9,100</b></td><td>JFrog LeaderboardCoup, Dec 21</td></tr>
+        <tr><td>Fake installs behind them</td><td><b>~101 million</b></td><td>JFrog, Dec 21, 2026</td></tr>
+        <tr><td>Single agent vs agent team</td><td><b>Up to 3× cheaper</b></td><td>Cambridge + Google Cloud, arXiv:2612.28759</td></tr>
+      </tbody>
+    </table>
+    <p>One more number, because it decides how much of this you actually need: a controlled study from Cambridge and Google Cloud AI Research (arXiv:2612.28759, posted December 17) found that on the newest models, one well-tuned agent matches or beats a whole multi-agent team — usually at up to a third of the cost. It is a preprint, not yet peer-reviewed, but the direction is clear: you do not need a swarm of agents clicking around your desktop. One is already plenty. Lock down for one.</p>
+    <p>(Thêm một con số nữa, vì nó quyết định bạn thực sự cần bao nhiêu thứ này: một nghiên cứu có đối chứng từ Cambridge và Google Cloud AI Research (arXiv:2612.28759, đăng ngày 17/12) thấy rằng trên các model mới nhất, một agent được tinh chỉnh tốt ngang hoặc hơn cả một đội nhiều agent — thường với chi phí chỉ bằng một phần ba. Đây là bản preprint, chưa qua bình duyệt, nhưng hướng đi đã rõ: bạn không cần cả bầy agent bấm chuột khắp desktop. Một con đã là quá đủ. Hãy khóa máy cho một con.)</p>
+  </div></details>
+
+  <details class="acc" id="lockdown"><summary>4. Lock it down in fifteen minutes.</summary>
+  <div class="acc-body">
+    <p><b>Approval gates on, screen clean, kill switch tested. In that order.</b></p>
+    <p>Start with the gates. Freefall asks before it sends, deletes or pays for anything — keep that on, and turn on the equivalent in whatever you use. Then run a dry run: let the agent plan and point at what it would click before it clicks anything. A plan you can read is a mistake you can catch; a click you did not see is a receipt you will find later.</p>
+    <p>(Bắt đầu từ các chốt chặn. Freefall hỏi trước khi gửi, xóa hay trả tiền bất cứ thứ gì — giữ nó bật, và bật tính năng tương đương trong bất cứ thứ gì bạn dùng. Rồi chạy thử khô: để agent lên kế hoạch và chỉ vào chỗ nó sẽ bấm trước khi nó bấm thật. Một kế hoạch đọc được là một lỗi bắt được; một cú bấm bạn không thấy là một hóa đơn bạn sẽ tìm thấy sau.)</p>
+    <p>Then clean the screen like you are about to share it on a livestream — because, functionally, you are. Lock the password manager. Close the bank and payment tabs. Close the .env file and anything with a live API key or a 2FA code. If the agent only ever sees a clean desktop, the worst thing it can misread is your wallpaper.</p>
+    <p>(Rồi dọn màn hình như thể bạn sắp chia sẻ nó trên livestream — vì về mặt thực chất, bạn đang làm vậy. Khóa trình quản lý mật khẩu. Đóng các tab ngân hàng và thanh toán. Đóng file .env và mọi thứ chứa API key đang dùng hay mã 2FA. Nếu agent chỉ nhìn thấy một desktop sạch, thứ tệ nhất nó đọc nhầm cũng chỉ là hình nền của bạn.)</p>
+    <p>Finally, know the kill switch before you need it — on Skydive, pressing Escape twice stops a task — and check the receipts after every session: what it clicked, what it typed, what it opened. If it went somewhere unexpected, rotate what it touched. The checklist below scores all of it. Run it before the first session, not after the first surprise.</p>
+    <p>(Cuối cùng, biết nút dừng khẩn cấp trước khi cần tới nó — trên Skydive, bấm Escape hai lần sẽ dừng tác vụ — và kiểm tra lại mọi thứ sau mỗi phiên: nó đã bấm gì, gõ gì, mở gì. Nếu nó đi tới chỗ nào bất ngờ, hãy xoay lại thứ nó đã chạm vào. Checklist bên dưới chấm điểm tất cả những việc này. Chạy nó trước phiên đầu tiên, không phải sau bất ngờ đầu tiên.)</p>
+  </div></details>
+
+<section class="card" id="desktop-lockdown-checklist" style="margin:28px 0">
+  <h2 style="margin-top:0">Desktop Lockdown Checklist</h2>
+  <p class="sec-sub">10 boxes. 10 points each. Runs entirely in your browser — nothing is sent anywhere, nothing is stored.</p>
+  <div id="desktop-boxes">
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The agent runs on a standard (non-admin) account — or a separate account just for agent sessions</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Approval gates are on: it asks before it sends, deletes, pays or changes a password</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Dry-run / watch mode first — it plans and points before it clicks</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Password manager locked, bank and payment tabs closed before the session</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> No saved cards in the browser the agent can reach; checkout needs my hand</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Kill switch known and tested (Esc twice / Stop button / close the app)</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The blast radius is separate: spare account, VM or machine — not the one with my keys</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Screen is clean: no .env, API keys or 2FA codes visible</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I check the receipts after every session — what it clicked, typed and opened</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Anything it touched unexpectedly gets rotated — sessions, keys, passwords</label>
+  </div>
+  <p id="desktop-score" style="font-size:1.4em;margin:16px 0 4px"><b>Your lockdown score: 0 / 100</b></p>
+  <p id="desktop-verdict">Tick the boxes you have actually done — not the ones you plan to do.</p>
+  <button type="button" id="desktop-reset">RESET</button>
+</section>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('#desktop-boxes input[type="checkbox"]');
+  var scoreEl = document.getElementById('desktop-score');
+  var verdictEl = document.getElementById('desktop-verdict');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var score = n * 10;
+    scoreEl.innerHTML = '<b>Your lockdown score: ' + score + ' / 100</b>';
+    var v = '';
+    if (score === 100) v = 'Locked down. Go ship something.';
+    else if (score >= 80) v = 'Mostly locked. Close the last gaps before your next session.';
+    else if (score >= 50) v = 'Exposed in places that matter. Fix the unchecked boxes before you hand over the mouse.';
+    else v = 'Do not start a session yet. Work through the list first — the agent can wait, your passwords cannot.';
+    verdictEl.textContent = v;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+  document.getElementById('desktop-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); update(); });
+  update();
+})();
+</script>
+
+  <p>The mouse used to be the one thing only you could move. That was the whole security model, and nobody said it out loud: nothing happens on your computer unless your hand does it. Skydive moved the hand. The clones gave the hand away for free. The only lock left is the one you put on before the session starts — approval gates, a clean screen, a kill switch you have tested. Fifteen minutes, ten boxes. Cheaper than one bad click.</p>
+  <p>(Con chuột từng là thứ duy nhất chỉ bạn mới di chuyển được. Đó là toàn bộ mô hình bảo mật, và không ai nói to điều đó ra: không có gì xảy ra trên máy tính của bạn trừ khi tay bạn làm nó. Skydive đã dời bàn tay đó đi. Các bản clone phát bàn tay đó miễn phí. Khóa duy nhất còn lại là khóa bạn đặt trước khi phiên bắt đầu — chốt phê duyệt, màn hình sạch, nút dừng đã thử. Mười lăm phút, mười ô tick. Rẻ hơn một cú bấm sai.)</p>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: OpenAI, Meet Skydive (Dec 14, 2026; Windows update Dec 18, 2026); OpenAI Help Center, Using Skydive on Mac and Windows; GitHub, walidboulanouar/freefall (40,232 stars, checked Dec 22, 2026); GitHub, saadkamal/opensky (7,432 stars, checked Dec 23, 2026); GitHub, lymvista/DeskDive (5,389 stars, checked Dec 22, 2026); Hacker News front page, Dec 14, 2026 via Trendoday (peak rank #1; 1,646 points, 1,423 comments as of Dec 15); JFrog Security Research, LeaderboardCoup (Dec 21, 2026); Ruiz Luyten et al., What Do Additional Agents Buy?, arXiv:2612.28759 (Dec 17, 2026, preprint).</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;Handing an agent your mouse is handing it your wallet, your passwords and your files — and the only thing between it and a bad click is a checklist you haven&#8217;t run yet.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Is Skydive available on Windows?</h3>
+  <p>Yes. Skydive launched on macOS on December 14, 2026 and reached the ChatGPT desktop app for Windows on December 18, 2026. Eligible ChatGPT Plus and Business Standard users get up to 60 minutes a week at Default speed under a holiday promotion that ends January 2, 2027.</p>
+  <h3>Are the free Skydive clones safe to install?</h3>
+  <p>They are open source, which means you can read the code — but their installers are unsigned, so macOS and Windows will warn you on first open. They ask for the same screen-recording and accessibility permissions Skydive does, because they need the same access to work.</p>
+  <h3>Can a website trick the agent into doing something bad?</h3>
+  <p>Yes. That is indirect prompt injection: text on your screen — a web page, an email, a file — is input to the model. If it contains instructions, the agent may follow them. Never let an agent act on instructions it read from a page, an email or a file you did not write yourself.</p>
+  <h3>Do I need a separate computer for the agent?</h3>
+  <p>No. A separate user account, a virtual machine or a spare machine all shrink the blast radius, but the minimum is cheaper: approval gates on, a clean screen, and a kill switch you have actually tested.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the pillar: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></p>
+  <ul>
+    <li><a href="/blog/thieves-target-coding-agent-accounts/">Thieves Are Targeting Your Coding Agent's Login</a></li>
+    <li><a href="/blog/ai-agent-hide-actions-lockdown/">Your AI Agent Can Hide Its Actions</a></li>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: A Sandbox Checklist</a></li>
+    <li><a href="/blog/perplexity-operator-claude-computer-use/">Perplexity vs Operator vs Claude Computer Use</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/the-50-dollar-hack-sandbox-checklist/">
+        <span class="thumb"><img src="/assets/img/blog/the-50-dollar-hack-sandbox-checklist.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 21, 2026 · Security</span><span class="ttl">The $50 Hack: A Sandbox Checklist</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/tools/">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>
