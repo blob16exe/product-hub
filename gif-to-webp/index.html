@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF to Animated WebP — WhatsApp Sticker Size, Free in Your Browser | Blob</title>
+<meta name="description" content="Turn a GIF into an animated WebP that fits WhatsApp stickers: exactly 512×512, under 500 KB, under 10 seconds. Free, 100% in your browser — no uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/gif-to-webp/">
+<meta property="og:title" content="GIF to Animated WebP — WhatsApp Sticker Size, Free in Your Browser">
+<meta property="og:description" content="Drop a GIF, get an animated WebP back at WhatsApp sticker size — 512×512, under 500 KB. It runs in your browser; your file never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/gif-to-webp/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<style>
+#gw-workspace[hidden], #gw-after-wrap[hidden], #gw-download[hidden],
+#gw-status[hidden], #gw-firstwarn[hidden], #gw-trim-note[hidden],
+#gw-quality-row[hidden] { display: none; }
+.gw-row { display: flex; gap: 1rem; align-items: stretch; margin: 1.4rem 0 .6rem; }
+.gw-row .gt-drop { flex: 1; margin: 0; min-width: 0; }
+.gw-presets { width: 340px; flex: none; margin-top: 0; }
+.gw-preset {
+  border: 1px solid #23232c; border-radius: 10px; padding: .85rem 1rem;
+  margin-bottom: .7rem; cursor: pointer; background: #14141c;
+}
+.gw-preset:hover { border-color: #4fe3a5; }
+.gw-preset-on { border-color: #2ee06f; background: #171f14; box-shadow: inset 0 0 0 1px #2ee06f; }
+.gw-preset .gw-name { font-family: "VT323", monospace; font-size: 1.35rem; color: #fff; }
+.gw-preset .gw-name span { color: #2ee06f; font-size: 1.05rem; margin-left: .4rem; }
+.gw-preset .gw-spec { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
+.gw-preset-on .gw-spec { color: #c9c9c9; }
+.gw-status {
+  font-family: "VT323", monospace; font-size: 1.25rem; color: #c8f169;
+  border: 1px solid #3a5a17; border-radius: 8px; background: #14210a;
+  padding: .6rem .9rem; margin-top: 1rem;
+}
+.gw-warn {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #f5c86b;
+  border: 1px solid #6b4d10; border-radius: 8px; background: #241a08;
+  padding: .6rem .9rem; margin-top: 1rem; line-height: 1.5;
+  display: flex; gap: .8rem; align-items: flex-start;
+}
+.gw-warn canvas { width: 64px; height: 64px; flex: none; border-radius: 6px; background: #101016; image-rendering: pixelated; }
+.gw-save { font-family: "VT323", monospace; font-size: 1.35rem; color: #2ee06f; margin-top: .6rem; }
+.gw-firstrow { display: flex; align-items: center; gap: .7rem; margin-top: 1rem; flex-wrap: wrap; }
+.gw-select {
+  font-family: "VT323", monospace; font-size: 1.2rem;
+  background: #14141c; color: var(--text); border: 1px solid #23232c;
+  border-radius: 6px; padding: .3rem .5rem;
+}
+.gw-ghost {
+  font-family: "VT323", monospace; font-size: 1.25rem; cursor: pointer;
+  background: transparent; color: #ccc; border: 1px solid #555;
+  border-radius: 10px; padding: .7rem 1.2rem; margin-top: 1rem;
+}
+.gw-ghost:hover { color: #fff; border-color: #888; }
+@media (max-width: 700px) {
+  .gw-row { flex-direction: column; }
+  .gw-presets { width: auto; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GIF to Animated WebP",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free GIF to animated WebP converter that runs 100% in the browser: drop a GIF and get an animated WebP back at WhatsApp sticker size (512×512, under 500 KB, under 10 seconds), or at the original size. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What size does a WhatsApp sticker have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Exactly 512×512 pixels, as an animated WebP under 500 KB (512,000 bytes) and no longer than 10 seconds, with every frame at least 8 ms long. This tool's WhatsApp preset aims at exactly that: it resizes and centre-crops to 512×512 and walks a ladder of lower quality and frame rates until the file fits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Telegram accept animated WebP stickers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Telegram's animated stickers are .TGS (Lottie vector) or .WEBM (VP9 video) — animated WebP is not supported, only static WebP for static stickers. Do not send this tool's output to Telegram expecting a sticker; the WhatsApp preset is for WhatsApp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Discord accept WebP stickers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not as stickers — Discord stickers are PNG, APNG or GIF at 320×320 and under 512 KiB. Animated WebP is accepted as a Discord emoji (128×128, under 256 KiB). The Free Web preset keeps the original size, so you can resize first and use the result as an emoji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does WhatsApp freeze my sticker on its first frame?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the loop ends, WhatsApp holds the sticker on its first frame — so a blank or half-drawn first frame looks like a broken sticker. This page warns you when the first frame is almost empty and lets you pick any frame to play first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the tool fit a GIF under 500 KB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It resizes to 512×512 first, then walks a ladder from least to most visual harm: lower WebP quality (75 down to 30), then fewer frames per second (15 down to 8), then frame differencing (only storing the parts that change). It re-encodes and re-measures after each step and stops the moment a step fits — and says so plainly if even the smallest step cannot fit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my GIF uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The GIF is decoded, re-encoded and muxed on your own device, in this page. The only thing fetched from the network is the small open-source decoder library (gifuct-js) — your file never leaves your machine."
+   }
+  }
+ ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<!-- Pi Network SDK -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / gif-to-webp</p>
+  <span class="tag">GIF TO WEBP · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Turn a GIF into an animated WebP sticker.</h1>
+  <p class="sub">WhatsApp-ready in one click — 512×512, under 500 KB. Free, in your browser</p>
+</div>
+
+<div class="gw-row">
+<div id="gw-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a GIF file here, or press Enter to browse">
+  <p class="gt-drop-big">DROP A GIF HERE</p>
+  <p class="gt-drop-sub">or click to browse — one GIF, one animated WebP back</p>
+  <p class="gt-drop-note">Max 10 MB · max 300 frames · max 10 seconds</p>
+  <input type="file" id="gw-file-input" accept="image/gif,.gif" hidden>
+</div>
+<div class="gt-card gw-presets">
+  <p class="gt-field" style="margin:0 0 .6rem">PRESET — ONE CLICK</p>
+  <div class="gw-preset gw-preset-on" id="gw-preset-wa" role="radio" aria-checked="true" tabindex="0">
+    <div class="gw-name">WhatsApp Sticker <span>● SELECTED</span></div>
+    <div class="gw-spec">512 × 512 · animated WebP · ≤ 500 KB · ≤ 10 s<br>Auto-shrink: quality → fps until it fits.</div>
+  </div>
+  <div class="gw-preset" id="gw-preset-free" role="radio" aria-checked="false" tabindex="0">
+    <div class="gw-name">Free Web</div>
+    <div class="gw-spec">Keep original size · quality slider<br>For README, landing page, anywhere else.</div>
+  </div>
+  <div class="gt-row" id="gw-quality-row" hidden>
+    <span class="gt-field">QUALITY:</span>
+    <input type="range" id="gw-quality" class="gt-slider" min="30" max="95" step="1" value="75" aria-label="WebP quality">
+    <span id="gw-quality-val" class="gt-val">75</span>
+  </div>
+  <p class="gt-note">WhatsApp trims clips longer than 10 seconds to the first 10 — it says so below when it happens. The Free Web preset keeps the whole clip.</p>
+</div>
+</div>
+<p id="gw-fileinfo" class="gt-fileinfo" hidden></p>
+<p id="gw-error" class="gt-error" role="alert" hidden></p>
+
+<div id="gw-workspace" hidden>
+  <button type="button" id="gw-convert" class="gt-apply">CONVERT — WHATSAPP STICKER</button>
+
+  <div id="gw-progress-wrap" class="gt-progress-wrap" hidden>
+    <p id="gw-progress-text" class="gt-progress-text">Working...</p>
+    <div class="gt-progress"><div id="gw-progress-bar" class="gt-progress-bar"></div></div>
+  </div>
+
+  <p id="gw-trim-note" class="gt-clamp" hidden></p>
+  <div id="gw-steplog" class="gt-steplog" hidden></div>
+
+  <div class="gt-compare">
+    <div class="gt-panel">
+      <p id="gw-before-label" class="gt-panel-label">BEFORE</p>
+      <div class="gt-stage"><img id="gw-before-img" alt="Your original GIF"></div>
+    </div>
+    <div class="gt-panel" id="gw-after-wrap" hidden>
+      <p id="gw-after-label" class="gt-panel-label gt-label-after">AFTER</p>
+      <div class="gt-stage"><img id="gw-after-img" alt="Your converted WebP"></div>
+    </div>
+  </div>
+  <p id="gw-save-line" class="gw-save"></p>
+
+  <p id="gw-status" class="gw-status" hidden></p>
+
+  <div class="gw-firstrow">
+    <span class="gt-field">FIRST FRAME:</span>
+    <select id="gw-firstframe" class="gw-select" aria-label="Choose the frame that plays first"></select>
+    <span class="gt-note" style="margin:0">WhatsApp ends the loop on this frame.</span>
+  </div>
+  <div id="gw-firstwarn" class="gw-warn" hidden>
+    <canvas id="gw-firstthumb" width="64" height="64" aria-hidden="true"></canvas>
+    <span class="gw-warn-text"></span>
+  </div>
+
+  <button type="button" id="gw-download" class="gt-dl" hidden>DOWNLOAD WEBP</button>
+  <button type="button" id="gw-again" class="gw-ghost">Convert another</button>
+</div>
+
+<div class="gt-crosslink">ALSO IN THE STICKER WORKSHOP: <a href="/compress-gif-for-discord/">COMPRESS GIF FOR DISCORD &#10148;</a> · <a href="/discord-emoji-maker/">DISCORD EMOJI MAKER &#10148;</a> · <a href="/gif-background-remover-for-discord/">GIF BACKGROUND REMOVER &#10148;</a> · <a href="/snipgif/">SNIPGIF &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Drop one GIF.</strong> Drag in any GIF — animated or a single frame. Nothing is uploaded: it is decoded right here, on your machine. The limits are 10 MB, 300 frames, 10 seconds.</li>
+    <li><strong>Pick a preset.</strong> WHATSAPP STICKER resizes to exactly 512×512 and squeezes the file under 500 KB. FREE WEB keeps the original size and lets you set the quality yourself.</li>
+    <li><strong>Check the first frame.</strong> WhatsApp freezes your sticker on its first frame when the loop ends — if frame 1 is blank, pick a better one from the dropdown before you convert.</li>
+    <li><strong>Hit CONVERT.</strong> The page re-encodes frame by frame, on your device, and shows a step log of every size it tried. For WhatsApp it stops at the first step that fits under 500 KB.</li>
+    <li><strong>Download.</strong> The AFTER panel plays the real WebP with its true size — what you see is the file you get, already checked: the page verifies the output has a real animation chunk before offering it.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li><strong>WhatsApp only takes animated WebP at 512×512, ≤500 KB, ≤10 s.</strong> Non-square GIFs are centre-cropped to square — the edges are cut, not squashed. Clips longer than 10 seconds are trimmed to the first 10.</li>
+    <li><strong>Telegram does not accept animated WebP.</strong> Its animated stickers are .TGS (Lottie) or .WEBM (VP9 video). Do not send this tool's output to Telegram expecting a sticker.</li>
+    <li><strong>Discord stickers do not accept WebP either</strong> (PNG, APNG or GIF at 320×320, ≤512 KiB). Animated WebP is accepted as a Discord <em>emoji</em> (128×128, ≤256 KiB) — resize first, then use the Free Web preset.</li>
+    <li><strong>Noisy, full-motion GIFs may not reach 500 KB</strong> even at quality 30 and 8 fps. When that happens the page says so and hands you the smallest version it managed, instead of pretending it fits.</li>
+    <li><strong>Safari cannot encode WebP through canvas</strong> — it silently returns a PNG. On Safari this page falls back to a small libwebp encoder (@jsquash/webp, ~350 KB) loaded on demand; the first conversion there takes a moment longer.</li>
+    <li>Everything runs on your device, so a 300-frame GIF takes a while to re-encode. A desktop browser is the intended home.</li>
+  </ul>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The real numbers</h3><p>One GIF in, one animated WebP out — all running locally, with the platforms' real limits.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Input limits</td><td>10 MB · 300 frames · 10 seconds</td></tr><tr><td class="ttl" style="width:30%">WhatsApp preset</td><td>Exactly 512×512 · animated WebP · ≤ 500 KB (512,000 bytes) · ≤ 10 s · every frame ≥ 8 ms</td></tr><tr><td class="ttl" style="width:30%">Free Web preset</td><td>Original size · quality slider 30–95 · no size target</td></tr><tr><td class="ttl" style="width:30%">Engine</td><td>gifuct-js 2.1.2 (decode) + your browser's WebP encoder + a hand-written animated-WebP muxer · Safari fallback: @jsquash/webp ~350 KB · no ffmpeg.wasm (its 31 MB core is over Cloudflare Pages' 25 MiB file limit)</td></tr><tr><td class="ttl" style="width:30%">Uploads</td><td>None — decoding, re-encoding and muxing happen on your device</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>What size does a WhatsApp sticker have to be?</h4><p>Exactly 512×512 pixels, as an animated WebP under 500 KB (512,000 bytes) and no longer than 10 seconds, with every frame at least 8 ms long. This tool's WhatsApp preset aims at exactly that: it resizes and centre-crops to 512×512 and walks a ladder of lower quality and frame rates until the file fits.</p><h4>Does Telegram accept animated WebP stickers?</h4><p>No. Telegram's animated stickers are .TGS (Lottie vector) or .WEBM (VP9 video) — animated WebP is not supported, only static WebP for static stickers. Do not send this tool's output to Telegram expecting a sticker; the WhatsApp preset is for WhatsApp.</p><h4>Does Discord accept WebP stickers?</h4><p>Not as stickers — Discord stickers are PNG, APNG or GIF at 320×320 and under 512 KiB. Animated WebP is accepted as a Discord emoji (128×128, under 256 KiB). The Free Web preset keeps the original size, so you can resize first and use the result as an emoji.</p><h4>Why does WhatsApp freeze my sticker on its first frame?</h4><p>When the loop ends, WhatsApp holds the sticker on its first frame — so a blank or half-drawn first frame looks like a broken sticker. This page warns you when the first frame is almost empty and lets you pick any frame to play first.</p><h4>How does the tool fit a GIF under 500 KB?</h4><p>It resizes to 512×512 first, then walks a ladder from least to most visual harm: lower WebP quality (75 down to 30), then fewer frames per second (15 down to 8), then frame differencing (only storing the parts that change). It re-encodes and re-measures after each step and stops the moment a step fits — and says so plainly if even the smallest step cannot fit.</p><h4>Is my GIF uploaded anywhere?</h4><p>No. The GIF is decoded, re-encoded and muxed on your own device, in this page. The only thing fetched from the network is the small open-source decoder library (gifuct-js) — your file never leaves your machine.</p></section>
+<section class="related-tools-sec"><div class="sec-head"><h2>Related tools</h2></div><p class="sec-sub"><a href="/gif-tools/">GIF Tools</a> · <a href="/compress-gif-for-discord/">Compress GIF for Discord</a> · <a href="/discord-emoji-maker/">Discord Emoji Maker</a> · <a href="/whatsapp-sticker-maker/">WhatsApp Sticker Maker</a></p><p class="sec-sub">In the same suite (GIF workshop): <a href="/gif-tools/">GIF Tools</a> · <a href="/gif-frame-extractor/">GIF Frame Extractor</a> · <a href="/images-to-gif/">Images to GIF</a> · <a href="/video-to-gif/">Video to GIF</a> · <a href="/gif-to-mp4/">GIF to MP4 / WebM</a> · <a href="/compress-gif-for-discord/">Compress GIF for Discord</a></p><p class="sec-sub">From the blog: <a href="/blog/free-browser-tools-no-upload/">Free browser tools that never upload your files</a></p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/giftowebp.js"></script>
+</body>
+</html>
