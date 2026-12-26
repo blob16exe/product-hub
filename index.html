@@ -55,7 +55,7 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <h1>FREE TOOLS.<br>RIGHT IN YOUR <span class="hl">BROWSER.</span></h1>
-    <p class="lede">21 tools. No uploads, no sign-up, no watermark.</p>
+    <p class="lede">25 tools. No uploads, no sign-up, no watermark.</p>
 
     <!-- ================= DROP ANYTHING (live) ================= -->
     <div class="drop" id="udrop">
@@ -75,7 +75,7 @@
     <div class="search-lbl">▸ OR FIND A TOOL BY NAME:</div>
     <div class="home-search-wrap">
       <div class="bigsearch">
-        <input id="home-search" type="text" placeholder="Search 21 tools" autocomplete="off" aria-label="Search tools on this page" role="combobox" aria-expanded="false" aria-controls="home-search-results">
+        <input id="home-search" type="text" placeholder="Search 25 tools" autocomplete="off" aria-label="Search tools on this page" role="combobox" aria-expanded="false" aria-controls="home-search-results">
         <span class="kbd">Ctrl K</span>
         <button type="button" class="go" id="home-search-go">SEARCH</button>
       </div>
@@ -86,7 +86,7 @@
   <!-- ================= BLOG ================= -->
   <section id="blog">
     <div class="sec-head"><h2>From the blog — read in 30 seconds</h2></div>
-    <div class="blogrow"><div><a href="/blog/your-app-is-not-yours/"><b>Your App Was Never Yours. It Was Just Rented.</b></a><span>Two vibe-code platforms died in December. The export button only saves the code — login, files, payments and the built-in AI stay behind.</span></div><div class="d">DEC 26, 2026</div></div>
+    <div class="blogrow"><div><a href="/blog/your-app-is-not-yours/"><b>Your App Was Never Yours. It Was Just Rented.</b></a><span>Two vibe-code platforms died in December. The export button only saves the code — login, files, payments and the built-in AI stay behind.</span></div><div class="d">DEC 25, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/desktop-lockdown-before-agent-clicks/"><b>Your Agent Can Click Your Mouse Now. Lock the Desktop First.</b></a><span>Skydive watches your whole screen and clicks for you — and free clones did 40,000 stars in a week. Your passwords are on that screen.</span></div><div class="d">DEC 23, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/thieves-target-coding-agent-accounts/"><b>Thieves Are Targeting Your Coding Agent's Login</b></a><span>A critical Vite flaw lets anyone who reaches an exposed dev server run code as you — and the backdoors go straight for your agent's login files.</span></div><div class="d">DEC 21, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/ai-made-building-free-the-money-moved/"><b>AI Made Building Free. The Money Moved.</b></a><span>AI made building free. It did not make it free to sell one — the money moved to getting strangers to care.</span></div><div class="d">DEC 18, 2026</div></div>
@@ -185,7 +185,7 @@
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script>
-/* Homepage search: autocomplete over the 21 tools. Type to see matches
+/* Homepage search: autocomplete over the 25 tools. Type to see matches
  * (name + one-line description), click a row or press Enter to open the
  * first match. Arrow keys move the selection, Escape closes, Ctrl+K
  * focuses this box. No grid left to filter. */
@@ -199,6 +199,7 @@
     { name: "Video to GIF", url: "/video-to-gif/", color: "#f0b35e", desc: "Trim any clip, pick a size, and turn it into a GIF in seconds.", keys: "video to gif convert mp4 webm trim clip" },
     { name: "Video to GIF for Discord", url: "/video-to-gif-for-discord/", color: "#5865f2", desc: "Trim a clip into a GIF sized for Discord.", keys: "video to gif discord trim convert clip post" },
     { name: "GIF to MP4 / WebM", url: "/gif-to-mp4/", color: "#b78cff", desc: "Turn a GIF into a real video file — smaller, smoother.", keys: "gif to mp4 webm converter convert gif video discord telegram" },
+    { name: "GIF to WebP", url: "/gif-to-webp/", color: "#2ee06f", desc: "Turn a GIF into an animated WebP sticker — 512×512, under 500 KB.", keys: "gif to webp animated whatsapp sticker converter convert gif sticker 512" },
     { name: "Compress GIF for Discord", url: "/compress-gif-for-discord/", color: "#f0b35e", desc: "Shrink a GIF until it fits Discord's upload limits.", keys: "compress gif discord smaller 20 mb upload limit shrink" },
     { name: "Discord Emoji Maker", url: "/discord-emoji-maker/", color: "#5865f2", desc: "Turn a GIF or image into a Discord emoji or sticker.", keys: "discord emoji maker sticker 128 256 kib animated emoji" },
     { name: "Telegram Sticker Maker", url: "/telegram-sticker-maker/", color: "#2aabee", desc: "Cut the background, add an outline, export at exactly 512×512.", keys: "telegram sticker maker 512 webp webm animated sticker pack" },
@@ -211,7 +212,10 @@
     { name: "Thumbnail Checker", url: "/thumbnail-checker/", color: "#8a9bf5", desc: "Preview YouTube thumbnails at real sizes before you publish.", keys: "youtube thumbnail checker preview test sizes" },
     { name: "Social Image Resizer", url: "/social-image-resizer/", color: "#ffd166", desc: "One image, every social size.", keys: "social image resizer resize image og twitter instagram linkedin facebook crop" },
     { name: "Favicon Generator", url: "/favicon-generator/", color: "#5eead4", desc: "One image in, a full favicon set out.", keys: "favicon generator icon ico apple touch png website" },
-    { name: "OG Preview Checker", url: "/og-preview-checker/", color: "#fda4af", desc: "See your link the way X, Facebook and LinkedIn will show it.", keys: "og preview checker open graph twitter card facebook linkedin social preview meta tags" }
+    { name: "OG Preview Checker", url: "/og-preview-checker/", color: "#fda4af", desc: "See your link the way X, Facebook and LinkedIn will show it.", keys: "og preview checker open graph twitter card facebook linkedin social preview meta tags" },
+    { name: "Desktop Lockdown Checklist", url: "/desktop-lockdown-checklist/", color: "#2ee06f", desc: "Lock the desktop before your agent clicks — 10 boxes, score /100.", keys: "desktop lockdown checklist agent mouse session security score 100" },
+    { name: "Agent Key Lockdown Checklist", url: "/agent-key-lockdown-checklist/", color: "#f0b35e", desc: "Your agent's login files, locked down — 10 boxes, score /100.", keys: "agent key lockdown checklist login tokens vite ssh security score 100" },
+    { name: "App Escape Checklist", url: "/app-escape-checklist/", color: "#5eead4", desc: "Get out before the lights go off — 10 boxes, score /100.", keys: "app escape checklist platform shutdown export rocket anything score 100" }
   ];
   var input = document.getElementById("home-search");
   var box = document.getElementById("home-search-results");
