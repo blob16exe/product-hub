@@ -3,7 +3,7 @@
 #download-row[hidden], #queue-wrap[hidden], #download-all[hidden],
 #pane-remove[hidden], #pane-sticker[hidden],
 #stk-preview-wrap[hidden], #stk-playback-row[hidden],
-#stk-download-row[hidden] { display: none; }
+#stk-download-row[hidden], #trim-wrap[hidden], #size-wrap[hidden] { display: none; }
 
 /* SnipGIF tool page — layout per approved mockup 2026-11-22, colors from the
    site pixel theme (navy surfaces, green accents). VT323 drives the tool UI
@@ -324,6 +324,72 @@
 }
 .sg-chip:disabled { opacity: .4; cursor: default; }
 .sg-chip:disabled:hover { color: var(--muted); }
+
+/* ---- v1 upgrade (2026-12-27): trim + target size + share ---- */
+.sg-trim, .sg-size {
+  border: 2px solid #3a3a46; border-radius: 12px; background: #17171f;
+  box-shadow: 5px 5px 0 #000; padding: .9rem 1rem; margin: 1rem 0;
+}
+.sg-sec-head {
+  display: flex; align-items: center; gap: .6rem;
+  font-family: "VT323", monospace; font-size: 1.35rem; color: #fff;
+  margin-bottom: .7rem;
+}
+.sg-newtag {
+  background: #2ee06f; color: #06130a; font-size: .95rem; font-weight: bold;
+  border-radius: 4px; padding: .05rem .4rem; letter-spacing: .06em;
+}
+.sg-trim-stripwrap { position: relative; padding: 6px 2px; touch-action: none; cursor: ew-resize; }
+.sg-trim-strip { display: flex; gap: 4px; }
+.sg-trim-cell {
+  flex: 1; height: 74px; border-radius: 6px; border: 1px solid #333;
+  overflow: hidden; background: #0c0c0c;
+}
+.sg-trim-cell canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sg-trim-cell.sg-dim { filter: grayscale(45%) brightness(.55); }
+.sg-trim-keepbox {
+  position: absolute; top: 0; bottom: 0;
+  border: 3px solid #2ee06f; border-radius: 8px; pointer-events: none;
+}
+.sg-trim-keepbox::before, .sg-trim-keepbox::after {
+  content: ""; position: absolute; top: 50%; width: 10px; height: 34px;
+  background: #2ee06f; border-radius: 4px; transform: translateY(-50%);
+}
+.sg-trim-keepbox::before { left: -7px; }
+.sg-trim-keepbox::after { right: -7px; }
+.sg-trim-times { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: .7rem; }
+.sg-time-input {
+  font-family: "VT323", monospace; font-size: 1.2rem; width: 5.5rem;
+  background: #14141c; color: #fff; border: 1px solid #23232c;
+  border-radius: 6px; padding: .25rem .5rem;
+}
+.sg-time-input:focus { outline: none; border-color: #2ee06f; }
+.sg-presets { display: flex; gap: .7rem; flex-wrap: wrap; }
+.sg-preset { flex: 1; min-width: 140px; text-align: left; font-size: 1.3rem; padding: .6rem .8rem; }
+.sg-preset-spec { display: block; font-size: 1.05rem; color: var(--muted); margin-top: .2rem; }
+.sg-preset.sg-chip-on .sg-preset-spec { color: #b8e6a0; }
+.sg-est-fit { color: #2ee06f; font-weight: bold; }
+.sg-est-nofit { color: #ffc44d; font-weight: bold; }
+.sg-share-btn {
+  background: #2ee06f; color: #06130a; font-weight: bold;
+  border: 2px solid #f2f3ff; border-radius: 8px;
+  box-shadow: 3px 3px 0 #000;
+}
+.sg-share-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sg-sharebox {
+  flex: 1 1 100%; background: #101b08; border: 1px solid #3a5a17;
+  border-radius: 10px; padding: 1rem; margin-top: .4rem;
+}
+.sg-share-head {
+  font-family: "VT323", monospace; font-size: 1.3rem; letter-spacing: .06em;
+  color: #2ee06f; margin: 0 0 .6rem;
+}
+.sg-share-text {
+  background: #0c0c0c; border: 1px solid #333; border-radius: 8px;
+  padding: .7rem .9rem; font-family: "VT323", monospace; font-size: 1.2rem;
+  line-height: 1.6; color: #ddd; margin: 0 0 .6rem;
+}
+.sg-share-text b { color: #2ee06f; }
 
 /* Model consent / progress / cancel + post-download panel */
 .sg-model-consent{border:1px solid var(--line,#333);border-radius:10px;padding:14px 16px;margin:12px 0;line-height:1.5}

@@ -167,6 +167,15 @@ var cancelBtn = $("cancel-btn"), downloadPngSingleBtn = $("download-png-single")
     vresSelect = $("vres-select"), vfpsSelect = $("vfps-select");
 var capWarning = $("cap-warning"), exportDimsEl = $("export-dims");
 var afterLabel = document.querySelector(".sg-label-after");
+/* v1 upgrade (2026-12-27): trim + target size + share */
+var trimWrap = $("trim-wrap"), trimStripWrap = $("trim-strip-wrap"),
+    trimStrip = $("trim-strip"), trimKeepbox = $("trim-keepbox"),
+    trimStartTime = $("trim-start-time"), trimEndTime = $("trim-end-time"),
+    trimRead = $("trim-read"),
+    sizeWrap = $("size-wrap"), sizeEst = $("size-est"),
+    shareBtn = $("share-gif-btn"), copyLinkBtn = $("copy-link-btn"),
+    shareBox = $("share-box"), shareNote = $("share-note"),
+    shareStatus = $("share-status");
 var fxChips = {
   none: $("fx-none"), wobble: $("fx-wobble"),
   shake: $("fx-shake"), bounce: $("fx-bounce")
@@ -207,7 +216,11 @@ var state = {
   videoFps: "auto",    // 'auto' | '30' | '24' | '15' | '10' — video sampling rate
   brushMode: "off",    // 'off' | 'erase' | 'restore' — manual mask brush
   brushSize: 40,       // brush diameter in image pixels
-  shownIndex: 0        // frame index currently on the preview
+  shownIndex: 0,       // frame index currently on the preview
+  targetSize: "10mb",  // '10mb' | '5mb' | '1mb' | 'orig' — GIF export target (v1)
+  sizeEstimate: null,  // last estimate { bytes, rung, fits, outFrames } for the active item
+  sizeEstimateKey: "", // cache key for sizeEstimate
+  shareFilesOk: false  // navigator.canShare({ files }) for a GIF, checked in showResults
 };
 
 function activeItem() {
@@ -732,6 +745,11 @@ function updateFileInfo() {
 }
 
 /* Mirror an item into state.* and (when asked) refresh the preview area. */
+function hideNewSections() {
+  if (trimWrap) trimWrap.hidden = true;
+  if (sizeWrap) sizeWrap.hidden = true;
+  if (shareBox) shareBox.hidden = true;
+}
 function setActive(item, show) {
   if (!item) return;
   state.activeId = item.id;
@@ -741,11 +759,14 @@ function setActive(item, show) {
   state.height = item.height || 0;
   state.fileName = item.baseName;
   state.fxCache = null;
+  state.sizeEstimate = null;
+  state.sizeEstimateKey = "";
   if (show) {
     if (item.outputs && item.outputs.length) showResults();
     else {
       stopPlayback();
       previewWrap.hidden = true; downloadRow.hidden = true; playbackRow.hidden = true;
+      hideNewSections();
       syncBrushRow();
     }
   }
@@ -764,6 +785,7 @@ function removeItem(id) {
     state.frames = []; state.outputs = []; state.fxCache = null;
     stopPlayback();
     previewWrap.hidden = true; downloadRow.hidden = true; playbackRow.hidden = true;
+    hideNewSections();
     syncBrushRow();
     var next = state.queue.filter(function (it) { return it.status === "done"; })[0] ||
                state.queue.filter(function (it) { return it.status === "queued"; })[0];
@@ -791,8 +813,9 @@ async function addFiles(fileList) {
       type: "", kind: "anim",
       frames: null, firstFrame: null, delays: [], frameCount: 0,
       origFrameCount: 0, cappedTo: 0,
-      width: 0, height: 0, totalMs: 0,
-      outputs: null, cumMs: null, totalOutMs: 0, thumb: ""
+      width: 0, height: 0, totalMs: 0, fileSize: file.size || 0,
+      outputs: null, cumMs: null, totalOutMs: 0, thumb: "",
+      trim: null          // { start, end } inclusive frame indices into outputs; null = keep all
     };
     state.queue.push(item);
     renderQueue();
@@ -1476,6 +1499,7 @@ async function processAll() {
       }
       item.outputs = outputs;
       item.brush = null; // fresh AI cut: old hand paint no longer applies
+      item.trim = null;  // fresh AI cut: trim resets to the full range
       computeCum(item);
       item.status = "done";
       item.progress = 100;
@@ -1525,6 +1549,24 @@ function showResults() {
   updateDownloadAll();
   updateExportDims();
   syncBrushRow();
+  /* v1: trim + target size only exist for animations; share is GIF-only,
+   * so a still image hides all three sections. A 1-frame GIF is a still
+   * in every practical sense — nothing to trim — so trim hides for it too
+   * (it still exports as a GIF, so size + share stay). */
+  var isAnim = !isImage;
+  var canTrim = isAnim && item.outputs.length > 1;
+  trimWrap.hidden = !canTrim;
+  sizeWrap.hidden = !isAnim;
+  shareBox.hidden = !isAnim;
+  if (isAnim) {
+    if (canTrim) buildTrimStrip();
+    refreshSizeUI();
+    refreshShareUI();
+    scheduleEstimate();
+  } else {
+    shareBtn.style.display = "none";
+    copyLinkBtn.style.display = "none";
+  }
   startPlayback();
 }
 
@@ -1549,13 +1591,18 @@ function fxHash(n) {
   return x - Math.floor(x);
 }
 
-function fxTransform(item, idx, effect, intensity) {
+/* cumObj overrides the loop timing: the remove tab passes the TRIMMED
+ * cum (so the effect loops seamlessly over the kept frames), the sticker
+ * tab passes nothing and the item's own cumMs/totalOutMs are used. */
+function fxTransform(item, idx, effect, intensity, cumObj) {
   var t = { angle: 0, dx: 0, dy: 0, sx: 1, sy: 1 };
   var eff = effect !== undefined ? effect : state.effect;
   var inten = intensity !== undefined ? intensity : state.intensity;
-  if (eff === "none" || !item.cumMs) return t;
+  var cum = (cumObj && cumObj.cumMs) || item.cumMs;
+  var total = (cumObj && cumObj.totalMs) || item.totalOutMs;
+  if (eff === "none" || !cum) return t;
   var k = inten / 10;
-  var p = item.cumMs[idx] / item.totalOutMs; // 0..1 across the loop
+  var p = cum[idx] / total; // 0..1 across the loop
   if (eff === "wobble") {
     t.angle = Math.sin(p * Math.PI * 4) * (inten * 1.1) * Math.PI / 180;
   } else if (eff === "shake") {
@@ -1573,10 +1620,10 @@ function fxTransform(item, idx, effect, intensity) {
 }
 
 var fxTmpCanvas = document.createElement("canvas");
-function drawTransformed(ctx, imageData, item, idx, dims, effect, intensity) {
+function drawTransformed(ctx, imageData, item, idx, dims, effect, intensity, cumObj) {
   fxTmpCanvas.width = imageData.width; fxTmpCanvas.height = imageData.height;
   fxTmpCanvas.getContext("2d").putImageData(imageData, 0, 0);
-  var t = fxTransform(item, idx, effect, intensity);
+  var t = fxTransform(item, idx, effect, intensity, cumObj);
   ctx.clearRect(0, 0, dims.w, dims.h);
   ctx.save();
   ctx.translate(dims.w / 2 + t.dx, dims.h / 2 + t.dy);
@@ -1588,30 +1635,39 @@ function drawTransformed(ctx, imageData, item, idx, dims, effect, intensity) {
 
 /* The item's cutout frames with the current effect baked in, at export
  * dimensions. Cached per (item, effect, intensity); the no-effect path
- * returns the raw outputs untouched. */
+ * returns the raw outputs untouched. TRIMMED: only the kept frames are
+ * returned — every export path (GIF, WebM, PNG sequence, batch ZIP,
+ * Meme Maker / GIF Tools hand-off) goes through here, so trim applies
+ * to all of them. The target-size ladder does NOT live here: it applies
+ * to the GIF export only, in encodeGifBlob. */
 function getExportFrames(item) {
   if (!item || !item.outputs || !item.outputs.length) return null;
-  var base = item.outputs;
+  var range = trimOf(item);
+  var kept = item.outputs.slice(range.start, range.end + 1);
+  var base = kept;
   if (item.brush && item.brush.count) {
-    base = item.outputs.map(function (o, i) {
-      return { imageData: editedFrameImage(item, i), delayMs: o.delayMs };
+    base = kept.map(function (o, i) {
+      return { imageData: editedFrameImage(item, range.start + i), delayMs: o.delayMs };
     });
   }
   if (!fxActive()) return { frames: base, width: item.width, height: item.height };
   var cache = state.fxCache;
-  if (cache && cache.item === item && cache.effect === state.effect && cache.intensity === state.intensity) {
+  if (cache && cache.item === item && cache.effect === state.effect && cache.intensity === state.intensity &&
+      cache.trimStart === range.start && cache.trimEnd === range.end) {
     return cache.result;
   }
   var dims = exportDimsFor(item);
   var c = document.createElement("canvas");
   c.width = dims.w; c.height = dims.h;
   var ctx = c.getContext("2d", { willReadFrequently: true });
+  var cumObj = trimCum(item);
   var frames = base.map(function (o, i) {
-    drawTransformed(ctx, o.imageData, item, i, dims);
+    drawTransformed(ctx, o.imageData, item, i, dims, undefined, undefined, cumObj);
     return { imageData: ctx.getImageData(0, 0, dims.w, dims.h), delayMs: o.delayMs };
   });
   var result = { frames: frames, width: dims.w, height: dims.h };
-  state.fxCache = { item: item, effect: state.effect, intensity: state.intensity, result: result };
+  state.fxCache = { item: item, effect: state.effect, intensity: state.intensity,
+    trimStart: range.start, trimEnd: range.end, result: result };
   return result;
 }
 
@@ -1626,9 +1682,11 @@ function onFxChanged() {
   if (!item || !item.outputs || !item.outputs.length) return;
   var dims = exportDimsFor(item);
   afterCanvas.width = dims.w; afterCanvas.height = dims.h;
-  drawFrame(state.playIndex || 0);
+  state.playIndex = Math.min(state.playIndex || 0, Math.max(0, keptCount(item) - 1));
+  drawFrame(state.playIndex);
   checkWebmSupport();
   updateExportDims();
+  scheduleEstimate();
 }
 
 /* The export size, shown next to the download buttons BEFORE anything
@@ -1648,6 +1706,464 @@ function updateExportDims() {
     "has room. Every download below comes out at exactly " + dims.w + "×" + dims.h + ".";
 }
 
+/* ---------------- v1 upgrade: trim + target size + share ----------------
+ * Trim runs on the cutout frames, before export: the background stays
+ * removed, only the boring part goes. The target-size ladder applies to
+ * the GIF export only (PNG sequence / WebM keep their current behaviour);
+ * the batch queue gets the same target per file, each estimated from its
+ * own frames. Share sends the exported GIF file + the hub link in the
+ * shared text — the GIF itself stays clean, no watermark ever. */
+var GIFENC_URL = "https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm";
+var SHARE_TEXT = "Made with SnipGIF — cut the background out, free in your browser: https://blob.blob16exe.workers.dev/snipgif/";
+
+function fmtSize(bytes) {
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + " MB";
+  if (bytes >= 1024) return Math.round(bytes / 1024) + " KB";
+  return Math.round(bytes) + " B";
+}
+function fmtDur(ms) { return (ms / 1000).toFixed(1) + "s"; }
+function fmtTime(ms) {
+  var s = Math.max(0, ms) / 1000;
+  var m = Math.floor(s / 60);
+  var sec = Math.floor(s - m * 60);
+  return m + ":" + (sec < 10 ? "0" : "") + sec;
+}
+/* "0:02", "2", "2.5" -> ms; null when unparseable. */
+function parseTimeInput(str) {
+  if (str === null || str === undefined) return null;
+  var s = String(str).trim();
+  if (!s) return null;
+  var m = s.match(/^(\d+):([0-5]?\d(?:\.\d+)?)$/);
+  if (m) return Math.round((Number(m[1]) * 60 + Number(m[2])) * 1000);
+  m = s.match(/^(\d+(?:\.\d+)?)$/);
+  if (m) return Math.round(Number(m[1]) * 1000);
+  return null;
+}
+/* Frame active at ms, over the item's FULL outputs. */
+function frameAtMs(item, ms) {
+  var cum = item.cumMs || [], i = 0;
+  for (var k = 0; k < cum.length; k++) { if (cum[k] <= ms) i = k; else break; }
+  return i;
+}
+
+/* ----- Trim ----- */
+function trimOf(item) {
+  var n = (item.outputs || []).length;
+  if (!n) return { start: 0, end: -1 };
+  var t = item.trim;
+  if (!t) { t = item.trim = { start: 0, end: n - 1 }; }
+  var s = Math.max(0, Math.min(t.start | 0, n - 1));
+  var e = Math.max(s, Math.min(t.end | 0, n - 1));
+  return { start: s, end: e };
+}
+function keptCount(item) { var t = trimOf(item); return Math.max(0, t.end - t.start + 1); }
+/* Cumulative delays over the KEPT frames only (for effect phase + preview). */
+function trimCum(item) {
+  var t = trimOf(item), cum = [], x = 0;
+  for (var i = t.start; i <= t.end; i++) { cum.push(x); x += item.outputs[i].delayMs; }
+  return { cumMs: cum, totalMs: x || 1 };
+}
+
+function setTrim(start, end) {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) return;
+  var n = item.outputs.length;
+  start = Math.max(0, Math.min(start | 0, n - 1));
+  end = Math.max(start, Math.min(end | 0, n - 1));
+  var old = trimOf(item);
+  if (old.start === start && old.end === end) { refreshTrimUI(); return; }
+  item.trim = { start: start, end: end };
+  state.fxCache = null; // exports re-bake over the kept frames
+  state.sizeEstimate = null; state.sizeEstimateKey = "";
+  state.playIndex = Math.min(state.playIndex || 0, Math.max(0, end - start));
+  refreshTrimUI();
+  scheduleEstimate();
+  if (state.playing) { stopPlayback(); startPlayback(); }
+  else drawFrame(state.playIndex);
+}
+
+var trimCellFrames = []; // frame index behind each filmstrip cell
+function buildTrimStrip() {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) return;
+  var n = item.outputs.length;
+  var cells = Math.min(12, n);
+  trimStrip.innerHTML = "";
+  trimCellFrames = [];
+  for (var i = 0; i < cells; i++) {
+    var fi = cells === 1 ? 0 : Math.round(i * (n - 1) / (cells - 1));
+    trimCellFrames.push(fi);
+    var cell = document.createElement("div");
+    cell.className = "sg-trim-cell";
+    var cv = document.createElement("canvas");
+    cv.width = 96; cv.height = 64;
+    var img = editedFrameImage(item, fi);
+    var tmp = document.createElement("canvas");
+    tmp.width = img.width; tmp.height = img.height;
+    tmp.getContext("2d").putImageData(img, 0, 0);
+    var ctx = cv.getContext("2d");
+    var s = Math.max(96 / img.width, 64 / img.height);
+    ctx.drawImage(tmp, (96 - img.width * s) / 2, (64 - img.height * s) / 2, img.width * s, img.height * s);
+    cell.appendChild(cv);
+    trimStrip.appendChild(cell);
+  }
+  refreshTrimUI();
+}
+
+function refreshTrimUI() {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length || trimWrap.hidden) return;
+  var t = trimOf(item), n = item.outputs.length;
+  var cells = trimStrip.children;
+  for (var i = 0; i < cells.length; i++) {
+    var fi = trimCellFrames[i];
+    cells[i].classList.toggle("sg-dim", fi < t.start || fi > t.end);
+  }
+  trimKeepbox.style.left = (t.start / n * 100) + "%";
+  trimKeepbox.style.width = ((t.end - t.start + 1) / n * 100) + "%";
+  var startMs = item.cumMs[t.start];
+  var endMs = item.cumMs[t.end] + item.outputs[t.end].delayMs;
+  var totalMs = item.totalOutMs;
+  if (document.activeElement !== trimStartTime) trimStartTime.value = fmtTime(startMs);
+  if (document.activeElement !== trimEndTime) trimEndTime.value = fmtTime(endMs);
+  var kept = t.end - t.start + 1;
+  var html;
+  if (t.start === 0 && t.end === n - 1) {
+    html = "Keeping all <b>" + n + " frames</b> · " + fmtDur(totalMs) + " — drag the green handles to cut the dead ends.";
+  } else {
+    html = "Keep <b>" + fmtTime(startMs) + " – " + fmtTime(endMs) + "</b> · <b>" + kept + " of " + n + " frames</b>";
+    var dropped = [];
+    if (t.start > 0) dropped.push(fmtDur(startMs) + " at the start");
+    if (t.end < n - 1) dropped.push(fmtDur(totalMs - endMs) + " at the end");
+    if (dropped.length) html += " · drops " + dropped.join(" + ");
+    if (item.fileSize) {
+      var saved = item.fileSize * (n - kept) / n;
+      html += ' · <span class="sg-est-fit">and ~' + fmtSize(saved) + " with it.</span>";
+    }
+  }
+  trimRead.innerHTML = html;
+}
+
+/* Drag the green handles on the filmstrip: whichever handle is nearer
+ * the pointer follows it. */
+var trimDrag = null;
+function trimFrameFromEvent(e) {
+  var item = activeItem();
+  var r = trimStrip.getBoundingClientRect();
+  var n = item.outputs.length;
+  var x = (e.clientX - r.left) / Math.max(1, r.width);
+  return Math.max(0, Math.min(n - 1, Math.round(x * n - 0.5)));
+}
+trimStripWrap.addEventListener("pointerdown", function (e) {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) return;
+  var t = trimOf(item);
+  var f = trimFrameFromEvent(e);
+  trimDrag = Math.abs(f - t.start) <= Math.abs(f - t.end) ? "start" : "end";
+  try { trimStripWrap.setPointerCapture(e.pointerId); } catch (err) {}
+  if (trimDrag === "start") setTrim(f, t.end); else setTrim(t.start, f);
+  e.preventDefault();
+});
+trimStripWrap.addEventListener("pointermove", function (e) {
+  if (!trimDrag) return;
+  var item = activeItem();
+  if (!item || !item.outputs) return;
+  var t = trimOf(item);
+  var f = trimFrameFromEvent(e);
+  if (trimDrag === "start") setTrim(f, t.end); else setTrim(t.start, f);
+});
+["pointerup", "pointercancel"].forEach(function (ev) {
+  trimStripWrap.addEventListener(ev, function () { trimDrag = null; });
+});
+
+function trimTimeChanged(which) {
+  var item = activeItem();
+  if (!item || !item.outputs) return;
+  var ms = parseTimeInput(which === "start" ? trimStartTime.value : trimEndTime.value);
+  if (ms === null) { refreshTrimUI(); return; } // invalid: snap the input back
+  var t = trimOf(item);
+  if (which === "start") setTrim(frameAtMs(item, ms), t.end);
+  /* End time is exclusive: keep the last frame that STARTS before it —
+   * "keep to 0:01" ends at the frame spanning 0.9–1.0s, not the one
+   * starting exactly at 1.0s. */
+  else setTrim(t.start, Math.max(t.start, frameAtMs(item, Math.max(0, ms - 1))));
+}
+trimStartTime.addEventListener("change", function () { trimTimeChanged("start"); });
+trimEndTime.addEventListener("change", function () { trimTimeChanged("end"); });
+
+/* ----- Target size + auto-shrink ladder ----- */
+var SIZE_PRESETS = {
+  "10mb": { label: "≤ 10 MB", bytes: 10 * 1024 * 1024, note: "GitHub README" },
+  "5mb": { label: "≤ 5 MB", bytes: 5 * 1024 * 1024, note: "README + email" },
+  "1mb": { label: "≤ 1 MB", bytes: 1 * 1024 * 1024, note: "X / chat" },
+  "orig": { label: "Keep original", bytes: Infinity, note: "No shrinking" }
+};
+/* Same shape as the GIF → WebP ladder: least harm first — drop fps,
+ * then resize to 800 px, then fewer palette colors — until it fits. */
+var GIF_LADDER = [
+  { fps: 15, maxW: 0, colors: 256 },
+  { fps: 10, maxW: 0, colors: 256 },
+  { fps: 10, maxW: 800, colors: 256 },
+  { fps: 10, maxW: 800, colors: 128 },
+  { fps: 8, maxW: 800, colors: 128 },
+  { fps: 8, maxW: 800, colors: 64 }
+];
+var GIF_LADDER_ORIG = { fps: 0, maxW: 0, colors: 256 }; // fps 0 = no resample
+function targetBytes() { return SIZE_PRESETS[state.targetSize].bytes; }
+var DL_GIF_LABEL = "DOWNLOAD GIF (TRANSPARENT)";
+
+function setTargetSize(id) {
+  if (!SIZE_PRESETS[id]) return;
+  state.targetSize = id;
+  state.sizeEstimate = null; state.sizeEstimateKey = "";
+  document.querySelectorAll(".sg-preset").forEach(function (b) {
+    var on = b.getAttribute("data-target") === id;
+    b.classList.toggle("sg-chip-on", on);
+    b.setAttribute("aria-checked", String(on));
+  });
+  refreshSizeUI();
+  scheduleEstimate();
+}
+document.querySelectorAll(".sg-preset").forEach(function (b) {
+  b.addEventListener("click", function () { setTargetSize(b.getAttribute("data-target")); });
+});
+
+function refreshSizeUI() {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length || sizeWrap.hidden) return;
+  var est = state.sizeEstimate;
+  var target = SIZE_PRESETS[state.targetSize];
+  if (!est) {
+    sizeEst.textContent = "Estimating from your frames…";
+    return;
+  }
+  var html;
+  if (state.targetSize === "orig") {
+    html = "Estimated after trim: <b>" + fmtSize(est.bytes) + "</b> — Keep original, no shrinking. " +
+      '<span class="sg-fx-note">Estimates, not a promise — the real size shows after export.</span>';
+  } else {
+    html = "Estimated after trim + shrink: <b>" + fmtSize(est.bytes) + "</b> → ";
+    if (est.fits) {
+      html += '<span class="sg-est-fit">fits ' + target.note + " ✓</span>";
+    } else {
+      html += '<span class="sg-est-nofit">still over the ' + target.label + " target — the smallest version is " + fmtSize(est.bytes) + "</span>";
+    }
+    if (est.bytes > SIZE_PRESETS["1mb"].bytes && state.targetSize !== "1mb") {
+      html += ' · <span class="sg-est-nofit">still too big for X — pick ≤ 1 MB</span>';
+    }
+    html += ' <span class="sg-fx-note">Estimates, not a promise — the real size shows after export.</span>';
+  }
+  sizeEst.innerHTML = html;
+  downloadGifBtn.textContent = DL_GIF_LABEL + " · ~" + fmtSize(est.bytes);
+}
+
+function sizeEstimateKeyFor(item) {
+  var range = trimOf(item);
+  return item.id + "|" + range.start + "-" + range.end + "|" + state.targetSize +
+    "|" + state.effect + "|" + state.intensity + "|" + item.outputs.length +
+    "|" + (item.brush ? item.brush.version : 0);
+}
+
+/* Resample to a target fps: pick the frame active at each output tick,
+ * so the total duration stays the same (same walk as GIF → WebP). */
+function resampleCount(totalMs, fps, frameCount) {
+  if (!fps) return frameCount;
+  var count = Math.max(1, Math.round(totalMs / (1000 / fps)));
+  return Math.min(frameCount, count);
+}
+function resampleFpsFrames(frames, fps) {
+  if (!fps) return frames.slice();
+  var total = 0;
+  frames.forEach(function (f) { total += f.delayMs; });
+  var interval = 1000 / fps;
+  var count = Math.max(1, Math.round(total / interval));
+  if (count >= frames.length) return frames.slice();
+  var starts = [], t = 0;
+  frames.forEach(function (f) { starts.push(t); t += f.delayMs; });
+  var out = [];
+  for (var i = 0; i < count; i++) {
+    var at = i * interval, idx = 0;
+    for (var j = 0; j < starts.length; j++) { if (starts[j] <= at) idx = j; else break; }
+    var delay = (i === count - 1) ? Math.max(20, total - i * interval) : interval;
+    out.push({ imageData: frames[idx].imageData, delayMs: Math.round(delay) });
+  }
+  return out;
+}
+function resizeImageData(imageData, targetW, targetH) {
+  var src = document.createElement("canvas");
+  src.width = imageData.width; src.height = imageData.height;
+  src.getContext("2d").putImageData(imageData, 0, 0);
+  var c = document.createElement("canvas");
+  c.width = targetW; c.height = targetH;
+  c.getContext("2d").drawImage(src, 0, 0, targetW, targetH);
+  return c.getContext("2d").getImageData(0, 0, targetW, targetH);
+}
+/* Same 1-bit alpha snap as encodeGifFrames: alpha >= 128 -> opaque. */
+function rgbaSnapped(imageData) {
+  var d = imageData.data;
+  var rgba = new Uint8Array(d.length);
+  for (var p = 0; p < d.length; p += 4) {
+    if (d[p + 3] >= 128) { rgba[p] = d[p]; rgba[p + 1] = d[p + 1]; rgba[p + 2] = d[p + 2]; rgba[p + 3] = 255; }
+  }
+  return rgba;
+}
+async function gifFrameBytes(imageData, w, h, colors) {
+  var mod = await import(GIFENC_URL);
+  var gif = mod.GIFEncoder();
+  var rgba = rgbaSnapped(imageData);
+  var palette = mod.quantize(rgba, colors, { format: "rgba4444" });
+  var index = mod.applyPalette(rgba, palette, "rgba4444");
+  gif.writeFrame(index, w, h, { palette: palette, delay: 100, transparent: true, first: true });
+  gif.finish();
+  return gif.bytes().length;
+}
+
+/* Walk the ladder on SAMPLED frames (up to 5, evenly spaced) and return
+ * the first rung whose extrapolated size fits the target — the same plan
+ * encodeGifBlob then applies to the full export, so the estimate and the
+ * download agree on the rung. An estimate, not a promise: per-frame sizes
+ * vary, so the real file can land either side of the target. */
+async function planGifExport(item) {
+  var exp = getExportFrames(item);
+  if (!exp) return null;
+  var frames = exp.frames;
+  var totalMs = 0;
+  frames.forEach(function (f) { totalMs += f.delayMs; });
+  var target = targetBytes();
+  var rungs = state.targetSize === "orig" ? [GIF_LADDER_ORIG] : GIF_LADDER;
+  var sampleIdx = [];
+  var n = Math.min(5, frames.length);
+  for (var s = 0; s < n; s++) sampleIdx.push(Math.round(s * (frames.length - 1) / Math.max(1, n - 1)));
+  for (var r = 0; r < rungs.length; r++) {
+    var rung = rungs[r];
+    var w = exp.width, h = exp.height;
+    if (rung.maxW && w > rung.maxW) {
+      var sc = rung.maxW / w;
+      w = Math.round(w * sc); h = Math.round(h * sc);
+    }
+    var sum = 0;
+    for (var k = 0; k < sampleIdx.length; k++) {
+      var f = frames[sampleIdx[k]];
+      var img = (w === exp.width) ? f.imageData : resizeImageData(f.imageData, w, h);
+      sum += await gifFrameBytes(img, w, h, rung.colors);
+    }
+    var avg = sum / sampleIdx.length;
+    var outCount = resampleCount(totalMs, rung.fps, frames.length);
+    var est = Math.round(avg * outCount);
+    if (est <= target || r === rungs.length - 1) {
+      return { rung: rung, bytes: est, fits: est <= target, outFrames: outCount, width: w, height: h };
+    }
+  }
+  return null;
+}
+
+var estimateTimer = null, estimateRunId = 0;
+function scheduleEstimate() {
+  if (estimateTimer) clearTimeout(estimateTimer);
+  estimateTimer = setTimeout(runEstimate, 300);
+}
+async function runEstimate() {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length || item.kind === "image") return;
+  var key = sizeEstimateKeyFor(item);
+  if (key === state.sizeEstimateKey && state.sizeEstimate) { refreshSizeUI(); return; }
+  var run = ++estimateRunId;
+  sizeEst.textContent = "Estimating from your frames…";
+  try {
+    var plan = await planGifExport(item);
+    if (run !== estimateRunId) return; // a newer estimate started
+    if (!plan) throw new Error("no plan");
+    state.sizeEstimate = plan;
+    state.sizeEstimateKey = key;
+    refreshSizeUI();
+  } catch (e) {
+    if (run !== estimateRunId) return;
+    state.sizeEstimate = null;
+    state.sizeEstimateKey = "";
+    sizeEst.textContent = "Could not estimate from your frames — download anyway and the real size shows after export.";
+    downloadGifBtn.textContent = DL_GIF_LABEL;
+  }
+}
+
+/* ----- Share ----- */
+function refreshShareUI() {
+  var ok = false;
+  try {
+    var probe = new File([new Uint8Array([71, 73, 70, 56, 57, 97, 1, 0, 1, 0, 128, 0, 0, 0, 0, 0, 255, 255, 255, 33, 249, 4, 1, 0, 0, 0, 0, 44, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 68, 1, 0, 59])], "snipgif-probe.gif", { type: "image/gif" });
+    ok = !!(navigator.canShare && navigator.canShare({ files: [probe] }));
+  } catch (e) { ok = false; }
+  state.shareFilesOk = ok;
+  shareBtn.style.display = ok ? "" : "none";
+  copyLinkBtn.style.display = "";
+  copyLinkBtn.classList.toggle("sg-primary-choice", !ok);
+  shareNote.textContent = ok
+    ? "Shares the GIF file + the text above, through your phone / OS share sheet."
+    : "This browser can't share files — Copy link copies the same text instead.";
+}
+
+async function copyShareText() {
+  try {
+    await navigator.clipboard.writeText(SHARE_TEXT);
+    return true;
+  } catch (e) {}
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = SHARE_TEXT;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = document.execCommand("copy");
+    ta.remove();
+    return !!ok;
+  } catch (e) { return false; }
+}
+copyLinkBtn.addEventListener("click", async function () {
+  var ok = await copyShareText();
+  shareStatus.textContent = ok
+    ? "Share text copied — paste it anywhere with the GIF."
+    : "Copy failed in this browser — select the text above and copy it by hand.";
+});
+shareBtn.addEventListener("click", async function () {
+  var item = activeItem();
+  if (!item || !item.outputs || !item.outputs.length) return;
+  shareBtn.disabled = true;
+  shareStatus.textContent = "Encoding the GIF to share…";
+  try {
+    var blob = await encodeGifBlob(item, "Encoding the GIF...", shareStatus);
+    var file = new File([blob], item.baseName + "-cutout.gif", { type: "image/gif" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], text: SHARE_TEXT });
+      shareStatus.textContent = "Shared — the GIF went out with the SnipGIF link in the text.";
+    } else {
+      var copied = await copyShareText();
+      shareStatus.textContent = copied
+        ? "This browser can't share files — the share text is copied instead. Paste it with the downloaded GIF."
+        : "This browser can't share files — select the share text above and copy it by hand.";
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") shareStatus.textContent = "Share cancelled — nothing was sent.";
+    else shareStatus.textContent = "Sharing failed (" + (e.message || e) + "). Copy link below still works.";
+  }
+  shareBtn.disabled = false;
+});
+
+/* Test hook: the headless driver reads state and drives trim/size through this. */
+window.__snipgif = {
+  state: state,
+  trimOf: trimOf,
+  setTrim: setTrim,
+  setTargetSize: setTargetSize,
+  planGifExport: planGifExport,
+  runEstimate: runEstimate,
+  encodeGifBlob: encodeGifBlob,
+  refreshShareUI: refreshShareUI,
+  copyShareText: copyShareText,
+  resizeImageData: resizeImageData,
+  resampleFpsFrames: resampleFpsFrames,
+  SHARE_TEXT: SHARE_TEXT,
+  SIZE_PRESETS: SIZE_PRESETS
+};
+
 /* ---------------- Preview playback ---------------- */
 function drawAfterFrame(idx) {
   var item = activeItem();
@@ -1661,20 +2177,32 @@ function drawAfterFrame(idx) {
     ctx.putImageData(editedFrameImage(item, idx), 0, 0);
     return;
   }
-  drawTransformed(ctx, editedFrameImage(item, idx), item, idx, dims);
+  /* idx is the ACTUAL frame; the effect phase runs over the kept loop,
+   * so pass the trimmed cum and the position inside it. */
+  var range = trimOf(item);
+  drawTransformed(ctx, editedFrameImage(item, idx), item, idx - range.start, dims,
+    undefined, undefined, trimCum(item));
 }
 
-function drawFrame(idx) {
+/* drawFrame(pos): pos is the position inside the KEPT range (0..kept-1),
+ * so the preview plays exactly what the export will contain. state.shownIndex
+ * keeps the ACTUAL frame index (the brush paints on the real frame). */
+function drawFrame(pos) {
   var item = activeItem();
   if (!item || !item.frameCount) return;
-  idx = Math.min(idx, item.frameCount - 1);
+  var range = trimOf(item);
+  var kept = range.end - range.start + 1;
+  pos = Math.max(0, Math.min(pos, kept - 1));
+  var idx = range.start + pos;
   state.shownIndex = idx;
   var src = item.frames || (item.firstFrame ? [item.firstFrame] : []);
   if (src.length) {
     beforeCanvas.getContext("2d").putImageData(src[Math.min(idx, src.length - 1)].imageData, 0, 0);
   }
   if (item.outputs && item.outputs.length) drawAfterFrame(idx);
-  frameReadout.textContent = "Frame " + (idx + 1) + " / " + item.frameCount + fxSuffix();
+  frameReadout.textContent = kept < item.frameCount
+    ? "Frame " + (pos + 1) + " / " + kept + " · kept " + (range.start + 1) + "–" + (range.end + 1) + " of " + item.frameCount + fxSuffix()
+    : "Frame " + (idx + 1) + " / " + item.frameCount + fxSuffix();
 }
 function startPlayback() {
   var item = activeItem();
@@ -1687,9 +2215,14 @@ function startPlayback() {
     if (!state.playing) return;
     var cur = activeItem();
     if (!cur || !cur.frameCount) { stopPlayback(); return; }
+    var range = trimOf(cur);
+    var kept = range.end - range.start + 1;
+    if (state.playIndex >= kept) state.playIndex = 0;
     drawFrame(state.playIndex);
-    var delay = cur.delays[state.playIndex] || 100;
-    state.playIndex = (state.playIndex + 1) % cur.frameCount;
+    var delay = (cur.outputs && cur.outputs[range.start + state.playIndex])
+      ? cur.outputs[range.start + state.playIndex].delayMs
+      : (cur.delays[state.playIndex] || 100);
+    state.playIndex = (state.playIndex + 1) % kept;
     state.playTimer = setTimeout(step, Math.max(20, delay));
   };
   step();
@@ -1797,6 +2330,7 @@ function brushChanged(item) {
   item.brush.cache = null;
   state.fxCache = null; // exports must re-bake with the new paint
   syncBrushRow();
+  scheduleEstimate(); // the cut changed, so the size estimate is stale
 }
 /* The frame as the user should see/export it: AI cutout + paint layer. */
 function editedFrameImage(item, idx) {
@@ -2034,9 +2568,28 @@ downloadPngSingleBtn.addEventListener("click", async function () {
  * become fully transparent (RGB zeroed, so no colour fringe survives),
  * pixels above become fully opaque. Edges are therefore harder than in
  * the PNG/WebM exports; the UI says so next to the button. */
-async function encodeGifBlob(item, statusPrefix) {
+/* GIF export with the v1 ladder: trim (via getExportFrames) then the
+ * planned rung — fps resample, 800 px resize, fewer palette colors —
+ * one full encode at that rung. Reuses the cached estimate's plan when
+ * it matches the current state, so the download agrees with the estimate
+ * line; batch files each plan from their own frames at export time. */
+async function encodeGifBlob(item, statusPrefix, statusEl) {
   var exp = getExportFrames(item);
-  return encodeGifFrames(exp.frames, exp.width, exp.height, statusPrefix);
+  var plan = null;
+  if (state.sizeEstimate && state.sizeEstimateKey === sizeEstimateKeyFor(item)) {
+    plan = state.sizeEstimate;
+  } else {
+    try { plan = await planGifExport(item); } catch (e) { plan = null; }
+  }
+  if (!plan) plan = { rung: GIF_LADDER_ORIG, bytes: 0, fits: true, outFrames: exp.frames.length, width: exp.width, height: exp.height };
+  var frames = resampleFpsFrames(exp.frames, plan.rung.fps);
+  if (plan.rung.maxW && exp.width > plan.rung.maxW) {
+    var sc = plan.rung.maxW / exp.width;
+    var w = Math.round(exp.width * sc), h = Math.round(exp.height * sc);
+    frames = frames.map(function (f) { return { imageData: resizeImageData(f.imageData, w, h), delayMs: f.delayMs }; });
+    return encodeGifFrames(frames, w, h, statusPrefix, statusEl, plan.rung.colors);
+  }
+  return encodeGifFrames(frames, exp.width, exp.height, statusPrefix, statusEl, plan.rung.colors);
 }
 
 async function encodeGifFrames(frames, w, h, statusPrefix, statusEl, colors) {
@@ -2118,8 +2671,14 @@ downloadGifBtn.addEventListener("click", async function () {
     var blob = await encodeGifBlob(item, "Encoding the GIF...");
     var exp = getExportFrames(item);
     downloadBlob(blob, item.baseName + "-cutout.gif");
-    downloadStatus.textContent = "GIF downloaded — transparent, " + item.outputs.length + " frames, " +
-      exp.width + "×" + exp.height + ", " + (blob.size / 1048576).toFixed(1) + " MB.";
+    var kept = exp.frames.length;
+    var target = SIZE_PRESETS[state.targetSize];
+    var verdict = state.targetSize === "orig" ? "" :
+      (blob.size <= target.bytes ? " — fits the " + target.label + " target ✓"
+        : " — over the " + target.label + " target; the estimate is live from your frames, not a promise");
+    downloadStatus.textContent = "GIF downloaded — transparent, " + kept + " frames" +
+      (kept < item.outputs.length ? " (trimmed from " + item.outputs.length + ")" : "") + ", " +
+      exp.width + "×" + exp.height + ", " + fmtSize(blob.size) + "." + verdict;
   } catch (e) {
     downloadStatus.textContent = "GIF encoding failed: " + (e.message || e);
   }

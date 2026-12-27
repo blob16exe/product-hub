@@ -131,7 +131,7 @@
 
 <div class="sg-tabs" role="tablist" aria-label="SnipGIF tools">
   <button type="button" class="sg-tab sg-tab-on" id="tab-remove" role="tab" aria-selected="true">REMOVE BACKGROUND<small>cut the background out of a GIF, image or short video</small></button>
-  <button type="button" class="sg-tab" id="tab-sticker" role="tab" aria-selected="false">MAKE STICKER <span class="sg-badge-new">NEW</span><small>outline, shadow &amp; effects — export ready for Telegram / Discord</small></button>
+  <button type="button" class="sg-tab" id="tab-sticker" role="tab" aria-selected="false">MAKE STICKER<small>outline, shadow &amp; effects — export ready for Telegram / Discord</small></button>
 </div>
 
 <div id="dropzone" class="sg-drop" tabindex="0" role="button" aria-label="Drop a GIF, image, animated WebP or video file here, or press Enter to browse">
@@ -242,6 +242,36 @@
   <span id="frame-readout" class="sg-frame-readout"></span>
 </p>
 
+<div id="trim-wrap" class="sg-trim" hidden>
+  <div class="sg-sec-head">① TRIM — CUT THE DEAD ENDS <span class="sg-newtag">NEW</span></div>
+  <div id="trim-strip-wrap" class="sg-trim-stripwrap">
+    <div id="trim-strip" class="sg-trim-strip"></div>
+    <div id="trim-keepbox" class="sg-trim-keepbox"></div>
+  </div>
+  <p id="trim-read" class="sg-note" style="margin-top:.7rem"></p>
+  <div class="sg-trim-times">
+    <label class="sg-field">KEEP FROM
+      <input type="text" id="trim-start-time" class="sg-time-input" value="0:00" inputmode="numeric" aria-label="Keep from time">
+    </label>
+    <label class="sg-field">TO
+      <input type="text" id="trim-end-time" class="sg-time-input" value="0:00" inputmode="numeric" aria-label="Keep to time">
+    </label>
+    <span class="sg-fx-note" style="margin:0">Drag the green handles, or type the times. Trim runs on the cutout frames, before export — the background stays removed, only the boring part goes. Still images have nothing to trim, so this section hides for a photo.</span>
+  </div>
+</div>
+
+<div id="size-wrap" class="sg-size" hidden>
+  <div class="sg-sec-head">② EXPORT SIZE — PICK A TARGET <span class="sg-newtag">NEW</span></div>
+  <div class="sg-presets" role="radiogroup" aria-label="Export size target">
+    <button type="button" class="sg-chip sg-preset sg-chip-on" data-target="10mb" role="radio" aria-checked="true">≤ 10 MB <span class="sg-preset-spec">GitHub README — GitHub refuses images over 10 MB.</span></button>
+    <button type="button" class="sg-chip sg-preset" data-target="5mb" role="radio" aria-checked="false">≤ 5 MB <span class="sg-preset-spec">README + email — safe everywhere.</span></button>
+    <button type="button" class="sg-chip sg-preset" data-target="1mb" role="radio" aria-checked="false">≤ 1 MB <span class="sg-preset-spec">X / chat — small enough to send fast.</span></button>
+    <button type="button" class="sg-chip sg-preset" data-target="orig" role="radio" aria-checked="false">Keep original <span class="sg-preset-spec">No shrinking — exactly what was cut.</span></button>
+  </div>
+  <p id="size-est" class="sg-note" style="margin-top:.7rem"></p>
+  <p class="sg-fx-note">Auto-shrink ladder, same as GIF → WebP: drop fps 15 → 10 → resize to 800 px → lower quality, until it fits the target. The estimate is live from your frames — not a promise: the real file size shows after export.</p>
+</div>
+
 <div id="download-row" class="sg-downloads" hidden>
   <button type="button" id="download-png-single" class="btn btn-ghost" style="display:none">DOWNLOAD PNG (TRANSPARENT)</button>
   <button type="button" id="download-gif" class="btn btn-ghost">DOWNLOAD GIF (TRANSPARENT)</button>
@@ -250,6 +280,15 @@
   <button type="button" id="download-all" class="btn btn-ghost" hidden>DOWNLOAD ALL (.ZIP)</button>
   <button type="button" id="sg-chain-mm" class="btn btn-ghost">SEND TO MEME MAKER →</button>
   <button type="button" id="sg-chain-gt" class="btn btn-ghost">SEND TO GIF TOOLS →</button>
+  <button type="button" id="share-gif-btn" class="btn sg-share-btn">↗ SHARE GIF</button>
+  <button type="button" id="copy-link-btn" class="btn btn-ghost">COPY LINK</button>
+  <div id="share-box" class="sg-sharebox">
+    <h4 class="sg-share-head">③ SHARE IT <span class="sg-newtag">NEW</span></h4>
+    <p id="share-text" class="sg-share-text">Made with SnipGIF — cut the background out, free in your browser: <b>https://blob.blob16exe.workers.dev/snipgif/</b></p>
+    <p id="share-note" class="sg-note">Shares the GIF file + the text above, through your phone / OS share sheet.</p>
+    <p class="sg-note">The GIF itself stays clean — <b>no watermark baked in.</b> The link lives only in the shared text, so anyone who sees your GIF knows where it was made.</p>
+    <p id="share-status" class="sg-note"></p>
+  </div>
   <p id="gif-note" class="sg-note">Heads-up: GIF transparency is 1-bit, so cut edges look slightly harder than in PNG/WebM. For video overlays the WebM or PNG sequence stays cleaner.</p>
   <p id="webm-note" class="sg-note" hidden>WebM alpha export needs a browser with WebCodecs VP9-alpha encoding (recent Chrome works). The PNG sequence works in every browser and every editor.</p>
   <p class="sg-note">Batch downloads pack every finished file into one .zip, each in its own folder, in the format picked by the OUTPUT chips above, with the sticker effect already applied.</p>
@@ -413,7 +452,7 @@
     <li><strong>Hit REMOVE BACKGROUND.</strong> The first run downloads the AI model once (~101 MB, or ~104 MB with WebGPU) and keeps it cached in your browser; a whole batch shares that single download. Then each file is cut frame by frame on your own machine, with a live percentage per file. Changed your mind mid-run? CANCEL stops between frames — finished files keep their cutouts, the file being cut goes back to the queue.</li>
     <li><strong>Check the cut.</strong> The AFTER panel shows the subject on a checkerboard — the classic transparency backdrop — so you can see exactly what is see-through. Prefer the old view? Switch PREVIEW to BLACK.</li>
     <li><strong>Fix the cut by hand.</strong> AI missed a spot? The FIX THE CUT brush paints right on the AFTER preview: ERASE deletes leftover background, RESTORE brings back what the AI ate, with UNDO and RESET TO AI CUT if you overdo it. On a GIF or video the same paint lands on every frame in the same spot — great for static junk like watermarks, the wrong tool for a moving subject.</li>
-    <li><strong>Download.</strong> A still image comes back as a single transparent PNG. Animations and videos: take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder.</li>
+    <li><strong>Trim it, size it, download — or share it.</strong> A still image comes back as a single transparent PNG. Animations and videos: first trim the dead ends with the TRIM bar under the preview, then pick a target size (≤ 10 MB for a GitHub README, ≤ 1 MB for X) and SnipGIF shrinks the GIF to fit — the estimate is live from your frames, never a promise. Then take a transparent GIF (drops straight into chats, pages and most editors), a PNG sequence (cleanest edges, works everywhere), or an alpha WebM (smallest file, best for video overlays) — or hit SHARE GIF to send the GIF out with the SnipGIF link in the shared text (the GIF itself stays clean, no watermark). With two or more finished files, DOWNLOAD ALL packs them into one .zip, each in its own folder, each shrunk to the same target size.</li>
     <li><strong>Or make a sticker instead.</strong> Switch to the MAKE STICKER tab and drop a transparent PNG, GIF or WebP — no AI model, no download wait. Or finish a cut in REMOVE BACKGROUND and hit USE MY LAST SNIPGIF RESULT to send the cutout straight over, no download and re-upload in between.</li>
     <li><strong>Style it and pick a preset.</strong> Add an outline (the thick white border is what makes a cutout read as a sticker), a drop shadow and a motion effect, then choose where it is going: TELEGRAM exports at exactly 512×512 — a WebP auto-compressed toward the 512 KB limit for a still, a WebM auto-compressed toward 256 KB for an animated sticker — DISCORD fits inside 320×320 and auto-compresses toward the 512 KiB sticker cap, ORIGINAL SIZE keeps the cutout's own dimensions.</li>
     <li><strong>Post it.</strong> In Telegram, send the exported file to the @Stickers bot and follow its prompts — check the reported file size first — if it is under the cap, the bot accepts it as-is.</li>
