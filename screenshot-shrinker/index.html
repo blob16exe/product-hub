@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot Shrinker — Fewer Tokens Per Paste, Free in Your Browser | Blob</title>
+<meta name="description" content="Shrink or crop a screenshot in your browser before you paste it into AI — a full Retina screenshot costs Claude ~4,698 tokens, the cropped panel ~1,075. Free, 100% in your browser — no uploads, no watermark, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/screenshot-shrinker/">
+<meta property="og:title" content="Screenshot Shrinker — Fewer Tokens Per Paste, Free in Your Browser">
+<meta property="og:description" content="Your screenshot costs 4,698 tokens. The bug lives in one panel — 1,075 tokens. Shrink or crop it in your browser before you paste it into the AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/screenshot-shrinker/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<style>
+#ss-workspace[hidden], #ss-status[hidden], #ss-outsize[hidden],
+#ss-after-wrap[hidden], #ss-download[hidden], #ss-cropinfo[hidden],
+#ss-fileinfo[hidden] { display: none; }
+.ss-row { display: flex; gap: 1rem; align-items: stretch; margin: 1.4rem 0 .6rem; }
+.ss-row .gt-drop { flex: 1; margin: 0; min-width: 0; }
+.ss-row .gt-drop-on { border-color: #a3e635; background: #1c2413; }
+.ss-modes { width: 340px; flex: none; margin-top: 0; }
+.ss-mode {
+  border: 1px solid #23232c; border-radius: 10px; padding: .85rem 1rem;
+  margin-bottom: .7rem; cursor: pointer; background: #14141c;
+}
+.ss-mode:hover { border-color: #4fe3a5; }
+.ss-mode-on { border-color: #a3e635; background: #1c2413; box-shadow: inset 0 0 0 1px #a3e635; }
+.ss-mode .ss-name { font-family: "VT323", monospace; font-size: 1.35rem; color: #fff; }
+.ss-mode .ss-name span { color: #a3e635; font-size: 1.05rem; margin-left: .4rem; }
+.ss-mode .ss-spec { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
+.ss-mode-on .ss-spec { color: #c9c9c9; }
+.ss-status {
+  font-family: "VT323", monospace; font-size: 1.25rem; color: #c8f169;
+  border: 1px solid #3a5a17; border-radius: 8px; background: #14210a;
+  padding: .6rem .9rem; margin-top: 1rem;
+}
+.ss-warn {
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #f5c86b;
+  border: 1px solid #6b4d10; border-radius: 8px; background: #241a08;
+  padding: .6rem .9rem; margin-top: 1rem; line-height: 1.5;
+}
+.ss-stage { position: relative; display: inline-block; max-width: 100%; margin-top: 1rem; }
+.ss-stage canvas { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #333; background: #0c0c0c; }
+.ss-cropbox {
+  position: absolute; border: 2px dashed #a3e635; border-radius: 4px;
+  cursor: move; touch-action: none;
+}
+.ss-cropbox i {
+  position: absolute; width: 12px; height: 12px; background: #a3e635;
+  border-radius: 2px; touch-action: none;
+}
+.ss-cropbox i[data-handle="nw"] { top: -7px; left: -7px; cursor: nwse-resize; }
+.ss-cropbox i[data-handle="n"]  { top: -7px; left: calc(50% - 6px); cursor: ns-resize; }
+.ss-cropbox i[data-handle="ne"] { top: -7px; right: -7px; cursor: nesw-resize; }
+.ss-cropbox i[data-handle="e"]  { top: calc(50% - 6px); right: -7px; cursor: ew-resize; }
+.ss-cropbox i[data-handle="se"] { bottom: -7px; right: -7px; cursor: nwse-resize; }
+.ss-cropbox i[data-handle="s"]  { bottom: -7px; left: calc(50% - 6px); cursor: ns-resize; }
+.ss-cropbox i[data-handle="sw"] { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.ss-cropbox i[data-handle="w"]  { top: calc(50% - 6px); left: -7px; cursor: ew-resize; }
+table.ss-tokens { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+table.ss-tokens th, table.ss-tokens td { padding: 9px 10px; border-bottom: 1px solid #2c2c2c; text-align: right; }
+table.ss-tokens th:first-child, table.ss-tokens td:first-child { text-align: left; }
+table.ss-tokens th { color: #888; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+table.ss-tokens td.num { font-family: "VT323", monospace; font-size: 26px; line-height: 1; color: #fff; }
+table.ss-tokens td.num.old { color: #ff7b72; }
+table.ss-tokens td.num.new { color: #a3e635; }
+table.ss-tokens td.save { color: #a3e635; font-weight: bold; }
+table.ss-tokens tr.note td { color: #888; font-size: 12px; text-align: left; border-bottom: none; padding-top: 6px; }
+.ss-chips { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+.ss-edge-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+/* Ghost button — same style as GIF→WebP's .gw-ghost (that page's <style> is
+   not shared, so this page needs its own copy; without it the button fell
+   back to the browser's default white button). */
+.gw-ghost {
+  font-family: "VT323", monospace; font-size: 1.25rem; cursor: pointer;
+  background: transparent; color: #ccc; border: 1px solid #555;
+  border-radius: 10px; padding: .7rem 1.2rem; margin-top: 1rem;
+}
+.gw-ghost:hover { color: #fff; border-color: #888; }
+@media (max-width: 700px) {
+  .ss-row { flex-direction: column; }
+  .ss-modes { width: auto; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Screenshot Shrinker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free screenshot shrinker that runs 100% in the browser: drop a screenshot, shrink or crop it, and see what it will cost in image tokens on Claude and GPT-5.6 before you paste it into the AI. No uploads, no watermark, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does Claude count image tokens?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Claude tiles the image into 28x28-pixel patches, one token per patch, after resizing it to the largest size that fits both a 2,576 px long-edge cap and a 4,784-token budget, whichever is stricter. A full 2880x1800 Retina screenshot costs 4,698 tokens on Claude; a 1200x700 crop of the same screen costs 1,075."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does GPT-5.6 count image tokens?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "GPT-5.6 cuts the image into 32x32-pixel patches and charges 1.2 tokens per patch: tokens = ceil(ceil(width/32) x ceil(height/32) x 1.2). On detail auto there is no downscale until 65,535 px per side. The same 2880x1800 screenshot costs 6,156 tokens on GPT-5.6; the 1200x700 crop costs 1,004."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do Claude and GPT give different numbers for the same image?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Different tile sizes and different caps. Claude uses 28x28 patches with a 2,576 px long-edge cap and a 4,784-token budget; GPT-5.6 uses 32x32 patches at 1.2 tokens each with no downscale on auto. Same pixels, different bills — that is why this tool shows both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these token counts exact?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No — they are estimates from the vendors' published formulas, computed live from your pixels. Billing can differ by rounding, and the vendors change their formulas. Treat the numbers as a check before you paste, never as a promise of what you will be charged."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my screenshot uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The image is resized and cropped on your own device, in this page, with the browser canvas. No libraries are even fetched — the page is pure vanilla JavaScript. Your file never leaves your machine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if my screenshot is already small?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Then shrinking does nothing — the slider cannot go below the image's own size, and the page says so. Cropping is still useful: cutting a 2880x1800 screen down to the one panel with the error is where most of the saving comes from."
+   }
+  }
+ ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/snipgif-after.png">
+<!-- Pi Network SDK -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>if (window.Pi) { try { Pi.init({ version: "2.0", sandbox: false }); } catch (e) {} }</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / screenshot-shrinker</p>
+  <span class="tag">SCREENSHOT SHRINKER · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Your screenshot costs 4,698 tokens.</h1>
+  <p class="sub">The bug lives in one panel — <b>1,075 tokens.</b> Shrink or crop the screenshot in your browser before you paste it into the AI. <b>100% in your browser — your image never leaves your device.</b></p>
+</div>
+
+<div class="ss-row">
+<div id="ss-drop" class="gt-drop" tabindex="0" role="button" aria-label="Drop a screenshot here, or press Enter to browse">
+  <p class="gt-drop-big">PASTE YOUR SCREENSHOT HERE</p>
+  <p class="gt-drop-sub">or click to browse — one image in, one smaller image out</p>
+  <p class="gt-drop-note">PNG / JPG / WebP · Max 10 MB · Retina screenshots welcome</p>
+  <input type="file" id="ss-file-input" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+</div>
+<div class="gt-card ss-modes">
+  <p class="gt-field" style="margin:0 0 .6rem">HOW YOUR AI COUNTS IT</p>
+  <div class="ss-mode ss-mode-on" data-mode="claude" role="radio" aria-checked="true" tabindex="0">
+    <div class="ss-name">Claude <span class="ss-sel">● SELECTED</span></div>
+    <div class="ss-spec">Reads images in <b>28 × 28 tiles</b><br>Full Retina screenshot: <b>~4,698 tokens</b><br>Cap: 2,576 px long edge · max 4,784 tokens / image</div>
+  </div>
+  <div class="ss-mode" data-mode="gpt" role="radio" aria-checked="false" tabindex="0">
+    <div class="ss-name">GPT-5.6 <span class="ss-sel"></span></div>
+    <div class="ss-spec">Reads images in <b>32 × 32 patches × 1.2</b><br>Same screenshot: <b>~6,156 tokens</b><br>Same image, different bill — we show both.</div>
+  </div>
+  <p class="gt-note">Why the gap? Bigger tiles, different math. The tool counts live from your pixels — no guessing.</p>
+</div>
+</div>
+<p id="ss-fileinfo" class="gt-fileinfo" hidden></p>
+<p id="ss-error" class="gt-error" role="alert" hidden></p>
+
+<div id="ss-workspace" hidden>
+  <div class="ss-chips">
+    <button type="button" class="gt-chip ss-chip gt-chip-on" data-op="shrink" aria-pressed="true">Shrink only — keep the whole screen</button>
+    <button type="button" class="gt-chip ss-chip" data-op="crop" aria-pressed="false">Crop to the error</button>
+  </div>
+  <div class="ss-edge-row">
+    <span class="gt-field">LONG EDGE:</span>
+    <input type="range" id="ss-edge" class="gt-slider" min="400" max="2576" step="1" value="2576" aria-label="Long edge in pixels">
+    <span id="ss-edge-val" class="gt-val">2576 px</span>
+    <span id="ss-edge-note" class="gt-note" style="margin:0">Shrink the long edge to this size (Claude's cap is 2,576 px).</span>
+  </div>
+
+  <div id="ss-stage" class="ss-stage">
+    <canvas id="ss-view" width="860" height="540" aria-label="Your screenshot — drag the crop box to choose a region"></canvas>
+    <div id="ss-cropbox" class="ss-cropbox" hidden>
+      <i data-handle="nw"></i><i data-handle="n"></i><i data-handle="ne"></i><i data-handle="e"></i>
+      <i data-handle="se"></i><i data-handle="s"></i><i data-handle="sw"></i><i data-handle="w"></i>
+    </div>
+  </div>
+  <p id="ss-cropinfo" class="gt-fileinfo" hidden></p>
+
+  <table class="ss-tokens">
+    <tr><th>Token bill</th><th>Before</th><th>After</th><th>You save</th></tr>
+    <tr><td>Claude · 28×28 tiles</td><td class="num old" id="ss-tok-c-before">—</td><td class="num new" id="ss-tok-c-after">—</td><td class="save" id="ss-tok-c-save">—</td></tr>
+    <tr><td>GPT-5.6 · 32×32 patches</td><td class="num old" id="ss-tok-g-before">—</td><td class="num new" id="ss-tok-g-after">—</td><td class="save" id="ss-tok-g-save">—</td></tr>
+    <tr class="note"><td colspan="4">Estimates from the vendors' published formulas, computed live from your pixels. A 2880×1800 Retina screenshot is 4,698 tokens on Claude and 6,156 on GPT-5.6; cropping it to 1200×700 is 1,075 and 1,004.</td></tr>
+  </table>
+
+  <div class="gt-compare">
+    <div class="gt-panel">
+      <p id="ss-before-label" class="gt-panel-label">BEFORE</p>
+      <div class="gt-stage"><img id="ss-before-img" alt="Your original screenshot"></div>
+    </div>
+    <div class="gt-panel" id="ss-after-wrap" hidden>
+      <p id="ss-after-label" class="gt-panel-label gt-label-after">AFTER</p>
+      <div class="gt-stage"><img id="ss-after-img" alt="Your shrunk screenshot"></div>
+    </div>
+  </div>
+
+  <p id="ss-status" class="ss-status" hidden></p>
+  <p id="ss-outsize" class="gt-fileinfo" hidden></p>
+  <div class="ss-warn">⚠ Estimates, not a promise: Claude and GPT count image tokens differently, and both cap the long edge (Claude: 2,576 px, max 4,784 tokens / image; GPT-5.6: 32×32 patches × 1.2, no downscale on auto). We show both modes so you check before you paste — never after you pay.</div>
+  <div class="actions" style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="ss-download" class="gt-dl" hidden>⬇ Download</button>
+    <button type="button" id="ss-again" class="gw-ghost">Shrink another</button>
+  </div>
+</div>
+
+<div class="gt-crosslink">ALSO IN THE TOKEN-SAVING KIT: <a href="/snipgif/">SNIPGIF &#10148;</a> · <a href="/gif-to-webp/">GIF → WEBP &#10148;</a> · <a href="/blog/">BLOG &#10148;</a></div>
+
+<section class="card gt-story" id="how-to">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Drop or paste a screenshot.</strong> Drag a PNG, JPG or WebP in, click to browse, or press <kbd>Ctrl</kbd> + <kbd>V</kbd> after copying one. Nothing is uploaded: the image is read right here, on your machine. The limit is 10 MB.</li>
+    <li><strong>Pick how your AI counts.</strong> Claude and GPT-5.6 bill the same pixels differently — the table shows both, always. The selected mode just leads the labels and the download button.</li>
+    <li><strong>Shrink, or crop to the error.</strong> SHRINK ONLY scales the whole screen down to the long edge you pick (Claude's cap is 2,576 px). CROP TO THE ERROR lets you drag a box around the one panel that matters — that is where most of the saving comes from.</li>
+    <li><strong>Read the bill before you paste.</strong> The table is live: move the crop box or the slider and the before/after numbers follow. What the table says is what the downloaded file costs.</li>
+    <li><strong>Download and paste.</strong> The AFTER panel shows the real output file — what you see is the file you get, already counted. Paste that one into the AI instead.</li>
+  </ol>
+</section>
+
+<section class="card gt-story" id="limits">
+  <h3 style="margin-top:0">The honest limits</h3>
+  <ul>
+    <li><strong>These are estimates, not a bill.</strong> Both formulas come from the vendors' published docs, but billing can differ by rounding, and the vendors change their formulas. If a number looks wrong, trust the vendor's calculator over this page.</li>
+    <li><strong>Claude already downsamples your screenshot itself</strong> — to the largest size fitting its 2,576 px long-edge cap and its 4,784-token budget. The "before" number is what Claude counts after its own resize, not the raw pixels. That is the honest comparison: what you pay now vs what you pay after shrinking.</li>
+    <li><strong>GPT-5.6 does not downscale on auto</strong> — it counts every 32×32 patch at 1.2 tokens, so a big Retina screenshot costs more on GPT than on Claude. Older GPT-4o counts differently again (512 px tiles, 85 base + 170 per tile). This tool shows GPT-5.6 only.</li>
+    <li><strong>Shrinking too far makes the error unreadable.</strong> Text below ~800 px on the long edge gets blurry for the model too. Crop first, shrink second — a tight crop at full resolution usually beats a tiny whole screen.</li>
+    <li><strong>PNG out, always.</strong> Screenshots are mostly flat text and UI, where PNG stays sharp. The output file can be bigger in bytes than a JPG would be — but bytes are not the bill here, tokens are.</li>
+    <li><strong>10 MB in, desktop intended.</strong> A 10 MB screenshot is already a full Retina capture; bigger files slow the tab down. Phones work, just slower.</li>
+  </ul>
+</section>
+
+<p class="gt-footnotes">
+  Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+  Best on desktop — phones work, just slower.
+</p>
+</main>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">The real numbers</h3><p>One screenshot in, one smaller screenshot out — counted live, with the vendors' real formulas.</p><table class="tbl"><tr><td class="ttl" style="width:30%">Input limits</td><td>PNG / JPG / WebP · 10 MB · any size your browser can draw</td></tr><tr><td class="ttl" style="width:30%">Claude formula</td><td>28×28 tiles, 1 token per tile · resized to fit 2,576 px long edge + 4,784-token budget · 2880×1800 Retina = 4,698 tokens · 1200×700 crop = 1,075</td></tr><tr><td class="ttl" style="width:30%">GPT-5.6 formula</td><td>32×32 patches × 1.2 tokens · detail auto, no downscale until 65,535 px/side · 2880×1800 Retina = 6,156 tokens · 1200×700 crop = 1,004</td></tr><tr><td class="ttl" style="width:30%">Engine</td><td>Pure canvas + vanilla JavaScript · zero libraries, zero CDN fetches · output is a PNG drawn from your pixels</td></tr><tr><td class="ttl" style="width:30%">Uploads</td><td>None — resizing, cropping and counting happen on your device</td></tr></table></section>
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>How does Claude count image tokens?</h4><p>Claude tiles the image into 28×28-pixel patches, one token per patch, after resizing it to the largest size that fits both a 2,576 px long-edge cap and a 4,784-token budget, whichever is stricter. A full 2880×1800 Retina screenshot costs 4,698 tokens on Claude; a 1200×700 crop of the same screen costs 1,075.</p><h4>How does GPT-5.6 count image tokens?</h4><p>GPT-5.6 cuts the image into 32×32-pixel patches and charges 1.2 tokens per patch: tokens = ceil(ceil(width/32) × ceil(height/32) × 1.2). On detail auto there is no downscale until 65,535 px per side. The same 2880×1800 screenshot costs 6,156 tokens on GPT-5.6; the 1200×700 crop costs 1,004.</p><h4>Why do Claude and GPT give different numbers for the same image?</h4><p>Different tile sizes and different caps. Claude uses 28×28 patches with a 2,576 px long-edge cap and a 4,784-token budget; GPT-5.6 uses 32×32 patches at 1.2 tokens each with no downscale on auto. Same pixels, different bills — that is why this tool shows both.</p><h4>Are these token counts exact?</h4><p>No — they are estimates from the vendors' published formulas, computed live from your pixels. Billing can differ by rounding, and the vendors change their formulas. Treat the numbers as a check before you paste, never as a promise of what you will be charged.</p><h4>Is my screenshot uploaded anywhere?</h4><p>No. The image is resized and cropped on your own device, in this page, with the browser canvas. No libraries are even fetched — the page is pure vanilla JavaScript. Your file never leaves your machine.</p><h4>What if my screenshot is already small?</h4><p>Then shrinking does nothing — the slider cannot go below the image's own size, and the page says so. Cropping is still useful: cutting a 2880×1800 screen down to the one panel with the error is where most of the saving comes from.</p></section>
+<section class="related-tools-sec"><div class="sec-head"><h2>Related tools</h2></div><p class="sec-sub"><a href="/snipgif/">SnipGIF</a> · <a href="/gif-to-webp/">GIF to WebP</a> · <a href="/gif-tools/">GIF Tools</a></p><p class="sec-sub">In the same kit (saving tokens): <a href="/snipgif/">SnipGIF</a> — cut the background out before the AI reads it · <a href="/gif-to-webp/">GIF to WebP</a> — smaller stickers, same loop</p><p class="sec-sub">From the blog: <a href="/blog/free-browser-tools-no-upload/">Free browser tools that never upload your files</a></p></section>
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script type="module" src="/assets/js/screenshotshrinker.js"></script>
+</body>
+</html>
