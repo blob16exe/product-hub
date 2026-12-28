@@ -1,0 +1,18 @@
+# Blob hub — Cloudflare Worker (Static Assets)
+# Deploy: file này được đọc bởi `wrangler deploy` trong chuỗi deploy hiện tại
+# (push GitHub qua gh_push.py -> deploy Worker `blob`).
+# KHÔNG chứa secret nào — chỉ cấu hình serve file tĩnh.
+#
+# not_found_handling = "404-page": khi URL không khớp file nào trong thư mục
+# assets, Worker serve nội dung của file 404.html gần nhất với status 404
+# (theo https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
+# Mặc định trước đây (không đặt) là 404 body rỗng.
+# html_handling: giữ mặc định "auto-trailing-slash" như hành vi hiện tại
+# (file foo.html serve không slash, thư mục foo/index.html serve có slash).
+
+name = "blob"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./"
+not_found_handling = "404-page"
