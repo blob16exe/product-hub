@@ -185,7 +185,7 @@ function updateTimeUI() {
     seekBar.value = String(Math.round(1000 * t / state.duration));
   }
   seekBar.style.background = state.duration > 0
-    ? "linear-gradient(to right, #f0b35e 0%, #f0b35e " + (100 * t / state.duration) + "%, #2c2c36 " + (100 * t / state.duration) + "%, #2c2c36 100%)"
+    ? "linear-gradient(to right, #ffd60a 0%, #ffd60a " + (100 * t / state.duration) + "%, #2c2c36 " + (100 * t / state.duration) + "%, #2c2c36 100%)"
     : "#2c2c36";
 }
 video.addEventListener("timeupdate", updateTimeUI);

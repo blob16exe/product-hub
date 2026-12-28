@@ -18,21 +18,21 @@
 #ss-fileinfo[hidden] { display: none; }
 .ss-row { display: flex; gap: 1rem; align-items: stretch; margin: 1.4rem 0 .6rem; }
 .ss-row .gt-drop { flex: 1; margin: 0; min-width: 0; }
-.ss-row .gt-drop-on { border-color: #a3e635; background: #1c2413; }
+.ss-row .gt-drop-on { border-color: #ffd60a; background: #121218; }
 .ss-modes { width: 340px; flex: none; margin-top: 0; }
 .ss-mode {
-  border: 1px solid #23232c; border-radius: 10px; padding: .85rem 1rem;
-  margin-bottom: .7rem; cursor: pointer; background: #14141c;
+  border: 1px solid #1a1a22; border-radius: 10px; padding: .85rem 1rem;
+  margin-bottom: .7rem; cursor: pointer; background: #0b0b10;
 }
-.ss-mode:hover { border-color: #4fe3a5; }
-.ss-mode-on { border-color: #a3e635; background: #1c2413; box-shadow: inset 0 0 0 1px #a3e635; }
+.ss-mode:hover { border-color: #ffd60a; }
+.ss-mode-on { border-color: #ffd60a; background: #121218; box-shadow: inset 0 0 0 1px #ffd60a; }
 .ss-mode .ss-name { font-family: "VT323", monospace; font-size: 1.35rem; color: #fff; }
-.ss-mode .ss-name span { color: #a3e635; font-size: 1.05rem; margin-left: .4rem; }
+.ss-mode .ss-name span { color: #ffd60a; font-size: 1.05rem; margin-left: .4rem; }
 .ss-mode .ss-spec { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
 .ss-mode-on .ss-spec { color: #c9c9c9; }
 .ss-status {
-  font-family: "VT323", monospace; font-size: 1.25rem; color: #c8f169;
-  border: 1px solid #3a5a17; border-radius: 8px; background: #14210a;
+  font-family: "VT323", monospace; font-size: 1.25rem; color: #ffd60a;
+  border: 1px solid #1a1a22; border-radius: 8px; background: #121218;
   padding: .6rem .9rem; margin-top: 1rem;
 }
 .ss-warn {
@@ -41,13 +41,13 @@
   padding: .6rem .9rem; margin-top: 1rem; line-height: 1.5;
 }
 .ss-stage { position: relative; display: inline-block; max-width: 100%; margin-top: 1rem; }
-.ss-stage canvas { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #333; background: #0c0c0c; }
+.ss-stage canvas { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #1a1a22; background: #0b0b10; }
 .ss-cropbox {
-  position: absolute; border: 2px dashed #a3e635; border-radius: 4px;
+  position: absolute; border: 2px dashed #ffd60a; border-radius: 4px;
   cursor: move; touch-action: none;
 }
 .ss-cropbox i {
-  position: absolute; width: 12px; height: 12px; background: #a3e635;
+  position: absolute; width: 12px; height: 12px; background: #ffd60a;
   border-radius: 2px; touch-action: none;
 }
 .ss-cropbox i[data-handle="nw"] { top: -7px; left: -7px; cursor: nwse-resize; }
@@ -64,8 +64,8 @@ table.ss-tokens th:first-child, table.ss-tokens td:first-child { text-align: lef
 table.ss-tokens th { color: #888; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
 table.ss-tokens td.num { font-family: "VT323", monospace; font-size: 26px; line-height: 1; color: #fff; }
 table.ss-tokens td.num.old { color: #ff7b72; }
-table.ss-tokens td.num.new { color: #a3e635; }
-table.ss-tokens td.save { color: #a3e635; font-weight: bold; }
+table.ss-tokens td.num.new { color: #34c759; }
+table.ss-tokens td.save { color: #34c759; font-weight: bold; }
 table.ss-tokens tr.note td { color: #888; font-size: 12px; text-align: left; border-bottom: none; padding-top: 6px; }
 .ss-chips { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
 .ss-edge-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }

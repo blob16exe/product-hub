@@ -10,28 +10,28 @@
    Not yet applied to existing posts — pattern only. */
 
 /* --- TL;DR box: the whole post in 30 seconds, at the top --- */
-.tldr{border:2px solid var(--amber,#f0b35e);background:rgba(240,179,94,.06);
+.tldr{border:2px solid var(--amber,#ffd60a);background:rgba(255,214,10,.06);
   padding:16px 18px;margin:0 0 26px}
-.tldr .tldr-lbl{font-family:"VT323",monospace;font-size:1.15rem;color:var(--amber,#f0b35e);
+.tldr .tldr-lbl{font-family:"VT323",monospace;font-size:1.15rem;color:var(--amber,#ffd60a);
   letter-spacing:.06em;display:block;margin-bottom:6px}
 .tldr p{margin:0;font-size:1.05rem;line-height:1.6}
 
 /* --- Accordion section: title only until clicked --- */
-.acc{border:2px solid var(--line,#34344a);background:var(--panel,#12121c);margin:0 0 12px}
+.acc{border:2px solid var(--line,#1a1a22);background:var(--panel,#121218);margin:0 0 12px}
 .acc summary{cursor:pointer;list-style:none;padding:14px 18px;
   font-weight:700;font-size:1.05rem;line-height:1.45}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary::before{content:"+ ";color:var(--amber,#f0b35e);
+.acc summary::before{content:"+ ";color:var(--amber,#ffd60a);
   font-family:"VT323",monospace;font-size:1.2rem}
 .acc[open ] summary::before{content:"– "}
-.acc summary:hover{color:var(--amber,#f0b35e)}
-.acc .acc-body{padding:0 18px 16px;color:var(--ink-dim,#b3b0c0);line-height:1.6}
+.acc summary:hover{color:var(--amber,#ffd60a)}
+.acc .acc-body{padding:0 18px 16px;color:var(--ink-dim,#b9b9c4);line-height:1.6}
 .acc .acc-body p{margin:0 0 10px}
 .acc .acc-body p:last-child{margin-bottom:0}
 
 /* --- Optional expand/collapse-all buttons --- */
 .acc-tools{display:flex;gap:10px;margin:0 0 16px}
 .acc-tools button{font-family:"VT323",monospace;font-size:1.05rem;letter-spacing:.04em;
-  border:2px solid var(--ink,#f2f0e9);background:var(--panel2,#171724);color:var(--ink,#f2f0e9);
+  border:2px solid var(--ink,#e8e8e8);background:var(--panel2,#1a1a22);color:var(--ink,#e8e8e8);
   padding:4px 14px;border-radius:6px;cursor:pointer}
-.acc-tools button:hover{border-color:var(--amber,#f0b35e);color:var(--amber,#f0b35e)}
+.acc-tools button:hover{border-color:var(--amber,#ffd60a);color:var(--amber,#ffd60a)}

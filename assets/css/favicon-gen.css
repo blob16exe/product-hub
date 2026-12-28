@@ -9,14 +9,14 @@
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
 }
 .fg-cell {
-  border: 1px solid #23232c; border-radius: 8px; background: #101016;
+  border: 1px solid #1a1a22; border-radius: 8px; background: #0b0b10;
   padding: 1rem .8rem .8rem; text-align: center; min-width: 0;
 }
-.fg-cell.fg-ico { border-color: #f0b35e; }
+.fg-cell.fg-ico { border-color: #ffd60a; }
 .fg-stage {
   min-height: 120px; display: flex; align-items: center; justify-content: center;
   border-radius: 8px;
-  background: repeating-conic-gradient(#1a1a26 0% 25%, #101018 0% 50%) 0 0/28px 28px;
+  background: repeating-conic-gradient(#1a1a22 0% 25%, #0b0b10 0% 50%) 0 0/28px 28px;
   margin-bottom: .7rem; padding: .8rem;
 }
 .fg-stage img { display: block; image-rendering: auto; }
@@ -30,18 +30,18 @@
 .fg-dl {
   font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
   display: inline-block; padding: .35rem 1rem;
-  background: #14141c; color: #f0b35e; border: 1px solid #f0b35e; border-radius: 999px;
+  background: #0b0b10; color: #ffd60a; border: 1px solid #ffd60a; border-radius: 999px;
 }
-.fg-dl:hover { background: #f0b35e; color: #141414; }
+.fg-dl:hover { background: #ffd60a; color: #0b0b10; }
 
 /* HTML snippet box */
 .fg-snippet {
   width: 100%; resize: vertical; min-height: 150px;
   font-family: "VT323", monospace; font-size: 1.15rem; line-height: 1.5;
-  background: #101016; color: #4fe3a5; border: 1px solid #23232c;
+  background: #0b0b10; color: #ffd60a; border: 1px solid #1a1a22;
   border-radius: 8px; padding: .8rem 1rem;
 }
-.fg-snippet:focus { outline: none; border-color: #2ee06f; }
+.fg-snippet:focus { outline: none; border-color: #ffd60a; }
 
 @media (max-width: 700px) {
   .fg-grid { grid-template-columns: 1fr 1fr; }

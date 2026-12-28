@@ -14,33 +14,33 @@
 <link rel="stylesheet" href="/assets/css/giftools.css">
 <style>
 .ck-scorebar { display: flex; gap: 20px; margin: 22px 0; align-items: stretch; }
-.ck-score { background: #14141c; border: 1px solid #333; border-radius: 12px; padding: 18px 24px; min-width: 240px; }
-.ck-score .num { font-size: 44px; font-weight: bold; color: #2ee06f; line-height: 1; }
+.ck-score { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 240px; }
+.ck-score .num { font-size: 44px; font-weight: bold; color: #ffd60a; line-height: 1; }
 .ck-score .num small { font-size: 20px; color: #888; }
-.ck-score .lbl { color: #aaa; font-size: 13px; margin-top: 6px; }
-.ck-progress { flex: 1; background: #14141c; border: 1px solid #333; border-radius: 12px; padding: 18px 24px; min-width: 0; }
-.ck-progress .count { color: #aaa; font-size: 13px; }
+.ck-score .lbl { color: #b9b9c4; font-size: 13px; margin-top: 6px; }
+.ck-progress { flex: 1; background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 0; }
+.ck-progress .count { color: #b9b9c4; font-size: 13px; }
 .ck-progress .bar { height: 14px; background: #222; border-radius: 7px; margin-top: 12px; overflow: hidden; }
-.ck-progress .fill { height: 100%; width: 0%; background: #2ee06f; border-radius: 7px; transition: width .25s ease; }
-.ck-progress .v { color: #c8f169; font-size: 14px; margin-top: 10px; line-height: 1.5; }
-.ck-card { background: #14141c; border: 1px solid #333; border-radius: 12px; padding: 8px 20px; }
+.ck-progress .fill { height: 100%; width: 0%; background: #ffd60a; border-radius: 7px; transition: width .25s ease; }
+.ck-progress .v { color: #ffd60a; font-size: 14px; margin-top: 10px; line-height: 1.5; }
+.ck-card { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 8px 20px; }
 .ck-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #26262e; font-size: 15px; line-height: 1.5; cursor: pointer; }
 .ck-row:last-child { border-bottom: none; }
 .ck-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ck-box { width: 22px; height: 22px; min-width: 22px; border: 2px solid #2ee06f; border-radius: 5px; margin-top: 2px; text-align: center; line-height: 19px; font-size: 15px; font-weight: bold; color: transparent; user-select: none; }
-.ck-row.done .ck-box { background: #2ee06f; color: #0b0b0f; }
+.ck-box { width: 22px; height: 22px; min-width: 22px; border: 2px solid #ffd60a; border-radius: 5px; margin-top: 2px; text-align: center; line-height: 19px; font-size: 15px; font-weight: bold; color: transparent; user-select: none; }
+.ck-row.done .ck-box { background: #34c759; color: #0b0b0f; }
 .ck-row .ck-text { flex: 1; }
 .ck-row.done .ck-text { color: #888; text-decoration: line-through; }
-.ck-pts { margin-left: auto; color: #2ee06f; font-size: 13px; white-space: nowrap; }
+.ck-pts { margin-left: auto; color: #ffd60a; font-size: 13px; white-space: nowrap; }
 .ck-actions { display: flex; gap: 12px; margin: 18px 0; align-items: center; flex-wrap: wrap; }
-.ck-btn { background: #2ee06f; color: #0b0b0f; font-weight: bold; padding: 12px 26px; border-radius: 8px; font-size: 15px; border: none; cursor: pointer; }
+.ck-btn { background: #ffd60a; color: #0b0b0f; font-weight: bold; padding: 12px 26px; border-radius: 8px; font-size: 15px; border: none; cursor: pointer; }
 .ck-ghost { background: transparent; color: #ccc; border: 1px solid #555; padding: 12px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; }
 .ck-ghost:hover { color: #fff; border-color: #888; }
 .ck-note { color: #999; font-size: 13px; line-height: 1.7; }
-.ck-note a { color: #2ee06f; }
-.ck-links { margin-top: 22px; border: 1px dashed #2ee06f; border-radius: 12px; padding: 16px 20px; }
+.ck-note a { color: #ffd60a; }
+.ck-links { margin-top: 22px; border: 1px dashed #ffd60a; border-radius: 12px; padding: 16px 20px; }
 .ck-links h3 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 10px; }
-.ck-links a { color: #2ee06f; text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
+.ck-links a { color: #ffd60a; text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
 .ck-footnotes { color: var(--muted, #999); font-size: 13px; line-height: 1.7; margin-top: 22px; text-align: center; }
 @media (max-width: 700px) { .ck-scorebar { flex-direction: column; } .ck-score { min-width: 0; } }
 </style>
@@ -118,7 +118,7 @@
 <div class="tool-head">
   <p class="crumb"><a href="/">home</a> / <a href="/tools/">tools</a> / <b>agent-key-lockdown-checklist</b></p>
   <span class="tag">CHECKLIST · FREE · RUNS IN YOUR BROWSER</span>
-  <h1>Agent Key Lockdown <span class="hl" style="color:#2ee06f">Checklist</span></h1>
+  <h1>Agent Key Lockdown <span class="hl" style="color:#ffd60a">Checklist</span></h1>
   <p class="sub">Thieves are targeting your coding agent's login files. Run this before your next build session — <b>15 minutes, 10 boxes.</b> Your score is saved in your browser, so next time you come back it's still here. Nothing is sent anywhere, nothing is stored.</p>
 </div>
 

@@ -11,22 +11,22 @@
   font-family: "Jersey 25", monospace; font-size: 2rem; line-height: 1.5;
   color: #fff; margin: 0 0 1rem;
 }
-.gt-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #4fe3a5; margin: 0; }
+.gt-tagline { font-family: "VT323", monospace; font-size: 1.55rem; color: #ffd60a; margin: 0; }
 
 .gt-drop {
-  border: 2px dashed #2ee06f; border-radius: 10px; background: #14141c;
+  border: 2px dashed #ffd60a; border-radius: 10px; background: #0b0b10;
   text-align: center; padding: 2.4rem 1.2rem; margin: 1.4rem 0 .6rem;
   cursor: pointer; outline: none;
 }
-.gt-drop:hover, .gt-drop:focus-visible, .gt-drop.gt-dragging { background: #17171f; border-color: #4fe3a5; }
+.gt-drop:hover, .gt-drop:focus-visible, .gt-drop.gt-dragging { background: #121218; border-color: #ffd60a; }
 .gt-drop-big { font-family: "VT323", monospace; font-size: 1.9rem; color: #fff; margin: 0 0 .3rem; }
 .gt-drop-sub { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .3rem; }
-.gt-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #2ee06f; margin: 0; }
+.gt-drop-note { font-family: "VT323", monospace; font-size: 1.25rem; color: #ffd60a; margin: 0; }
 
 .gt-fileinfo { font-family: "VT323", monospace; font-size: 1.2rem; color: var(--text); margin: .4rem 0; }
 .gt-error {
-  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff8f86;
-  border: 1px solid #d96a5f; border-radius: 8px; background: #2a1414;
+  font-family: "VT323", monospace; font-size: 1.2rem; color: #ff3b30;
+  border: 1px solid #ff3b30; border-radius: 8px; background: #1c0b0b;
   padding: .6rem .9rem; margin: .6rem 0;
 }
 
@@ -34,7 +34,7 @@
 .gt-tabs { display: flex; gap: .6rem; margin: 1.2rem 0 0; }
 .gt-tab {
   flex: 1; text-align: center; padding: .7rem .4rem; cursor: pointer;
-  border: 1px solid #23232c; border-radius: 10px; background: #17171f;
+  border: 1px solid #1a1a22; border-radius: 10px; background: #121218;
   font-family: "VT323", monospace; font-size: 1.35rem; letter-spacing: .04em;
   color: var(--muted);
 }
@@ -44,80 +44,80 @@
 }
 .gt-tab:hover { color: #fff; }
 .gt-tab-on {
-  background: #23232e; color: #f0b35e; border-color: #f0b35e;
-  box-shadow: inset 0 0 0 1px #f0b35e;
+  background: #1a1a22; color: #ffd60a; border-color: #ffd60a;
+  box-shadow: inset 0 0 0 1px #ffd60a;
 }
-.gt-tab-on small { color: #f0b35e; }
+.gt-tab-on small { color: #ffd60a; }
 
 /* Controls */
 .gt-card {
-  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  border: 1px solid #1a1a22; border-radius: 8px; background: #0b0b10;
   padding: .9rem 1rem; margin-top: 1rem;
 }
 .gt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .7rem; margin: .45rem 0; }
 .gt-field { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; }
-.gt-result-line { font-family: "VT323", monospace; font-size: 1.3rem; color: #4fe3a5; }
+.gt-result-line { font-family: "VT323", monospace; font-size: 1.3rem; color: #ffd60a; }
 .gt-chip {
   font-family: "VT323", monospace; font-size: 1.15rem; cursor: pointer;
-  background: #14141c; color: var(--muted); border: 1px solid #23232c;
+  background: #0b0b10; color: var(--muted); border: 1px solid #1a1a22;
   border-radius: 999px; padding: .3rem .8rem;
 }
 .gt-chip:hover { color: #fff; }
-.gt-chip-on { color: #f0b35e; border-color: #f0b35e; background: #23232e; }
+.gt-chip-on { color: #ffd60a; border-color: #ffd60a; background: #1a1a22; }
 .gt-chip:disabled { opacity: .35; cursor: not-allowed; }
 .gt-chip:disabled:hover { color: var(--muted); }
-.gt-slider { accent-color: #f0b35e; width: 170px; vertical-align: middle; }
-.gt-val { font-family: "VT323", monospace; font-size: 1.25rem; color: #f0b35e; min-width: 3em; }
+.gt-slider { accent-color: #ffd60a; width: 170px; vertical-align: middle; }
+.gt-val { font-family: "VT323", monospace; font-size: 1.25rem; color: #ffd60a; min-width: 3em; }
 .gt-num {
   font-family: "VT323", monospace; font-size: 1.2rem; width: 5.2em;
-  background: #14141c; color: var(--text); border: 1px solid #23232c;
+  background: #0b0b10; color: var(--text); border: 1px solid #1a1a22;
   border-radius: 6px; padding: .25rem .5rem;
 }
-.gt-num:focus { outline: none; border-color: #2ee06f; }
+.gt-num:focus { outline: none; border-color: #ffd60a; }
 .gt-note { font-family: "VT323", monospace; font-size: 1.15rem; color: var(--muted); margin: .45rem 0 0; line-height: 1.45; }
-.gt-clamp { font-family: "VT323", monospace; font-size: 1.15rem; color: #ffc44d; margin: .3rem 0 0; }
+.gt-clamp { font-family: "VT323", monospace; font-size: 1.15rem; color: #ffd60a; margin: .3rem 0 0; }
 
 .gt-apply {
   font-family: "Jersey 25", monospace; font-size: .85rem; line-height: 1.6;
   display: block; width: 100%; margin: 1.2rem 0 0; padding: 1rem 1.2rem;
   text-align: center; cursor: pointer;
-  background: #f0b35e; color: #141414; border: none; border-radius: 10px;
+  background: #ffd60a; color: #0b0b10; border: none; border-radius: 10px;
 }
-.gt-apply:hover { background: #ffc478; }
+.gt-apply:hover { background: #ffd60a; }
 .gt-apply:disabled { opacity: .45; cursor: not-allowed; }
 
 .gt-progress-wrap { margin: 1.2rem 0 0; }
 .gt-progress-text { font-family: "VT323", monospace; font-size: 1.3rem; color: #fff; margin: 0 0 .45rem; }
 .gt-progress {
-  height: 20px; border: 1px solid #23232c; border-radius: 4px;
-  background: #14141c; overflow: hidden;
+  height: 20px; border: 1px solid #1a1a22; border-radius: 4px;
+  background: #0b0b10; overflow: hidden;
 }
 .gt-progress-bar {
   height: 100%; width: 0%;
-  background: repeating-linear-gradient(90deg, #f0b35e 0 14px, #14141c 14px, #14141c 18px);
+  background: repeating-linear-gradient(90deg, #ffd60a 0 14px, #0b0b10 14px, #0b0b10 18px);
   transition: width .2s;
 }
 
 /* Compress step log */
 .gt-steplog {
-  border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  border: 1px solid #1a1a22; border-radius: 8px; background: #0b0b10;
   padding: .7rem 1rem; margin-top: 1rem;
   font-family: "VT323", monospace; font-size: 1.2rem; color: var(--muted);
   line-height: 1.5; white-space: pre-wrap;
 }
-.gt-steplog .gt-log-fit { color: #2ee06f; }
-.gt-steplog .gt-log-miss { color: #ffc44d; }
+.gt-steplog .gt-log-fit { color: #ffd60a; }
+.gt-steplog .gt-log-miss { color: #ffd60a; }
 
 /* Before / after compare */
 .gt-compare { display: flex; gap: 1rem; margin-top: 1.2rem; }
 .gt-panel {
-  flex: 1; border: 1px solid #23232c; border-radius: 8px; background: #14141c;
+  flex: 1; border: 1px solid #1a1a22; border-radius: 8px; background: #0b0b10;
   padding: .9rem 1rem; min-width: 0;
 }
 .gt-panel-label { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--muted); margin: 0 0 .6rem; }
-.gt-label-after { color: #4fe3a5; }
+.gt-label-after { color: #ffd60a; }
 .gt-stage {
-  border-radius: 8px; background: #101016; min-height: 200px;
+  border-radius: 8px; background: #0b0b10; min-height: 200px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .gt-stage img { max-width: 100%; max-height: 340px; display: block; }
@@ -125,17 +125,17 @@
 .gt-dl {
   font-family: "VT323", monospace; font-size: 1.3rem; cursor: pointer;
   display: block; width: 100%; padding: .7rem; margin-top: 1rem;
-  background: #f0b35e; color: #141414; border: 1px solid #f0b35e; border-radius: 10px;
+  background: #ffd60a; color: #0b0b10; border: 1px solid #ffd60a; border-radius: 10px;
 }
-.gt-dl:hover { background: #ffc478; }
+.gt-dl:hover { background: #ffd60a; }
 
 .gt-crosslink {
   display: block; margin-top: 1.2rem; text-align: center;
-  border: 1px dashed #4fe3a5; border-radius: 10px; padding: .8rem 1rem;
-  color: #4fe3a5; font-family: "VT323", monospace; font-size: 1.3rem;
+  border: 1px dashed #ffd60a; border-radius: 10px; padding: .8rem 1rem;
+  color: #ffd60a; font-family: "VT323", monospace; font-size: 1.3rem;
   letter-spacing: .04em;
 }
-.gt-crosslink a { color: #4fe3a5; text-decoration: none; }
+.gt-crosslink a { color: #ffd60a; text-decoration: none; }
 .gt-crosslink a:hover { text-decoration: underline; }
 
 .gt-howto { line-height: 1.55; padding-left: 1.35rem; margin: .4rem 0 .2rem; }

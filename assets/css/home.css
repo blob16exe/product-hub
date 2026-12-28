@@ -1,29 +1,29 @@
 /* Homepage only — pixel style per the approved mockup (2026-11-20).
    Loaded only by index.html; the rest of the site keeps style.css. */
-body.home { background: #0a1130; }
+body.home { background: #0b0b10; }
 /* Anchor jumps (e.g. /#projects) must clear the sticky nav — it is ~60px
    tall on desktop and wraps to ~114px on narrow screens. */
 body.home section { scroll-margin-top: 120px; }
-body.home .nav { background: rgba(8, 12, 34, .94); border-bottom-color: #263069; }
-body.home footer { border-top-color: #263069; }
-body.home .card { background: #101736; border-color: #263069; }
+body.home .nav { background: rgba(11, 11, 16, .94); border-bottom-color: #1a1a22; }
+body.home footer { border-top-color: #1a1a22; }
+body.home .card { background: #121218; border-color: #1a1a22; }
 
 .brand-pixel {
   font-family: "Press Start 2P", monospace;
   font-size: 1rem; color: #fff; letter-spacing: .02em;
 }
-.brand-pixel:hover { text-decoration: none; color: #2ee06f; }
+.brand-pixel:hover { text-decoration: none; color: #ffd60a; }
 
 .badge-new {
   font-family: "Press Start 2P", monospace; font-size: .5rem;
-  color: #2ee06f; border: 1px solid #2ee06f; border-radius: 3px;
+  color: #ffd60a; border: 1px solid #ffd60a; border-radius: 3px;
   padding: .2rem .3rem; margin-left: .4rem; vertical-align: middle;
   white-space: nowrap;
 }
 
 .hero-pixel { padding: 4.5rem 0 2.5rem; }
 .cmd-line {
-  font-family: var(--mono); color: #2ee06f;
+  font-family: var(--mono); color: #ffd60a;
   font-size: 1.05rem; margin-bottom: 1.6rem;
 }
 .hero-pixel h1 {
@@ -34,7 +34,7 @@ body.home .card { background: #101736; border-color: #263069; }
 
 .section-pixel-title {
   font-family: "Press Start 2P", monospace;
-  font-size: .95rem; line-height: 1.7; color: #4fe3a5;
+  font-size: .95rem; line-height: 1.7; color: #ffd60a;
   margin: 2.5rem 0 0;
 }
 
@@ -43,18 +43,18 @@ body.home .card { background: #101736; border-color: #263069; }
   gap: 1rem; margin: 1.4rem 0 2rem;
 }
 .agent-card {
-  display: block; background: #101736; border: 1px solid #263069;
+  display: block; background: #121218; border: 1px solid #1a1a22;
   border-radius: 10px; padding: 1.2rem 1.3rem;
 }
-.agent-card:hover { border-color: #2ee06f; text-decoration: none; }
+.agent-card:hover { border-color: #ffd60a; text-decoration: none; }
 .agent-card .tag {
   font-family: "Press Start 2P", monospace; font-size: .6rem;
-  color: #2ee06f; display: block; margin-bottom: .9rem;
+  color: #ffd60a; display: block; margin-bottom: .9rem;
 }
 .agent-card h3 { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.45; color: var(--text); }
 .agent-card p { color: var(--muted); font-size: .92rem; margin: 0; }
 .agent-card .date {
-  font-family: var(--mono); font-size: .78rem; color: #6b76a8;
+  font-family: var(--mono); font-size: .78rem; color: #8e8e9e;
   display: block; margin-top: .9rem;
 }
 
@@ -72,11 +72,11 @@ body.home .card { background: #101736; border-color: #263069; }
   display: inline-flex; align-items: center; gap: .3rem;
 }
 .nav-drop-btn:hover, .nav-drop-btn[aria-expanded="true"] { color: var(--text); }
-.nav-arrow { font-size: .7rem; color: #2ee06f; display: inline-block; transition: transform .15s; }
+.nav-arrow { font-size: .7rem; color: #ffd60a; display: inline-block; transition: transform .15s; }
 .nav-drop-btn[aria-expanded="true"] .nav-arrow { transform: rotate(180deg); }
 .nav-drop-panel {
   position: absolute; top: calc(100% + .6rem); right: 0; min-width: 215px;
-  background: #101736; border: 1px solid #263069; border-radius: 8px;
+  background: #121218; border: 1px solid #1a1a22; border-radius: 8px;
   padding: .4rem; z-index: 60; box-shadow: 0 12px 32px rgba(0,0,0,.45);
 }
 .nav-drop-panel[hidden] { display: none; }
@@ -84,25 +84,25 @@ body.home .card { background: #101736; border-color: #263069; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .55rem .7rem; border-radius: 6px; color: var(--text); font-size: .95rem;
 }
-.nav-drop-panel a:hover { background: #1a2450; text-decoration: none; }
+.nav-drop-panel a:hover { background: #121218; text-decoration: none; }
 .drop-tag {
   font-family: "Press Start 2P", monospace; font-size: .5rem;
-  border: 1px solid #2ee06f; color: #2ee06f; border-radius: 3px; padding: .2rem .3rem;
+  border: 1px solid #ffd60a; color: #ffd60a; border-radius: 3px; padding: .2rem .3rem;
 }
-.drop-tag.tag-free { border-color: #6b76a8; color: #9aa3b5; }
+.drop-tag.tag-free { border-color: #8e8e9e; color: #b9b9c4; }
 
 /* Homepage PROJECTS section — per approved mockup 2026-11-22. */
 .projects-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }
 .projects-chip {
   font-family: "Press Start 2P", monospace; font-size: .55rem;
-  color: #2ee06f; border: 1px solid #2ee06f; border-radius: 3px;
+  color: #ffd60a; border: 1px solid #ffd60a; border-radius: 3px;
   padding: .35rem .5rem; white-space: nowrap;
 }
 .project-label {
-  font-family: var(--mono); color: #2ee06f; font-size: .85rem;
+  font-family: var(--mono); color: #ffd60a; font-size: .85rem;
   letter-spacing: .14em; margin: 1.9rem 0 .6rem;
 }
-.project-label-done { color: #6b76a8; }
+.project-label-done { color: #8e8e9e; }
 .project-card {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem;
   margin: 0 0 .5rem; align-items: start;
@@ -111,25 +111,25 @@ body.home .card { background: #101736; border-color: #263069; }
   font-family: "Press Start 2P", monospace; font-size: 1.45rem;
   color: #fff; margin: .1rem 0 .9rem; line-height: 1.5;
 }
-.project-tagline { font-family: var(--mono); color: #4fe3a5; margin: 0 0 .8rem; }
+.project-tagline { font-family: var(--mono); color: #ffd60a; margin: 0 0 .8rem; }
 .project-feats { list-style: none; padding: 0; margin: 1rem 0 .2rem; }
-.project-feats li { padding-left: 1.4rem; position: relative; margin: .45rem 0; color: #2ee06f; font-size: .95rem; }
+.project-feats li { padding-left: 1.4rem; position: relative; margin: .45rem 0; color: #ffd60a; font-size: .95rem; }
 .project-feats li::before { content: ">"; position: absolute; left: 0; font-weight: 700; }
 .ba-pair { display: flex; align-items: center; gap: .55rem; }
 .ba-pair figure { margin: 0; flex: 1; }
-.ba-pair img { width: 100%; display: block; border: 1px solid #263069; border-radius: 6px; }
+.ba-pair img { width: 100%; display: block; border: 1px solid #1a1a22; border-radius: 6px; }
 .ba-pair figcaption { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .35rem; letter-spacing: .1em; }
-.ba-arrow { color: #2ee06f; font-weight: 700; }
-.project-status { font-family: var(--mono); color: #2ee06f; margin: 1rem 0 .3rem; }
+.ba-arrow { color: #ffd60a; font-weight: 700; }
+.project-status { font-family: var(--mono); color: #ffd60a; margin: 1rem 0 .3rem; }
 .project-note { color: var(--muted); font-size: .92rem; margin: 0; }
-.wave-box { border: 1px solid #263069; border-radius: 6px; padding: .8rem .9rem; background: #0d1433; }
+.wave-box { border: 1px solid #1a1a22; border-radius: 6px; padding: .8rem .9rem; background: #121218; }
 .wave-label { font-family: var(--mono); font-size: .75rem; margin: .15rem 0 .4rem; letter-spacing: .08em; }
-.wave-in-label { color: #ff8f86; }
-.wave-out-label { color: #2ee06f; }
+.wave-in-label { color: #ff3b30; }
+.wave-out-label { color: #ffd60a; }
 .wave { display: flex; align-items: center; gap: 2px; height: 42px; margin-bottom: .7rem; }
 .wave span { flex: 1; border-radius: 1px; min-height: 3px; }
-.wave-in-bars span { background: #d96a5f; }
-.wave-out-bars span { background: #2ee06f; }
+.wave-in-bars span { background: #ff3b30; }
+.wave-out-bars span { background: #ffd60a; }
 @media (max-width: 760px) {
   .project-card { grid-template-columns: 1fr; }
   .project-name { font-size: 1.15rem; }

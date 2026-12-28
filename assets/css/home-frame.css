@@ -1,7 +1,7 @@
 /* Blob hub — home frame (2026-12-04).
    The chrome of the current homepage (commit aaee652) extracted into a
-   shared stylesheet for the tool pages: black background, flat #14141C
-   surfaces, amber #F0B35E, green #2EE06F, self-hosted Jersey 25 (display)
+   shared stylesheet for the tool pages: black background, flat #0b0b10
+   surfaces, amber #ffd60a, green #ffd60a, self-hosted Jersey 25 (display)
    + VT323 (body). Navbar + footer panel markup is copied 1:1 from
    index.html; the search box keeps the frame.js contract
    (.fr-search / #fr-search-input / #fr-search-results).
@@ -14,30 +14,30 @@
 
 :root{
   --black:#000000;
-  --card:#14141c;
-  --card2:#101016;
-  --panel:#15151d;
-  --box:#0c0c11;
-  --hair:#23232c;
-  --ink:#f4f4f0;
-  --dim:#9a9aa2;
-  --amber:#f0b35e;
-  --green:#2ee06f;
-  --teal:#4fe3a5;
+  --card:#0b0b10;
+  --card2:#0b0b10;
+  --panel:#121218;
+  --box:#0b0b10;
+  --hair:#1a1a22;
+  --ink:#e8e8e8;
+  --dim:#b9b9c4;
+  --amber:#ffd60a;
+  --green:#ffd60a;
+  --teal:#ffd60a;
   --pink:#ff9ec7;
-  --peri:#8a9bf5;
-  --lime:#c8e86b;
+  --peri:#ffd60a;
+  --lime:#34c759;
   /* Legacy aliases — the per-tool stylesheets still read the old
      style.css variable names. Values now point at the home palette. */
   --bg:#000000;
-  --bg-soft:#101016;
-  --bg-card:#14141c;
-  --border:#23232c;
-  --text:#f4f4f0;
-  --muted:#9a9aa2;
-  --accent:#f0b35e;
-  --accent-dim:#8a6225;
-  --red:#d96a5f;
+  --bg-soft:#0b0b10;
+  --bg-card:#0b0b10;
+  --border:#1a1a22;
+  --text:#e8e8e8;
+  --muted:#b9b9c4;
+  --accent:#ffd60a;
+  --accent-dim:#6b4d10;
+  --red:#ff3b30;
   --sans:'VT323', monospace;
   --mono:'VT323', monospace;
   --maxw:1080px;
@@ -86,7 +86,7 @@ h4{ font-size:23px; }
   cursor:pointer;
 }
 .btn:hover{ filter:brightness(1.08); text-decoration:none; }
-.btn.ghost, .btn-ghost{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px #3a3a44; }
+.btn.ghost, .btn-ghost{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px #1a1a22; }
 .btn.ghost:hover, .btn-ghost:hover{ box-shadow:inset 0 0 0 1px var(--amber); color:var(--amber); filter:none; text-decoration:none; }
 .btn-primary{ background:var(--amber); color:#000; }
 .btn-primary:hover{ background:var(--amber); filter:brightness(1.08); }
@@ -122,7 +122,7 @@ h4{ font-size:23px; }
   border-bottom:1px solid var(--hair);
 }
 .fr-search-results a:last-child{ border-bottom:none; }
-.fr-search-results a:hover{ background:#1a1a20; text-decoration:none; }
+.fr-search-results a:hover{ background:#1a1a22; text-decoration:none; }
 .fr-search-results .fr-sr-kind{
   margin-left:auto; font-size:16px; letter-spacing:.1em;
   color:var(--dim); text-transform:uppercase; white-space:nowrap;
@@ -142,7 +142,7 @@ h4{ font-size:23px; }
   padding:24px 22px; margin:26px 0;
 }
 .card h3{ margin-bottom:10px; }
-.card p, .card li{ color:#d8d8d2; }
+.card p, .card li{ color:#e8e8e8; }
 .card ul, .card ol{ padding-left:1.35em; }
 
 /* ============ FOOTER PANEL (copied from index.html) ============ */
@@ -179,7 +179,7 @@ h4{ font-size:23px; }
 /* ============ SNIPGIF frame2 flattening ============
    SnipGIF's content components (.fr-* / .f2-*) come from frame2.css,
    an earlier frame with 2px borders and hard offset shadows. Flatten
-   the panels SnipGIF actually uses to the home style: flat #14141C,
+   the panels SnipGIF actually uses to the home style: flat #0b0b10,
    hairline borders, no hard shadows. Only SnipGIF loads both
    stylesheets, so these rules touch no other page. */
 .fr-step, .fr-faq, .fr-fav-btn, .f2-tool-icon{ box-shadow:none; }
