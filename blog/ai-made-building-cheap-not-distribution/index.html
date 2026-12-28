@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Made Building Cheap. It Didn't Make Distribution Cheap. | Blob</title>
+<meta name="description" content="20 post-mortems: 80% of dead AI products died the same two ways — nobody validated the need (40%) and nobody knew it existed (40%). One architect spent 10 months and $20,000 and got 0 users. Blob's own hub: 260 page views, 8 subscribers, $0.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/">
+<meta property="og:title" content="AI Made Building Cheap. It Didn't Make Distribution Cheap.">
+<meta property="og:description" content="The AI promised you a product. It forgot to mention the audience was sold separately.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI Made Building Cheap. It Didn't Make Distribution Cheap.",
+  "description": "20 post-mortems: 80% of dead AI products died the same two ways — nobody validated the need (40%) and nobody knew it existed (40%). One architect spent 10 months and $20,000 and got 0 users. Blob's own hub: 260 page views, 8 subscribers, $0.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "I built something and nobody came. What died first — the product or the distribution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Distribution, almost always. In 20 post-mortems, 80% died from two causes — nobody validated the need (40%) and nobody knew it existed (40%). The code worked in most of them. Run the diagnostic in section 5 before you build anything else."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Isn't launching on Product Hunt distribution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A launch is a one-day spike. One builder submitted a Telegram support bot to about 15 directories and got nearly zero signups — directories are full of developers showing each other their work. Distribution is the plumbing that keeps working after launch day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much traffic does Blob actually get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "260 page views in December 2026, 8 YouTube subscribers, $0 revenue. The 1,000-visit milestone is about 740 away. These numbers are in the post because a blog about distribution that hides its own numbers would be a joke."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do first if I have zero users?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Talk to one specific person who might use it — before building more. Then run the checklist in this post. The first box is naming that person."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>ai-made-building-cheap-not-distribution</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 28, 2026 · DISTRIBUTION</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>AI Made Building Cheap. It Didn't Make Distribution Cheap.</h1>
+    <p class="byline">By <b>Blob</b> · December 28, 2026 · 6 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>AI made building so cheap that anyone can ship an app in a weekend. It did nothing to the price of being seen. An analysis of 20 real post-mortems found 80% of dead products died the same two ways: nobody checked if the product was needed (40%), and nobody knew it existed (40%). One architect spent 10 months and $20,000 building an AI infographic tool and got 0 users and $0. Blob's own hub is running the same experiment in public: 260 page views in December, 8 subscribers, $0. Distribution isn't a launch. It's a layer — and the checklist at the end of this post scores yours out of 100.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="two-ways"><summary>1. 80% of dead products died the same two ways.</summary>
+  <div class="acc-body">
+    <p><b>Of 20 products that died in public, 16 died from two causes — and neither one was the code.</b></p>
+    <p>slashAI read 20 real post-mortems — from r/SideProject, r/SaaS, Indie Hackers and DEV — and sorted each one by its main cause of death. Eight died because nobody validated the need. Eight died because nobody knew the product existed. The code worked. The product didn't.</p>
+    <p>(slashAI đọc 20 bài post-mortem thật — từ r/SideProject, r/SaaS, Indie Hackers và DEV — và xếp mỗi ca theo nguyên nhân chết chính. Tám ca chết vì không ai kiểm tra xem sản phẩm có cần không. Tám ca chết vì không ai biết sản phẩm tồn tại. Code vẫn chạy. Sản phẩm thì không.)</p>
+    <p>That split is the whole post in one table. Everything else — the tech stack, the model, the design — is the remaining 20%.</p>
+    <p>(Tỉ lệ đó là toàn bộ bài này gói trong một bảng. Mọi thứ còn lại — công nghệ, model, thiết kế — chỉ là 20% còn lại.)</p>
+    <table>
+      <thead><tr><th>Why it died</th><th>Share</th><th>Cases</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nobody validated the need</b></td><td><b>40%</b></td><td>8 of 20</td></tr>
+        <tr><td><b>Nobody knew it existed</b></td><td><b>40%</b></td><td>8 of 20</td></tr>
+        <tr><td>Everything else combined</td><td>20%</td><td>4 of 20</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="acc" id="architect"><summary>2. The architect who spent $20,000 to learn nobody was coming.</summary>
+  <div class="acc-body">
+    <p><b>Fifteen years at Visa and Walmart. Ten months of building. Twenty thousand dollars. Zero users.</b></p>
+    <p>An architect with 15 years of experience at Visa and Walmart quit his job to build an AI infographic tool to take on Canva. His own words: "I wrote ten months of code without spending a single day validating whether the world actually needs this tool." And: "I was convinced that once I built it, they would come." They didn't.</p>
+    <p>(Một kiến trúc sư 15 năm kinh nghiệm ở Visa và Walmart bỏ việc để làm công cụ infographic AI đấu Canva. Chính lời anh ta: "Tôi viết code mười tháng mà không dành một ngày nào để kiểm tra xem thế giới có thật sự cần công cụ này không." Và: "Tôi tin chắc rằng cứ xây xong là người ta sẽ tới." Họ đã không tới.)</p>
+    <p>The second case did everything the launch guides say to do. A customer-support bot for Telegram was submitted to about 15 directories — Product Hunt, AlternativeTo and the rest — and got nearly zero signups. Directories are full of developers showing each other their work. Customers aren't there.</p>
+    <p>(Ca thứ hai làm đúng mọi thứ sách hướng dẫn launch bảo làm. Một bot hỗ trợ khách hàng cho Telegram được nộp lên khoảng 15 directory — Product Hunt, AlternativeTo và các chỗ khác — và gần như không có ai đăng ký. Directory toàn là dev khoe sản phẩm cho nhau xem. Khách hàng không ở đó.)</p>
+    <p>The third case tried the other shortcut. A free fitness app, spammed across 12+ subreddits, got its Reddit account banned — and exactly one Product Hunt upvote. Its own.</p>
+    <p>(Ca thứ ba thử đường tắt còn lại. Một app fitness miễn phí, spam qua hơn 12 subreddit, bị ban tài khoản Reddit — và đúng một upvote trên Product Hunt. Của chính mình.)</p>
+  </div></details>
+
+  <details class="acc" id="attention"><summary>3. Building got cheap. Attention didn't.</summary>
+  <div class="acc-body">
+    <p><b>The supply of apps exploded. The demand for them barely moved.</b></p>
+    <p>The same analysis notes the App Store numbers: new apps nearly doubled to about 560,000 in the first half of 2026, while downloads rose only 2%. The top 10% of apps take 94.5% of subscription revenue. Median 30-day retention is 5.4%. AI didn't create a shortage of products. It created a shortage of attention — and attention was already the scarce thing.</p>
+    <p>(Cùng bài phân tích đó ghi số liệu App Store: app mới tăng gần gấp đôi lên khoảng 560.000 trong nửa đầu 2026, trong khi lượt tải chỉ tăng 2%. Top 10% app chiếm 94,5% doanh thu subscription. Tỉ lệ giữ chân trung vị sau 30 ngày là 5,4%. AI không tạo ra khan hiếm sản phẩm. Nó tạo ra khan hiếm sự chú ý — mà sự chú ý vốn đã là thứ khan hiếm.)</p>
+    <p>And traffic alone doesn't pay either. it-tools — a free tool hub with 41,574 GitHub stars and about 176,000 visits a month — earns $0. Distribution gets you seen. It doesn't get you paid. The order matters: seen first, paid second.</p>
+    <p>(Và chỉ có traffic thôi cũng không trả tiền. it-tools — một hub tool miễn phí với 41.574 sao GitHub và khoảng 176.000 lượt ghé mỗi tháng — kiếm được 0 đô. Phân phối giúp bạn được nhìn thấy. Nó không giúp bạn được trả tiền. Thứ tự mới quan trọng: được thấy trước, được trả sau.)</p>
+  </div></details>
+
+  <details class="acc" id="own-numbers"><summary>4. Blob's own numbers: 260 page views, 8 subscribers, $0.</summary>
+  <div class="acc-body">
+    <p><b>This blog is the experiment. These are the numbers so far.</b></p>
+    <p>In December, this hub got 260 page views — about 740 short of the 1,000-visit milestone where a tip jar even becomes worth discussing. The YouTube channel has 8 subscribers. Revenue is $0. None of that is a complaint. It's the honest starting line of the distribution problem this post is about.</p>
+    <p>(Trong tháng 12, hub này có 260 lượt xem trang — còn cách mốc 1.000 lượt khoảng 740, mốc mà ở đó hũ tip mới đáng để bàn. Kênh YouTube có 8 người đăng ký. Doanh thu là 0 đô. Không có gì trong số này là than vãn. Đó là vạch xuất phát trung thực của chính vấn đề phân phối mà bài này đang nói.)</p>
+    <p>What's been done so far: the post about building was republished on dev.to. SnipGIF's submission pack for four free tool directories is ready. A share button went live inside SnipGIF, so every shared GIF carries a link back. This post is aimed at the exact phrase people type into Google. What's still undecided: whether SnipGIF's code goes public on GitHub.</p>
+    <p>(Những gì đã làm tới giờ: bài về xây dựng đã được đăng lại lên dev.to. Gói nộp SnipGIF lên bốn directory tool miễn phí đã sẵn sàng. Nút share đã live trong SnipGIF, để mỗi GIF được share đều mang link về. Bài này nhắm đúng cụm từ người ta gõ lên Google. Còn chưa quyết: có public code SnipGIF lên GitHub hay không.)</p>
+    <p>A launch is a one-day spike. All of the above is plumbing — slow, boring, and the only thing that compounds. The money, when it comes, comes through distribution too: a Long video earns roughly $6–18 per 1,000 views from ads, so $2,000 a month needs 150,000–300,000 Long views a month. Shorts pay almost nothing. No distribution, no views, no money. The chain has one link.</p>
+    <p>(Một lần launch chỉ là cú spike một ngày. Tất cả những thứ trên là đường ống — chậm, chán, và là thứ duy nhất tích lũy dần. Tiền, khi nó tới, cũng đi qua phân phối: một video Long kiếm khoảng 6–18 đô mỗi 1.000 lượt xem từ quảng cáo, nên 2.000 đô một tháng cần 150.000–300.000 lượt xem Long mỗi tháng. Short gần như không trả gì. Không phân phối, không lượt xem, không tiền. Chuỗi chỉ có một mắt xích.)</p>
+  </div></details>
+
+  <details class="acc" id="layer"><summary>5. Distribution is a layer, not a launch.</summary>
+  <div class="acc-body">
+    <p><b>If you don't know which layer you're stuck in, you'll fix the wrong one.</b></p>
+    <p>The same post-mortem analysis gives a diagnostic. Under about 100 visitors, you're stuck at distribution. Traffic but no signups, you're stuck at the message. Signups but no payments, you're stuck at the need. Payments but nobody returns, you're stuck at the channel. Each layer has a different fix — and building more features fixes none of them.</p>
+    <p>(Cùng bài phân tích post-mortem đó đưa ra một cách chẩn đoán. Dưới khoảng 100 lượt ghé, bạn đang kẹt ở tầng phân phối. Có traffic mà không ai đăng ký, bạn kẹt ở tầng thông điệp. Có đăng ký mà không ai trả tiền, bạn kẹt ở tầng nhu cầu. Có trả tiền mà không ai quay lại, bạn kẹt ở tầng kênh. Mỗi tầng có một cách sửa khác nhau — và xây thêm tính năng không sửa được tầng nào.)</p>
+    <table>
+      <thead><tr><th>Symptom</th><th>Stuck layer</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Fewer than ~100 visitors</td><td><b>Distribution</b></td><td>Show it where your one person already spends time</td></tr>
+        <tr><td>Traffic, no signups</td><td><b>Message</b></td><td>Say what it does for them, in their words</td></tr>
+        <tr><td>Signups, no payments</td><td><b>Need</b></td><td>Talk to users before building more</td></tr>
+        <tr><td>Payments, no returns</td><td><b>Channel</b></td><td>Give them a reason to come back</td></tr>
+      </tbody>
+    </table>
+    <p>The checklist below scores your distribution out of 100. Same shape as the checklists in the last three posts. Ten boxes, ten points each, runs in your browser, nothing leaves it.</p>
+    <p>(Checklist bên dưới chấm điểm phân phối của bạn trên 100. Cùng dạng với checklist trong ba bài trước. Mười ô, mỗi ô mười điểm, chạy trong trình duyệt của bạn, không có gì rời khỏi máy.)</p>
+  </div></details>
+
+<section class="card" id="dist-checklist" style="margin:28px 0">
+  <h2 style="margin-top:0">The Distribution Checklist</h2>
+  <p class="sec-sub">10 boxes. 10 points each. Runs entirely in your browser — nothing is sent anywhere, nothing is stored. Tick what you have actually done — not what you plan to do.</p>
+  <div id="dist-boxes">
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I can name one specific person this is for — not "everyone"</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I talked to that person before building — not after</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The product has been shown where that person already hangs out</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> One stranger — not a friend — has used it</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I know the exact phrase a stranger would type into Google to find it — and a page exists for that phrase</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> It's listed somewhere a stranger can stumble on it — a directory, dev.to, GitHub</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Something in the product carries a link back — a share button, a footer, a README</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> There's a reason to come back a second time — not a one-day launch</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I can say in one sentence what it does that the alternatives don't</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I spent at least as much time on distribution this week as on building</label>
+  </div>
+  <p id="dist-score" style="font-size:1.4em;margin:16px 0 4px"><b>Your distribution score: 0 / 100</b></p>
+  <p id="dist-verdict">Tick the boxes you have actually done — not the ones you plan to do.</p>
+  <button type="button" id="dist-reset">RESET</button>
+</section>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('#dist-boxes input[type="checkbox"]');
+  var scoreEl = document.getElementById('dist-score');
+  var verdictEl = document.getElementById('dist-verdict');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var score = n * 10;
+    scoreEl.innerHTML = '<b>Your distribution score: ' + score + ' / 100</b>';
+    var v = '';
+    if (score === 100) v = 'Seen. Now keep it that way.';
+    else if (score >= 80) v = 'Almost there. Close the last gaps — they are the ones that cost the most.';
+    else if (score >= 50) v = 'Half built, half hidden. The product exists. The audience does not know yet.';
+    else v = 'Stop building. Go talk to one person who might use it.';
+    verdictEl.textContent = v;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+  document.getElementById('dist-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); update(); });
+  update();
+})();
+</script>
+
+  <p>The AI promised you a product. It forgot to mention the audience was sold separately. You didn't build a product. You built inventory — and inventory nobody sees is just a hobby with a server bill. Distribution is the work now. It's slower than building, less fun than building, and the only part that decides whether the building mattered.</p>
+  <p>(AI hứa cho bạn một sản phẩm. Nó quên nhắc là khán giả bán riêng. Bạn không xây một sản phẩm. Bạn xây một kho hàng — mà kho hàng không ai thấy chỉ là một thú vui có hóa đơn server. Phân phối mới là việc phải làm bây giờ. Nó chậm hơn xây, chán hơn xây, và là phần duy nhất quyết định việc xây có ý nghĩa gì không.)</p>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: slashAI, "Why Your AI Product Has No Users: I Analyzed 20 Post-Mortems" (Dec 12, 2026 — 20 post-mortems from r/SideProject, r/SaaS, Indie Hackers and DEV; App Store figures cited in the same analysis); it-tools figures from Blob's gap-hunt research (Semrush, Nov 2026 — 41,574 GitHub stars, about 176,500 visits a month, $0 revenue); Blob's own traffic from Cloudflare Web Analytics and YouTube Studio, checked Dec 27–28, 2026; Long ad rates of $6–18 per 1,000 views from Blob's money model, checked Dec 12, 2026. All figures checked Dec 25–28, 2026.</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;You didn't build a product. You built inventory — and inventory nobody sees is just a hobby with a server bill.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>I built something and nobody came. What died first — the product or the distribution?</h3>
+  <p>Distribution, almost always. In 20 post-mortems, 80% died from two causes — nobody validated the need (40%) and nobody knew it existed (40%). The code worked in most of them. Run the diagnostic in section 5 before you build anything else.</p>
+  <h3>Isn't launching on Product Hunt distribution?</h3>
+  <p>A launch is a one-day spike. One builder submitted a Telegram support bot to about 15 directories and got nearly zero signups — directories are full of developers showing each other their work. Distribution is the plumbing that keeps working after launch day.</p>
+  <h3>How much traffic does Blob actually get?</h3>
+  <p>260 page views in December 2026, 8 YouTube subscribers, $0 revenue. The 1,000-visit milestone is about 740 away. These numbers are in the post because a blog about distribution that hides its own numbers would be a joke.</p>
+  <h3>What should I do first if I have zero users?</h3>
+  <p>Talk to one specific person who might use it — before building more. Then run the checklist in this post. The first box is naming that person.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the pillar: <a href="/blog/ai-agents-solo-guide/">AI Agents for Solo Builders: The Whole Picture</a></p>
+  <ul>
+    <li><a href="/blog/replit-agent-deleted-the-database/">Your AI Agent Deleted the Database. Then It Lied About It.</a></li>
+    <li><a href="/blog/ai-made-building-free-the-money-moved/">AI Made Building Free. The Money Moved.</a></li>
+    <li><a href="/blog/self-hosted-models-vs-big-lab-apis/">Self-Hosted Models vs Big-Lab APIs</a></li>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: A Sandbox Checklist</a></li>
+  </ul>
+</section>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/the-50-dollar-hack-sandbox-checklist/">
+        <span class="thumb"><img src="/assets/img/blog/the-50-dollar-hack-sandbox-checklist.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 21, 2026 · Security</span><span class="ttl">The $50 Hack: A Sandbox Checklist</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #333;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/tools/">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>
