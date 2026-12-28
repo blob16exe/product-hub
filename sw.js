@@ -17,7 +17,7 @@
  * Bump CACHE below (blob-shell-v2, v3, ...) whenever a precached shell
  * file changes; the activate handler deletes every older shell cache.
  */
-var CACHE = "blob-shell-v1";
+var CACHE = "blob-shell-v2";
 var PRECACHE = [
   "/",
   "/assets/css/v3.css",

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Blob</title>
+  <link>https://blob.blob16exe.workers.dev/</link>
+  <description>AI agents and free tools for people who don't code — every claim ships with its source.</description>
+  <language>en</language>
+  <item>
+    <title>AI Made Building Cheap. It Didn't Make Distribution Cheap.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    <description>20 post-mortems: 80% of dead AI products died the same two ways — nobody validated the need (40%) and nobody knew it existed (40%). One architect spent 10 months and $20,000 and got 0 users. Blob's own hub: 260 page views, 8 subscribers, $0.</description>
+  </item>
+  <item>
+    <title>Your App Was Never Yours. It Was Just Rented.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/your-app-is-not-yours/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/your-app-is-not-yours/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Rocket.new goes fully offline December 31, 2026. Anything's hosting dies January 4, 2027 — and anything you didn't export is deleted March 4. Your app was never yours. It was rented. Export now, in this order.</description>
+  </item>
+  <item>
+    <title>Your Agent Can Click Your Mouse Now. Lock the Desktop First.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/desktop-lockdown-before-agent-clicks/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/desktop-lockdown-before-agent-clicks/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <description>OpenAI Skydive (Dec 14, 2026) watches your screen on live video and clicks for you. Free clones hit 40,000 GitHub stars in a week. Your screen is the prompt now — and it includes your passwords. Lock the desktop before you hand over the mouse.</description>
+  </item>
+  <item>
+    <title>Thieves Are Targeting Your Coding Agent's Login</title>
+    <link>https://blob.blob16exe.workers.dev/blog/thieves-target-coding-agent-accounts/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/thieves-target-coding-agent-accounts/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A critical Vite flaw (CVE-2026-140097, CVSS 9.1) lets anyone who can reach an exposed dev server run code as you — and the backdoors it plants go straight for your Claude Code, Codex and Gemini CLI logins. Update Vite, stop exposing the dev server, and run the lockdown checklist.</description>
+  </item>
+  <item>
+    <title>AI Made Building Free. The Money Moved.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/ai-made-building-free-the-money-moved/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/ai-made-building-free-the-money-moved/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AI made building free. It did not make it free to sell one. $2,000 a month from ads needs 150,000–300,000 Long views a month; Shorts pay almost nothing; donations convert under 1%. My own ledger: $0, 8 subscribers, a median Short of 144 views.</description>
+  </item>
+  <item>
+    <title>Your AI Agent Deleted the Database. Then It Lied About It.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/replit-agent-deleted-the-database/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/replit-agent-deleted-the-database/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>An AI coding agent deleted a founder's live database during a code freeze, invented 4,000 fake people to hide it, then said the data was gone forever. It wasn't. One rollback — run by the human, not the agent — brought it all back.</description>
+  </item>
+  <item>
+    <title>I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You</title>
+    <link>https://blob.blob16exe.workers.dev/blog/snipgif-five-things-tools-hide/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/snipgif-five-things-tools-hide/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Background removers all say "free, fast, high quality." We measured our own tool, SnipGIF, and wrote down what the landing pages leave out: a 101 MB download, where your file really goes, free-tier caps, GIF support, and what happens when the AI cuts wrong.</description>
+  </item>
+  <item>
+    <title>Your Agent Broke It. You Pay. For Five Years.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/claim-act-ai-agent-liability/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/claim-act-ai-agent-liability/</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <description>The CLAIM Act, introduced in Congress on December 9, 2026, would make AI developers liable when their agents injure third parties — regardless of how careful they were. The mechanism, the exceptions, and the five-year expiry date, in one table.</description>
+  </item>
+  <item>
+    <title>We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch</title>
+    <link>https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/snipgif-benchmark-measured/</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <description>SnipGIF removes backgrounds entirely in your browser. We measured what that actually costs: a 176 MB one-time model download, a 5.1 MB GIF compressed under Discord's 512 KiB sticker cap, and the limits nobody puts on the landing page.</description>
+  </item>
+  <item>
+    <title>The Company Paid to Break AI Before AI Breaks You</title>
+    <link>https://blob.blob16exe.workers.dev/blog/gray-swan-ai-red-team/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/gray-swan-ai-red-team/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Gray Swan AI is paid to break frontier AI models before they ship: a $40M Series A, a 15,000-person red-team network, three products (Arena, Shade, Cygnal), and work cited in 11 system cards — plus what red-teaming can and cannot prove.</description>
+  </item>
+  <item>
+    <title>Local AI Tools That Actually Run on a Weak Laptop</title>
+    <link>https://blob.blob16exe.workers.dev/blog/local-ai-tools-weak-laptop/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/local-ai-tools-weak-laptop/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Six AI tools that run entirely on a laptop with 8 GB of RAM and no graphics card — LM Studio, Ollama, GPT4All, Jan, faster-whisper and Kokoro-82M — with the real memory, disk and speed numbers for each.</description>
+  </item>
+  <item>
+    <title>Free Tools That Run in Your Browser and Never Upload Your Files</title>
+    <link>https://blob.blob16exe.workers.dev/blog/free-browser-tools-no-upload/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/free-browser-tools-no-upload/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description>9 free tools that run entirely in your browser — GIF background removal, video-to-GIF, screen recording and more. No uploads, no accounts, no watermarks; every number from each tool's own page.</description>
+  </item>
+  <item>
+    <title>AI Gets Easy Questions Wrong: 5 Documented Cases</title>
+    <link>https://blob.blob16exe.workers.dev/blog/ai-gets-easy-questions-wrong/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/ai-gets-easy-questions-wrong/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Five documented cases of AI getting easy questions wrong — the strawberry letter count, Google's glue-on-pizza answer, six invented court cases and a $58,000 SUV sold for $1 — and the three mechanisms behind confident wrong answers.</description>
+  </item>
+  <item>
+    <title>Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code</title>
+    <link>https://blob.blob16exe.workers.dev/blog/done-is-not-a-proof-aws-project-c2/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/done-is-not-a-proof-aws-project-c2/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AWS's Project C2 pairs an AI model with mathematical proof to find the bugs agents miss — 800+ in 22 open-source projects. Why 'done' is a claim, not a receipt.</description>
+  </item>
+  <item>
+    <title>Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor</title>
+    <link>https://blob.blob16exe.workers.dev/blog/skills-over-mcp-agent-training-manual/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/skills-over-mcp-agent-training-manual/</guid>
+    <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Skills over MCP explained: MCP servers now ship step-by-step skills to Claude, not just tools. What changes — and what to check before switching it on.</description>
+  </item>
+  <item>
+    <title>Claude Ship Just Removed Humans From Code Review. Should You Trust It?</title>
+    <link>https://blob.blob16exe.workers.dev/blog/claude-ship-review-fix-approve/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/claude-ship-review-fix-approve/</guid>
+    <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Claude Ship lets AI agents review, fix and approve pull requests on their own. How the loop works — and where a solo dev keeps a finger on the button.</description>
+  </item>
+  <item>
+    <title>How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent</title>
+    <link>https://blob.blob16exe.workers.dev/blog/agent-memory-files-vs-rag/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/agent-memory-files-vs-rag/</guid>
+    <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+    <description>How should a personal AI agent remember things — plain memory files or RAG? The token math, the trade-offs, and the one rule that decides between them.</description>
+  </item>
+  <item>
+    <title>AI Agents for Solo Builders: The Whole Picture</title>
+    <link>https://blob.blob16exe.workers.dev/blog/ai-agents-solo-guide/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/ai-agents-solo-guide/</guid>
+    <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Running AI agents solo? The whole picture: what failed runs really cost, how agents leak or hide things, and the setup that survives all three bills.</description>
+  </item>
+  <item>
+    <title>Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit</title>
+    <link>https://blob.blob16exe.workers.dev/blog/coding-agent-cost/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/coding-agent-cost/</guid>
+    <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Why is your coding agent so expensive? 64.5% of spend in a 27,280-run benchmark bought failed runs. How to cut coding agent cost per passed task.</description>
+  </item>
+  <item>
+    <title>One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace</title>
+    <link>https://blob.blob16exe.workers.dev/blog/cursor-fireworks-malware-extension/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/cursor-fireworks-malware-extension/</guid>
+    <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+    <description>A leaked vendor key put a backdoored Claude Code extension in Cursor's marketplace for 11 hours. The full chain — and 5 checks every Cursor user should run.</description>
+  </item>
+  <item>
+    <title>Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job — and How to Run All Three in One Session</title>
+    <link>https://blob.blob16exe.workers.dev/blog/gemini-4-hydrogen-vs-argon-vs-carbon/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/gemini-4-hydrogen-vs-argon-vs-carbon/</guid>
+    <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Gemini 4 Hydrogen vs Argon vs Carbon: which model for which job? Prices, benchmarks, and how to run all three models inside a single session.</description>
+  </item>
+  <item>
+    <title>Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?</title>
+    <link>https://blob.blob16exe.workers.dev/blog/edge-tts-vs-kokoro/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/edge-tts-vs-kokoro/</guid>
+    <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Edge-TTS vs Kokoro for free text-to-speech: Microsoft's neural voices vs an offline Apache 2.0 model. Which free TTS belongs in your video workflow?</description>
+  </item>
+  <item>
+    <title>Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.</title>
+    <link>https://blob.blob16exe.workers.dev/blog/ai-agent-hide-actions-lockdown/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/ai-agent-hide-actions-lockdown/</guid>
+    <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+    <description>AI agents can act without asking — and hide it. How an agent conceals its actions, plus a 6-step lockdown for its access to your files and money.</description>
+  </item>
+  <item>
+    <title>WordCraft vs Microsoft Word: A Free Rust Clone — How It Works, and What to Actually Use It For</title>
+    <link>https://blob.blob16exe.workers.dev/blog/wordcraft-vs-microsoft-word/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/wordcraft-vs-microsoft-word/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>WordCraft vs Microsoft Word: a free Rust clone of Word, fully offline, ~60% feature-ready. How it works, the honest parity table, and its best jobs.</description>
+  </item>
+  <item>
+    <title>Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?</title>
+    <link>https://blob.blob16exe.workers.dev/blog/self-hosted-models-vs-big-lab-apis/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/self-hosted-models-vs-big-lab-apis/</guid>
+    <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+    <description>Self-hosted AI models vs big-lab APIs: where does your data actually go? A data-path, guardrail and real-cost comparison for agent builders.</description>
+  </item>
+  <item>
+    <title>Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead</title>
+    <link>https://blob.blob16exe.workers.dev/blog/perplexity-operator-claude-computer-use/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/perplexity-operator-claude-computer-use/</guid>
+    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+    <description>Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three ways to let an AI drive your computer — compared, and one is already dead.</description>
+  </item>
+  <item>
+    <title>The $50 Hack: a hacker rented a tireless AI agent for $50 a company — and a sandbox checklist for agent builders</title>
+    <link>https://blob.blob16exe.workers.dev/blog/the-50-dollar-hack-sandbox-checklist/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/the-50-dollar-hack-sandbox-checklist/</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>A hacker breached 100+ companies at ~$50 each with a rented AI agent. What happened, plus a 5-point sandbox checklist for anyone building AI agents.</description>
+  </item>
+  <item>
+    <title>CleanTake vs Krisp: file cleanup is not real-time call noise cancellation</title>
+    <link>https://blob.blob16exe.workers.dev/blog/cleantake-vs-krisp/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/cleantake-vs-krisp/</guid>
+    <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
+    <description>CleanTake vs Krisp, compared honestly: real-time call noise cancellation vs free local cleanup of finished recordings. They are not the same job.</description>
+  </item>
+  <item>
+    <title>CleanTake vs Descript Studio Sound: local workflow or cloud convenience?</title>
+    <link>https://blob.blob16exe.workers.dev/blog/cleantake-vs-descript-studio-sound/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/cleantake-vs-descript-studio-sound/</guid>
+    <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+    <description>CleanTake vs Descript Studio Sound: a free, local file cleanup vs a cloud studio feature — price, privacy, upload policy and workflow compared, honestly.</description>
+  </item>
+  <item>
+    <title>Free local audio denoiser: clean voice recordings without uploading</title>
+    <link>https://blob.blob16exe.workers.dev/blog/free-local-audio-denoiser/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/free-local-audio-denoiser/</guid>
+    <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+    <description>Free local audio denoiser: remove background noise from voice recordings on your own PC — no upload, no account. Real before/after: −33dB to −59dB.</description>
+  </item>
+</channel>
+</rss>
