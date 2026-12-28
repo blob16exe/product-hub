@@ -1,7 +1,7 @@
 /* The hidden attribute must win over the flex/grid displays below. */
 #g2m-fileinfo[hidden], #g2m-error[hidden], #g2m-workspace[hidden],
 #g2m-progress-wrap[hidden], #g2m-after-wrap[hidden], #g2m-download[hidden],
-#g2m-mp4-note[hidden] { display: none; }
+#g2m-mp4-note[hidden], #g2m-sizecards[hidden], #g2m-size-note[hidden] { display: none; }
 
 /* GIF to MP4 / WebM page — same idiom as giftools.css: VT323 labels,
    Press Start 2P main action, navy surfaces, amber CTA. */
@@ -106,3 +106,36 @@
   .g2m-apply { font-size: .65rem; }
   .g2m-compare { flex-direction: column; }
 }
+
+/* ---- Mockup palette (2026-12-28): bg #0b0b10, surface #121218,
+ * yellow accent #ffd60a, good green #34c759, red #ff3b30.
+ * Overrides the older green/amber palette above, same selectors. ---- */
+@font-face{font-family:'Press Start 2P';src:url('/assets/fonts/PressStart2P.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'VT323';src:url('/assets/fonts/VT323.ttf') format('truetype');font-display:swap}
+body { background: #0b0b10; }
+.tool-head h1 { font-family: "Press Start 2P", monospace; font-size: 1.35rem; line-height: 1.7; }
+.g2m-drop { border-color: #ffd60a; background: #121218; }
+.g2m-drop:hover, .g2m-drop:focus-visible, .g2m-drop.g2m-dragging { background: #17171f; border-color: #ffe14d; }
+.g2m-drop-note { color: #ffd60a; }
+.g2m-card { background: #121218; border-color: #2a2a32; }
+.g2m-result-line { color: #ffd60a; }
+.g2m-chip-on { color: #ffd60a; border-color: #ffd60a; background: #23232e; }
+.g2m-apply { background: #ffd60a; }
+.g2m-apply:hover { background: #ffe14d; }
+.g2m-progress { background: #121218; border-color: #2a2a32; }
+.g2m-progress-bar { background: repeating-linear-gradient(90deg, #ffd60a 0 14px, #121218 14px, #121218 18px); }
+.g2m-panel { background: #121218; border-color: #2a2a32; }
+.g2m-label-after { color: #34c759; }
+.g2m-stage { background: #0b0b10; }
+.g2m-dl { background: #ffd60a; border-color: #ffd60a; }
+.g2m-dl:hover { background: #ffe14d; }
+.g2m-crosslink { border-color: #ffd60a; color: #ffd60a; }
+.g2m-crosslink a { color: #ffd60a; }
+
+/* Before / after size cards (mockup v1). */
+.g2m-sizecards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.2rem; }
+.g2m-sizecard { background: #121218; border: 1px solid #2a2a32; border-radius: 12px; padding: 18px; }
+.g2m-size-big { font-family: "Press Start 2P", monospace; font-size: 1rem; line-height: 1.6; color: #fff; margin: 0; }
+.g2m-size-big.g2m-size-good { color: #34c759; }
+.g2m-size-small { font-family: "VT323", monospace; font-size: 1.2rem; color: #8e8e9e; margin: .5rem 0 0; }
+@media (max-width: 700px) { .g2m-sizecards { grid-template-columns: 1fr; } }

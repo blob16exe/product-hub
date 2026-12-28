@@ -113,13 +113,13 @@
 <div class="tool-head">
   <p class="crumb"><a href="/">home</a> / gif-to-mp4</p>
   <span class="tag">GIF TO MP4 / WEBM · FREE · RUNS IN YOUR BROWSER</span>
-  <h1>GIF in. Video out.</h1>
-  <p class="sub">Turn a GIF into an MP4 or WebM you can post where GIFs are not allowed — free, in your browser</p>
+  <h1>Your GIF is heavy. <span style="color:#ffd60a">The video isn't.</span></h1>
+  <p class="sub">Same loop. Real video file. Plays everywhere GIFs stutter — no upload, no ffmpeg download, your file never leaves the browser.</p>
 </div>
 
 <div id="g2m-drop" class="g2m-drop" tabindex="0" role="button" aria-label="Drop a GIF file here, or press Enter to browse">
   <p class="g2m-drop-big">DROP A GIF HERE</p>
-  <p class="g2m-drop-sub">or click to browse — one GIF, one video back</p>
+  <p class="g2m-drop-sub">or click to browse — or paste it (Ctrl+V)</p>
   <p class="g2m-drop-note">Your files never leave your device.</p>
   <input type="file" id="g2m-file-input" accept="image/gif,.gif" hidden>
 </div>
@@ -140,6 +140,13 @@
       <button type="button" class="g2m-chip g2m-bit g2m-chip-on" data-bit="5000000" role="radio" aria-checked="true">5 MBPS · BALANCED</button>
       <button type="button" class="g2m-chip g2m-bit" data-bit="10000000" role="radio" aria-checked="false">10 MBPS · SHARP</button>
     </div>
+    <div class="g2m-row" role="radiogroup" aria-label="Preset">
+      <span class="g2m-field">PRESET:</span>
+      <button type="button" class="g2m-chip g2m-preset" data-preset="x" role="radio" aria-checked="false">X / TWITTER</button>
+      <button type="button" class="g2m-chip g2m-preset" data-preset="readme" role="radio" aria-checked="false">README</button>
+      <button type="button" class="g2m-chip g2m-preset" data-preset="landing" role="radio" aria-checked="false">LANDING PAGE</button>
+    </div>
+    <p class="g2m-note">Presets pick format + quality for you: X wants a sharp MP4, README wants the smallest WebM that still loops on GitHub, Landing wants the sharpest file. MP4 falls back to WebM where the browser can't record it.</p>
     <div class="g2m-row">
       <span class="g2m-field">RESULT:</span>
       <span id="g2m-result" class="g2m-result-line">—</span>
@@ -165,6 +172,18 @@
     </div>
   </div>
 
+  <div id="g2m-sizecards" class="g2m-sizecards" hidden>
+    <div class="g2m-sizecard">
+      <p id="g2m-size-before" class="g2m-size-big">GIF — —</p>
+      <p id="g2m-size-before-sub" class="g2m-size-small"></p>
+    </div>
+    <div class="g2m-sizecard">
+      <p id="g2m-size-after" class="g2m-size-big g2m-size-good">—</p>
+      <p id="g2m-size-after-sub" class="g2m-size-small"></p>
+    </div>
+  </div>
+  <p class="g2m-note" id="g2m-size-note" hidden>Estimates, not a promise — the real file size is measured after encoding.</p>
+
   <button type="button" id="g2m-download" class="g2m-dl" hidden>DOWNLOAD VIDEO</button>
 </div>
 
@@ -173,7 +192,7 @@
 <section class="card g2m-story" id="how-to">
   <h3 style="margin-top:0">How to use</h3>
   <ol class="g2m-howto">
-    <li><strong>Drop one GIF.</strong> Drag in any GIF — animated or a single frame. Nothing is uploaded: it is decoded right here, on your machine.</li>
+    <li><strong>Drop one GIF (or paste it).</strong> Drag in any GIF — animated or a single frame — or paste it straight from your clipboard. Nothing is uploaded: it is decoded right here, on your machine.</li>
     <li><strong>Check the details.</strong> The page shows the GIF's real size, frame count and total duration, so you know exactly what is being converted.</li>
     <li><strong>Pick a format.</strong> WebM works in every modern browser. MP4 appears only when this browser can actually record it — if it is missing, the page says so instead of pretending.</li>
     <li><strong>Pick a quality and hit CONVERT.</strong> Higher bitrate means a sharper video and a bigger file. The GIF is replayed at its true speed and recorded live, with a progress count.</li>

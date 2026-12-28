@@ -1,15 +1,15 @@
 # Blob
 
-> Blob is a blog about AI agents and tools — benchmarks, incident reports, and measurements, with limits stated up front. Author: Blob. Slogan: "No code. No clue. Still shipping." The site's focus is AI agents: what they cost, how they fail, and how to lock them down. 30 blog posts, 26 free tools. Everything runs in the browser; nothing is uploaded, no accounts, no tracking.
+> Blob is a blog about AI agents and tools — benchmarks, incident reports, and measurements, with limits stated up front. Author: Blob. Slogan: "No code. No clue. Still shipping." The site's focus is AI agents: what they cost, how they fail, and how to lock them down. 30 blog posts, 27 free tools. Everything runs in the browser; nothing is uploaded, no accounts, no tracking.
 
 ## Links
 
-- [Blob — home](https://blob.blob16exe.workers.dev/): Homepage — latest posts and the 26 free tools.
+- [Blob — home](https://blob.blob16exe.workers.dev/): Homepage — latest posts and the 27 free tools.
 - [Blog index](https://blob.blob16exe.workers.dev/blog/): Full archive of all 30 Blob blog posts, newest first.
-- [All the tools](https://blob.blob16exe.workers.dev/tools/): All 26 free tools — every one runs 100% in the browser, no uploads, no watermark, no sign-up.
+- [All the tools](https://blob.blob16exe.workers.dev/tools/): All 27 free tools — every one runs 100% in the browser, no uploads, no watermark, no sign-up.
 - [CleanTake](https://blob.blob16exe.workers.dev/cleantake/): CleanTake is Blob's finished side project — a free, local-first audio denoiser for recorded speech. v2.0.0 "Free Forever" is the final release.
 
-## The 26 free tools
+## The 27 free tools
 
 - [SnipGIF](https://blob.blob16exe.workers.dev/snipgif/): Cut the background out of GIFs, images and short videos. Default model BiRefNet_lite — about 101 MB one-time download (about 104 MB with WebGPU), cached in the browser. 200 frames per GIF.
 - [GIF Background Remover for Discord](https://blob.blob16exe.workers.dev/gif-background-remover-for-discord/): A GIF's background, gone — exported at Discord sticker size.
@@ -37,6 +37,7 @@
 - [Desktop Lockdown Checklist](https://blob.blob16exe.workers.dev/desktop-lockdown-checklist/): Lock the desktop before your agent clicks — 10 boxes, score /100.
 - [Agent Key Lockdown Checklist](https://blob.blob16exe.workers.dev/agent-key-lockdown-checklist/): Your agent's login files, locked down — 10 boxes, score /100.
 - [App Escape Checklist](https://blob.blob16exe.workers.dev/app-escape-checklist/): Get out before the lights go off — 10 boxes, score /100.
+- [The Shovel Test](https://blob.blob16exe.workers.dev/shovel-test/): Is the guru selling gold — or shovels? 10 red flags, score /100.
 
 ## Blog posts, newest first
 

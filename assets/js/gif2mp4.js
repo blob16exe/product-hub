@@ -30,6 +30,12 @@ var downloadBtn = document.getElementById("g2m-download");
 var resultLine = document.getElementById("g2m-result");
 var mp4Chip = document.getElementById("g2m-mp4-chip");
 var mp4Note = document.getElementById("g2m-mp4-note");
+var sizeCards = document.getElementById("g2m-sizecards");
+var sizeBefore = document.getElementById("g2m-size-before");
+var sizeBeforeSub = document.getElementById("g2m-size-before-sub");
+var sizeAfter = document.getElementById("g2m-size-after");
+var sizeAfterSub = document.getElementById("g2m-size-after-sub");
+var sizeNote = document.getElementById("g2m-size-note");
 
 var MP4_MIMES = [
   'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
@@ -133,6 +139,17 @@ fileInput.addEventListener("change", function () {
   if (fileInput.files && fileInput.files.length) loadFile(fileInput.files[0]);
   fileInput.value = "";
 });
+/* Paste a GIF straight from the clipboard (Ctrl+V). */
+document.addEventListener("paste", function (e) {
+  var files = e.clipboardData && e.clipboardData.files;
+  if (!files || !files.length) return;
+  for (var i = 0; i < files.length; i++) {
+    if (files[i].type === "image/gif" || /\.gif$/i.test(files[i].name || "")) {
+      loadFile(files[i]);
+      return;
+    }
+  }
+});
 
 function looksLikeGif(buf, file) {
   var b = new Uint8Array(buf.slice(0, 4));
@@ -178,6 +195,8 @@ async function loadFile(file) {
     afterWrap.hidden = true;
     downloadBtn.hidden = true;
     progressWrap.hidden = true;
+    sizeCards.hidden = true;
+    sizeNote.hidden = true;
     workspace.hidden = false;
     updateResult();
   } catch (e) {
@@ -242,6 +261,11 @@ function wireChips(selector, fn) {
         c.classList.toggle("g2m-chip-on", c === chip);
         c.setAttribute("aria-checked", String(c === chip));
       });
+      /* A manual format/quality change clears any preset highlight. */
+      Array.prototype.forEach.call(document.querySelectorAll(".g2m-preset"), function (p) {
+        p.classList.remove("g2m-chip-on");
+        p.setAttribute("aria-checked", "false");
+      });
       fn(chip);
     });
   });
@@ -265,6 +289,38 @@ function updateResult() {
     state.format.toUpperCase() + " · EST. ~" + fmtSize(estBytes);
   convertBtn.textContent = "CONVERT TO " + state.format.toUpperCase();
 }
+
+/* ---------------- Presets ---------------- */
+/* Presets only pick format + bitrate, then reuse the same chip state and
+ * result line. MP4 falls back to WebM where the browser can't record it. */
+function syncChipGroup(selector, attr, value) {
+  document.querySelectorAll(selector).forEach(function (c) {
+    var on = c.getAttribute(attr) === value;
+    c.classList.toggle("g2m-chip-on", on);
+    c.setAttribute("aria-checked", String(on));
+  });
+}
+function applyPreset(name) {
+  var fmt = "webm", bit = 5000000;
+  if (name === "x") { fmt = "mp4"; bit = 5000000; }
+  if (name === "readme") { fmt = "webm"; bit = 2000000; }
+  if (name === "landing") { fmt = "mp4"; bit = 10000000; }
+  if (fmt === "mp4" && !state.mp4Supported) fmt = "webm";
+  state.format = fmt;
+  state.bitrate = bit;
+  syncChipGroup(".g2m-fmt", "data-fmt", fmt);
+  syncChipGroup(".g2m-bit", "data-bit", String(bit));
+  updateResult();
+}
+Array.prototype.forEach.call(document.querySelectorAll(".g2m-preset"), function (chip) {
+  chip.addEventListener("click", function () {
+    document.querySelectorAll(".g2m-preset").forEach(function (c) {
+      c.classList.toggle("g2m-chip-on", c === chip);
+      c.setAttribute("aria-checked", String(c === chip));
+    });
+    applyPreset(chip.getAttribute("data-preset"));
+  });
+});
 
 /* ---------------- Convert ---------------- */
 
@@ -379,7 +435,15 @@ async function convert() {
     state.format.toUpperCase() + " · " + fmtDur(total) + " · " + fmtSize(blob.size);
   afterWrap.hidden = false;
   downloadBtn.hidden = false;
-  downloadBtn.textContent = "DOWNLOAD " + ext.toUpperCase();
+  downloadBtn.textContent = "DOWNLOAD " + ext.toUpperCase() + " — " + fmtSize(blob.size);
+  /* Before / after size cards: same frames, measured file sizes. */
+  var pct = state.fileSize ? Math.max(0, Math.round((1 - blob.size / state.fileSize) * 100)) : 0;
+  sizeBefore.textContent = "GIF — " + fmtSize(state.fileSize);
+  sizeBeforeSub.textContent = frames.length + (frames.length === 1 ? " frame" : " frames") + " · " + fmtDur(total) + " · stutters on scroll";
+  sizeAfter.textContent = ext.toUpperCase() + " — " + fmtSize(blob.size) + " ↓ " + pct + "%";
+  sizeAfterSub.textContent = "same " + frames.length + (frames.length === 1 ? " frame" : " frames") + " · loops forever · plays inline";
+  sizeCards.hidden = false;
+  sizeNote.hidden = false;
 }
 
 /* ---------------- Download ---------------- */
