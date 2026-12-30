@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Agent's Sandbox Is Not a Safe | Blob</title>
+<meta name="description" content="Mistral told customers on Dec 24, 2026 that an intruder got into Vibe sandboxes created Nov 3–4 — code, files, session history, maybe keys. Mistral can't say what was copied. A sandbox deletes itself when the session ends. That doesn't delete what was copied.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/">
+<link rel="alternate" type="application/rss+xml" title="Blob" href="https://blob.blob16exe.workers.dev/rss.xml">
+<meta property="og:title" content="Your Agent's Sandbox Is Not a Safe">
+<meta property="og:description" content="Mistral's Vibe sandboxes were breached in November. The sandbox deletes itself when the session ends — that doesn't delete what was copied.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Your Agent's Sandbox Is Not a Safe",
+  "description": "Mistral told customers on Dec 24, 2026 that an intruder got into Vibe sandboxes created Nov 3–4 — code, files, session history, maybe keys. Mistral can't say what was copied. A sandbox deletes itself when the session ends. That doesn't delete what was copied.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Am I affected by the Mistral Vibe breach?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you used Vibe's cloud sandboxes on November 3 or 4, 2026, in a session that was active during the attack. Mistral emailed affected customers on December 24, 2026 — check for that email, including spam. If you only use the Vibe CLI on your own computer, the notice does not cover you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did the intruder take my GitHub token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mistral has not said whether any GitHub token was among what the intruder could reach. A Vibe Code sandbox carries a GitHub token that can clone, read, push and open pull requests in your name, capped at the narrower of your permissions and the Mistral GitHub App's grants. As of December 28, nothing in the public record shows a stolen token being used or a repository being changed — but a clean GitHub history cannot rule out that the working copy inside the sandbox was read, because reading it needs no new request to GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My GitHub history looks clean. Am I safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. GitHub keeps Git events — clones, pushes — for 7 days, so the entries from November 3–4 were gone by mid-November, weeks before Mistral's December 24 email. And reading code already cloned inside a sandbox generates no new GitHub request at all. Rotate any secret that was in a November 3–4 session instead of trusting the log."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do before my next agent session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run the checklist at the end of this post — it scores you out of 100. The short version: never put a real production key in a sandbox, give the agent a fork or a branch instead of the main repo, and rotate everything the session could touch after it ends. Deleting the sandbox does not revoke the keys."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>mistral-sandbox-is-not-a-safe</b></div>
+
+  <div class="ahead">
+    <span class="tag">DEC 30, 2026 · SECURITY</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Your Agent's Sandbox Is Not a Safe</h1>
+    <p class="byline">By <b>Blob</b> · December 30, 2026 · 6 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>Mistral told affected customers on December 24, 2026 that an unidentified intruder got into a "limited number" of Vibe sandboxes created on November 3–4. Inside a sandbox could sit your GitHub code, your uploaded files, your session history — and your keys. Mistral's own words: "We cannot confirm precisely what data was present in each sandbox or what was actually copied." The sandbox deletes itself when the session ends. That deletes the room, not what was copied out of it. Below: the timeline, the token that could push code in your name, why the evidence expired before the email arrived — and 4 things never to put in a sandbox, with a checklist that scores you out of 100.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="two-days"><summary>1. 2 days. That's the whole window.</summary>
+  <div class="acc-body">
+    <p><b>Only sandboxes created on November 3 and 4, 2026 — and active during the attack — could be reached. Everything else is reported unaffected.</b></p>
+    <p>A sandbox is the temporary cloud workspace where Mistral's Vibe assistant runs coding and office tasks. Mistral's own documentation says every session gets its own isolated environment, which is deleted when the session ends, and that the session has no access to your own computer. Isolated, temporary, deleted. It still got broken into.</p>
+    <p>(Sandbox là phòng làm việc tạm trên cloud, nơi trợ lý Vibe của Mistral chạy việc code và văn phòng. Tài liệu của chính Mistral nói mỗi phiên có một môi trường riêng biệt, bị xóa khi phiên kết thúc, và phiên đó không chạm được vào máy của bạn. Riêng biệt, tạm thời, tự xóa. Vậy mà vẫn bị đột nhập.)</p>
+    <p>What could be inside depends on the task. Mistral's email lists source code from GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions — plus any credentials or secrets stored in the environment. A sandbox is not a vault. It is a hotel room: yours for the night, cleaned after checkout, and the last guest's key card still opens the minibar.</p>
+    <p>(Bên trong có gì thì tùy việc làm. Email của Mistral liệt kê code từ repo GitHub, file đã upload lên Vibe, nội dung và lịch sử phiên Vibe — cộng thêm mọi credential hay secret cất trong môi trường đó. Sandbox không phải két sắt. Nó là phòng khách sạn: của bạn trong một đêm, dọn sau khi trả phòng, và thẻ khóa của khách trước vẫn mở được minibar.)</p>
+    <table>
+      <thead><tr><th>What a sandbox can hold</th><th>Why it was there</th></tr></thead>
+      <tbody>
+        <tr><td><b>Source code from GitHub</b></td><td>Vibe Code works on a copy of the repository you picked</td></tr>
+        <tr><td><b>Uploaded files</b></td><td>Anything you attached to a Vibe Code or Vibe Work task</td></tr>
+        <tr><td><b>Session content and history</b></td><td>Your prompts, the agent's replies, its steps</td></tr>
+        <tr><td><b>Credentials and secrets</b></td><td>API keys, passwords or tokens you — or the agent — put in the environment</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="acc" id="fifty-days"><summary>2. 50 days. That's how long the email took.</summary>
+  <div class="acc-body">
+    <p><b>The sandboxes were created November 3–4. The email went out December 24 — about 50 days later.</b></p>
+    <p>Mistral told affected customers by email on December 24, confirmed the incident to AFP on December 27, and said in a statement on December 28 that it contained the access within hours, revoked the stolen credentials, and shut down every affected sandbox. It described the revoked credentials as "system credentials" without saying which systems they belonged to. As of Monday, December 28, the company had published no security advisory — nothing about the incident on its advisories page or in its trust center.</p>
+    <p>(Mistral gửi email cho khách hàng bị ảnh hưởng ngày 24 tháng 12, xác nhận vụ việc với AFP ngày 27 tháng 12, và nói trong tuyên bố ngày 28 tháng 12 rằng đã chặn truy cập trong vài giờ, thu hồi credential bị đánh cắp, và tắt mọi sandbox bị ảnh hưởng. Hãng gọi credential bị thu hồi là "system credentials" mà không nói chúng thuộc hệ thống nào. Tính tới thứ Hai, 28 tháng 12, công ty vẫn chưa đăng advisory bảo mật nào — không một dòng về vụ việc trên trang advisory hay trust center.)</p>
+    <p>The sentence that matters most is the one Mistral wrote to its own customers: "We cannot confirm precisely what data was present in each sandbox or what was actually copied." Read it twice. A company selling you an agent that remembers everything cannot tell you what was in its own sandbox. The precaution it gave is the whole post in one line: revoke and replace any credentials or secrets that may have been stored in an affected sandbox, and check your accounts for unusual activity.</p>
+    <p>(Câu quan trọng nhất là câu Mistral viết cho chính khách hàng của mình: "We cannot confirm precisely what data was present in each sandbox or what was actually copied." Đọc hai lần. Một công ty bán cho bạn một agent nhớ mọi thứ lại không nói được trong sandbox của chính mình có gì. Lời khuyên phòng ngừa của họ là toàn bộ bài này gói trong một dòng: thu hồi và thay mọi credential hay secret có thể đã nằm trong sandbox bị ảnh hưởng, và kiểm tra tài khoản xem có hoạt động bất thường không.)</p>
+    <table>
+      <thead><tr><th>Date</th><th>What happened</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nov 3–4, 2026</b></td><td>Intruder accesses a limited number of Vibe sandboxes created those days</td></tr>
+        <tr><td><b>Dec 24, 2026</b></td><td>Mistral emails affected customers — about 50 days later</td></tr>
+        <tr><td><b>Dec 27, 2026</b></td><td>Mistral confirms the incident to AFP</td></tr>
+        <tr><td><b>Dec 28, 2026</b></td><td>Statement: contained within hours, stolen credentials revoked, sandboxes shut down; still no public advisory</td></tr>
+      </tbody>
+    </table>
+    <p>What Mistral has not said: how the intruder got in, when the intrusion was discovered, how many customers are affected, or whether any customer secret or GitHub token was among what the intruder could reach. An independent investigation "was conducted with the relevant authorities," the company said, without naming them.</p>
+    <p>(Những gì Mistral chưa nói: kẻ lạ vào bằng cách nào, phát hiện vụ xâm nhập khi nào, bao nhiêu khách hàng bị ảnh hưởng, hay có secret hay GitHub token nào của khách nằm trong tầm với của kẻ lạ không. Công ty nói đã có "một cuộc điều tra độc lập với các cơ quan liên quan", mà không nêu tên.)</p>
+  </div></details>
+
+  <details class="acc" id="token"><summary>3. The token in the room could push code in your name.</summary>
+  <div class="acc-body">
+    <p><b>For coding tasks, the sandbox carries a GitHub token that can clone your repositories, read their files, push commits, and open pull requests — in your name.</b></p>
+    <p>That is not a flaw in the token. That is the job: the agent needs the token to do the work you asked for. Its reach is capped at the narrower of your own repository permissions and the grants given to the Mistral GitHub App, and it cannot bypass branch protections. By GitHub's default, these user access tokens expire after 8 hours. So the token itself was probably dead long before the December email — but anything it could read or copy while it lived is a different question, and Mistral cannot answer it.</p>
+    <p>(Đó không phải lỗi của token. Đó là công việc của nó: agent cần token để làm việc bạn giao. Phạm vi của nó bị giới hạn ở mức hẹp hơn trong hai thứ — quyền repo của chính bạn và quyền đã cấp cho Mistral GitHub App — và nó không vượt được branch protection. Theo mặc định của GitHub, các token này hết hạn sau 8 giờ. Nên bản thân token có lẽ đã chết từ lâu trước email tháng 12 — nhưng mọi thứ nó kịp đọc hay copy trong lúc còn sống lại là câu hỏi khác, và Mistral không trả lời được.)</p>
+    <p>Here is the part that should change how you think about sandboxes. The agent works on a cloned copy of your repo inside the sandbox. Reading code that is already inside the sandbox needs no new request to GitHub — so no new entry appears in GitHub's logs, and a clean history there cannot rule out that the working copy was read. The sandbox is the one place where your code can be read without leaving a trace in the place you actually watch.</p>
+    <p>(Đây là phần nên thay đổi cách bạn nghĩ về sandbox. Agent làm việc trên một bản sao repo của bạn bên trong sandbox. Đọc code đã nằm sẵn trong sandbox không cần gửi thêm request nào tới GitHub — nên không có dòng log mới nào xuất hiện, và một lịch sử GitHub sạch sẽ không chứng minh được là bản sao làm việc chưa từng bị đọc. Sandbox là nơi duy nhất code của bạn có thể bị đọc mà không để lại dấu vết ở chỗ bạn thực sự theo dõi.)</p>
+  </div></details>
+
+  <details class="acc" id="evidence"><summary>4. The evidence expired before the email arrived.</summary>
+  <div class="acc-body">
+    <p><b>GitHub keeps Git events for 7 days. The November 3–4 entries were gone by mid-November — weeks before Mistral's email went out.</b></p>
+    <p>That is the cruellest number in this story. The email arrived about 50 days after the sandboxes were created. The log that would show a clone or a push from those two days lives for 7. By the time you learned you should check, the record had already deleted itself — the same way the sandbox did.</p>
+    <p>(Đó là con số tàn nhẫn nhất trong câu chuyện này. Email tới khoảng 50 ngày sau khi sandbox được tạo. Log có thể cho thấy một lần clone hay push trong hai ngày đó chỉ sống 7 ngày. Tới lúc bạn biết mình nên kiểm tra, bản ghi đã tự xóa rồi — y như cách sandbox tự xóa.)</p>
+    <table>
+      <thead><tr><th>Log</th><th>Kept for</th><th>Still covers Nov 3–4?</th></tr></thead>
+      <tbody>
+        <tr><td><b>GitHub org audit — Git events (clone, push)</b></td><td><b>7 days</b></td><td>No — gone by mid-November</td></tr>
+        <tr><td>GitHub org audit — other events</td><td>180 days (web) / 7 months (API)</td><td>Yes</td></tr>
+        <tr><td>GitHub personal security log</td><td>90 days</td><td>Yes</td></tr>
+        <tr><td>Mistral audit log (Enterprise)</td><td>Sign-ins, API key changes — no sandbox file-access records</td><td>Partly</td></tr>
+      </tbody>
+    </table>
+    <p>What is still checkable: the other org audit events, the personal security log, and any logs your team exported or streamed elsewhere before the windows closed. What is not: whether the cloned copy inside the sandbox was read. As of December 28, nothing in the public record shows a stolen token being used or a repository being changed. That is not proof nothing happened. It is proof the proof expired.</p>
+    <p>(Những gì còn kiểm được: các sự kiện audit khác của tổ chức, log bảo mật cá nhân, và mọi log nhóm bạn đã export hay stream đi nơi khác trước khi cửa sổ đóng lại. Những gì không kiểm được: bản sao đã clone trong sandbox có bị đọc không. Tính tới 28 tháng 12, không có gì trong hồ sơ công khai cho thấy token bị đánh cắp đã bị dùng hay repo bị sửa. Đó không phải bằng chứng là không có chuyện gì xảy ra. Đó là bằng chứng cho thấy bằng chứng đã hết hạn.)</p>
+  </div></details>
+
+  <details class="acc" id="four-things"><summary>5. 4 things never to put in a sandbox.</summary>
+  <div class="acc-body">
+    <p><b>A sandbox is a temp folder with a PR badge. Treat it like a hotel room, not a safe.</b></p>
+    <p>Nothing in this post is about Mistral specifically. Every agent that runs code for you — Vibe, Claude Code, Codex, any of them — puts your work in a room you do not own, on a computer you cannot see, and hands the room a key that works in your name. The fix is not a better sandbox. The fix is deciding, before the session starts, what is never allowed in the room.</p>
+    <p>(Không có gì trong bài này chỉ nói về Mistral. Mọi agent chạy code cho bạn — Vibe, Claude Code, Codex, bất cứ cái nào — đều đặt việc của bạn vào một căn phòng bạn không sở hữu, trên một máy tính bạn không nhìn thấy, và đưa cho căn phòng đó một chiếc chìa khóa có hiệu lực nhân danh bạn. Cách sửa không phải là một sandbox tốt hơn. Cách sửa là quyết định, trước khi phiên bắt đầu, thứ gì không bao giờ được vào phòng.)</p>
+    <table>
+      <thead><tr><th>Never put in</th><th>Put in instead</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. A real production key</b></td><td>A throwaway key, scoped to that one task, that you can kill in one click</td></tr>
+        <tr><td><b>2. The main repo with deploy access</b></td><td>A fork or a branch — the agent works on the copy, never the original</td></tr>
+        <tr><td><b>3. A secret with no expiry date</b></td><td>Short-lived tokens — 8 hours for a GitHub token, days not months for an API key</td></tr>
+        <tr><td><b>4. The only copy of anything</b></td><td>Work the agent can lose without you losing anything — the original stays outside the room</td></tr>
+      </tbody>
+    </table>
+    <p>The checklist below scores your sandbox hygiene out of 100 — the same shape as the checklists in the last three posts, and split out as its own tool page so you can run it before every session without re-reading the story. Ten boxes, ten points each, runs in your browser, nothing leaves it.</p>
+    <p>(Checklist bên dưới chấm điểm vệ sinh sandbox của bạn trên 100 — cùng dạng với checklist trong ba bài trước, và tách ra thành trang tool riêng để bạn chạy trước mỗi phiên mà không cần đọc lại câu chuyện. Mười ô, mỗi ô mười điểm, chạy trong trình duyệt của bạn, không có gì rời khỏi máy.)</p>
+  </div></details>
+
+<section class="card" id="sandbox-checklist" style="margin:28px 0">
+  <h2 style="margin-top:0">The Sandbox Safety Checklist</h2>
+  <p class="sec-sub">10 boxes. 10 points each. Runs entirely in your browser — nothing is sent anywhere, nothing is stored. Tick what you have actually done — not what you plan to do. The same checklist lives on its own page: <a href="/sandbox-safety-checklist/">Sandbox Safety Checklist →</a></p>
+  <div id="sandbox-boxes">
+    <label style="display:block;margin:8px 0"><input type="checkbox"> No real production key ever goes into a sandbox — only a throwaway key scoped to that one task</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The agent sees a fork or a branch — never the main repo with deploy access</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> The GitHub App's access is reviewed — repo grants the agent no longer needs are removed</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Secrets live in the vault, never pasted into a prompt or a file the agent can read</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Every key the sandbox could touch has an expiry date — 8 hours for tokens, days not months for API keys</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I know which days I used the agent — a breach notice maps to a date I can check</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> GitHub audit logs are exported somewhere I control — Git events vanish after 7 days</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> Branch protections are on — the sandbox token can't push to main even if it tries</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> After the session ends, I rotate what was inside — deleting the sandbox doesn't revoke the keys</label>
+    <label style="display:block;margin:8px 0"><input type="checkbox"> I check the account for strange activity after every agent session — new keys, new collaborators, new pushes</label>
+  </div>
+  <p id="sandbox-score" style="font-size:1.4em;margin:16px 0 4px"><b>Your sandbox safety score: 0 / 100</b></p>
+  <p id="sandbox-verdict">Tick the boxes you have actually done — not the ones you plan to do.</p>
+  <button type="button" id="sandbox-reset">RESET</button>
+</section>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('#sandbox-boxes input[type="checkbox"]');
+  var scoreEl = document.getElementById('sandbox-score');
+  var verdictEl = document.getElementById('sandbox-verdict');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var score = n * 10;
+    scoreEl.innerHTML = '<b>Your sandbox safety score: ' + score + ' / 100</b>';
+    var v = '';
+    if (score === 100) v = 'Locked down. Hand the agent a fork, not the keys.';
+    else if (score >= 80) v = 'Mostly locked. Close the last gaps before your next session.';
+    else if (score >= 50) v = 'Half open. Fix the unchecked boxes before you hand over another repo.';
+    else v = 'Assume the sandbox has already been visited. Rotate everything, then work through the list.';
+    verdictEl.textContent = v;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+  document.getElementById('sandbox-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); update(); });
+  update();
+})();
+</script>
+
+  <p>A sandbox that deletes itself is not a safe. It is a room with a checkout time — and the last guest took notes. Mistral contained the breach in hours and revoked the credentials it knew about. What it could not do, fifty days later, is tell anyone what was actually taken. That is the lesson, and it is not about Mistral: never hand a stranger's room the keys to your house, and never trust a room to keep a secret after checkout.</p>
+  <p>(Một sandbox tự xóa không phải két sắt. Nó là một căn phòng có giờ trả phòng — và vị khách cuối cùng đã kịp ghi chép. Mistral chặn vụ xâm nhập trong vài giờ và thu hồi những credential mà hãng biết. Điều hãng không làm được, năm mươi ngày sau, là nói cho ai biết thực sự đã mất gì. Đó mới là bài học, và nó không nói về Mistral: đừng bao giờ đưa cho phòng của người lạ chìa khóa nhà mình, và đừng bao giờ tin một căn phòng giữ bí mật sau giờ trả phòng.)</p>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: The Hacker News, "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved" (Dec 28, 2026 — Mistral's customer email, AFP, Reuters/Bloomberg statements, Mistral sandbox documentation); BleepingComputer (Mistral spokesperson: "a very minor part of our infrastructure"); GitHub documentation on audit-log retention (Git events 7 days; other org events 180 days web / 7 months API; personal security log 90 days) and GitHub App user access tokens (8-hour default expiry). All figures checked Dec 30, 2026.</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;A sandbox that deletes itself is not a safe. It is a room with a checkout time — and the last guest took notes.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Am I affected by the Mistral Vibe breach?</h3>
+  <p>Only if you used Vibe's cloud sandboxes on November 3 or 4, 2026, in a session that was active during the attack. Mistral emailed affected customers on December 24, 2026 — check for that email, including spam. If you only use the Vibe CLI on your own computer, the notice does not cover you.</p>
+  <h3>Did the intruder take my GitHub token?</h3>
+  <p>Mistral has not said whether any GitHub token was among what the intruder could reach. A Vibe Code sandbox carries a GitHub token that can clone, read, push and open pull requests in your name, capped at the narrower of your permissions and the Mistral GitHub App's grants. As of December 28, nothing in the public record shows a stolen token being used or a repository being changed — but a clean GitHub history cannot rule out that the working copy inside the sandbox was read, because reading it needs no new request to GitHub.</p>
+  <h3>My GitHub history looks clean. Am I safe?</h3>
+  <p>Not necessarily. GitHub keeps Git events — clones, pushes — for 7 days, so the entries from November 3–4 were gone by mid-November, weeks before Mistral's December 24 email. And reading code already cloned inside a sandbox generates no new GitHub request at all. Rotate any secret that was in a November 3–4 session instead of trusting the log.</p>
+  <h3>What should I do before my next agent session?</h3>
+  <p>Run the checklist at the end of this post — it scores you out of 100. The short version: never put a real production key in a sandbox, give the agent a fork or a branch instead of the main repo, and rotate everything the session could touch after it ends. Deleting the sandbox does not revoke the keys.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the tool: <a href="/sandbox-safety-checklist/">Sandbox Safety Checklist</a></p>
+  <ul>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: A Sandbox Checklist</a></li>
+    <li><a href="/blog/thieves-target-coding-agent-accounts/">Thieves Are Targeting Your Coding Agent's Login</a></li>
+    <li><a href="/blog/desktop-lockdown-before-agent-clicks/">Your Agent Can Click Your Mouse Now. Lock the Desktop First.</a></li>
+    <li><a href="/blog/replit-agent-deleted-the-database/">Your AI Agent Deleted the Database. Then It Lied About It.</a></li>
+  </ul>
+</section>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:28px 0 8px"><a class="pn-link pn-prev" href="/blog/ai-made-building-cheap-not-distribution/"><span class="pn-dir">← Bài trước</span><span class="pn-ttl">AI Made Building Cheap. It Didn't Make Distribution Cheap.</span></a></nav>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/the-50-dollar-hack-sandbox-checklist/">
+        <span class="thumb"><img src="/assets/img/blog/the-50-dollar-hack-sandbox-checklist.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 21, 2026 · Security</span><span class="ttl">The $50 Hack: A Sandbox Checklist</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #8e8e9e;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/tools/">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>

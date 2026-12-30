@@ -6,6 +6,13 @@
   <description>AI agents and free tools for people who don't code — every claim ships with its source.</description>
   <language>en</language>
   <item>
+    <title>Your Agent's Sandbox Is Not a Safe</title>
+    <link>https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Mistral told customers on Dec 24, 2026 that an intruder got into Vibe sandboxes created Nov 3–4 — code, files, session history, maybe keys. Mistral can't say what was copied. A sandbox deletes itself when the session ends. That doesn't delete what was copied.</description>
+  </item>
+  <item>
     <title>AI Made Building Cheap. It Didn't Make Distribution Cheap.</title>
     <link>https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/</link>
     <guid>https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/</guid>

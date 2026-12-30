@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Safety Checklist — Lock Your Keys Before the Agent Starts | Blob</title>
+<meta name="description" content="Mistral's Vibe sandboxes were breached in November 2026. 10 boxes, 10 points each — score /100, saved in your browser. Free, no uploads, no sign-up.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/sandbox-safety-checklist/">
+<meta property="og:title" content="Sandbox Safety Checklist — Lock Your Keys Before the Agent Starts | Blob">
+<meta property="og:description" content="Mistral's Vibe sandboxes were breached in November 2026. 10 boxes, 10 points each — score /100, saved in your browser. Free, no uploads, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/sandbox-safety-checklist/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<style>
+.ck-scorebar { display: flex; gap: 20px; margin: 22px 0; align-items: stretch; }
+.ck-score { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 240px; }
+.ck-score .num { font-size: 44px; font-weight: bold; color: #ffd60a; line-height: 1; }
+.ck-score .num small { font-size: 20px; color: #888; }
+.ck-score .lbl { color: #b9b9c4; font-size: 13px; margin-top: 6px; }
+.ck-progress { flex: 1; background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 0; }
+.ck-progress .count { color: #b9b9c4; font-size: 13px; }
+.ck-progress .bar { height: 14px; background: #222; border-radius: 7px; margin-top: 12px; overflow: hidden; }
+.ck-progress .fill { height: 100%; width: 0%; background: #ffd60a; border-radius: 7px; transition: width .25s ease; }
+.ck-progress .v { color: #ffd60a; font-size: 14px; margin-top: 10px; line-height: 1.5; }
+.ck-card { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 8px 20px; }
+.ck-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #26262e; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.ck-row:last-child { border-bottom: none; }
+.ck-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ck-box { width: 22px; height: 22px; min-width: 22px; border: 2px solid #ffd60a; border-radius: 5px; margin-top: 2px; text-align: center; line-height: 19px; font-size: 15px; font-weight: bold; color: transparent; user-select: none; }
+.ck-row.done .ck-box { background: #34c759; color: #0b0b0f; }
+.ck-row .ck-text { flex: 1; }
+.ck-row.done .ck-text { color: #888; text-decoration: line-through; }
+.ck-pts { margin-left: auto; color: #ffd60a; font-size: 13px; white-space: nowrap; }
+.ck-actions { display: flex; gap: 12px; margin: 18px 0; align-items: center; flex-wrap: wrap; }
+.ck-btn { background: #ffd60a; color: #0b0b0f; font-weight: bold; padding: 12px 26px; border-radius: 8px; font-size: 15px; border: none; cursor: pointer; }
+.ck-ghost { background: transparent; color: #ccc; border: 1px solid #555; padding: 12px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.ck-ghost:hover { color: #fff; border-color: #888; }
+.ck-note { color: #999; font-size: 13px; line-height: 1.7; }
+.ck-note a { color: #ffd60a; }
+.ck-links { margin-top: 22px; border: 1px dashed #ffd60a; border-radius: 12px; padding: 16px 20px; }
+.ck-links h3 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 10px; }
+.ck-links a { color: #ffd60a; text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
+.ck-footnotes { color: var(--muted, #999); font-size: 13px; line-height: 1.7; margin-top: 22px; text-align: center; }
+@media (max-width: 700px) { .ck-scorebar { flex-direction: column; } .ck-score { min-width: 0; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sandbox Safety Checklist",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Mistral's Vibe sandboxes were breached in November 2026. 10 boxes, 10 points each — score /100, saved in your browser. Free, no uploads, no sign-up.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is my score saved anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only in your browser. Tick a box and the page remembers it in local storage, so next time you come back your score is still there. Nothing is sent to any server, and nothing is stored anywhere else."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is anything uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The whole page runs on your device. There is no account, no upload and no tracking of what you tick."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where did this checklist come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the Blob post \u201cYour Agent's Sandbox Is Not a Safe\u201d \u2014 Mistral's Vibe sandboxes were breached in November 2026, and the sandbox deletes itself without deleting what was copied. The same 10 boxes, split out here so you can run it before every agent session without re-reading the story."
+   }
+  }
+ ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / <a href="/tools/">tools</a> / <b>sandbox-safety-checklist</b></p>
+  <span class="tag">CHECKLIST · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Sandbox Safety <span class="hl" style="color:#ffd60a">Checklist</span></h1>
+  <p class="sub">A sandbox deletes itself when the session ends. That doesn't delete what was copied. Run this before you hand a repo to an agent — <b>15 minutes, 10 boxes.</b> Your score is saved in your browser, so next time you come back it's still here. Nothing is sent anywhere, nothing is stored.</p>
+</div>
+
+<div class="ck-scorebar" data-checklist data-storage-key="blob-ck-sandbox-safety" data-title="Sandbox Safety Checklist" data-verdict-100="Locked down. Hand the agent a fork, not the keys." data-verdict-80="Mostly locked. Close the last gaps before your next session." data-verdict-50="Half open. Fix the unchecked boxes before you hand over another repo." data-verdict-0="Assume the sandbox has already been visited. Rotate everything, then work through the list.">
+  <div class="ck-score">
+    <div class="num"><span class="ck-score-num">0</span> <small>/ 100</small></div>
+    <div class="lbl">Your sandbox safety score</div>
+  </div>
+  <div class="ck-progress">
+    <div class="count ck-count">0 of 10 boxes done</div>
+    <div class="bar"><div class="fill ck-fill"></div></div>
+    <div class="v ck-verdict">Tick the boxes you have actually done — not the ones you plan to do.</div>
+  </div>
+</div>
+
+<div class="ck-card" data-checklist-boxes>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">No real production key ever goes into a sandbox — only a throwaway key scoped to that one task</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">The agent sees a fork or a branch — never the main repo with deploy access</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">The GitHub App's access is reviewed — repo grants the agent no longer needs are removed</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">Secrets live in the vault, never pasted into a prompt or a file the agent can read</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">Every key the sandbox could touch has an expiry date — 8 hours for tokens, days not months for API keys</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">I know which days I used the agent — a breach notice maps to a date I can check</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">GitHub audit logs are exported somewhere I control — Git events vanish after 7 days</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">Branch protections are on — the sandbox token can't push to main even if it tries</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">After the session ends, I rotate what was inside — deleting the sandbox doesn't revoke the keys</span><span class="ck-pts">10 pts</span></label>
+    <label class="ck-row"><input type="checkbox"><span class="ck-box">&#10003;</span><span class="ck-text">I check the account for strange activity after every agent session — new keys, new collaborators, new pushes</span><span class="ck-pts">10 pts</span></label>
+</div>
+
+<div class="ck-actions">
+  <button type="button" class="ck-btn ck-reset">&#8635; Reset score</button>
+  <button type="button" class="ck-ghost ck-copy">Copy my score</button>
+  <span class="ck-note">Tick the boxes you have actually done — not the ones you plan to do.</span>
+</div>
+
+<p class="ck-footnotes">Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+Your score is saved in your browser, so next time you come back it&rsquo;s still here.</p>
+
+<div class="ck-links">
+  <h3>Keep going</h3>
+  <a href="/blog/mistral-sandbox-is-not-a-safe/">&rarr; Read the story behind this checklist: Your Agent's Sandbox Is Not a Safe</a>
+    <a href="/agent-key-lockdown-checklist/">&rarr; Agent Key Lockdown Checklist &mdash; lock your agent's login files (/100)</a>
+    <a href="/desktop-lockdown-checklist/">&rarr; Desktop Lockdown Checklist &mdash; lock the desktop before your agent clicks (/100)</a>
+  <a href="/tools/">&rarr; All free tools</a>
+</div>
+
+<section class="card" id="how-to" style="margin-top:26px">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Tick what you have actually done.</strong> Ten boxes, ten points each. Only tick the ones that are true right now — not the ones you plan to do.</li>
+    <li><strong>Read your score.</strong> The number at the top is your score out of 100, and the line under the bar tells you what to fix first.</li>
+    <li><strong>Come back later.</strong> Your ticks are saved in this browser, so next time you open this page your score is still here. Reset wipes it and starts over.</li>
+  </ol>
+</section>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Is my score saved anywhere?</h4><p>Only in your browser. Tick a box and the page remembers it in local storage, so next time you come back your score is still there. Nothing is sent to any server, and nothing is stored anywhere else.</p><h4>Is anything uploaded?</h4><p>No. The whole page runs on your device. There is no account, no upload and no tracking of what you tick.</p><h4>Where did this checklist come from?</h4><p>From the Blob post “Your Agent's Sandbox Is Not a Safe” — Mistral's Vibe sandboxes were breached in November 2026, and the sandbox deletes itself without deleting what was copied. The same 10 boxes, split out here so you can run it before every agent session without re-reading the story.</p></section>
+</main>
+
+<div class="footer-zone">
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+</div>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/checklist.js"></script>
+</body>
+</html>
