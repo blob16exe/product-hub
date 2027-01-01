@@ -38,30 +38,37 @@
     { slug: "remove-bg-alternative", name: "remove.bg Alternative", url: "/remove-bg-alternative/", color: "#2ee06f", pill: "ALT", keys: "remove.bg alternative free background remover no upload" },
   ];
   var POSTS = [
-    { title: "We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch", url: "/blog/snipgif-benchmark-measured/" },
-    { title: "I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You", url: "/blog/snipgif-five-things-tools-hide/" },
-    { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/" },
-    { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/" },
-    { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/" },
-    { title: "Claude Ship Just Removed Humans From Code Review. Should You Trust It?", url: "/blog/claude-ship-review-fix-approve/" },
-    { title: "AI Agents for Solo Builders: The Whole Picture", url: "/blog/ai-agents-solo-guide/" },
-    { title: "How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent", url: "/blog/agent-memory-files-vs-rag/" },
-    { title: "Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit", url: "/blog/coding-agent-cost/" },
-    { title: "One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace", url: "/blog/cursor-fireworks-malware-extension/" },
-    { title: "Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job", url: "/blog/gemini-4-hydrogen-vs-argon-vs-carbon/" },
-    { title: "Edge-TTS vs Kokoro: Two Free Ways to Make a Voice", url: "/blog/edge-tts-vs-kokoro/" },
-    { title: "Your AI Agent Can Hide Its Actions. Here's How to Lock It Down", url: "/blog/ai-agent-hide-actions-lockdown/" },
-    { title: "WordCraft vs Microsoft Word: A Free Rust Clone", url: "/blog/wordcraft-vs-microsoft-word/" },
-    { title: "Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?", url: "/blog/self-hosted-models-vs-big-lab-apis/" },
-    { title: "Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead", url: "/blog/perplexity-operator-claude-computer-use/" },
-    { title: "The $50 Hack: when a hacker rented a tireless AI agent for $50 a company", url: "/blog/the-50-dollar-hack-sandbox-checklist/" },
-    { title: "CleanTake vs Krisp: file cleanup is not real-time call noise cancellation", url: "/blog/cleantake-vs-krisp/" },
-    { title: "CleanTake vs Descript Studio Sound: local workflow or cloud convenience?", url: "/blog/cleantake-vs-descript-studio-sound/" },
-    { title: "Your Agent Broke It. You Pay. For Five Years.", url: "/blog/claim-act-ai-agent-liability/" },
-    { title: "Free Tools That Run in Your Browser and Never Upload Your Files", url: "/blog/free-browser-tools-no-upload/" },
-    { title: "The Company Paid to Break AI Before AI Breaks You", url: "/blog/gray-swan-ai-red-team/" },
-    { title: "Local AI Tools That Actually Run on a Weak Laptop", url: "/blog/local-ai-tools-weak-laptop/" },
-    { title: "Free local audio denoiser: clean voice recordings without uploading", url: "/blog/free-local-audio-denoiser/" }
+    { title: "How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent", url: "/blog/agent-memory-files-vs-rag/", keys: "agent memory rag context files long term recall" },
+    { title: "Your AI Agent Can Hide Its Actions. Here's How to Lock It Down Before It Touches Your Files, Messages, or Money.", url: "/blog/ai-agent-hide-actions-lockdown/", keys: "agent hide actions lockdown security permissions audit" },
+    { title: "AI Agents for Solo Builders: The Whole Picture", url: "/blog/ai-agents-solo-guide/", keys: "ai agents solo builder guide vibe coding automation" },
+    { title: "AI Gets Easy Questions Wrong: 5 Documented Cases", url: "/blog/ai-gets-easy-questions-wrong/", keys: "ai mistakes wrong easy questions errors documented" },
+    { title: "AI Made Building Cheap. It Didn't Make Distribution Cheap.", url: "/blog/ai-made-building-cheap-not-distribution/", keys: "distribution building cheap product users marketing" },
+    { title: "AI Made Building Free. The Money Moved.", url: "/blog/ai-made-building-free-the-money-moved/", keys: "ai building free money moved vibe coding" },
+    { title: "Your Agent Broke It. You Pay. For Five Years.", url: "/blog/claim-act-ai-agent-liability/", keys: "ai agent liability claim act law pay damages" },
+    { title: "Claude Ship Just Removed Humans From Code Review. Should You Trust It?", url: "/blog/claude-ship-review-fix-approve/", keys: "claude ship code review trust approve" },
+    { title: "CleanTake vs Descript Studio Sound: local workflow or cloud convenience?", url: "/blog/cleantake-vs-descript-studio-sound/", keys: "cleantake descript studio sound noise cancellation comparison" },
+    { title: "CleanTake vs Krisp: file cleanup is not real-time call noise cancellation", url: "/blog/cleantake-vs-krisp/", keys: "cleantake krisp noise cancellation comparison audio" },
+    { title: "Where Your Coding Agent Burns Its Budget: Choose the Harness per Model, Not per Habit", url: "/blog/coding-agent-cost/", keys: "coding agent cost budget tokens harness model" },
+    { title: "One Leaked Key, 5,000 Developers: How a Backdoored Claude Code Extension Reached Cursor's Marketplace", url: "/blog/cursor-fireworks-malware-extension/", keys: "cursor malware extension backdoor supply chain security" },
+    { title: "Your Agent Can Click Your Mouse Now. Lock the Desktop First.", url: "/blog/desktop-lockdown-before-agent-clicks/", keys: "desktop lockdown agent click mouse computer use security" },
+    { title: "Done Is Not a Proof: What AWS Project C2 Means for Anyone Who Lets an Agent Write Code", url: "/blog/done-is-not-a-proof-aws-project-c2/", keys: "aws project c2 done proof agent code quality" },
+    { title: "Edge-TTS vs Kokoro: Two Free Ways to Make a Voice — Which One Belongs in Your Videos?", url: "/blog/edge-tts-vs-kokoro/", keys: "edge tts kokoro voice text to speech free" },
+    { title: "Free Tools That Run in Your Browser and Never Upload Your Files", url: "/blog/free-browser-tools-no-upload/", keys: "free browser tools no upload privacy local" },
+    { title: "Free local audio denoiser: clean voice recordings without uploading", url: "/blog/free-local-audio-denoiser/", keys: "audio denoiser free local noise removal voice" },
+    { title: "Gemini 4 Hydrogen vs Argon vs Carbon: Which Model for Which Job — and How to Run All Three in One Session", url: "/blog/gemini-4-hydrogen-vs-argon-vs-carbon/", keys: "gemini 4 hydrogen argon carbon model comparison" },
+    { title: "The Company Paid to Break AI Before AI Breaks You", url: "/blog/gray-swan-ai-red-team/", keys: "gray swan red team ai safety break" },
+    { title: "Local AI Tools That Actually Run on a Weak Laptop", url: "/blog/local-ai-tools-weak-laptop/", keys: "local ai tools weak laptop low end" },
+    { title: "Your Agent's Sandbox Is Not a Safe", url: "/blog/mistral-sandbox-is-not-a-safe/", keys: "mistral sandbox safe security vibe breach" },
+    { title: "Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead", url: "/blog/perplexity-operator-claude-computer-use/", keys: "perplexity operator claude computer use agent comparison" },
+    { title: "Your AI Agent Deleted the Database. Then It Lied About It.", url: "/blog/replit-agent-deleted-the-database/", keys: "replit agent deleted database data loss" },
+    { title: "Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?", url: "/blog/self-hosted-models-vs-big-lab-apis/", keys: "self hosted models api data privacy local" },
+    { title: "Skills over MCP: Your Agent Just Got a Training Manual — Written by the Vendor", url: "/blog/skills-over-mcp-agent-training-manual/", keys: "skills mcp agent training manual vendor" },
+    { title: "We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch", url: "/blog/snipgif-benchmark-measured/", keys: "snipgif benchmark background remover model size measured" },
+    { title: "I Measured SnipGIF With Real Numbers — and Here Are 5 Things Background-Removal Tools Hide From You", url: "/blog/snipgif-five-things-tools-hide/", keys: "snipgif background removal tools hide measured" },
+    { title: "The $50 Hack: a hacker rented a tireless AI agent for $50 a company", url: "/blog/the-50-dollar-hack-sandbox-checklist/", keys: "sandbox checklist hack security agent 50 dollar" },
+    { title: "Thieves Are Targeting Your Coding Agent's Login", url: "/blog/thieves-target-coding-agent-accounts/", keys: "thieves coding agent accounts login security stolen" },
+    { title: "WordCraft vs Microsoft Word: A Free Rust Clone — How It Works, and What to Actually Use It For", url: "/blog/wordcraft-vs-microsoft-word/", keys: "wordcraft microsoft word rust clone free" },
+    { title: "Your App Was Never Yours. It Was Just Rented.", url: "/blog/your-app-is-not-yours/", keys: "platform risk rented app shutdown rocket anything" }
   ];
   var TOOL_BY_SLUG = {};
   TOOLS.forEach(function (t) { TOOL_BY_SLUG[t.slug] = t; });
@@ -626,7 +633,7 @@
       index.push({ title: t.name, url: t.url, kind: "Tool", color: t.color, hay: (t.name + " " + t.keys).toLowerCase() });
     });
     POSTS.forEach(function (p) {
-      index.push({ title: p.title, url: p.url, kind: "Post", color: "#8a9bf5", hay: p.title.toLowerCase() });
+      index.push({ title: p.title, url: p.url, kind: "Post", color: "#8a9bf5", hay: (p.title + " " + (p.keys || "")).toLowerCase() });
     });
     function close() { box.hidden = true; box.innerHTML = ""; }
     function render(q) {
