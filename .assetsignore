@@ -1,0 +1,8 @@
+# Cloudflare Workers static assets: the assets directory is the repo root,
+# so list everything that is not website content. Without this file
+# Wrangler uploads the whole repo, including .git - and the git pack
+# file grows past Cloudflare's 25 MiB per-file limit, failing the
+# deploy with "Asset too large" (build #d2eea7a2, 2027-01-02).
+.git
+.github
+node_modules
