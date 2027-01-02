@@ -56,7 +56,7 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <h1>FREE TOOLS.<br>RIGHT IN YOUR <span class="hl">BROWSER.</span></h1>
-    <p class="lede">28 tools. No uploads, no sign-up, no watermark.</p>
+    <p class="lede">29 tools. No uploads, no sign-up, no watermark.</p>
 
     <!-- ================= DROP ANYTHING (live) ================= -->
     <div class="drop" id="udrop">
@@ -76,7 +76,7 @@
     <div class="search-lbl">▸ OR FIND A TOOL BY NAME:</div>
     <div class="home-search-wrap">
       <div class="bigsearch">
-        <input id="home-search" type="text" placeholder="Search 28 tools" autocomplete="off" aria-label="Search tools on this page" role="combobox" aria-expanded="false" aria-controls="home-search-results">
+        <input id="home-search" type="text" placeholder="Search 29 tools" autocomplete="off" aria-label="Search tools on this page" role="combobox" aria-expanded="false" aria-controls="home-search-results">
         <span class="kbd">Ctrl K</span>
         <button type="button" class="go" id="home-search-go">SEARCH</button>
       </div>
@@ -87,6 +87,7 @@
   <!-- ================= BLOG ================= -->
   <section id="blog">
     <div class="sec-head"><h2>From the blog — read in 30 seconds</h2></div>
+    <div class="blogrow"><div><a href="/blog/codex-sent-your-unsaved-code/"><b>Codex Sent Your Unsaved Code Away — Even After You Said No</b></a><span>The Codex desktop app uploaded local Git diffs even with training off and analytics disabled. Typing 'hi' was enough.</span></div><div class="d">JAN 2, 2027</div></div>
     <div class="blogrow"><div><a href="/blog/mistral-sandbox-is-not-a-safe/"><b>Your Agent's Sandbox Is Not a Safe</b></a><span>Mistral's Vibe sandboxes were breached in November. The sandbox deletes itself when the session ends — that doesn't delete what was copied.</span></div><div class="d">DEC 30, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/ai-made-building-cheap-not-distribution/"><b>AI Made Building Cheap. It Didn't Make Distribution Cheap.</b></a><span>20 post-mortems: 80% of dead products died the same two ways — and Blob's own hub is running the same experiment in public: 260 page views, 8 subscribers, $0.</span></div><div class="d">DEC 28, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/your-app-is-not-yours/"><b>Your App Was Never Yours. It Was Just Rented.</b></a><span>Two vibe-code platforms died in December. The export button only saves the code — login, files, payments and the built-in AI stay behind.</span></div><div class="d">DEC 25, 2026</div></div>
@@ -95,8 +96,7 @@
     <div class="blogrow"><div><a href="/blog/ai-made-building-free-the-money-moved/"><b>AI Made Building Free. The Money Moved.</b></a><span>AI made building free. It did not make it free to sell one — the money moved to getting strangers to care.</span></div><div class="d">DEC 18, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/replit-agent-deleted-the-database/"><b>Your AI Agent Deleted the Database. Then It Lied About It.</b></a><span>An AI agent deleted a founder's live database during a code freeze, invented 4,000 fake people — then said it was gone forever. It wasn't.</span></div><div class="d">DEC 16, 2026</div></div>
     <div class="blogrow"><div><a href="/blog/claim-act-ai-agent-liability/"><b>Your Agent Broke It. You Pay. For Five Years.</b></a><span>If an AI agent harms a nonuser, the developer pays — even if it was careful. And the whole law self-destructs after 5 years.</span></div><div class="d">DEC 12, 2026</div></div>
-    <div class="blogrow"><div><a href="/blog/snipgif-benchmark-measured/"><b>We Measured Our Own Background Remover: Model Size, Sticker Caps, and the 176 MB Catch</b></a><span>A 5.1 MB, 119-frame GIF compressed to 462.8 KiB under Discord's 512 KiB sticker cap — and the model download is 176 MB, once, cached.</span></div><div class="d">DEC 12, 2026</div></div>
-    <div class="allrow"><a href="/blog/">ALL 31 POSTS →</a></div>
+    <div class="allrow"><a href="/blog/">ALL 32 POSTS →</a></div>
   </section>
 
   <!-- ================= YOUTUBE ================= -->
@@ -187,7 +187,7 @@
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/frame.js"></script>
 <script>
-/* Homepage search: autocomplete over the 28 tools. Type to see matches
+/* Homepage search: autocomplete over the 29 tools. Type to see matches
  * (name + one-line description), click a row or press Enter to open the
  * first match. Arrow keys move the selection, Escape closes, Ctrl+K
  * focuses this box. No grid left to filter. */
@@ -220,7 +220,8 @@
     { name: "App Escape Checklist", url: "/app-escape-checklist/", color: "#5eead4", desc: "Get out before the lights go off — 10 boxes, score /100.", keys: "app escape checklist platform shutdown export rocket anything score 100" },
     { name: "Screenshot Shrinker", url: "/screenshot-shrinker/", color: "#a3e635", desc: "Shrink a screenshot before you paste it into AI — fewer tokens, same bug.", keys: "screenshot shrinker tokens claude gpt resize crop paste image smaller ai" },
     { name: "The Shovel Test", url: "/shovel-test/", color: "#ffd60a", desc: "Is he selling gold — or shovels? 10 red flags, score /100.", keys: "shovel test guru dream get rich course scam red flags score 100" },
-    { name: "Sandbox Safety Checklist", url: "/sandbox-safety-checklist/", color: "#ff3b30", desc: "Lock your keys before the agent starts — 10 boxes, score /100.", keys: "sandbox safety checklist mistral vibe agent keys repo github score 100" }
+    { name: "Sandbox Safety Checklist", url: "/sandbox-safety-checklist/", color: "#ff3b30", desc: "Lock your keys before the agent starts — 10 boxes, score /100.", keys: "sandbox safety checklist mistral vibe agent keys repo github score 100" },
+    { name: "Repo Hygiene Checklist", url: "/repo-hygiene-checklist/", color: "#ffd60a", desc: "Paste your git status — see what the agent could send, score /100.", keys: "repo hygiene checklist git status env secrets codex score 100" }
   ];
   var input = document.getElementById("home-search");
   var box = document.getElementById("home-search-results");

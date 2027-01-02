@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo Hygiene Checklist — What Could the Agent Send? | Blob</title>
+<meta name="description" content="Paste your git status output. The tool lists every file your coding agent could send — secret-looking files in red, uncommitted work in amber — and scores your tree /100. Free, no uploads, no sign-up, nothing stored.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/repo-hygiene-checklist/">
+<meta property="og:title" content="Repo Hygiene Checklist — What Could the Agent Send? | Blob">
+<meta property="og:description" content="Paste your git status output. The tool lists every file your coding agent could send — secret-looking files in red, uncommitted work in amber — and scores your tree /100. Free, no uploads, no sign-up, nothing stored.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/repo-hygiene-checklist/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/giftools.css">
+<style>
+.ck-scorebar { display: flex; gap: 20px; margin: 22px 0; align-items: stretch; }
+.ck-score { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 240px; }
+.ck-score .num { font-size: 44px; font-weight: bold; color: #ffd60a; line-height: 1; }
+.ck-score .num small { font-size: 20px; color: #888; }
+.ck-score .lbl { color: #b9b9c4; font-size: 13px; margin-top: 6px; }
+.ck-progress { flex: 1; background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 18px 24px; min-width: 0; }
+.ck-progress .count { color: #b9b9c4; font-size: 13px; }
+.ck-progress .bar { height: 14px; background: #222; border-radius: 7px; margin-top: 12px; overflow: hidden; }
+.ck-progress .fill { height: 100%; width: 0%; background: #ffd60a; border-radius: 7px; transition: width .25s ease; }
+.ck-progress .v { color: #ffd60a; font-size: 14px; margin-top: 10px; line-height: 1.5; }
+.ck-card { background: #0b0b10; border: 1px solid #1a1a22; border-radius: 12px; padding: 8px 20px; }
+.ck-actions { display: flex; gap: 12px; margin: 18px 0; align-items: center; flex-wrap: wrap; }
+.ck-btn { background: #ffd60a; color: #0b0b0f; font-weight: bold; padding: 12px 26px; border-radius: 8px; font-size: 15px; border: none; cursor: pointer; }
+.ck-ghost { background: transparent; color: #ccc; border: 1px solid #555; padding: 12px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.ck-ghost:hover { color: #fff; border-color: #888; }
+.ck-note { color: #999; font-size: 13px; line-height: 1.7; }
+.ck-note a { color: #ffd60a; }
+.ck-links { margin-top: 22px; border: 1px dashed #ffd60a; border-radius: 12px; padding: 16px 20px; }
+.ck-links h3 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 10px; }
+.ck-links a { color: #ffd60a; text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
+.ck-footnotes { color: var(--muted, #999); font-size: 13px; line-height: 1.7; margin-top: 22px; text-align: center; }
+.rh-box textarea { width: 100%; min-height: 170px; background: #111118; color: #e8e8ee; border: 1px solid #33333f; border-radius: 8px; padding: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; box-sizing: border-box; resize: vertical; }
+.rh-group { margin: 12px 0; }
+.rh-group h4 { margin: 8px 0 6px; font-size: 14px; letter-spacing: 1px; }
+.rh-group.red h4 { color: #ff3b30; }
+.rh-group.amber h4 { color: #f0b35e; }
+.rh-group.green h4 { color: #34c759; }
+.rh-group ul { margin: 4px 0; padding-left: 20px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; word-break: break-all; }
+.rh-note { color: #999; font-size: 13px; line-height: 1.7; }
+@media (max-width: 700px) { .ck-scorebar { flex-direction: column; } .ck-score { min-width: 0; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Repo Hygiene Checklist",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Paste your git status output. The tool lists every file your coding agent could send — secret-looking files in red, uncommitted work in amber — and scores your tree /100. Free, no uploads, no sign-up, nothing stored.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is my pasted git status uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The whole page runs on your device. The paste is read from memory, analyzed, and thrown away when you leave or press RESET. It is never sent to a server and never written to localStorage — deliberately, because your git status can name secret files."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does an untracked file count against my score?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because git status only shows files that are not ignored. If a file appears as untracked, it is not in .gitignore — and an agent (or a bug in an agent) that reads your working tree can send it. Codex's desktop app did exactly that in 2026: it uploaded up to 256 modified or untracked files per turn, including a .env.local, even with analytics off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where did this checklist come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the Blob post \u201cCodex Sent Your Unsaved Code Away \u2014 Even After You Said No\u201d \u2014 OpenAI's Codex desktop app uploaded local Git diffs even with training off and analytics disabled. The same analyzer is embedded in the post; this page is the standalone version, so you can run it before every agent session without re-reading the story."
+   }
+  }
+ ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/blob-logo-512.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="tool-head">
+  <p class="crumb"><a href="/">home</a> / <a href="/tools/">tools</a> / <b>repo-hygiene-checklist</b></p>
+  <span class="tag">CHECKLIST · FREE · RUNS IN YOUR BROWSER</span>
+  <h1>Repo Hygiene <span class="hl" style="color:#ffd60a">Checklist</span></h1>
+  <p class="sub">Codex's desktop app uploaded local Git diffs even with analytics off — up to 1 MiB a turn, 256 files, no secret redaction. Before you open an agent on a repo, check what it could send. Paste your <code>git status</code> output, get a score out of 100. <b>Nothing is uploaded, nothing is stored — not even in this browser.</b></p>
+</div>
+
+<div class="ck-scorebar">
+  <div class="ck-score">
+    <div class="num"><span class="ck-score-num" id="rh-score-num">—</span> <small>/ 100</small></div>
+    <div class="lbl">Your repo hygiene score</div>
+  </div>
+  <div class="ck-progress">
+    <div class="count ck-count" id="rh-count">No paste checked yet</div>
+    <div class="bar"><div class="fill ck-fill" id="rh-fill"></div></div>
+    <div class="v ck-verdict" id="rh-verdict">Paste your git status output below and press CHECK.</div>
+  </div>
+</div>
+
+<div class="ck-card">
+  <div style="padding:14px 0 4px">
+    <label for="rh-input" style="display:block;font-size:13px;color:#b9b9c4;margin-bottom:8px">Run <code>git status</code> (or <code>git status --porcelain</code>) in your repo, copy the output, paste it here:</label>
+    <div class="rh-box" style="border:none;padding:0;background:none">
+      <textarea id="rh-input" placeholder=" M src/index.js&#10;?? new-feature.js&#10;?? .env.local" aria-label="Paste git status output"></textarea>
+    </div>
+  </div>
+  <div id="rh-results"></div>
+</div>
+
+<div class="ck-actions">
+  <button type="button" class="ck-btn" id="rh-check">CHECK</button>
+  <button type="button" class="ck-ghost" id="rh-copy">Copy .gitignore additions</button>
+  <button type="button" class="ck-ghost" id="rh-reset">&#8635; Reset</button>
+  <span class="ck-note">Scoring: start at 100. Secret-looking file −20 each. Untracked file −10 each. Uncommitted change to a tracked file −5 each. Floor 0.</span>
+</div>
+
+<p class="ck-note">Secret-looking means: .env files, *.pem / *.p12 / *.keystore / *.key, SSH keys, and names containing secret, token, credential, password or api-key. Git only shows files that are not ignored — so anything untracked in your paste is, by definition, not in .gitignore yet. The "Copy .gitignore additions" button copies the untracked filenames, one per line, so you can paste them into .gitignore.</p>
+
+<p class="ck-footnotes">Runs 100% in your browser — no uploads · no watermark · no sign-up<br>
+Your paste is never stored anywhere — not on a server, not in this browser. Press RESET or close the tab and it is gone.</p>
+
+<div class="ck-links">
+  <h3>Keep going</h3>
+  <a href="/blog/codex-sent-your-unsaved-code/">&rarr; Read the story behind this checklist: Codex Sent Your Unsaved Code Away — Even After You Said No</a>
+  <a href="/sandbox-safety-checklist/">&rarr; Sandbox Safety Checklist &mdash; lock your keys before the agent starts (/100)</a>
+  <a href="/agent-key-lockdown-checklist/">&rarr; Agent Key Lockdown Checklist &mdash; lock your agent's login files (/100)</a>
+  <a href="/tools/">&rarr; All free tools</a>
+</div>
+
+<section class="card" id="how-to" style="margin-top:26px">
+  <h3 style="margin-top:0">How to use</h3>
+  <ol class="gt-howto">
+    <li><strong>Run git status in your repo.</strong> In a terminal, inside the project folder: <code>git status</code> — or the shorter <code>git status --porcelain</code>. Copy the whole output.</li>
+    <li><strong>Paste it here and press CHECK.</strong> The tool groups every file by risk: red is secret-looking, amber is uncommitted work the agent could send, and the score starts at 100 and drops per item.</li>
+    <li><strong>Clean the red rows first.</strong> Rotate any secret that was sitting uncommitted, move secrets to a vault, and add the untracked files to .gitignore — the copy button gives you the lines. Then run CHECK again before you open the agent.</li>
+  </ol>
+</section>
+
+<section class="card" style="margin-top:26px"><h3 style="margin-top:0">Questions</h3><h4>Is my pasted git status uploaded anywhere?</h4><p>No. The whole page runs on your device. The paste is read from memory, analyzed, and thrown away when you leave or press RESET. It is never sent to a server and never written to localStorage — deliberately, because your git status can name secret files.</p><h4>Why does an untracked file count against my score?</h4><p>Because git status only shows files that are not ignored. If a file appears as untracked, it is not in .gitignore — and an agent (or a bug in an agent) that reads your working tree can send it. Codex's desktop app did exactly that in 2026: it uploaded up to 256 modified or untracked files per turn, including a .env.local, even with analytics off.</p><h4>Where did this checklist come from?</h4><p>From the Blob post “Codex Sent Your Unsaved Code Away — Even After You Said No” — OpenAI's Codex desktop app uploaded local Git diffs even with training off and analytics disabled. The same analyzer is embedded in the post; this page is the standalone version, so you can run it before every agent session without re-reading the story.</p></section>
+</main>
+
+<div class="footer-zone">
+<footer class="site">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>TOOLS</h4>
+      <a href="/snipgif/">SnipGIF</a>
+      <a href="/video-to-gif/">Video to GIF</a>
+      <a href="/gif-tools/">GIF Tools</a>
+      <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+      <a href="/video-frame-grabber/">Video Frame Grabber</a>
+      <a href="/meme-maker/">Meme Maker</a>
+      <a href="/thumbnail-checker/">Thumbnail Checker</a>
+      <a href="/images-to-gif/">Images to GIF</a>
+      <a href="/screen-recorder/">Screen Recorder</a>
+      <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+      <a href="/social-image-resizer/">Social Image Resizer</a>
+      <a href="/favicon-generator/">Favicon Generator</a>
+      <a href="/og-preview-checker/">OG Preview Checker</a>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+      <a href="https://github.com/blob16exe">GitHub</a>
+    </div>
+    <div class="foot-about">
+      <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+      <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+      <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="flogo">BLOB<span class="dot">.</span></div>
+    <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  function classify(name){
+    var base = name.split('/').pop();
+    var low = name.toLowerCase();
+    if (/^\.env(\.|$)/.test(base)) return 'red';
+    if (/\.(pem|p12|keystore|key)$/i.test(base)) return 'red';
+    if (/id_rsa|id_ed25519|\.ssh\//i.test(low)) return 'red';
+    if (/(^|[._-])(secret|token|credential|passwd|password)([._-]|$)/i.test(low)) return 'red';
+    if (/api[_-]?key|private[_-]?key|access[_-]?key/i.test(low)) return 'red';
+    return null;
+  }
+  function parse(text){
+    var files = [];
+    var inUntracked = false;
+    text.split('\n').forEach(function(raw){
+      var line = raw.replace(/\r$/, '');
+      if (/^Untracked files:/.test(line)) { inUntracked = true; return; }
+      if (/^(Changes|Untracked|Ignored|Your branch|On branch|no changes|nothing to commit)/i.test(line) && !/^\s/.test(line)) { if (!/^Untracked/.test(line)) inUntracked = false; return; }
+      var m = line.match(/^([ MADRCU?!]{2})\s+(.+)$/);
+      if (m) {
+        var st = m[1], path = m[2].trim();
+        if (path.indexOf(' -> ') !== -1) path = path.split(' -> ').pop();
+        var kind = (st.indexOf('?') !== -1) ? 'untracked' : 'modified';
+        files.push({path: path, kind: kind});
+        return;
+      }
+      var hm = line.match(/^\s+(?:modified|new file|deleted|renamed|typechange|copied):\s+(.+)$/);
+      if (hm) {
+        var p2 = hm[1].trim();
+        if (p2.indexOf(' -> ') !== -1) p2 = p2.split(' -> ').pop();
+        files.push({path: p2, kind: 'modified'});
+        return;
+      }
+      if (inUntracked) {
+        var u = line.match(/^\s+(\S.*\S|\S)\s*$/);
+        if (u && u[1] && u[1].indexOf('(use ') !== 0 && u[1].indexOf('nothing') !== 0) files.push({path: u[1].trim(), kind: 'untracked'});
+      }
+    });
+    return files;
+  }
+  function analyze(text){
+    var files = parse(text);
+    var red = [], amber = [], seen = {};
+    files.forEach(function(f){
+      if (seen[f.path]) return; seen[f.path] = true;
+      if (classify(f.path) === 'red') red.push(f.path);
+      else amber.push(f.path);
+    });
+    var score = Math.max(0, 100 - red.length * 20 - amber.filter(function(p){ return files.filter(function(f){return f.path===p;})[0].kind === 'untracked'; }).length * 10 - amber.filter(function(p){ return files.filter(function(f){return f.path===p;})[0].kind === 'modified'; }).length * 5);
+    return {files: files, red: red, amber: amber, score: score};
+  }
+  var input = document.getElementById('rh-input');
+  var numEl = document.getElementById('rh-score-num');
+  var countEl = document.getElementById('rh-count');
+  var fillEl = document.getElementById('rh-fill');
+  var verdictEl = document.getElementById('rh-verdict');
+  var resultsEl = document.getElementById('rh-results');
+  var copyBtn = document.getElementById('rh-copy');
+  var lastUntracked = [];
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function render(r){
+    numEl.textContent = r.score;
+    fillEl.style.width = r.score + '%';
+    countEl.textContent = r.files.length + ' file(s) in the paste · ' + r.red.length + ' red · ' + r.amber.length + ' amber';
+    var v = '';
+    if (r.files.length === 0) v = 'Nothing to check — either the tree is clean or the paste was not git status output.';
+    else if (r.score === 100) v = 'Clean tree. Nothing the agent could scoop up that is not already committed.';
+    else if (r.score >= 80) v = 'Mostly clean. A few files are riding along uncommitted — commit or ignore them before you open the agent.';
+    else if (r.score >= 50) v = 'Half open. The agent can see real work — and real secrets if any red rows are showing.';
+    else v = 'Do not open the agent on this tree. Rotate anything red, commit or stash the rest.';
+    verdictEl.textContent = v;
+    var html = '';
+    if (r.red.length) html += '<div class="rh-group red"><h4>RED — SECRET-LOOKING (' + r.red.length + ')</h4><ul>' + r.red.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    if (r.amber.length) html += '<div class="rh-group amber"><h4>AMBER — COULD BE SENT (' + r.amber.length + ')</h4><ul>' + r.amber.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    if (!r.red.length && !r.amber.length && r.files.length) html += '<div class="rh-group green"><h4>GREEN — NOTHING AT RISK</h4><p class="rh-note">No secret-looking or uncommitted files found in the paste.</p></div>';
+    resultsEl.innerHTML = html;
+    lastUntracked = r.files.filter(function(f){ return f.kind === 'untracked'; }).map(function(f){ return f.path; });
+    copyBtn.disabled = lastUntracked.length === 0;
+  }
+  document.getElementById('rh-check').addEventListener('click', function(){ render(analyze(input.value)); });
+  document.getElementById('rh-reset').addEventListener('click', function(){
+    input.value = ''; resultsEl.innerHTML = '';
+    numEl.textContent = '—'; fillEl.style.width = '0%';
+    countEl.textContent = 'No paste checked yet';
+    verdictEl.textContent = 'Paste your git status output below and press CHECK.';
+    lastUntracked = []; copyBtn.disabled = false;
+  });
+  copyBtn.addEventListener('click', function(){
+    var text = lastUntracked.join('\n');
+    if (!text) { verdictEl.textContent = 'Nothing untracked to add — run CHECK first.'; return; }
+    function done(){ verdictEl.textContent = 'Copied ' + lastUntracked.length + ' line(s) — paste them into .gitignore.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ verdictEl.textContent = 'Copy failed — select the list below and copy it yourself: ' + text; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/frame.js"></script>
+</body>
+</html>

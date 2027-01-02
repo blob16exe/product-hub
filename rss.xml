@@ -6,6 +6,13 @@
   <description>AI agents and free tools for people who don't code — every claim ships with its source.</description>
   <language>en</language>
   <item>
+    <title>Codex Sent Your Unsaved Code Away — Even After You Said No</title>
+    <link>https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/</link>
+    <guid>https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>OpenAI's Codex desktop app uploaded local Git diffs — up to 1 MiB a turn, 256 files, no secret redaction — even with model training off and analytics disabled. Typing 'hi' was enough. The toggle said no. One code path never read it.</description>
+  </item>
+  <item>
     <title>Your Agent's Sandbox Is Not a Safe</title>
     <link>https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/</link>
     <guid>https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/</guid>

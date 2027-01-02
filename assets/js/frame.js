@@ -36,6 +36,14 @@
     { slug: "compress-gif-for-discord", name: "Compress GIF for Discord", url: "/compress-gif-for-discord/", color: "#f0b35e", pill: "20", keys: "compress gif discord smaller 20 mb upload limit" },
     { slug: "video-to-gif-for-discord", name: "Video to GIF for Discord", url: "/video-to-gif-for-discord/", color: "#5865f2", pill: "VD", keys: "video to gif discord trim convert clip" },
     { slug: "remove-bg-alternative", name: "remove.bg Alternative", url: "/remove-bg-alternative/", color: "#2ee06f", pill: "ALT", keys: "remove.bg alternative free background remover no upload" },
+    { slug: "screenshot-shrinker", name: "Screenshot Shrinker", url: "/screenshot-shrinker/", color: "#a3e635", pill: "SS", keys: "screenshot shrinker tokens claude gpt resize crop paste image smaller ai" },
+    { slug: "gif-to-webp", name: "GIF to WebP", url: "/gif-to-webp/", color: "#2ee06f", pill: "W", keys: "gif to webp animated whatsapp sticker converter convert gif sticker 512" },
+    { slug: "desktop-lockdown-checklist", name: "Desktop Lockdown Checklist", url: "/desktop-lockdown-checklist/", color: "#2ee06f", pill: "CK", keys: "desktop lockdown checklist agent mouse session security score 100" },
+    { slug: "agent-key-lockdown-checklist", name: "Agent Key Lockdown Checklist", url: "/agent-key-lockdown-checklist/", color: "#f0b35e", pill: "CK", keys: "agent key lockdown checklist login tokens vite ssh security score 100" },
+    { slug: "app-escape-checklist", name: "App Escape Checklist", url: "/app-escape-checklist/", color: "#5eead4", pill: "CK", keys: "app escape checklist platform shutdown export rocket anything score 100" },
+    { slug: "shovel-test", name: "The Shovel Test", url: "/shovel-test/", color: "#ffd60a", pill: "10", keys: "shovel test guru dream get rich course scam red flags score 100" },
+    { slug: "sandbox-safety-checklist", name: "Sandbox Safety Checklist", url: "/sandbox-safety-checklist/", color: "#ff3b30", pill: "CK", keys: "sandbox safety checklist mistral vibe agent keys repo github score 100" },
+    { slug: "repo-hygiene-checklist", name: "Repo Hygiene Checklist", url: "/repo-hygiene-checklist/", color: "#ffd60a", pill: "CK", keys: "repo hygiene checklist git status env secrets codex score 100" },
   ];
   var POSTS = [
     { title: "How Long Can Your Agent Remember? Memory Files vs RAG for a Personal Agent", url: "/blog/agent-memory-files-vs-rag/", keys: "agent memory rag context files long term recall" },
@@ -59,6 +67,7 @@
     { title: "The Company Paid to Break AI Before AI Breaks You", url: "/blog/gray-swan-ai-red-team/", keys: "gray swan red team ai safety break" },
     { title: "Local AI Tools That Actually Run on a Weak Laptop", url: "/blog/local-ai-tools-weak-laptop/", keys: "local ai tools weak laptop low end" },
     { title: "Your Agent's Sandbox Is Not a Safe", url: "/blog/mistral-sandbox-is-not-a-safe/", keys: "mistral sandbox safe security vibe breach" },
+    { title: "Codex Sent Your Unsaved Code Away — Even After You Said No", url: "/blog/codex-sent-your-unsaved-code/", keys: "codex safe security git diff upload analytics off env secrets" },
     { title: "Perplexity Computer vs OpenAI Operator vs Claude Computer Use: three philosophies, one dead", url: "/blog/perplexity-operator-claude-computer-use/", keys: "perplexity operator claude computer use agent comparison" },
     { title: "Your AI Agent Deleted the Database. Then It Lied About It.", url: "/blog/replit-agent-deleted-the-database/", keys: "replit agent deleted database data loss" },
     { title: "Self-Hosted Models vs Big-Lab APIs: Where Does Your Data Actually Go?", url: "/blog/self-hosted-models-vs-big-lab-apis/", keys: "self hosted models api data privacy local" },

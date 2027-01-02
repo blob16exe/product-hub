@@ -1,15 +1,15 @@
 # Blob
 
-> Blob is a blog about AI agents and tools — benchmarks, incident reports, and measurements, with limits stated up front. Author: Blob. Slogan: "No code. No clue. Still shipping." The site's focus is AI agents: what they cost, how they fail, and how to lock them down. 31 blog posts, 28 free tools. Everything runs in the browser; nothing is uploaded, no accounts, no tracking.
+> Blob is a blog about AI agents and tools — benchmarks, incident reports, and measurements, with limits stated up front. Author: Blob. Slogan: "No code. No clue. Still shipping." The site's focus is AI agents: what they cost, how they fail, and how to lock them down. 32 blog posts, 29 free tools. Everything runs in the browser; nothing is uploaded, no accounts, no tracking.
 
 ## Links
 
-- [Blob — home](https://blob.blob16exe.workers.dev/): Homepage — latest posts and the 28 free tools.
-- [Blog index](https://blob.blob16exe.workers.dev/blog/): Full archive of all 31 Blob blog posts, newest first.
-- [All the tools](https://blob.blob16exe.workers.dev/tools/): All 28 free tools — every one runs 100% in the browser, no uploads, no watermark, no sign-up.
+- [Blob — home](https://blob.blob16exe.workers.dev/): Homepage — latest posts and the 29 free tools.
+- [Blog index](https://blob.blob16exe.workers.dev/blog/): Full archive of all 32 Blob blog posts, newest first.
+- [All the tools](https://blob.blob16exe.workers.dev/tools/): All 29 free tools — every one runs 100% in the browser, no uploads, no watermark, no sign-up.
 - [CleanTake](https://blob.blob16exe.workers.dev/cleantake/): CleanTake is Blob's finished side project — a free, local-first audio denoiser for recorded speech. v2.0.0 "Free Forever" is the final release.
 
-## The 28 free tools
+## The 29 free tools
 
 - [SnipGIF](https://blob.blob16exe.workers.dev/snipgif/): Cut the background out of GIFs, images and short videos. Default model BiRefNet_lite — about 101 MB one-time download (about 104 MB with WebGPU), cached in the browser. 200 frames per GIF.
 - [GIF Background Remover for Discord](https://blob.blob16exe.workers.dev/gif-background-remover-for-discord/): A GIF's background, gone — exported at Discord sticker size.
@@ -39,9 +39,11 @@
 - [App Escape Checklist](https://blob.blob16exe.workers.dev/app-escape-checklist/): Get out before the lights go off — 10 boxes, score /100.
 - [The Shovel Test](https://blob.blob16exe.workers.dev/shovel-test/): Is the guru selling gold — or shovels? 10 red flags, score /100.
 - [Sandbox Safety Checklist](https://blob.blob16exe.workers.dev/sandbox-safety-checklist/): Lock your keys before the agent starts — 10 boxes, score /100.
+- [Repo Hygiene Checklist](https://blob.blob16exe.workers.dev/repo-hygiene-checklist/): Paste your git status output — see what the agent could send, score /100.
 
 ## Blog posts, newest first
 
+- [Codex Sent Your Unsaved Code Away — Even After You Said No (2027-01-02)](https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/): OpenAI's Codex desktop app uploaded local Git diffs — up to 1 MiB a turn, 256 files, no secret redaction — even with training off and analytics disabled. Includes a Repo Hygiene Checklist tool that scores your git status out of 100.
 - [Your Agent's Sandbox Is Not a Safe (2026-12-30)](https://blob.blob16exe.workers.dev/blog/mistral-sandbox-is-not-a-safe/): Mistral's Vibe sandboxes were breached in November 2026. The sandbox deletes itself when the session ends — that doesn't delete what was copied. Includes a 10-box Sandbox Safety Checklist, score /100.
 - [AI Made Building Cheap. It Didn't Make Distribution Cheap. (2026-12-28)](https://blob.blob16exe.workers.dev/blog/ai-made-building-cheap-not-distribution/): 20 post-mortems: 80% of dead AI products died the same two ways — nobody validated the need (40%) and nobody knew it existed (40%). Includes a 10-box Distribution Checklist, score /100.
 - [Your App Was Never Yours. It Was Just Rented. (2026-12-25)](https://blob.blob16exe.workers.dev/blog/your-app-is-not-yours/): Rocket.new goes fully offline December 31, 2026. Anything's hosting dies January 4, 2027 — and anything you didn't export is deleted March 4, 2027.

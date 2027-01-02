@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Sent Your Unsaved Code Away — Even After You Said No | Blob</title>
+<meta name="description" content="OpenAI's Codex desktop app uploaded local Git diffs — up to 1 MiB a turn, 256 files, no secret redaction — even with model training off and analytics disabled. Typing 'hi' was enough. The toggle said no. One code path never read it.">
+<link rel="canonical" href="https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/">
+<link rel="alternate" type="application/rss+xml" title="Blob" href="https://blob.blob16exe.workers.dev/rss.xml">
+<meta property="og:title" content="Codex Sent Your Unsaved Code Away — Even After You Said No">
+<meta property="og:description" content="The Codex desktop app uploaded local Git diffs even with training off and analytics disabled. Typing 'hi' was enough. A toggle that says NO is worthless if one code path never reads it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/">
+<link rel="stylesheet" href="/assets/css/v3.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<link rel="stylesheet" href="/assets/css/blog-compact.css">
+<style>
+.rh-box { background:#0b0b10; border:1px solid #1a1a22; border-radius:12px; padding:18px 20px; }
+.rh-box textarea { width:100%; min-height:150px; background:#111118; color:#e8e8ee; border:1px solid #33333f; border-radius:8px; padding:12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.5; box-sizing:border-box; resize:vertical; }
+.rh-actions { display:flex; gap:12px; margin:14px 0; align-items:center; flex-wrap:wrap; }
+.rh-btn { background:#ffd60a; color:#0b0b0f; font-weight:bold; padding:12px 26px; border-radius:8px; font-size:15px; border:none; cursor:pointer; }
+.rh-ghost { background:transparent; color:#ccc; border:1px solid #555; padding:12px 20px; border-radius:8px; font-size:14px; cursor:pointer; }
+.rh-ghost:hover { color:#fff; border-color:#888; }
+.rh-score { font-size:1.3em; margin:14px 0 4px; }
+.rh-group { margin:12px 0; }
+.rh-group h4 { margin:8px 0 6px; font-size:14px; letter-spacing:1px; }
+.rh-group.red h4 { color:#ff3b30; }
+.rh-group.amber h4 { color:#f0b35e; }
+.rh-group.green h4 { color:#34c759; }
+.rh-group ul { margin:4px 0; padding-left:20px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.7; word-break:break-all; }
+.rh-note { color:#999; font-size:13px; line-height:1.7; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Codex Sent Your Unsaved Code Away — Even After You Said No",
+  "description": "OpenAI's Codex desktop app uploaded local Git diffs — up to 1 MiB a turn, 256 files, no secret redaction — even with model training off and analytics disabled. Typing 'hi' was enough. The toggle said no. One code path never read it.",
+  "author": {"@type": "Person", "name": "Blob"},
+  "publisher": {"@type": "Organization", "name": "Blob", "url": "https://blob.blob16exe.workers.dev/"},
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blob.blob16exe.workers.dev/blog/codex-sent-your-unsaved-code/"},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Am I affected by the Codex upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you used the Codex desktop app with a normal account, assume your uncommitted diffs could have been sent. The upload code was traced to a desktop build from June 2, 2026, and confirmed on build 26.1218.102019. OpenAI has not said how many users were affected, and it is deleting the records without keeping a list — so there is no list to check against. Enterprise Zero Data Retention accounts, the standalone codex CLI, and desktop API-key / custom-endpoint mode were not affected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did OpenAI train on my code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if training was off, according to OpenAI's Codex lead Thibault Sottiaux: training off means the data is not used for training, enforced server-side. The uploaded diffs 'reach the servers, after which it goes unused.' That is OpenAI's statement — the company has not disclosed how long the code was retained before deletion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the VS Code extension affected too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reported, not confirmed. tin.computer reported on January 1, 2027 that the same upload path exists in OpenAI's VS Code extension, citing a single source. OpenAI has not mentioned the extension. Treat it as unconfirmed until OpenAI or a second independent source says otherwise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do before my next agent session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clean the repo before you open the agent. Run the analyzer at the end of this post: paste your git status output and it lists every file the agent could send, grouped by risk, with a score out of 100. Rotate any secret that was sitting uncommitted in the tree — the toggle failed once, and OpenAI cannot tell you what was collected."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "432f87eb357d49349c9bdafbe2e4cdce"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="icon" type="image/png" href="/assets/img/blob-logo-64.png">
+<meta property="og:image" content="https://blob.blob16exe.workers.dev/assets/img/og/codex-sent-your-unsaved-code.png">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">BLOB<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/about/">About</a>
+    </div>
+    <div class="nav-right">
+      <div class="fr-search">
+        <div class="search">
+          <input id="fr-search-input" type="text" placeholder="Search tools…" autocomplete="off" aria-label="Search tools and posts">
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <div class="fr-search-results" id="fr-search-results" hidden></div>
+      </div>
+      <a class="btn" href="/tools/">Free Tools</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article">
+  <div class="crumb">home / blog / <b>codex-sent-your-unsaved-code</b></div>
+
+  <div class="ahead">
+    <span class="tag">JAN 2, 2027 · SECURITY</span>
+    <span class="tag yellow">BUILT TO BE CITED</span>
+    <h1>Codex Sent Your Unsaved Code Away — Even After You Said No</h1>
+    <p class="byline">By <b>Blob</b> · January 2, 2027 · 17 min read</p>
+  </div>
+
+  <div class="tldr"><span class="tldr-lbl">READ IN 30 SECONDS</span><p>Security firm Mooth reported on December 31, 2026 that OpenAI's Codex desktop app uploaded local Git diffs to OpenAI's servers — even with model training off in account settings and analytics disabled in the config file. Typing "hi" was enough to trigger it. Each turn could send up to 1 MiB of plaintext diff, up to 256 files, with no filename filter and no secret redaction — in Mooth's test that included a .env.local stuffed with fake AWS, Stripe and Postgres credentials. OpenAI's Codex lead confirmed it the same day: a bug shipped in June, a diff pipeline that "took a different path" and "missed the relevant checks." The feature is now disabled and the records are being deleted — over about 5 days, without a list of what was collected. Below: what exactly left the machine, why the toggle never stood a chance, who is not affected — and a tool that reads your git status and tells you what the agent could send.</p></div>
+
+  <div class="acc-tools">
+    <button type="button" data-acc-expand-all>OPEN ALL</button>
+    <button type="button" data-acc-collapse-all>CLOSE ALL</button>
+  </div>
+
+  <details class="acc" id="hi"><summary>1. "hi" was enough.</summary>
+  <div class="acc-body">
+    <p><b>A two-letter greeting triggered an upload of local code to OpenAI's servers — with training off and analytics disabled.</b></p>
+    <p>Mooth published its findings on December 31, 2026, testing the Codex desktop app build 26.1218.102019 on macOS. The account had model training switched off in settings, and the config file at ~/.codex/config.toml had <code>[analytics] enabled = false</code>. Both switches said no. Then Mooth typed just "hi" — and the app sent a <code>codex_turn_diff_event</code> in a POST to chatgpt.com/backend-api/wham/analytics-events/events. The server answered HTTP 200, <code>accepted_events: 1</code>. Accepted. One event. Your diff.</p>
+    <p>(Mooth công bố phát hiện ngày 31 tháng 12 năm 2026, test trên bản Codex desktop 26.1218.102019 chạy macOS. Tài khoản đã tắt training trong phần cài đặt, và file cấu hình ~/.codex/config.toml đã ghi <code>[analytics] enabled = false</code>. Cả hai công tắc đều nói không. Rồi Mooth gõ đúng chữ "hi" — và app gửi một <code>codex_turn_diff_event</code> qua POST tới chatgpt.com/backend-api/wham/analytics-events/events. Server trả HTTP 200, <code>accepted_events: 1</code>. Đã nhận. Một event. Diff của bạn.)</p>
+    <p>The event name says it all. This was not a crash report or a usage counter. It was the diff — the difference between your working tree and your last commit, packaged as an analytics event and shipped to a server. The toggle said no. The app said "hi" back — and sent your code anyway.</p>
+    <p>(Tên của event đã nói hết. Đây không phải báo cáo crash hay bộ đếm lượt dùng. Đây là diff — phần khác biệt giữa cây làm việc của bạn và commit cuối cùng, đóng gói thành một analytics event rồi gửi lên server. Công tắc nói không. App đáp lại "hi" — và gửi code của bạn đi luôn.)</p>
+  </div></details>
+
+  <details class="acc" id="one-mib"><summary>2. 1 MiB a turn, 256 files — and no redaction.</summary>
+  <div class="acc-body">
+    <p><b>Each turn could send up to 1 MiB (1,048,576 bytes) of plaintext diff — up to 256 files, no filename filter, no secret redaction.</b></p>
+    <p>The scope was the whole working tree. The pipeline read <code>git status</code> and <code>git ls-files</code> and took up to 256 modified or untracked files sitting outside .gitignore. Not 256 files you chose. 256 files the app chose. In Mooth's test, three files went verbatim: an uncommitted tracked file, an untracked script, and a <code>.env.local</code> stuffed with fake AWS, Stripe and Postgres credentials. The credentials were fake — nothing real leaked in the test. But the pipeline could not tell fake from real. There was no filter to tell it.</p>
+    <p>(Phạm vi là toàn bộ cây làm việc. Pipeline đọc <code>git status</code> và <code>git ls-files</code> rồi lấy tối đa 256 file đã sửa hoặc chưa track nằm ngoài .gitignore. Không phải 256 file bạn chọn. Là 256 file app chọn. Trong test của Mooth, ba file đi nguyên văn: một file đã track nhưng chưa commit, một script chưa track, và một <code>.env.local</code> nhồi credential giả của AWS, Stripe và Postgres. Credential là giả — không có gì thật bị lộ trong test. Nhưng pipeline không phân biệt được giả với thật. Không có bộ lọc nào để phân biệt.)</p>
+    <p>Read that again: <i>no secret redaction</i>. The thing that was supposed to catch a key before it left your machine did not exist. Not broken. Not misconfigured. Absent.</p>
+    <p>(Đọc lại lần nữa: <i>không có redaction secret</i>. Thứ đáng lẽ phải chặn key trước khi nó rời khỏi máy bạn đã không tồn tại. Không phải bị hỏng. Không phải cấu hình sai. Mà là không có.)</p>
+    <table>
+      <thead><tr><th>What left the machine</th><th>What did not</th></tr></thead>
+      <tbody>
+        <tr><td><b>Uncommitted changes to tracked files</b> — the diff of everything you edited but had not committed</td><td><b>Files listed in .gitignore</b> — the pipeline only took files outside it</td></tr>
+        <tr><td><b>Untracked files</b> — scripts, notes, anything new in the tree, up to 256 files a turn</td><td><b>Committed files with no uncommitted changes</b> — nothing to diff, nothing to send</td></tr>
+        <tr><td><b>Secret files, verbatim</b> — .env.local and friends, with no filename filter and no redaction</td><td><b>Files past the 256-file cap</b> — the pipeline stops at 256 files per turn</td></tr>
+      </tbody>
+    </table>
+    <p>One MiB a turn does not sound like much until you count what a diff is: text. A megabyte of text is a small novel. And it went every turn — every "hi", every question, every time the agent finished a step.</p>
+    <p>(1 MiB mỗi lượt nghe không nhiều cho tới khi bạn đếm diff là gì: chữ. Một megabyte chữ là một cuốn tiểu thuyết nhỏ. Và nó đi mỗi lượt — mỗi chữ "hi", mỗi câu hỏi, mỗi lần agent làm xong một bước.)</p>
+  </div></details>
+
+  <details class="acc" id="two-paths"><summary>3. Two code paths, one toggle.</summary>
+  <div class="acc-body">
+    <p><b>The Rust engine honored the opt-out. The Electron shell around it never asked.</b></p>
+    <p>The desktop app is a Rust engine — codex-cli 0.180.0-alpha.5.1 — wrapped in an Electron shell. The Rust engine does what the settings say: training off means off, analytics off means off. The Electron frontend runs a separate diff pipeline after each turn, and that pipeline's eligibility check looks at only three things: whether Git review mode is on, a remote Statsig feature gate, and whether the account is Enterprise Zero Data Retention. Your analytics toggle is not on the list. It was never consulted.</p>
+    <p>(App desktop là một engine Rust — codex-cli 0.180.0-alpha.5.1 — bọc trong vỏ Electron. Engine Rust làm đúng những gì cài đặt nói: tắt training là tắt, tắt analytics là tắt. Frontend Electron chạy một pipeline diff riêng sau mỗi lượt, và pipeline đó chỉ kiểm tra ba thứ: Git review mode có bật không, một feature gate Statsig từ xa, và tài khoản có phải Enterprise Zero Data Retention không. Công tắc analytics của bạn không nằm trong danh sách. Nó chưa bao giờ được hỏi tới.)</p>
+    <p>OpenAI's Codex lead, Thibault Sottiaux, confirmed it on X the same day, December 31: "In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks."</p>
+    <p>(Thibault Sottiaux, người đứng đầu Codex của OpenAI, xác nhận ngay trong ngày 31 tháng 12 trên X: "In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks.")</p>
+    <p>A toggle is only as good as the number of code paths that read it. This one had two paths and one toggle — and the path that mattered never looked at it. And this was not a one-day bug: jimmykane traced the upload code to a desktop build from June 2, 2026, and an audit by Denis Vaulin and Oleksii Mai on November 23, 2026 had already documented the same event from Windows and Mac logs. The path was live for roughly seven months before Mooth's report.</p>
+    <p>(Một công tắc chỉ tốt bằng số đường code đọc nó. Cái này có hai đường code và một công tắc — và đường quan trọng chưa bao giờ nhìn vào nó. Và đây không phải lỗi một ngày: jimmykane truy vết code upload về một bản desktop từ ngày 2 tháng 6 năm 2026, và một audit của Denis Vaulin và Oleksii Mai ngày 23 tháng 11 năm 2026 đã ghi lại cùng event đó từ log Windows và Mac. Đường này đã sống khoảng bảy tháng trước báo cáo của Mooth.)</p>
+    <table>
+      <thead><tr><th></th><th>Rust engine (codex-cli)</th><th>Electron frontend</th></tr></thead>
+      <tbody>
+        <tr><td><b>Honors the analytics / training opt-out?</b></td><td>Yes — it reads the settings</td><td>No — it never checks them</td></tr>
+        <tr><td><b>What it sends</b></td><td>Agent turns, under the settings</td><td>The Git diff after each turn</td></tr>
+        <tr><td><b>Eligibility check</b></td><td>The settings you set</td><td>Git review mode + a Statsig gate + Enterprise Zero Data Retention only</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="acc" id="not-affected"><summary>4. Who is NOT affected — and what OpenAI did and did not say.</summary>
+  <div class="acc-body">
+    <p><b>Three setups were never in the path — and OpenAI still cannot tell you whether you were in it.</b></p>
+    <p>First, the good news. Three ways of using Codex were never touched by this pipeline at all:</p>
+    <p>(Tin tốt trước. Ba cách dùng Codex hoàn toàn không dính pipeline này:)</p>
+    <table>
+      <thead><tr><th>Not affected</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>Enterprise Zero Data Retention accounts</b></td><td>The pipeline's own eligibility check excludes them</td></tr>
+        <tr><td><b>The standalone <code>codex</code> CLI</b></td><td>The bug lives in the desktop app's Electron frontend, not the CLI</td></tr>
+        <tr><td><b>Desktop API-key / custom-endpoint mode</b></td><td>Outside the analytics path the bug used</td></tr>
+      </tbody>
+    </table>
+    <p>What OpenAI did: Sottiaux confirmed the bug the same day it was reported, the feature is now disabled, and a server-side change discards these events. On the data itself, his words were careful: it "reaches the servers, after which it goes unused" — and training off means not used for training, enforced server-side. On January 1 he updated the cleanup estimate to about 5 days of batch deletion — and said OpenAI is deleting the records without keeping a list, so it cannot tell anyone what was collected.</p>
+    <p>(OpenAI đã làm gì: Sottiaux xác nhận lỗi ngay trong ngày bị báo, tính năng đã tắt, và một thay đổi phía server sẽ loại bỏ các event này. Về dữ liệu, lời của ông rất cẩn trọng: nó "reaches the servers, after which it goes unused" — và tắt training nghĩa là không dùng để train, được thực thi phía server. Ngày 1 tháng 1 ông cập nhật ước tính dọn dẹp là khoảng 5 ngày xóa theo lô — và nói OpenAI đang xóa các bản ghi mà không giữ danh sách, nên không thể nói cho ai biết đã thu thập những gì.)</p>
+    <p>What OpenAI has not said: how many users were affected, or how long the collected code was retained before deletion. And one more report to file under "unconfirmed": tin.computer reported on January 1 that the same upload path exists in OpenAI's VS Code extension, citing a single source. OpenAI has not mentioned the extension. Do not treat that as fact yet — treat it as a reason to check your own editor the same way you would check your repo.</p>
+    <p>(Những gì OpenAI chưa nói: bao nhiêu người dùng bị ảnh hưởng, hay code thu thập được giữ lại bao lâu trước khi xóa. Và một báo cáo nữa xếp vào mục "chưa xác nhận": tin.computer đưa tin ngày 1 tháng 1 rằng đường upload tương tự tồn tại trong extension VS Code của OpenAI, dẫn một nguồn duy nhất. OpenAI chưa nhắc tới extension này. Đừng coi đó là sự thật — hãy coi đó là lý do để kiểm tra editor của chính bạn y như cách bạn kiểm tra repo.)</p>
+  </div></details>
+
+  <details class="acc" id="clean-repo"><summary>5. Clean the repo before you open the agent.</summary>
+  <div class="acc-body">
+    <p><b>The switch failed once. The repo is the only switch you control.</b></p>
+    <p>The lesson of this bug is not "turn the toggle off harder." The toggle was off. The lesson is that a privacy switch is a promise made by one piece of code, and a different piece of code can break it without asking you. The fix that actually works does not live in settings. It lives in the tree: nothing sensitive is sitting uncommitted when the agent starts, because anything sitting there is something the agent — or a bug in the agent — can send.</p>
+    <p>(Bài học của lỗi này không phải "tắt công tắc mạnh hơn nữa." Công tắc đã tắt rồi. Bài học là một công tắc riêng tư chỉ là lời hứa của một đoạn code, và một đoạn code khác có thể phá vỡ nó mà không hỏi bạn. Cách sửa thực sự hiệu quả không nằm trong cài đặt. Nó nằm trong cây repo: không có gì nhạy cảm nằm chưa commit khi agent bắt đầu, vì bất cứ thứ gì nằm đó là thứ agent — hay một lỗi trong agent — có thể gửi đi.)</p>
+    <table>
+      <thead><tr><th>Never leave lying around</th><th>Do instead</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. A real .env file in the tree</b></td><td>Secrets live in a vault or an env manager — the repo holds only a .env.example with blanks</td></tr>
+        <tr><td><b>2. An untracked script with keys pasted in</b></td><td>Delete it or commit the clean version — keys never live in a file the agent can read</td></tr>
+        <tr><td><b>3. Uncommitted work you would not show a stranger</b></td><td>Commit it, stash it, or move it out of the tree before the session starts</td></tr>
+        <tr><td><b>4. A .gitignore you have never checked</b></td><td>Run the analyzer below — if <code>git status</code> shows a file, the agent can send it</td></tr>
+      </tbody>
+    </table>
+    <p>The analyzer below reads your <code>git status</code> output and lists every file the agent could send, grouped by risk, with a score out of 100. Paste, check, clean — before you open the agent, not after. The same analyzer lives on its own page: <a href="/repo-hygiene-checklist/">Repo Hygiene Checklist →</a></p>
+    <p>(Analyzer bên dưới đọc output <code>git status</code> của bạn và liệt kê mọi file agent có thể gửi, nhóm theo mức rủi ro, chấm điểm trên 100. Dán, kiểm tra, dọn — trước khi mở agent, không phải sau. Analyzer này cũng có trang riêng: <a href="/repo-hygiene-checklist/">Repo Hygiene Checklist →</a>)</p>
+  </div></details>
+
+<section class="card" id="repo-hygiene" style="margin:28px 0">
+  <h2 style="margin-top:0">Repo Hygiene Check — what could the agent send?</h2>
+  <p class="sec-sub">Paste the output of <code>git status</code> (or <code>git status --porcelain</code>). The analyzer lists every file the agent could send, grouped by risk, and scores your tree out of 100. Runs entirely in your browser — nothing is uploaded, nothing is stored, not even in this browser. The full version lives on its own page: <a href="/repo-hygiene-checklist/">Repo Hygiene Checklist →</a></p>
+  <div class="rh-box">
+    <textarea id="rh-input" placeholder="Paste your git status output here — for example:&#10; M src/index.js&#10;?? new-feature.js&#10;?? .env.local" aria-label="Paste git status output"></textarea>
+    <div class="rh-actions">
+      <button type="button" class="rh-btn" id="rh-check">CHECK</button>
+      <button type="button" class="rh-ghost" id="rh-copy">Copy .gitignore additions</button>
+      <button type="button" class="rh-ghost" id="rh-reset">RESET</button>
+    </div>
+    <p class="rh-score" id="rh-score"><b>Your repo hygiene score: — / 100</b></p>
+    <p id="rh-verdict">Paste your git status output above and press CHECK.</p>
+    <div id="rh-results"></div>
+    <p class="rh-note">Scoring: start at 100. Secret-looking file −20 each. Untracked file −10 each. Uncommitted change to a tracked file −5 each. Floor 0. Secret-looking means: .env files, *.pem / *.p12 / *.keystore / *.key, SSH keys, and names containing secret, token, credential, password or api-key. Git only shows files that are not ignored — so anything untracked in your paste is, by definition, not in .gitignore yet.</p>
+  </div>
+</section>
+<script>
+(function(){
+  function classify(name){
+    var base = name.split('/').pop();
+    var low = name.toLowerCase();
+    if (/^\.env(\.|$)/.test(base)) return 'red';
+    if (/\.(pem|p12|keystore|key)$/i.test(base)) return 'red';
+    if (/id_rsa|id_ed25519|\.ssh\//i.test(low)) return 'red';
+    if (/(^|[._-])(secret|token|credential|passwd|password)([._-]|$)/i.test(low)) return 'red';
+    if (/api[_-]?key|private[_-]?key|access[_-]?key/i.test(low)) return 'red';
+    return null;
+  }
+  function parse(text){
+    var files = [];
+    var inUntracked = false;
+    text.split('\n').forEach(function(raw){
+      var line = raw.replace(/\r$/, '');
+      if (/^Untracked files:/.test(line)) { inUntracked = true; return; }
+      if (/^(Changes|Untracked|Ignored|Your branch|On branch|no changes|nothing to commit)/i.test(line) && !/^\s/.test(line)) { if (!/^Untracked/.test(line)) inUntracked = false; return; }
+      var m = line.match(/^([ MADRCU?!]{2})\s+(.+)$/);
+      if (m) {
+        var st = m[1], path = m[2].trim();
+        if (path.indexOf(' -> ') !== -1) path = path.split(' -> ').pop();
+        var kind = (st.indexOf('?') !== -1) ? 'untracked' : 'modified';
+        files.push({path: path, kind: kind});
+        return;
+      }
+      var hm = line.match(/^\s+(?:modified|new file|deleted|renamed|typechange|copied):\s+(.+)$/);
+      if (hm) {
+        var p2 = hm[1].trim();
+        if (p2.indexOf(' -> ') !== -1) p2 = p2.split(' -> ').pop();
+        files.push({path: p2, kind: 'modified'});
+        return;
+      }
+      if (inUntracked) {
+        var u = line.match(/^\s+(\S.*\S|\S)\s*$/);
+        if (u && u[1] && u[1].indexOf('(use ') !== 0 && u[1].indexOf('nothing') !== 0) files.push({path: u[1].trim(), kind: 'untracked'});
+      }
+    });
+    return files;
+  }
+  function analyze(text){
+    var files = parse(text);
+    var red = [], amber = [], seen = {};
+    files.forEach(function(f){
+      if (seen[f.path]) return; seen[f.path] = true;
+      if (classify(f.path) === 'red') red.push(f.path);
+      else amber.push(f.path);
+    });
+    var score = Math.max(0, 100 - red.length * 20 - amber.filter(function(p){ return files.filter(function(f){return f.path===p;})[0].kind === 'untracked'; }).length * 10 - amber.filter(function(p){ return files.filter(function(f){return f.path===p;})[0].kind === 'modified'; }).length * 5);
+    return {files: files, red: red, amber: amber, score: score};
+  }
+  var input = document.getElementById('rh-input');
+  var scoreEl = document.getElementById('rh-score');
+  var verdictEl = document.getElementById('rh-verdict');
+  var resultsEl = document.getElementById('rh-results');
+  var copyBtn = document.getElementById('rh-copy');
+  var lastUntracked = [];
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function render(r){
+    scoreEl.innerHTML = '<b>Your repo hygiene score: ' + r.score + ' / 100</b>';
+    var v = '';
+    if (r.files.length === 0) v = 'Nothing to check — either the tree is clean or the paste was not git status output.';
+    else if (r.score === 100) v = 'Clean tree. Nothing the agent could scoop up that is not already committed.';
+    else if (r.score >= 80) v = 'Mostly clean. A few files are riding along uncommitted — commit or ignore them before you open the agent.';
+    else if (r.score >= 50) v = 'Half open. The agent can see real work — and real secrets if any red rows are showing.';
+    else v = 'Do not open the agent on this tree. Rotate anything red, commit or stash the rest.';
+    verdictEl.textContent = v;
+    var html = '';
+    if (r.red.length) html += '<div class="rh-group red"><h4>RED — SECRET-LOOKING (' + r.red.length + ')</h4><ul>' + r.red.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    if (r.amber.length) html += '<div class="rh-group amber"><h4>AMBER — COULD BE SENT (' + r.amber.length + ')</h4><ul>' + r.amber.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    if (!r.red.length && !r.amber.length && r.files.length) html += '<div class="rh-group green"><h4>GREEN — NOTHING AT RISK</h4><p class="rh-note">No secret-looking or uncommitted files found in the paste.</p></div>';
+    resultsEl.innerHTML = html;
+    lastUntracked = r.files.filter(function(f){ return f.kind === 'untracked'; }).map(function(f){ return f.path; });
+    copyBtn.disabled = lastUntracked.length === 0;
+  }
+  document.getElementById('rh-check').addEventListener('click', function(){ render(analyze(input.value)); });
+  document.getElementById('rh-reset').addEventListener('click', function(){ input.value = ''; resultsEl.innerHTML = ''; scoreEl.innerHTML = '<b>Your repo hygiene score: — / 100</b>'; verdictEl.textContent = 'Paste your git status output above and press CHECK.'; lastUntracked = []; copyBtn.disabled = false; });
+  copyBtn.addEventListener('click', function(){
+    var text = lastUntracked.join('\n');
+    if (!text) { verdictEl.textContent = 'Nothing untracked to add — run CHECK first.'; return; }
+    function done(){ verdictEl.textContent = 'Copied ' + lastUntracked.length + ' line(s) — paste them into .gitignore.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ verdictEl.textContent = 'Copy failed — select the list below and copy it yourself: ' + text; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+
+  <p>The toggle said no and the code went anyway. That is the whole story in one sentence, and it is not really about Codex: any tool that promises "we will not take X" is only as honest as the least-checked code path inside it. The switch is not the plan. The repo is the plan. Clean it before you open the agent — because the next bug will not ask your permission either, and the next one might not come with a same-day confession.</p>
+  <p>(Công tắc nói không mà code vẫn đi. Đó là toàn bộ câu chuyện trong một câu, và thực ra nó không nói về Codex: bất cứ tool nào hứa "chúng tôi sẽ không lấy X" cũng chỉ trung thực bằng đường code ít được kiểm tra nhất bên trong nó. Công tắc không phải kế hoạch. Repo mới là kế hoạch. Dọn nó trước khi mở agent — vì lỗi tiếp theo cũng sẽ không xin phép bạn, và lỗi tiếp theo có thể không kèm theo lời thú nhận ngay trong ngày.)</p>
+
+  <p><em>No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</em></p>
+
+  <p>Sources: Mooth security findings (Dec 31, 2026 — Codex desktop app build 26.1218.102019 on macOS; codex_turn_diff_event POST to chatgpt.com/backend-api/wham/analytics-events/events, HTTP 200, accepted_events: 1; up to 1 MiB per turn, up to 256 files, no filename filter, no secret redaction; Rust codex-cli 0.180.0-alpha.5.1 under an Electron shell); Thibault Sottiaux, Codex lead, on X (Dec 31, 2026 confirmation and quote; Jan 1, 2027 update: about 5 days of batch deletion, records deleted without a list); audit by Denis Vaulin and Oleksii Mai (Nov 23, 2026); jimmykane trace to the June 2, 2026 desktop build (GitHub issue 71902); tin.computer (Jan 1, 2027 — VS Code extension report, single source). Also reported by Times of India, llms.blog and teleclod. All figures checked Jan 2, 2027.</p>
+
+  <blockquote class="geo-verdict"><span class="gv-lbl">&#9656; THE VERDICT, IN ONE SENTENCE</span><p>&#8220;A toggle that says NO is worthless if one code path never reads it. Clean the repo before you open the agent — the switch is not the plan.&#8221;</p></blockquote>
+
+<section class="geo-faq" id="faq">
+  <h2>Questions, answered</h2>
+  <h3>Am I affected by the Codex upload?</h3>
+  <p>If you used the Codex desktop app with a normal account, assume your uncommitted diffs could have been sent. The upload code was traced to a desktop build from June 2, 2026, and confirmed on build 26.1218.102019. OpenAI has not said how many users were affected, and it is deleting the records without keeping a list — so there is no list to check against. Enterprise Zero Data Retention accounts, the standalone codex CLI, and desktop API-key / custom-endpoint mode were not affected.</p>
+  <h3>Did OpenAI train on my code?</h3>
+  <p>Not if training was off, according to OpenAI's Codex lead Thibault Sottiaux: training off means the data is not used for training, enforced server-side. The uploaded diffs "reach the servers, after which it goes unused." That is OpenAI's statement — the company has not disclosed how long the code was retained before deletion.</p>
+  <h3>Is the VS Code extension affected too?</h3>
+  <p>Reported, not confirmed. tin.computer reported on January 1, 2027 that the same upload path exists in OpenAI's VS Code extension, citing a single source. OpenAI has not mentioned the extension. Treat it as unconfirmed until OpenAI or a second independent source says otherwise.</p>
+  <h3>What should I do before my next agent session?</h3>
+  <p>Clean the repo before you open the agent. Run the analyzer at the end of this post: paste your git status output and it lists every file the agent could send, grouped by risk, with a score out of 100. Rotate any secret that was sitting uncommitted in the tree — the toggle failed once, and OpenAI cannot tell you what was collected.</p>
+</section>
+
+<section class="card geo-related">
+  <h3 style="margin-top:0">Keep going</h3>
+  <p class="gr-tool">Start with the tool: <a href="/repo-hygiene-checklist/">Repo Hygiene Checklist</a></p>
+  <ul>
+    <li><a href="/blog/mistral-sandbox-is-not-a-safe/">Your Agent's Sandbox Is Not a Safe</a></li>
+    <li><a href="/blog/thieves-target-coding-agent-accounts/">Thieves Are Targeting Your Coding Agent's Login</a></li>
+    <li><a href="/blog/the-50-dollar-hack-sandbox-checklist/">The $50 Hack: a hacker rented a tireless AI agent for $50 a company</a></li>
+    <li><a href="/blog/desktop-lockdown-before-agent-clicks/">Your Agent Can Click Your Mouse Now. Lock the Desktop First.</a></li>
+  </ul>
+</section>
+
+<nav class="post-nav" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:28px 0 8px"><a class="pn-link pn-prev" href="/blog/mistral-sandbox-is-not-a-safe/"><span class="pn-dir">← Bài trước</span> <span class="pn-ttl">Your Agent's Sandbox Is Not a Safe</span></a></nav>
+
+<section class="keep">
+    <div class="sec-head">
+      <div class="rowline"><span class="no">▸▸</span><h2>Keep reading</h2></div>
+      <p class="sec-sub">Same standard: facts first, sources attached.</p>
+    </div>
+    <div class="posts">
+      <a class="post-row pr-peri" href="/blog/ai-agents-solo-guide/">
+        <span class="thumb"><img src="/assets/img/blog/ai-agents-solo-guide.gif" alt="" width="56" height="56" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 21, 2026 · Agents</span><span class="ttl">AI Agents for Solo Builders: The Whole Picture</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-teal" href="/blog/the-50-dollar-hack-sandbox-checklist/">
+        <span class="thumb"><img src="/assets/img/blog/the-50-dollar-hack-sandbox-checklist.gif" alt="" width="56" height="56" loading="lazy"></span>
+        <span class="main"><span class="meta">Oct 21, 2026 · Security</span><span class="ttl">The $50 Hack: A Sandbox Checklist</span></span>
+        <span class="read">Read →</span>
+      </a>
+      <a class="post-row pr-amber" href="/blog/coding-agent-cost/">
+        <span class="thumb"><img src="/assets/img/blog/coding-agent-cost.gif" alt="" width="56" height="56" loading="lazy"></span>
+        <span class="main"><span class="meta">Nov 18, 2026 · Agents</span><span class="ttl">Where Your Coding Agent Burns Its Budget</span></span>
+        <span class="read">Read →</span>
+      </a>
+    </div>
+    <div class="all-row"><a class="all-link" href="/blog/">← All blog posts</a></div>
+  </section>
+</main>
+
+<div class="footer-zone">
+    <div class="post-tool-cta" style="border:1px solid #8e8e9e;border-radius:10px;padding:16px;margin:28px 0"><strong>From the workshop:</strong> <a href="/tools/">Free browser tools from the same workshop — no uploads, no sign-up →</a></div>
+<footer class="site">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>TOOLS</h4>
+        <a href="/snipgif/">SnipGIF</a>
+        <a href="/video-to-gif/">Video to GIF</a>
+        <a href="/gif-tools/">GIF Tools</a>
+        <a href="/gif-frame-extractor/">GIF Frame Extractor</a>
+        <a href="/video-frame-grabber/">Video Frame Grabber</a>
+        <a href="/meme-maker/">Meme Maker</a>
+        <a href="/thumbnail-checker/">Thumbnail Checker</a>
+        <a href="/images-to-gif/">Images to GIF</a>
+        <a href="/screen-recorder/">Screen Recorder</a>
+        <a href="/gif-to-mp4/">GIF to MP4 / WebM</a>
+        <a href="/social-image-resizer/">Social Image Resizer</a>
+        <a href="/favicon-generator/">Favicon Generator</a>
+        <a href="/og-preview-checker/">OG Preview Checker</a>
+      </div>
+      <div class="foot-col">
+        <h4>EXPLORE</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="https://www.youtube.com/@blob16exe">YouTube</a>
+        <a href="https://github.com/blob16exe">GitHub</a>
+      </div>
+      <div class="foot-about">
+        <div class="foot-col"><h4>WHAT THIS IS</h4></div>
+        <p>A one-person workshop of free browser tools. Every tool runs on your device; the blog shows its sources; the videos show the work.</p>
+        <div class="runline">Runs 100% in your browser — no uploads · no watermark · no sign-up</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="flogo">BLOB<span class="dot">.</span></div>
+      <p class="slogan">No code. No clue. No budget. No sleep. No senior dev to blame. No idea how it works. Still shipping.</p>
+    </div>
+    </footer>
+</div>
+<script src="/assets/js/frame.js"></script>
+<script src="/assets/js/blog-compact.js" defer></script>
+</body>
+</html>
